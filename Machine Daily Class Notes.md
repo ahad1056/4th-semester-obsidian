@@ -324,4 +324,50 @@ Tracing power from stator input to mechanical shaft output (neglecting rotationa
 
 
 # 29 November class 
-![[IMG_20261129_122520.webp|206]]
+![[IMG_20261129_122520.webp|206]]  
+
+## Class Notes: Electrical Machines - Flux-Voltage/Frequency Relation, Speed Control & Rotor Equivalent Circuit (Nov 29)
+
+## ⚡ Flux, Frequency & Torque-Slip Curve Behavior
+In an AC induction motor, air-gap flux ($\Phi$) is approximately proportional to the ratio of applied voltage ($V$) to supply frequency ($f$):
+$$\Phi \propto \frac{V}{f}$$
+
+- **Effect of Increasing Frequency (`when frequency increased the strength of a \Phi changed ↓`):** If frequency ($f$) increases while voltage ($V$) is held constant, the $\frac{V}{f}$ ratio drops, causing magnetic flux strength ($\Phi$) to decrease (core saturation reduces if $\frac{V}{f}$ drops, and synchronous speed $N_s = \frac{120f}{P}$ rises). On the torque-slip curve (plotted from $s=1$ to $s=0$), shifting from normal frequency ($f_{\text{normal}}$) to increased frequency ($f_{\text{increased}}$) alters the torque profile and operating speed range.
+
+---
+
+## 🎛️ Voltage vs. Speed (`voltage বাড়ালে কেন speed বাড়ে ?`)
+The handwritten note states: `voltage করলে slip change হয়ে speed কে affect করবে।`
+- **Clarification & Complete Explanation:** For an induction motor driving a load, increasing supply voltage ($V$) increases air-gap flux ($\Phi \propto V$) and increases the torque developed for a given slip. To supply the same load torque, the motor requires **less slip ($s$)** (i.e., $s$ decreases slightly toward $0$), which increases rotor speed $N_r = (1 - s)N_s$. *(Note: Synchronous speed $N_s$ depends on frequency $f$ and poles $P$, not voltage alone; voltage changes rotor speed mainly by shifting the operating slip on the torque-slip curve.)*
+
+---
+
+## 🔄 Rotor Circuit & Transformer Analogy
+A three-phase induction motor behaves similarly to a **transformer** where the stator is the primary winding and the rotor acts as a rotating short-circuited secondary winding:
+
+- **Running Rotor Quantities (at slip $s$):**
+  - Rotor induced EMF at slip $s$: $sE_2$
+  - Rotor reactance at slip $s$: $sX_2$
+  - Rotor resistance: $R_2$ (constant with slip)
+  - Rotor current: $I_2 = \frac{sE_2}{\sqrt{R_2^2 + (sX_2)^2}} = \frac{E_2}{\sqrt{\left(\frac{R_2}{s}\right)^2 + X_2^2}}$
+
+- **Constant-Frequency Equivalent Rotor Circuit:**
+  Dividing numerator and denominator by $s$ converts the slip-dependent rotor EMF ($sE_2$) and reactance ($sX_2$) into a fixed-frequency circuit with standstill EMF $E_2$, fixed reactance $X_2$, and total effective resistance:
+  $$\frac{R_2}{s} = R_2 + R_2\left(\frac{1}{s} - 1\right)$$
+  Here, $R_2$ represents rotor copper loss and $R_2\left(\frac{1}{s} - 1\right)$ represents the equivalent mechanical load resistance (written as `R_L = R_2 (1/s - 1)` in the bottom-right diagram).
+  - *Correction Note:* In the bottom-left transformer-coupled equivalent diagram, the reflected load resistance term is written with a superscript `2` above $R_2$ and a squared turns ratio `k^2` (`R_2^2 / k^2 (1/s - 1)`); in standard per-phase referred form, the referred effective resistance is $\frac{R_2'}{s}$ (where $R_2' = \frac{R_2}{k^2}$ or $a^2 R_2$ depending on turns-ratio convention), so the mechanical load component is $\frac{R_2'}{s} - R_2' = R_2'\left(\frac{1}{s} - 1\right)$ (with $R_2$ to the first power, not squared).
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **Viva & Exam Focus:** Be able to explain $\Phi \propto \frac{V}{f}$, how changing $V$ affects slip and rotor speed, and how the rotor circuit at slip $s$ ($sE_2$, $R_2$, $sX_2$) transforms into an equivalent circuit with $\frac{R_2}{s} = R_2 + R_2\left(\frac{1}{s} - 1\right)$.
+- **Actionable Study Tip:** Redraw both rotor circuit forms (actual slip-frequency circuit with $sE_2$ and $sX_2$, and constant-frequency circuit with $E_2$, $X_2$, $R_2$, and $R_2(\frac{1}{s}-1)$) side by side and label where electrical copper loss and mechanical power occur.
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^5]: **Air-Gap Flux ($\Phi$):** The magnetic flux crossing the air gap between stator and rotor, governed in AC machines by $\Phi \propto \frac{V}{f}$ (neglecting impedance drop).
+[^6]: **Equivalent Rotor Load Resistance ($R_L$):** The fictitious resistance $R_2\left(\frac{1}{s} - 1\right)$ in the constant-frequency rotor equivalent circuit whose power dissipation equals the gross mechanical power developed by the rotor.
+
+---
+**Tags:** #electrical-machines #induction-motor #flux-vf-ratio #speed-control #rotor-equivalent-circuit #transformer-analogy #class-notes
