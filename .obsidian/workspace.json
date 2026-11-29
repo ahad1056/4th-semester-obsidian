@@ -42,8 +42,8 @@
               "type": "markdown",
               "state": {
                 "file": "Communication Daily Class Note.md",
-                "mode": "preview",
-                "source": false
+                "mode": "source",
+                "source": true
               },
               "icon": "lucide-file",
               "title": "Communication Daily Class Note"
