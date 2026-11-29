@@ -324,4 +324,4 @@ Tracing power from stator input to mechanical shaft output (neglecting rotationa
 
 
 # 29 November class 
-![[IMG_20261129_122520.webp]]
+![[IMG_20261129_122520.webp|206]]
