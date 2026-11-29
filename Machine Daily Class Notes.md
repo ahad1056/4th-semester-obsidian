@@ -321,3 +321,6 @@ Tracing power from stator input to mechanical shaft output (neglecting rotationa
 
 ---
 **Tags:** #electrical-machines #induction-motor #power-flow #torque #vfd #vector-control #magnetic-coupling #matlab #class-notes
+
+
+# 29 November 
