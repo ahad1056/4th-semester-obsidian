@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard.md",
+                "file": "Communication Daily Class Note.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Dashboard"
+              "title": "Communication Daily Class Note"
             }
           },
           {
@@ -199,6 +199,8 @@
   "lastOpenFiles": [
     "403 Communication system '3+1'/Communication system.md",
     "Dashboard.md",
+    "IMG_20261129_125828.webp",
+    "IMG_20261129_125815.webp",
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "Machine Daily Class Notes.md",
     "IMG_20261129_122520.webp",
@@ -214,8 +216,6 @@
     "IMG_20261128_063022.jpg",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "Stat Daily Class Note.md",
-    "IMG_20261128_062152.webp",
-    "IMG_20261128_062144.webp",
     "Projects/Buzzer game/test/README",
     "Projects/Buzzer game/src/main.cpp",
     "Projects/Buzzer game/lib/README",

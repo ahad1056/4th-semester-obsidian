@@ -376,7 +376,12 @@ When a carrier is modulated simultaneously by multiple sinusoidal signals[^23] w
 
 ---
 **Tags:** #communication #amplitude-modulation #am-power #am-current #modulation-index #kennedy #class-notes
-# n November class m
+# 29 November class 6
+
+![[IMG_20261129_125815.webp]]
+![[IMG_20261129_125828.webp|340x432]]
+
+
 # n November class m
 # n November class m
 # n November class m
