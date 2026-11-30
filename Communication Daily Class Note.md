@@ -378,8 +378,94 @@ When a carrier is modulated simultaneously by multiple sinusoidal signals[^23] w
 **Tags:** #communication #amplitude-modulation #am-power #am-current #modulation-index #kennedy #class-notes
 # 29 November class 6
 
-![[IMG_20261129_125815.webp]]
-![[IMG_20261129_125828.webp|340x432]]
+![[IMG_20261129_125815.webp|136]]![[IMG_20261129_125828.webp|145]]
+
+
+## Class Notes: Signals & Communication - AM, DSB-SC, SSB & VSB (Nov 29, 2026)
+
+## 📡 Standard AM Power & Carrier Fraction
+In standard Amplitude Modulation (AM), the modulated wave contains the carrier along with the Lower Sideband (LSB) and Upper Sideband (USB)[cite: 35]:
+- **Total AM Power:**
+  $$P_{\text{AM}} = P_c\left(1 + \frac{m^2}{2}\right)$$
+  where $P_c = \frac{V_c^2}{2R}$ is the unmodulated carrier power and $m$ is the modulation index[cite: 35].
+- **Carrier Power Fraction (`P_c = ?`):**
+  $$P_c = \frac{P_{\text{AM}}}{1 + \frac{m^2}{2}}$$
+  At **$100\%$ modulation ($m = 1$)**:
+  $$P_c = \frac{P_{\text{AM}}}{1 + \frac{1}{2}} = \frac{2}{3} P_{\text{AM}} \approx 66.67\% \text{ of total power}$$
+  *(This confirms the handwritten box $\frac{2}{3} P_{\text{AM}}$ when $m = 1$[cite: 35].)*
+
+---
+
+## 🔇 Double-Sideband Suppressed-Carrier (DSB-SC)
+**DSB-SC**[^24] suppresses (removes) the carrier component and transmits only the two sidebands (LSB and USB)[cite: 35].
+
+- **DSB-SC Signal Form:**
+  Subtracting the carrier from the AM wave removes the carrier term[cite: 35]:
+  - For a single-tone message $v_m(t) = V_m \cos(\omega_m t)$ and carrier $v_c(t) = V_c \cos(\omega_c t)$ (with $m = \frac{V_m}{V_c}$), the suppressed-carrier wave is:
+    $$v_{\text{DSB-SC}}(t) = m V_c \cos(\omega_m t)\cos(\omega_c t) = \frac{m V_c}{2}\cos\big((\omega_c - \omega_m)t\big) + \frac{m V_c}{2}\cos\big((\omega_c + \omega_m)t\big)$$
+  *(Correction note: In the handwritten notes, $V_{\text{DSB-SC}} = V_{\text{AM}} - V_{\text{carrier}}$ is written as `= m V_c`—this represents the modulation amplitude factor $m V_c$ of the sideband envelope, while each sideband peak amplitude is $\frac{m V_c}{2}$[cite: 35].)*
+
+- **Bandwidth of DSB-SC (`Bandwidth ? = (2 f_m) -> প্রমাণ করো ?`):**
+  - **Proof:** In DSB-SC, the transmitted spectrum contains the **Lower Sideband** from $(f_c - f_m)$ to $f_c$ and the **Upper Sideband** from $f_c$ to $(f_c + f_m)$ (with the carrier at $f_c$ suppressed). Therefore, the highest frequency present is $f_{\max} = f_c + f_m$ and the lowest frequency present is $f_{\min} = f_c - f_m$. Subtracting the two gives:
+    $$BW_{\text{DSB-SC}} = f_{\max} - f_{\min} = (f_c + f_m) - (f_c - f_m) = 2f_m$$
+    Hence, DSB-SC requires the **same bandwidth ($2f_m$)** as full AM, despite eliminating the carrier[cite: 35].
+
+- **Power of DSB-SC (`power ?`):**
+  $$P_{\text{DSB-SC}} = P_t - P_c = (P_c + P_{\text{LSB}} + P_{\text{USB}}) - P_c = P_{\text{LSB}} + P_{\text{USB}}$$
+  Since each sideband has power $\frac{m^2 V_c^2}{8R} = \frac{m^2}{4} P_c$:
+  $$P_{\text{DSB-SC}} = \frac{m^2 V_c^2}{8R} + \frac{m^2 V_c^2}{8R} = \frac{m^2 V_c^2}{4R} = \frac{m^2}{2} P_c$$
+  *(At $m = 1$, $P_{\text{DSB-SC}} = 0.5 P_c$, which equals $\frac{1}{3} P_{\text{AM}}$ because $P_{\text{AM}} = 1.5 P_c$[cite: 35].)*
+
+---
+
+## 📻 Single-Sideband (SSB) Modulation
+**SSB**[^25] transmits only **one** sideband—either the Upper Sideband (USB) or the Lower Sideband (LSB)—and suppresses both the carrier and the other sideband[cite: 36].
+
+- **Bandwidth of SSB (`BW_SSB = ? (f_m)`):**
+  Because only one sideband (spanning from $f_c$ to $f_c + f_m$ for USB, or $f_c - f_m$ to $f_c$ for LSB) is transmitted:
+  $$BW_{\text{SSB}} = f_m$$
+  *(Half the bandwidth of AM and DSB-SC[cite: 36].)*
+
+- **Single-Sideband Signal & Power (`P_SSB = ?`):**
+  For a single-tone LSB component (written in the note using cosine form as $v_{\text{SSB}}(t) = \frac{V_m}{2}\cos\big((\omega_c - \omega_m)t\big)$)[cite: 36]:
+  $$P_{\text{SSB}} = P_{\text{USB}} \text{ (or } P_{\text{LSB}}\text{)} = \frac{m^2 V_c^2}{8R} = \frac{m^2}{4} P_c$$
+  - **Correction Note (`= P_c (m^2/4 - 1)` in notes):** The handwritten line at the bottom of the derivation writes `= P_c (m^2/4 - 1)` after crossing out an earlier expression. Since $P_c = \frac{V_c^2}{2R}$, substituting $P_c$ into $\frac{m^2 V_c^2}{8R}$ gives:
+    $$\frac{m^2 V_c^2}{8R} = \frac{m^2}{4}\left(\frac{V_c^2}{2R}\right) = \frac{m^2}{4} P_c$$
+    There is **no `"- 1"` term** inside the parentheses for a single sideband (`P_SSB = (m^2 / 4) P_c`).
+
+---
+
+## 📝 Homework & CT Preparation
+
+### 1. When to Apply AM, DSB-SC, and SSB (`AM কখন apply করবে ? DSB কোথায়, SSB`)
+- **Standard AM:** Used where **receiver simplicity and low cost** are prioritized over power and bandwidth efficiency—such as commercial **AM broadcast radio**—because simple envelope detectors can recover the message without complex carrier re-insertion.
+- **DSB-SC:** Used where **carrier power waste must be eliminated** while keeping a simple double-sideband structure (for example, in certain balanced modulators, stereo difference signals, or intermediate stages before filtering).
+- **SSB:** Used where **both bandwidth and transmitter power are scarce/expensive**—such as long-distance point-to-point radio links, HF/shortwave communications, and frequency-division multiplexing (FDM) voice channels—at the cost of more complex transmitters and coherent/synchronous receivers.
+
+### 2. Vestigial Sideband (VSB, Section `3.2.4` — `VSB কি পড়তে হবে ?`)
+- **Yes—prepare VSB**[^26] from **Section 3.2.4** of your textbook. **VSB** is a compromise between DSB-SC and SSB: it transmits one complete sideband plus a small residual fraction ("vestige") of the opposite sideband (and sometimes a reduced carrier), making sharp filter design practical for signals with strong low-frequency components (such as analog television video). Its bandwidth is slightly greater than $f_m$ (typically $BW_{\text{VSB}} = f_m + f_v$, where $f_v$ is the vestigial width).
+
+### 3. CT Notice (`এই পর্যন্ত CT থাকবে। কেনেডি এর বই এর math।`)
+- Topics up to this lecture (AM, DSB-SC, SSB, and VSB per Section 3.2.4) are included for the **Class Test (CT)**, along with **numerical problems from George Kennedy's book**[cite: 36].
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **High-Probability Exam Questions:**
+  1. Prove that $BW_{\text{DSB-SC}} = 2f_m$ and show why $P_{\text{DSB-SC}} = P_{\text{LSB}} + P_{\text{USB}} = \frac{m^2}{2}P_c$.
+  2. State $BW_{\text{SSB}} = f_m$ and $P_{\text{SSB}} = \frac{m^2}{4}P_c$, and compare AM, DSB-SC, SSB, and VSB on bandwidth, transmitted power, and receiver complexity.
+- **Actionable Study Tip:** Solve 4–5 AM/DSB-SC/SSB power and bandwidth numericals from **Kennedy** without looking at the worked solutions, and write a 3-row comparison table (AM vs. DSB-SC vs. SSB) for quick CT revision.
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^24]: **DSB-SC (Double-Sideband Suppressed-Carrier):** An amplitude modulation scheme in which the carrier wave is suppressed and both the upper and lower sidebands are transmitted, occupying a bandwidth of $2f_m$.
+[^25]: **SSB (Single-Sideband Modulation):** A bandwidth- and power-efficient amplitude modulation scheme that transmits only a single sideband (either USB or LSB) and suppresses the carrier and the other sideband, requiring a bandwidth of $f_m$.
+[^26]: **VSB (Vestigial Sideband Modulation):** A variation of SSB modulation in which one sideband is passed almost entirely while a small portion (vestige) of the other sideband is retained to ease transmitter/receiver filtering requirements.
+
+---
+**Tags:** #signals-and-communication #am #dsb-sc #ssb #vsb #bandwidth #modulation-power #kennedy #ct-prep #class-notes 
+
 
 
 # n November class m

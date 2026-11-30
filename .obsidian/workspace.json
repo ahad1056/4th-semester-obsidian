@@ -42,8 +42,8 @@
               "type": "markdown",
               "state": {
                 "file": "Communication Daily Class Note.md",
-                "mode": "source",
-                "source": false
+                "mode": "preview",
+                "source": true
               },
               "icon": "lucide-file",
               "title": "Communication Daily Class Note"
@@ -232,6 +232,8 @@
   },
   "active": "d1e294655f8e752e",
   "lastOpenFiles": [
+    "IMG_20261129_125828.webp",
+    "IMG_20261129_125815.webp",
     "403 Communication system '3+1'/Communication system.md",
     "Dashboard.md",
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
@@ -256,7 +258,6 @@
     "IMG_20261128_063423.webp",
     "IMG_20261128_062152.webp",
     "IMG_20261128_062144.webp",
-    "IMG_20261128_062135.webp",
     "Projects/Buzzer game/src/main.cpp",
     "Projects/Buzzer game/test/README",
     "Projects/Buzzer game/test",
