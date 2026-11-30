@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Machine Daily Class Notes.md",
+                "file": "Electrical Machines/Chapter 1 - Induction Motor.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Machine Daily Class Notes"
+              "title": "Chapter 1 - Induction Motor"
             }
           },
           {
@@ -41,16 +41,25 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Communication Daily Class Note.md",
-                "mode": "preview",
-                "source": true
+                "file": "403 Communication system '3+1'/Communication system.md",
+                "mode": "source",
+                "source": false
               },
               "icon": "lucide-file",
-              "title": "Communication Daily Class Note"
+              "title": "Communication system"
+            }
+          },
+          {
+            "id": "278f4b9f0c72f73b",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -230,18 +239,18 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "d1e294655f8e752e",
+  "active": "7f8e5ba41de5f30b",
   "lastOpenFiles": [
+    "Dashboard.md",
+    "Machine Daily Class Notes.md",
+    "Electrical Machines/Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed).md",
+    "403 Communication system '3+1'/Communication system.md",
+    "Communication Daily Class Note.md",
     "IMG_20261129_125828.webp",
     "IMG_20261129_125815.webp",
-    "403 Communication system '3+1'/Communication system.md",
-    "Dashboard.md",
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
-    "Machine Daily Class Notes.md",
     "IMG_20261129_122520.webp",
-    "Electrical Machines/Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed).md",
     "Electrical Machines/Chapter 1 - Induction Motor.md",
-    "Communication Daily Class Note.md",
     "401 Solid state Electronics '3'/solid state electronics.md",
     "Solid State ANALYSED QUESTION.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
@@ -257,7 +266,6 @@
     "IMG_20261128_063442.webp",
     "IMG_20261128_063423.webp",
     "IMG_20261128_062152.webp",
-    "IMG_20261128_062144.webp",
     "Projects/Buzzer game/src/main.cpp",
     "Projects/Buzzer game/test/README",
     "Projects/Buzzer game/test",
