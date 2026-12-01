@@ -269,6 +269,54 @@ The notes sketch an **XRD**[^19] setup where an incoming **X-ray** beam strikes 
 
 ---
 **Tags:** #solid-state-electronics #miller-indices #xrd #braggs-law #crystallography #class-notes
-# n November class 7
+# 30 November class 7
 
+![[Solid State Daily Class Note-1796137580752.webp|196]]
 
+# Class Notes: Solid State Electronics (SSE) - Hexagonal System, XRD, Interplanar Spacing & SEM
+
+##  hexagonal System & Crystal Structure vs. Crystal System
+- **Hexagonal Lattice Parameters (`Hexagonal: a = b \neq c ; \alpha = \beta = \gamma = ...`):** In a hexagonal crystal system, two basal edge lengths are equal while the third is different ($a = b \neq c$), and the interfacial angles are $\alpha = \beta = 90^\circ$ and $\gamma = 120^\circ$ *(completed; the handwritten note leaves the angles partially blank after `\alpha =`)*.
+- **Crystal System vs. Crystal Structure (`what is the diffrence between crystal structure and crystal system`):**
+  - A **crystal system**[^20] is a geometric classification based on unit-cell axis lengths ($a, b, c$) and interaxial angles ($\alpha, \beta, \gamma$)—giving $7$ systems in 3D.
+  - A **crystal structure**[^21] combines a Bravais lattice (periodic point array) with a **basis** (the atom or group of atoms placed at each lattice point).
+
+---
+
+## 🔬 Bragg's Law, Purpose of XRD & XRD Methods
+- **Bragg's Law:**
+  $$n\lambda = 2d\sin\theta$$
+  where $n$ is the diffraction order, $\lambda$ is the X-ray wavelength, $d$ is the interplanar spacing, and $\theta$ is the Bragg angle.
+- **Purpose of XRD (`what is the purpous of XRD`):** X-Ray Diffraction (XRD)[^22] is used to identify crystalline phases/materials, determine crystal structure and lattice parameters, measure interplanar spacing ($d$), and assess crystallite size or preferred orientation.
+- **Characterization Techniques Listed:** Alongside **XRD**, the notes list **UV-Vis** (ultraviolet–visible spectroscopy), **FTIR** (Fourier-transform infrared spectroscopy), and **Raman** spectroscopy.
+- **XRD Methods (`XRD methods`):**
+  - **Laue method** (`lawe methode`): Uses a single crystal and a continuous ("white") X-ray spectrum with fixed crystal orientation.
+  - **Powder method** (`powder methode`, Debye–Scherrer method): Uses a fine crystalline powder (many randomly oriented crystallites) and monochromatic X-rays.
+
+---
+
+## 📏 Interplanar Spacing ($d_{hkl}$) & SEM
+- **Interplanar Spacing Formula:**
+  $$d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}$$
+  *(written in the notes as `d_{hkl} = lattice parameter / \sqrt{h^2 + k^2 + l^2}`, which applies directly to **cubic** crystals where lattice parameter is $a$; for non-cubic systems such as hexagonal, a different metric relation applies)*.
+- **SEM (`SEM: Scanning electron microscope`):** Scanning Electron Microscopy[^23] scans a focused beam of electrons across a sample surface to produce high-magnification surface topography and compositional contrast images.
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **Exam Alert (`Concept Check 3.2 -> পরীক্ষায় আসবে এই সকল Concept check থেকে।`):** Make sure you review **Concept Check 3.2** (from Callister) along with the **packing fraction equation (`Packing fraction equation দেখতে হবে।`)**.
+- **Viva Questions:**
+  - *What is the difference between a crystal system and a crystal structure?* A crystal system classifies unit-cell geometry by axial lengths and angles, whereas a crystal structure is the lattice plus the atomic basis.
+  - *State the formula for $d_{hkl}$ in a cubic crystal and Bragg's law.* $d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}$ and $n\lambda = 2d\sin\theta$.
+- **Actionable Study Tip:** Memorize the hexagonal angles ($\alpha = \beta = 90^\circ$, $\gamma = 120^\circ$ with $a = b \neq c$) and practice applying $d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}$ together with $n\lambda = 2d\sin\theta$ on cubic diffraction problems.
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^20]: **Crystal System:** A classification of crystal lattices according to the symmetry and relative dimensions of their unit-cell axes ($a, b, c$) and angles ($\alpha, \beta, \gamma$), yielding seven systems in three dimensions.
+[^21]: **Crystal Structure:** The periodic three-dimensional arrangement of atoms in a crystal, formed by combining a lattice with a basis (motif) at each lattice point.
+[^22]: **XRD (X-Ray Diffraction):** A non-destructive structural analysis technique that uses constructive interference of X-rays scattered from crystal planes (governed by Bragg's law) to determine crystallographic structure and spacing.
+[^23]: **SEM (Scanning Electron Microscopy):** An electron microscopy technique that images a specimen's surface at high resolution by scanning a focused beam of electrons and detecting emitted signals (such as secondary or backscattered electrons).
+
+---
+**Tags:** #solid-state-electronics #hexagonal-system #xrd #braggs-law #interplanar-spacing #sem #concept-check #class-notes
