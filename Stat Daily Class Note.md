@@ -1355,3 +1355,4 @@ For $n$ independent **Bernoulli trials** (`Barnuli trail` in the notes), each wi
 
 
 # 1 December class 10
+![[Stat Daily Class Note-1796135950732.webp|154]] ![[Stat Daily Class Note-1796136003166.webp|150]] ![[Stat Daily Class Note-1796136027503.webp|143]] ![[Stat Daily Class Note-1796136071788.webp|154]] ![[Stat Daily Class Note-1796136093789.webp|156]]
