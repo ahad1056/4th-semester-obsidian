@@ -273,7 +273,7 @@ The notes sketch an **XRD**[^19] setup where an incoming **X-ray** beam strikes 
 
 ![[Solid State Daily Class Note-1796137580752.webp|196]]
 
-# Class Notes: Solid State Electronics (SSE) - Hexagonal System, XRD, Interplanar Spacing & SEM
+## Class Notes: Solid State Electronics (SSE) - Hexagonal System, XRD, Interplanar Spacing & SEM
 
 ##  hexagonal System & Crystal Structure vs. Crystal System
 - **Hexagonal Lattice Parameters (`Hexagonal: a = b \neq c ; \alpha = \beta = \gamma = ...`):** In a hexagonal crystal system, two basal edge lengths are equal while the third is different ($a = b \neq c$), and the interfacial angles are $\alpha = \beta = 90^\circ$ and $\gamma = 120^\circ$ *(completed; the handwritten note leaves the angles partially blank after `\alpha =`)*.
@@ -320,3 +320,22 @@ The notes sketch an **XRD**[^19] setup where an incoming **X-ray** beam strikes 
 
 ---
 **Tags:** #solid-state-electronics #hexagonal-system #xrd #braggs-law #interplanar-spacing #sem #concept-check #class-notes
+
+
+
+
+
+
+
+
+
+
+
+
+# n December m Class 
+# n December m Class 
+# n December m Class 
+# n December m Class 
+# n December m Class 
+# n December m Class 
+# n December m Class 
