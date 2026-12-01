@@ -323,7 +323,7 @@ Tracing power from stator input to mechanical shaft output (neglecting rotationa
 **Tags:** #electrical-machines #induction-motor #power-flow #torque #vfd #vector-control #magnetic-coupling #matlab #class-notes
 
 
-# 29 November class 
+# 29 November class 8
 ![[IMG_20261129_122520.webp|206]]  
 
 ## Class Notes: Electrical Machines - Flux-Voltage/Frequency Relation, Speed Control & Rotor Equivalent Circuit (Nov 29)
@@ -371,3 +371,6 @@ A three-phase induction motor behaves similarly to a **transformer** where the s
 
 ---
 **Tags:** #electrical-machines #induction-motor #flux-vf-ratio #speed-control #rotor-equivalent-circuit #transformer-analogy #class-notes
+
+# 30 November class 9
+![[Machine Daily Class Notes-1796135555139.webp|138]]
