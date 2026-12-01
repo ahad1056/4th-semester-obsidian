@@ -373,4 +373,62 @@ A three-phase induction motor behaves similarly to a **transformer** where the s
 **Tags:** #electrical-machines #induction-motor #flux-vf-ratio #speed-control #rotor-equivalent-circuit #transformer-analogy #class-notes
 
 # 30 November class 9
-![[Machine Daily Class Notes-1796135555139.webp|138]]
+![[Machine Daily Class Notes-1796135555139.webp|138]] 
+## Class Notes: Electrical Machines - Rotor Copper Loss, Equivalent Circuit, Cogging & Crawling
+
+## ⚡ Rotor Copper Loss & Torque Relation
+At slip $s$ in a three-phase induction motor:
+- **Rotor Copper Loss ($P_{cu}$):**
+  $$P_{cu} = s P_2$$
+  where $P_2$ is the air-gap (secondary) power transferred across the air gap from the stator to the rotor.
+- **Torque–Power–Speed Relation:**
+  $$T = \frac{P}{\omega}$$
+  Using gross mechanical power $P_m = (1 - s)P_2$ and rotor angular speed $\omega_r = (1 - s)\omega_s$, gross electromagnetic torque is:
+  $$T_g = \frac{P_m}{\omega_r} = \frac{P_2}{\omega_s}$$
+
+---
+
+## 🔌 Per-Phase Equivalent Circuit of an Induction Motor
+The notes show the per-phase equivalent circuit referred to the stator side:
+
+1. **Full / Exact-Form Per-Phase Equivalent Circuit (Top Diagram):**
+   - **Stator Impedance:** Stator winding resistance $R_1$ and stator leakage reactance $X_1$.
+   - **Magnetizing / Core-Loss Branch:** Shunt core-loss resistance $R_0$ (or $R_c$) in parallel with magnetizing reactance $X_0$ (or $X_m$).
+   - **Referred Rotor Circuit:** Referred rotor resistance $R_2'$, referred rotor leakage reactance $X_2'$ *(written slightly like $x_2'$ / $f_2'$ in the diagram)*, and equivalent mechanical load resistance:
+     $$R_L' = R_2'\left(\frac{1}{s} - 1\right)$$
+     Total referred rotor resistance per phase is $R_2' + R_2'\left(\frac{1}{s} - 1\right) = \frac{R_2'}{s}$.
+
+2. **Simplified / Approximate Equivalent Circuit (Bottom Diagram):**
+   - Combines the stator and referred rotor series parameters into total equivalent series resistance $(R_1 + R_2')$ and total equivalent series reactance $(X_1 + X_2')$, keeping the mechanical load resistance $R_2'\left(\frac{1}{s} - 1\right)$ in series on the load side.
+
+---
+
+## ⚙️ Abnormal Phenomena: Cogging & Crawling *(Completed)*
+
+### 1. Cogging (`# Cogging`)
+- **What it is:** **Cogging**[^7] (also called **magnetic locking**) occurs when the number of stator slots and rotor slots (or teeth) are equal or have a simple integer multiple/common factor relationship.
+- **Effect:** Magnetic reluctance variation makes the rotor teeth lock magnetically with the stator teeth, so the motor may **fail to start** or experience strong torque pulsations/locking tendency at standstill.
+- **Prevention:** Choose stator and rotor slot numbers carefully (avoid equal or simple multiple slot counts) and **skew** the rotor bars/slots.
+
+### 2. Crawling (`# Crawling`)
+- **What it is:** **Crawling**[^8] is a phenomenon in which a squirrel-cage induction motor runs stably at a **very low speed**—typically around **one-seventh ($\frac{1}{7}$)** of its synchronous speed ($N_s$)—instead of accelerating up to normal operating speed.
+- **Cause:** Space harmonics in the air-gap magnetic field (especially the **7th harmonic**, which rotates in the forward direction with synchronous speed $\frac{N_s}{7}$) produce a harmonic torque curve that peaks near $s_7 \approx 1$ (around $\frac{1}{7} N_s$), which can prevent the motor from passing through that speed under load.
+- **Prevention:** Use **chording/short-pitching** of stator coils, distribute windings, skew rotor slots, and select suitable slot combinations to minimize space harmonics.
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **Must-Know Formulas & Circuit:** Memorize $P_{cu} = sP_2$, $T = \frac{P}{\omega}$, and how to draw the per-phase equivalent circuit showing $R_1$, $X_1$, $R_0$, $X_0$, $R_2'$, $X_2'$, and $R_2'\left(\frac{1}{s}-1\right)$.
+- **Viva Questions:**
+  - *Differentiate between cogging and crawling:* Cogging is magnetic locking at standstill due to slot/tooth alignment; crawling is stable low-speed operation (often near $\frac{1}{7}$ synchronous speed) caused by space harmonics (like the 7th harmonic).
+  - *How does rotor slot skewing help?* Skewing reduces magnetic locking (cogging) and smooths out torque pulsations/harmonics.
+- **Actionable Study Tip:** Practice drawing the exact and approximate per-phase equivalent circuits from memory and labeling where stator loss, core loss, rotor copper loss ($sP_2$), and mechanical output power ($(1-s)P_2$) occur.
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^7]: **Cogging (Magnetic Locking):** A condition in an induction motor where rotor teeth magnetically align and lock with stator teeth due to reluctance variation, hindering smooth starting or causing torque locking.
+[^8]: **Crawling:** An unwanted operating condition in an induction motor where the rotor stabilizes at a fraction of synchronous speed (commonly around $\frac{1}{7}$ of $N_s$) due to harmonic torques (such as the 7th space harmonic).
+
+---
+**Tags:** #electrical-machines #induction-motor #equivalent-circuit #cogging #crawling #rotor-copper-loss #class-notes

@@ -1347,7 +1347,90 @@ For $n$ independent **Bernoulli trials** (`Barnuli trail` in the notes), each wi
 
 # 30 November class 9
 ![[Stat Daily Class Note-1796135168519.webp|149]]![[Stat Daily Class Note-1796135198591.webp|142]] ![[Stat Daily Class Note-1796135223097.webp|141]] ![[Stat Daily Class Note-1796135398492.webp|303]] ![[Stat Daily Class Note-1796135438102.webp|358]] 
+## Class Notes: Statistics - Expectation, Variance, Conditional Probability & 3-Child Family Example
 
+## 📐 Probability Functions & Expectation
+A probability function $f(x)$ (PMF for discrete $X$, PDF for continuous $X$)[^57] satisfies:
+1. $f(x) \ge 0$ for all $x$
+2. $\sum_x P(x) = 1$ (discrete) or $\int_{-\infty}^{\infty} f(x)\,dx = 1$ (continuous)
+
+### Mathematical Expectation ($E(X)$) & Variance ($V(X)$)
+- **Discrete Random Variable $X$** with values $x_1, x_2, \dots, x_n$ and probabilities $P(x_1), P(x_2), \dots, P(x_n)$:
+  $$E(X) = \sum_{i=1}^{n} x_i P(x_i)$$
+  For a function $g(X)$:
+  $$E[g(X)] = \sum g(x) P(x)$$
+  *(Note: The handwritten formula `E(g(x)) = \sum g(x) P(x)` is a function of a random variable, written as $E[g(X)]$.)*
+
+- **Continuous Random Variable $X$** with PDF $f(x)$ on $[a, b]$:
+  $$E(X) = \int_{a}^{b} x\,f(x)\,dx \quad \left(\text{or } \int_{-\infty}^{\infty} x\,f(x)\,dx \text{ over the full support}\right)$$
+
+- **Variance ($V(X)$):**
+  $$V(X) = E(X^2) - [E(X)]^2$$
+  *(provided the expectations exist)*
+
+---
+
+## 🔗 Conditional Probability & Independence
+For two events $A$ and $B$ with $P(B) > 0$ and $P(A) > 0$[cite: 39, 41]:
+- **Conditional Probability of $A$ given $B$:**
+  $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{P(AB)}{P(B)}$$
+- **Conditional Probability of $B$ given $A$:**
+  $$P(B \mid A) = \frac{P(A \cap B)}{P(A)} = \frac{P(AB)}{P(A)}$$
+- **Independent Events:** If $A$ and $B$ are independent, $P(AB) = P(A \cap B) = P(A)P(B)$, so $P(B \mid A) = \frac{P(A)P(B)}{P(A)} = P(B)$. *(Correction note: On the handwritten sheet, the top-right box shows `P(AB) = P(A \cap B) = P(A) \cdot P(B)` as a general independence relation; conditional probability `P(A|B) = P(AB)/P(B)` holds generally whenever $P(B) > 0$.)*[cite: 39, 41]
+
+- **Joint / Marginal Context on Board:** For a joint density $f(x, y) \ge 0$ with $\iint f(x, y)\,dx\,dy = 1$, marginal densities are obtained by integrating over the other variable, e.g., $g(x) = \int f(x, y)\,dy$[cite: 41].
+
+---
+
+## 👨‍👩‍👧‍👦 Solved Problem: Family with $3$ Children (`3 children` / `No. of boy`)
+Consider a family with **$3$ children** (each child equally likely to be a Boy `B` or Girl `G`, so $2^3 = 8$ equally likely sample points, each with probability $\frac{1}{8}$)[cite: 40, 42]:
+
+1. **Sample Space ($\Omega$):**
+   $$\Omega = \{BBB, BBG, BGB, GBB, GBG, GGB, BGG, GGG\}$$
+   *(Note: In the handwritten problem text, `"3 children"` is slightly smudged/written near `"5 children"`, while the sample space and table explicitly list all **$8$** outcomes of **$3$ children**—`BBB` through `GGG`.)*[cite: 40, 42]
+
+2. **Random Variable $X$ = Number of Boys in the Family ($x \in \{0, 1, 2, 3\}$):**[cite: 40, 42]
+
+| Sample Point ($\omega_i$) | $P(\omega_i)$ | No. of Boys ($X$) | $x$ | $P(X = x)$ | $x \cdot P(X = x)$ | $x^2 \cdot P(X = x)$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| $\omega_1: BBB$ | $1/8$ | $3$ | $3$ | $1/8$ | $3 \times \frac{1}{8} = \frac{3}{8}$ | $9 \times \frac{1}{8} = \frac{9}{8}$ |
+| $\omega_2: BBG$ | $1/8$ | $2$ | $2$ | $3/8$ | $2 \times \frac{3}{8} = \frac{6}{8}$ | $4 \times \frac{3}{8} = \frac{12}{8}$ |
+| $\omega_3: BGB$ | $1/8$ | $2$ | — | — | — | — |
+| $\omega_4: GBB$ | $1/8$ | $2$ | — | — | — | — |
+| $\omega_5: GBG$ | $1/8$ | $1$ | $1$ | $3/8$ | $1 \times \frac{3}{8} = \frac{3}{8}$ | $1 \times \frac{3}{8} = \frac{3}{8}$ |
+| $\omega_6: GGB$ | $1/8$ | $1$ | — | — | — | — |
+| $\omega_7: BGG$ | $1/8$ | $1$ | — | — | — | — |
+| $\omega_8: GGG$ | $1/8$ | $0$ | $0$ | $1/8$ | $0 \times \frac{1}{8} = 0$ | $0 \times \frac{1}{8} = 0$ |
+| **Total** | **$1$** | — | — | **$\sum P(x) = 1$** | **$\sum x P(x) = \frac{12}{8} = 1.5$** | **$\sum x^2 P(x) = \frac{24}{8} = 3$** |[cite: 40, 42]
+
+*(Correction note: On the whiteboard in the last image, the first row of $P(X=x)$ is temporarily written as `1/8` in one column and `2` has `1/8` next to it, while the `x \cdot P(x)` column (`3/8`, `6/8`, `3/8`, `0`) and `x^2 \cdot P(x)` column (`9/8`, `12/8`, `3/8`, `0`) properly use $P(X=2) = \frac{3}{8}$ and $P(X=1) = \frac{3}{8}$, giving $\sum x P(x) = \frac{12}{8}$ and $\sum x^2 P(x) = \frac{24}{8} = 3$.)*[cite: 42]
+
+3. **Expectation & Variance of $X$:**
+   - **Expectation:**
+     $$E(X) = \sum x P(x) = \frac{12}{8} = 1.5$$
+   - **Second Moment:**
+     $$E(X^2) = \sum x^2 P(x) = \frac{9}{8} + \frac{12}{8} + \frac{3}{8} + 0 = \frac{24}{8} = 3$$
+   - **Variance:**
+     $$V(X) = E(X^2) - [E(X)]^2 = 3 - (1.5)^2 = 3 - 2.25 = 0.75 \quad \left(\text{or } \frac{3}{4}\right)$$[cite: 38, 40, 42]
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **High-Yield Exam Problem:** Be able to construct the full PMF table for $X$ = number of boys/heads in $3$ trials and compute $E(X) = 1.5$, $E(X^2) = 3$, and $V(X) = 0.75$.
+- **Viva Questions:**
+  - *State the formula for variance in terms of expectation:* $V(X) = E(X^2) - [E(X)]^2$.
+  - *Define conditional probability $P(A \mid B)$:* It is the probability of event $A$ occurring given that event $B$ has already occurred, equal to $\frac{P(A \cap B)}{P(B)}$ for $P(B) > 0$.
+- **Actionable Study Tip:** Practice building PMF tables from scratch by listing all sample points first, assigning $P(\omega_i)$, grouping by $X = x$, and verifying $\sum P(x) = 1$ before computing $E(X)$ and $V(X)$.
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^57]: **Probability Function (PMF / PDF):** A non-negative function describing how probability is distributed across values of a random variable—as a Probability Mass Function $P(x)$ for discrete variables (summing to $1$) or a Probability Density Function $f(x)$ for continuous variables (integrating to $1$).
+[^58]: **Mathematical Expectation ($E(X)$):** The probability-weighted average (mean) of a random variable $X$, given by $\sum x P(x)$ for discrete $X$ and $\int x f(x)\,dx$ for continuous $X$.
+[^59]: **Conditional Probability ($P(A \mid B)$):** The probability that event $A$ occurs given that event $B$ has occurred, defined as $\frac{P(A \cap B)}{P(B)}$ when $P(B) > 0$.
+
+---
+**Tags:** #statistics #expectation #variance #conditional-probability #probability-distribution #random-variable #class-notes
 
 
 
