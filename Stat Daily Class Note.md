@@ -1269,7 +1269,7 @@ For any event $A$:
 # 26 November class 8
 ![[IMG_20261128_062135.webp|189]]![[IMG_20261128_062144.webp|189]]![[IMG_20261128_062152.webp|190]] 
 
-# Class Notes: Statistics - Dispersion of Two Values, Probability & Random Variables (Nov 26, 2026)
+## Class Notes: Statistics - Dispersion of Two Values, Probability & Random Variables (Nov 26, 2026)
 
 ## 📏 Range, Mean Deviation & Standard Deviation for Two Values
 Consider two non-negative observations $x_1$ and $x_2$ such that $x_2 > x_1$:
