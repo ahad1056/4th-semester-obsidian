@@ -1345,4 +1345,5 @@ For $n$ independent **Bernoulli trials** (`Barnuli trail` in the notes), each wi
 ---
 **Tags:** #statistics #dispersion #range #standard-deviation #probability #random-variable #binomial-distribution #class-notes
 
-# 
+# 30 November class 9
+![[Stat Daily Class Note-1796135168519.webp|149]] ![[Stat Daily Class Note-1796135198591.webp|142]] ![[Stat Daily Class Note-1796135223097.webp|141]] 
