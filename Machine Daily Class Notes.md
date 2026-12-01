@@ -1,7 +1,7 @@
 
 
 # 12 November Class 1
-![[IMG_20261112_100343.webp|200]]
+![[IMG_20261112_100343.webp|200x267]]
 
 Class Notes: Machine
 - ANIMATION OF MAGNETISM
