@@ -1345,4 +1345,211 @@ For $n$ independent **Bernoulli trials** (`Barnuli trail` in the notes), each wi
 ---
 **Tags:** #statistics #dispersion #range #standard-deviation #probability #random-variable #binomial-distribution #class-notes
 
-# 
+# 30 November class 9
+![[Stat Daily Class Note-1796135168519.webp|149]]![[Stat Daily Class Note-1796135198591.webp|142]] ![[Stat Daily Class Note-1796135223097.webp|141]] ![[Stat Daily Class Note-1796135398492.webp|303]] ![[Stat Daily Class Note-1796135438102.webp|358]] 
+## Class Notes: Statistics - Expectation, Variance, Conditional Probability & 3-Child Family Example
+
+## 📐 Probability Functions & Expectation
+A probability function $f(x)$ (PMF for discrete $X$, PDF for continuous $X$)[^57] satisfies:
+1. $f(x) \ge 0$ for all $x$
+2. $\sum_x P(x) = 1$ (discrete) or $\int_{-\infty}^{\infty} f(x)\,dx = 1$ (continuous)
+
+### Mathematical Expectation ($E(X)$) & Variance ($V(X)$)
+- **Discrete Random Variable $X$** with values $x_1, x_2, \dots, x_n$ and probabilities $P(x_1), P(x_2), \dots, P(x_n)$:
+  $$E(X) = \sum_{i=1}^{n} x_i P(x_i)$$
+  For a function $g(X)$:
+  $$E[g(X)] = \sum g(x) P(x)$$
+  *(Note: The handwritten formula `E(g(x)) = \sum g(x) P(x)` is a function of a random variable, written as $E[g(X)]$.)*
+
+- **Continuous Random Variable $X$** with PDF $f(x)$ on $[a, b]$:
+  $$E(X) = \int_{a}^{b} x\,f(x)\,dx \quad \left(\text{or } \int_{-\infty}^{\infty} x\,f(x)\,dx \text{ over the full support}\right)$$
+
+- **Variance ($V(X)$):**
+  $$V(X) = E(X^2) - [E(X)]^2$$
+  *(provided the expectations exist)*
+
+---
+
+## 🔗 Conditional Probability & Independence
+For two events $A$ and $B$ with $P(B) > 0$ and $P(A) > 0$
+- **Conditional Probability of $A$ given $B$:**
+  $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{P(AB)}{P(B)}$$
+- **Conditional Probability of $B$ given $A$:**
+  $$P(B \mid A) = \frac{P(A \cap B)}{P(A)} = \frac{P(AB)}{P(A)}$$
+- **Independent Events:** If $A$ and $B$ are independent, $P(AB) = P(A \cap B) = P(A)P(B)$, so $P(B \mid A) = \frac{P(A)P(B)}{P(A)} = P(B)$. *(Correction note: On the handwritten sheet, the top-right box shows `P(AB) = P(A \cap B) = P(A) \cdot P(B)` as a general independence relation; conditional probability `P(A|B) = P(AB)/P(B)` holds generally whenever $P(B) > 0$.)*
+
+- **Joint / Marginal Context on Board:** For a joint density $f(x, y) \ge 0$ with $\iint f(x, y)\,dx\,dy = 1$, marginal densities are obtained by integrating over the other variable, e.g., $g(x) = \int f(x, y)\,dy$.
+
+---
+
+## 👨‍👩‍👧‍👦 Solved Problem: Family with $3$ Children (`3 children` / `No. of boy`)
+Consider a family with **$3$ children** (each child equally likely to be a Boy `B` or Girl `G`, so $2^3 = 8$ equally likely sample points, each with probability $\frac{1}{8}$)
+
+1. **Sample Space ($\Omega$):**
+   $$\Omega = \{BBB, BBG, BGB, GBB, GBG, GGB, BGG, GGG\}$$
+   *(Note: In the handwritten problem text, `"3 children"` is slightly smudged/written near `"5 children"`, while the sample space and table explicitly list all **$8$** outcomes of **$3$ children**—`BBB` through `GGG`.)*
+
+2. **Random Variable $X$ = Number of Boys in the Family ($x \in \{0, 1, 2, 3\}$):**
+
+| Sample Point ($\omega_i$) | $P(\omega_i)$ | No. of Boys ($X$) | $x$ | $P(X = x)$ | $x \cdot P(X = x)$ | $x^2 \cdot P(X = x)$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| $\omega_1: BBB$ | $1/8$ | $3$ | $3$ | $1/8$ | $3 \times \frac{1}{8} = \frac{3}{8}$ | $9 \times \frac{1}{8} = \frac{9}{8}$ |
+| $\omega_2: BBG$ | $1/8$ | $2$ | $2$ | $3/8$ | $2 \times \frac{3}{8} = \frac{6}{8}$ | $4 \times \frac{3}{8} = \frac{12}{8}$ |
+| $\omega_3: BGB$ | $1/8$ | $2$ | — | — | — | — |
+| $\omega_4: GBB$ | $1/8$ | $2$ | — | — | — | — |
+| $\omega_5: GBG$ | $1/8$ | $1$ | $1$ | $3/8$ | $1 \times \frac{3}{8} = \frac{3}{8}$ | $1 \times \frac{3}{8} = \frac{3}{8}$ |
+| $\omega_6: GGB$ | $1/8$ | $1$ | — | — | — | — |
+| $\omega_7: BGG$ | $1/8$ | $1$ | — | — | — | — |
+| $\omega_8: GGG$ | $1/8$ | $0$ | $0$ | $1/8$ | $0 \times \frac{1}{8} = 0$ | $0 \times \frac{1}{8} = 0$ |
+| **Total** | **$1$** | — | — | **$\sum P(x) = 1$** | **$\sum x P(x) = \frac{12}{8} = 1.5$** | **$\sum x^2 P(x) = \frac{24}{8} = 3$** |[cite: 40, 42]
+
+*(Correction note: On the whiteboard in the last image, the first row of $P(X=x)$ is temporarily written as `1/8` in one column and `2` has `1/8` next to it, while the `x \cdot P(x)` column (`3/8`, `6/8`, `3/8`, `0`) and `x^2 \cdot P(x)` column (`9/8`, `12/8`, `3/8`, `0`) properly use $P(X=2) = \frac{3}{8}$ and $P(X=1) = \frac{3}{8}$, giving $\sum x P(x) = \frac{12}{8}$ and $\sum x^2 P(x) = \frac{24}{8} = 3$.)*
+
+3. **Expectation & Variance of $X$:**
+   - **Expectation:**
+     $$E(X) = \sum x P(x) = \frac{12}{8} = 1.5$$
+   - **Second Moment:**
+     $$E(X^2) = \sum x^2 P(x) = \frac{9}{8} + \frac{12}{8} + \frac{3}{8} + 0 = \frac{24}{8} = 3$$
+   - **Variance:**
+     $$V(X) = E(X^2) - [E(X)]^2 = 3 - (1.5)^2 = 3 - 2.25 = 0.75 \quad \left(\text{or } \frac{3}{4}\right)$$
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **High-Yield Exam Problem:** Be able to construct the full PMF table for $X$ = number of boys/heads in $3$ trials and compute $E(X) = 1.5$, $E(X^2) = 3$, and $V(X) = 0.75$.
+- **Viva Questions:**
+  - *State the formula for variance in terms of expectation:* $V(X) = E(X^2) - [E(X)]^2$.
+  - *Define conditional probability $P(A \mid B)$:* It is the probability of event $A$ occurring given that event $B$ has already occurred, equal to $\frac{P(A \cap B)}{P(B)}$ for $P(B) > 0$.
+- **Actionable Study Tip:** Practice building PMF tables from scratch by listing all sample points first, assigning $P(\omega_i)$, grouping by $X = x$, and verifying $\sum P(x) = 1$ before computing $E(X)$ and $V(X)$.
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^57]: **Probability Function (PMF / PDF):** A non-negative function describing how probability is distributed across values of a random variable—as a Probability Mass Function $P(x)$ for discrete variables (summing to $1$) or a Probability Density Function $f(x)$ for continuous variables (integrating to $1$).
+[^58]: **Mathematical Expectation ($E(X)$):** The probability-weighted average (mean) of a random variable $X$, given by $\sum x P(x)$ for discrete $X$ and $\int x f(x)\,dx$ for continuous $X$.
+[^59]: **Conditional Probability ($P(A \mid B)$):** The probability that event $A$ occurs given that event $B$ has occurred, defined as $\frac{P(A \cap B)}{P(B)}$ when $P(B) > 0$.
+
+---
+**Tags:** #statistics #expectation #variance #conditional-probability #probability-distribution #random-variable #class-notes
+
+
+
+
+
+
+# 1 December class 10
+![[Stat Daily Class Note-1796135950732.webp|154]] ![[Stat Daily Class Note-1796136003166.webp|150]] ![[Stat Daily Class Note-1796136027503.webp|143]] ![[Stat Daily Class Note-1796136071788.webp|154]] ![[Stat Daily Class Note-1796136093789.webp|156]]
+
+## Class Notes: Statistics - Probability Laws, Two-Dice Experiment, Expectation & Variance
+
+## 📐 Empirical / Limiting Probability & Subjective Notes
+- **Limiting Relative Frequency:**
+  $$P(A) = \lim_{n \to \infty} \frac{m}{n} < \infty$$
+  where $m$ is the number of occurrences of event $A$ in $n$ trials.
+- **Subjective Probability & Inequalities:** Subjective probability reflects personal judgment/belief. The inequalities shown ($A + B > C$, $B + C > A$, $P + C > B$, along with `{1, 2}` under `Adjustic / Total Probability`) serve as general relational/consistency inequalities or notation notes from lecture.
+
+---
+
+## ➕ Laws of Probability (Addition & Multiplication)
+
+### 1. Law of Addition
+- **General Addition Rule (Any Two Events $A$ and $B$):**
+  $$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
+  *(Correction note: The first image states `"suppose A and B are two mutually exclusive events"` before writing `P(A \cup B) = P(A) + P(B) - P(A \cap B)`. For **mutually exclusive** events, $P(A \cap B) = 0$, so $P(A \cup B) = P(A) + P(B)$. The subtraction term $-P(A \cap B)$ applies when events are **not** mutually exclusive.)*
+- **Addition Rule for Three Events ($A, B, C$):**
+  $$P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(B \cap C) - P(A \cap C) + P(A \cap B \cap C)$$
+  *(Correction note: In the top line of the second image, `+ P(C)` has a pen stroke over the plus sign; the standard inclusion–exclusion formula includes $+ P(C)$.)*
+- **Set / Venn Diagram Derivation:**
+  From a Venn diagram in sample space $S$:
+  $$n(A \cup B) = n(A) + n(B) - n(A \cap B)$$
+  *(Correction note: The handwritten line `n(A \cup B) = n(A) + n(B) + (A \cap B)` has `+` before `(A \cap B)` and omits `n( )` on the intersection term, whereas the subsequent division line shows subtraction leading to $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.)*
+  Dividing both sides by $N(S)$ (total number of equally likely outcomes):
+  $$\frac{n(A \cup B)}{N(S)} = \frac{n(A)}{N(S)} + \frac{n(B)}{N(S)} - \frac{n(A \cap B)}{N(S)} \implies P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
+
+### 2. Law of Multiplication
+- **Conditional Probability Forms:**
+  $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} \quad (P(B) > 0), \qquad P(B \mid A) = \frac{P(A \cap B)}{P(A)} \quad (P(A) > 0)$$
+- **Multiplicative Law:**
+  - For dependent events: $P(A \cap B) = P(A)\,P(B \mid A) = P(B)\,P(A \mid B)$.
+  - For **independent** events: $P(A \cap B) = P(A)\,P(B)$.
+  - *(Note on sample values written beside the formulas: `P(A) = 0.7`, `P(B) = 0.4`, `P(AB) = 0.6` are inconsistent for independent events since $0.7 \times 0.4 = 0.28 \neq 0.6$, and also exceed $\min(P(A), P(B)) = 0.4$; for any valid events $A$ and $B$, $P(A \cap B) \le \min[P(A), P(B)]$.)*
+
+---
+
+## 🎲 Experiment: Throwing Two Dice (`Red (R)` & `White (W)`)
+When $n$ fair six-sided dice are thrown, the total number of outcomes is $6^n$. For **two dice** ($n = 2$), there are $6^2 = 36$ equally likely sample points:
+$$S = \{(i, j) : i, j \in \{1, 2, 3, 4, 5, 6\}\}$$
+Let $X$ = uppermost face of the red die ($R$) and $Y$ = uppermost face of the white die ($W$).
+
+1. **Same Face ($X = Y$):**
+   - Outcomes: $\{(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)\}$ — **$6$** outcomes *(corrected from `(3,2)` and `(6,8)` typos in the handwritten list)*.
+   - Probability:
+     $$P(X = Y) = \frac{6}{36} = \frac{1}{6}$$
+
+2. **Red Die Greater Than White Die ($X > Y$):**
+   - Favorable pairs $(X, Y)$ with $X > Y$:
+     - $X=2$: $(2,1)$ [1]
+     - $X=3$: $(3,1), (3,2)$ [2]
+     - $X=4$: $(4,1), (4,2), (4,3)$ [3]
+     - $X=5$: $(5,1), (5,2), (5,3), (5,4)$ [4]
+     - $X=6$: $(6,1), (6,2), (6,3), (6,4), (6,5)$ [5]
+   - Total favorable outcomes = $1 + 2 + 3 + 4 + 5 = \mathbf{15}$.
+   - Probability:
+     $$P(X > Y) = \frac{15}{36} = \frac{5}{12}$$
+
+3. **Sum At Least $7$ ($X + Y \ge 7$) *(Completed)*:**
+   - Favorable pairs with $X + Y \ge 7$:
+     $(1,6), (2,5), (2,6), (3,4), (3,5), (3,6), (4,3), (4,4), (4,5), (4,6), (5,2), (5,3), (5,4), (5,5), (5,6), (6,1), (6,2), (6,3), (6,4), (6,5), (6,6)$ — **$21$** outcomes.
+   - Probability:
+     $$P(X + Y \ge 7) = \frac{21}{36} = \frac{7}{12}$$
+
+### Expectation & Variance of a Single Die ($X \in \{1, 2, 3, 4, 5, 6\}$, each with $P(x) = \frac{1}{6}$)
+- **Expectation ($E(X)$):**
+  $$E(X) = \sum_{x=1}^{6} x\,P(x) = \frac{1}{6}(1 + 2 + 3 + 4 + 5 + 6) = \frac{1}{6} \cdot \frac{6(7)}{2} = \frac{21}{6} = 3.5$$
+- **Second Moment ($E(X^2)$):**
+  $$E(X^2) = \sum_{x=1}^{6} x^2\,P(x) = \frac{1}{6}(1^2 + 2^2 + 3^2 + 4^2 + 5^2 + 6^2) = \frac{1}{6} \cdot \frac{6(6+1)(2\times 6 + 1)}{6} = \frac{7 \times 13}{6} = \frac{91}{6} \approx 15.1667$$
+  *(Correction note: In the handwritten calculation, the numerator is written as `(2n + 1) x 21` instead of `(2n + 1) x 7` or `n(n+1)(2n+1)/6`; the exact value of $\frac{1^2+2^2+3^2+4^2+5^2+6^2}{6} = \frac{91}{6}$ is **$15.1667$** ($\approx 15.17$)).*
+- **Variance ($V(X)$):**
+  $$V(X) = E(X^2) - [E(X)]^2 = \frac{91}{6} - (3.5)^2 = 15.1667 - 12.25 = 2.9167 \quad \left(\frac{35}{12} \approx 2.92\right)$$
+
+---
+
+## 📋 Contingency Table Example, Urn/Ball Probability & Bayes' Theorem
+
+### 1. $2 \times 2$ Contingency Table ($F, \bar{F}$ vs. $C, \bar{C}$)
+From the table with total $N = 100$:
+
+| Event | $C$ | $\bar{C}$ | Row Total |
+| :--- | :---: | :---: | :---: |
+| **$F$** | $40$ | $10$ | **$50$** |
+| **$\bar{F}$** | $20$ | $30$ | **$50$** |
+| **Column Total** | **$60$** | **$40$** | **$100$** |
+
+- $P(F) = \frac{50}{100} = 0.5$
+- $P(C) = \frac{60}{100} = 0.6$ *(Correction note: The handwritten note writes `P(C) = 50/100`, whereas the `C` column total in the table is **$60$**, giving $P(C) = \frac{60}{100} = 0.6$.)*
+- $P(\bar{F} \cap \bar{C}) = \frac{30}{100} = 0.3$
+- **Complement / Union Note:** By De Morgan's law, $\overline{F \cap C} = \bar{F} \cup \bar{C}$, so $P(F \cap C) = 1 - P(\overline{F \cap C}) = 1 - P(\bar{F} \cup \bar{C})$. In the table directly, $n(F \cap C) = 40$, so the exact value of $P(F \cap C)$ is $\frac{40}{100} = 0.4$ (whereas $1 - P(\bar{F} \cap \bar{C}) = 1 - 0.3 = 0.7$ equals $P(\overline{\bar{F} \cap \bar{C}}) = P(F \cup C)$).
+
+### 2. Drawing $1$ Ball from a Box (`3R, 4W, 3B`)
+- Total balls = $3\text{ Red} + 4\text{ White} + 3\text{ Blue} = 10$ balls.
+- Probability of drawing $1$ Blue ball (`P(1B)`):
+  $$P(1B) = \frac{\binom{3}{1}}{\binom{10}{1}} = \frac{3}{10} = 0.3$$
+
+### 3. Bayes' Theorem Overview
+- **Bayes' Theorem**[^60] updates probabilities when new evidence is observed, connecting **Prior Probability**[^61] (initial probability before new data) to **Posterior Probability**[^62] (revised probability after accounting for evidence).
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **High-Priority Exam Topics:** Addition rule ($P(A \cup B) = P(A) + P(B) - P(A \cap B)$ and 3-event form), conditional/multiplicative probability, two-dice outcome probabilities, expectation & variance of a die ($E(X) = 3.5$, $V(X) = \frac{35}{12} \approx 2.92$), and prior vs. posterior probability in Bayes' theorem.
+- **Actionable Study Tip:** Always verify marginal totals from a contingency table before computing probabilities ($P(C) = 60/100 = 0.6$) and double-check fraction arithmetic on a single die ($\frac{91}{6} - \frac{49}{4} = \frac{182 - 147}{12} = \frac{35}{12} \approx 2.9167$).
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^60]: **Bayes' Theorem:** A fundamental probability rule expressing the conditional probability of an event given observed evidence in terms of prior probabilities and likelihoods: $P(A_i \mid B) = \frac{P(A_i)\,P(B \mid A_i)}{\sum_j P(A_j)\,P(B \mid A_j)}$.
+[^61]: **Prior Probability:** The initial probability assigned to an event or hypothesis before taking new experimental or observational evidence into account.
+[^62]: **Posterior Probability:** The updated probability of an event or hypothesis calculated after incorporating new evidence via Bayes' theorem.
+
+---
+**Tags:** #statistics #probability #addition-rule #multiplication-rule #two-dice #expectation #variance #contingency-table #bayes-theorem #class-notes
