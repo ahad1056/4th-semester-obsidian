@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard.md",
+                "file": "Communication Daily Class Note.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Dashboard"
+              "title": "Communication Daily Class Note"
             }
           }
         ],
@@ -218,11 +218,12 @@
   },
   "active": "eb533b53a2cbb833",
   "lastOpenFiles": [
+    "403 Communication system '3+1'/Communication system.md",
+    "Dashboard.md",
     "vesta/New structure.vesta",
     "vesta",
     "New folder",
     "401 Solid state Electronics '3'/solid state electronics.md",
-    "Dashboard.md",
     "Stat Daily Class Note.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "491 Professional Law and Ethics '3'/491 Professional Law and Ethics - Course Index.md",
@@ -235,7 +236,6 @@
     "Stat Daily Class Note-1796136003166.webp",
     "Stat Daily Class Note-1796135950732.webp",
     "Communication Daily Class Note.md",
-    "403 Communication system '3+1'/Communication system.md",
     "Machine Daily Class Notes-1796135555139.webp",
     "Stat Daily Class Note-1796135438102.webp",
     "Stat Daily Class Note-1796135398492.webp",
@@ -254,7 +254,6 @@
     "Projects/Buzzer game/lib",
     "Projects/Buzzer game/include/README",
     "Projects/Buzzer game/include",
-    "Projects/Buzzer game/src",
     "Communication Systems/Chapter 1 - Introduction to Communication Systems & Signals.md",
     "Communication Systems/Chapter 2 -NOISE.md",
     "Communication Systems/Important Maths.md",
