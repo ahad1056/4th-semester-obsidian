@@ -468,7 +468,14 @@ In standard Amplitude Modulation (AM), the modulated wave contains the carrier a
 
 
 
-# n November class m
+# 2 December class 7
+
+![[IMG_20261203_020742.webp]]
+![[IMG_20261203_020752.webp|340x450]]
+![[IMG_20261203_020800.webp|340x441]]
+![[IMG_20261203_020807.webp]]
+
+
 # n November class m
 # n November class m
 
