@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Communication Daily Class Note.md",
-                "mode": "source",
+                "file": "Machine Daily Class Notes.md",
+                "mode": "preview",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "Communication Daily Class Note"
+              "title": "Machine Daily Class Notes"
             }
           },
           {
@@ -197,6 +197,8 @@
   },
   "active": "7049c109541acbd1",
   "lastOpenFiles": [
+    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
+    "Dashboard.md",
     "IMG_20261122_145803.jpg",
     "Communication Daily Class Note.md",
     "IMG_20261203_020807.webp",
@@ -204,7 +206,6 @@
     "IMG_20261203_020752.webp",
     "IMG_20261203_020742.webp",
     "403 Communication system '3+1'/Communication system.md",
-    "Dashboard.md",
     "401 Solid state Electronics '3'/solid state electronics.md",
     "Solid State Daily Class Note.md",
     "IMG_20261203_020730.webp",
@@ -215,10 +216,8 @@
     "Stat Daily Class Note-1796136071788.webp",
     "Stat Daily Class Note-1796136027503.webp",
     "Stat Daily Class Note-1796136003166.webp",
-    "Stat Daily Class Note-1796135950732.webp",
     "vesta",
     "Machine Daily Class Notes.md",
-    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
     "Projects/Buzzer game/test/README",
     "Projects/Buzzer game/src/main.cpp",
