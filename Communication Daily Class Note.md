@@ -472,6 +472,115 @@ In standard Amplitude Modulation (AM), the modulated wave contains the carrier a
 
 ![[IMG_20261203_020742.webp|89x114]]![[IMG_20261203_020752.webp|87x115]]![[IMG_20261203_020800.webp|88]]![[IMG_20261203_020807.webp|87x113]]
 
+## Class Notes: Signals & Communication - Generation of AM, DSB-SC & SSB Signals
+
+> **Notice (`* Sunday - 12.15 Communication CT`):** Communication Class Test on **Sunday at 12:15**.
+
+---
+
+## 🔧 About the Circuit Diagrams (`ei circuit gula ami ki online theke likhe niye ese note e add korbo ?`)
+**Yes—definitely look them up from your textbook (e.g., Kennedy) or standard communication references and add clean labeled diagrams to your Obsidian note.** The scanned pages show partial/faint/overlapping circuit sketches (such as a **non-linear diode/resistance modulator**, a **balanced/lattice modulator**, and a **phase-shift SSB modulator**). Having clean, properly labeled diagrams in your notes will make derivations and CT/viva revision much easier
+---
+
+## 📡 Generation of AM Signal & Multiplier Modulator
+- **Multiplier + Summer (`Σ`) Structure:**
+  - A message signal $v_m$ and a carrier signal $v_c$ are fed into a **multiplier** to produce the product term $v_m v_c$.
+  - Adding the carrier $v_c$ via a summer (`Σ`) yields the standard AM form:
+    $$v_{\text{AM}}(t) = v_c + v_m v_c$$
+- **Trigonometric Product Expansion (`v_m = V_m \sin(\omega_m t)`, `v_c = V_c \sin(\omega_c t)`):**
+  Using $\sin A \sin B = \frac{1}{2}[\cos(A - B) - \cos(A + B)]$:
+  $$v_m v_c = V_m V_c \sin(\omega_m t)\sin(\omega_c t) = \frac{V_m V_c}{2}\Big[\cos\big((\omega_m - \omega_c)t\big) - \cos\big((\omega_m + \omega_c)t\big)\Big]$$
+  Since $\cos(-\theta) = \cos(\theta)$, $\cos\big((\omega_m - \omega_c)t\big) = \cos\big((\omega_c - \omega_m)t\big)$, producing both sideband frequencies $(\omega_c - \omega_m)$ (**LSB**) and $(\omega_c + \omega_m)$ (**USB**) without a carrier component (a pure multiplier output gives **DSB-SC**, i.e., **USB + LSB**)
+---
+
+## ⚡ 2. Generation Using a Non-Linear Resistance / Diode Device
+When a combined signal $v = v_m + v_c$ is applied to a non-linear device (such as a diode or non-linear resistor)[^27], the output current can be modeled by a Taylor/power series:
+$$i = a + b v + c v^2 + \dots$$
+
+### Single-Device Non-Linear Expansion
+Let $v = v_m + v_c = V_m \sin(\omega_m t) + V_c \sin(\omega_c t)$:
+1. **Linear Term ($b v$):** Produces $b V_m \sin(\omega_m t) + b V_c \sin(\omega_c t)$.
+2. **Square Term ($c v^2$):**
+   $$c(v_m + v_c)^2 = c\big(v_m^2 + v_c^2 + 2 v_m v_c\big)$$
+   - Using $\sin^2\theta = \frac{1 - \cos(2\theta)}{2}$:
+     - $c v_m^2 = \frac{c V_m^2}{2} - \frac{c V_m^2}{2}\cos(2\omega_m t)$
+     - $c v_c^2 = \frac{c V_c^2}{2} - \frac{c V_c^2}{2}\cos(2\omega_c t)$
+   - Using $2\sin A \sin B = \cos(A - B) - \cos(A + B)$:
+     - $2 c v_m v_c = c V_m V_c \cos\big((\omega_c - \omega_m)t\big) - c V_m V_c \cos\big((\omega_c + \omega_m)t\big)$
+- **Combining Terms:**
+  - **DC component:** $a + \frac{c V_m^2}{2} + \frac{c V_c^2}{2}$
+  - **Desired AM components:** carrier at $\omega_c$ and sidebands at $(\omega_c \pm \omega_m)$
+  - **Unwanted components:** message $\omega_m$, second harmonics $2\omega_m$ and $2\omega_c$, and higher-order terms—filtered out using a **bandpass filter (BPF)** centered at $\omega_c$
+### Dual-Diode / Balanced-Style Cancellation (`i_{d1}` and `i_{d2}`)
+With two diode branches driven with $(v_c + v_m)$ and $(v_c - v_m)$:
+$$i_{d1} = a + b(v_c + v_m) + c(v_c + v_m)^2 + \dots$$
+$$i_{d2} = a + b(v_c - v_m) + c(v_c - v_m)^2 + \dots$$
+Subtracting the two currents cancels even/identical terms and retains the difference terms:
+$$i = i_{d1} - i_{d2} = 2 b v_m + 4 c v_m v_c + \dots$$
+With $m = \frac{V_m}{V_c}$ (or modulating amplitude $m V_c$), the product term expands into the **LSB** and **USB** sideband components around $\omega$
+
+---
+
+## 🔀 Phase-Shift / Balanced Modulator Arrangement (`BM_1`, `BM_2` & `90°` Phase Shifters)
+The block diagram shows two balanced modulators (`BM_1` and `BM_2`) with $90^\circ$ phase-shifted paths and an **adder** producing $V = V_1 \pm V_2$:
+- In standard **phase-shift SSB generation**, the modulating signal and carrier are shifted by $90^\circ$ in quadrature paths so that taking the sum or difference ($V_1 \pm V_2$) at the adder cancels one sideband (e.g., LSB) and reinforces the other sideband (e.g., USB).
+- **Correction Note on Handwritten Equations (`V_1` and `V_2`):** In the handwritten equations, both $V_1$ and $V_2$ use $\sin(\omega_c \pm \omega_m)t$, and $V_2$ writes $\sin(\omega_c - \omega_m)t - \sin(\omega_c - \omega_m)t$ (which would cancel to zero if identical). In a true quadrature phase-shift modulator, one branch uses a cosine/sine quadrature pair so that $V_1 + V_2$ and $V_1 - V_2$ selectively isolate **USB** or **LSB**.
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **High-Priority Exam Derivation:** Be ready to expand $i = a + b v + c v^2$ for $v = V_m\sin(\omega_m t) + V_c\sin(\omega_c t)$ and identify which terms are desired (carrier + LSB + USB) vs. removed by filtering.
+- **Actionable Study Tip:** Look up the **non-linear / square-law modulator** and **balanced modulator** diagrams from your textbook/online notes, redraw them cleanly, and label the input, non-linear/multiplier stage, and output filter before **Sunday's 12:15 CT**.
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^27]: **Non-Linear / Square-Law Modulator:** An amplitude modulation circuit that exploits the non-linear ($v^2$) current–voltage characteristic of a diode or non-linear device to mix a message signal and carrier wave, generating sideband frequencies followed by bandpass filtering to isolate the desired AM output.
+
+---
+**Tags:** #signals-and-communication #am-generation #dsb-sc #ssb #non-linear-modulator #balanced-modulator #ct-prep #class-notes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
