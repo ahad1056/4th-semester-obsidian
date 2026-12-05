@@ -7,5 +7,6 @@
   "chrome-pinch-zoom",
   "obsidian-tasks-plugin",
   "obsidian-excalidraw-plugin",
-  "excalidraw-extras"
+  "excalidraw-extras",
+  "obsidian-tikzjax"
 ]
