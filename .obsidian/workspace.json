@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard.md",
+                "file": "Machine Daily Class Notes.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Dashboard"
+              "title": "Machine Daily Class Notes"
             }
           },
           {
@@ -35,7 +35,8 @@
               "title": "Communication Daily Class Note"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -215,10 +216,12 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "d7f4187ec429627a",
+  "active": "eb533b53a2cbb833",
   "lastOpenFiles": [
-    "Communication Daily Class Note.md",
+    "Machine Daily Class Notes.md",
+    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "Dashboard.md",
+    "Communication Daily Class Note.md",
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
     "Mechanical Engineering/Important Formulas, Material Constants & Thermodynamic Tables.md",
     "IMG_20261203_020807.webp",
@@ -234,7 +237,6 @@
     "Stat Daily Class Note.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "491 Professional Law and Ethics '3'/491 Professional Law and Ethics - Course Index.md",
-    "Machine Daily Class Notes.md",
     "Solid State Daily Class Note.md",
     "Solid State Daily Class Note-1796137580752.webp",
     "Stat Daily Class Note-1796136093789.webp",
@@ -242,7 +244,6 @@
     "Stat Daily Class Note-1796136027503.webp",
     "Stat Daily Class Note-1796136003166.webp",
     "Electrical Machines/Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed).md",
-    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "Electrical Machines/Chapter 1 - Induction Motor.md",
     "Solid State ANALYSED QUESTION.md",
     "LAW daily class notes.md",
