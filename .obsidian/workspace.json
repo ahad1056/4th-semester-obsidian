@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Communication Daily Class Note.md",
+                "file": "Communication Systems/Important Maths.md",
                 "mode": "preview",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "Communication Daily Class Note"
+              "title": "Important Maths"
             }
           }
         ],
@@ -218,10 +218,11 @@
   },
   "active": "eb533b53a2cbb833",
   "lastOpenFiles": [
-    "Machine Daily Class Notes.md",
-    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
+    "403 Communication system '3+1'/Communication system.md",
     "Dashboard.md",
     "Communication Daily Class Note.md",
+    "Machine Daily Class Notes.md",
+    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
     "Mechanical Engineering/Important Formulas, Material Constants & Thermodynamic Tables.md",
     "IMG_20261203_020807.webp",
@@ -229,7 +230,6 @@
     "IMG_20261203_020752.webp",
     "IMG_20261203_020742.webp",
     "IMG_20261203_020730.webp",
-    "403 Communication system '3+1'/Communication system.md",
     "vesta/New structure.vesta",
     "vesta",
     "New folder",
