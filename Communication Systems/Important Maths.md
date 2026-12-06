@@ -77,3 +77,194 @@
 
 
 
+## Important Maths: Amplitude Modulation
+### Solved Examples
+
+> [!example] Example 3.1: Frequency Range of Sidebands
+> **Problem:** The tuned circuit of the oscillator in a simple AM transmitter employs a $50\text{-microhenry}$ ($50\text{-}\mu\text{H}$) coil and a $1\text{-nanofarad}$ ($1\text{-nF}$) capacitor. If the oscillator output is modulated by audio frequencies up to $10\text{ kHz}$, what is the frequency range occupied by the sidebands?
+> 
+> **Given Data:**
+> - Inductance, $L = 50\ \mu\text{H} = 5 \times 10^{-5}\text{ H}$
+> - Capacitance, $C = 1\text{ nF} = 1 \times 10^{-9}\text{ F}$
+> - Highest modulating frequency, $f_m = 10\text{ kHz}$
+> 
+> **Solution:**
+> $$f_c = \frac{1}{2\pi\sqrt{LC}} = \frac{1}{2\pi(5 \times 10^{-5} \times 1 \times 10^{-9})^{1/2}}$$
+> $$f_c = \frac{1}{2\pi(5 \times 10^{-14})^{1/2}} = \frac{1}{2\pi\sqrt{5 \times 10^{-7}}} = 7.12 \times 10^5\text{ Hz} = 712\text{ kHz}$$
+> 
+> Since the highest modulating frequency is $10\text{ kHz}$, the frequency range occupied by the sidebands will range from $10\text{ kHz}$ above to $10\text{ kHz}$ below the carrier, extending from **$722\text{ kHz}$ to $702\text{ kHz}$**.
+
+---
+
+> [!example] Example 3.2: Total Power in Modulated Wave
+> **Problem:** A $400\text{-watt}$ ($400\text{-W}$) carrier is modulated to a depth of $75\text{ percent}$. Calculate the total power in the modulated wave.
+> 
+> **Given Data:**
+> - Carrier power, $P_c = 400\text{ W}$
+> - Modulation index, $m = 75\% = 0.75$
+> 
+> **Solution:**
+> $$P_{AM} = P_c\left(1 + \frac{m^2}{2}\right) = 400\left(1 + \frac{0.75^2}{2}\right) = 400 \times 1.281$$
+> $$P_{AM} = 512.5\text{ W}$$
+
+---
+
+> [!example] Example 3.3: Carrier Power Calculation
+> **Problem:** A broadcast radio transmitter radiates $10\text{ kilowatts}$ ($10\text{ kW}$) when the modulation percentage is $60$. How much of this is carrier power?
+> 
+> **Given Data:**
+> - Total radiated power, $P_t = 10\text{ kW}$
+> - Modulation index, $m = 60\% = 0.6$
+> 
+> **Solution:**
+> $$P_c = \frac{P_t}{1 + m^2/2} = \frac{10}{1 + 0.6^2/2} = \frac{10}{1.18} = 8.47\text{ kW}$$
+
+---
+
+> [!example] Example 3.4: Antenna Current & Percentage Modulation
+> **Problem:** The antenna current of an AM transmitter is $8\text{ amperes}$ ($8\text{ A}$) when only the carrier is sent, but it increases to $8.93\text{ A}$ when the carrier is modulated by a single sine wave. Find the percentage modulation. Determine the antenna current when the percent of modulation changes to $0.8$.
+> 
+> **Given Data:**
+> - Unmodulated carrier current, $I_c = 8\text{ A}$
+> - Modulated total current, $I_t = 8.93\text{ A}$
+> - New modulation index, $m_2 = 0.8$
+> 
+> **Solution:**
+> **Part 1: Finding percentage modulation**
+> $$\left(\frac{I_t}{I_c}\right)^2 = 1 + \frac{m^2}{2} \implies \frac{m^2}{2} = \left(\frac{I_t}{I_c}\right)^2 - 1$$
+> $$m = \sqrt{2\left[\left(\frac{I_t}{I_c}\right)^2 - 1\right]} = \sqrt{2\left[\left(\frac{8.93}{8}\right)^2 - 1\right]} = \sqrt{2[(1.116)^2 - 1]}$$
+> $$m = \sqrt{2(1.246 - 1)} = \sqrt{0.492} = 0.701 = 70.1\%$$
+> 
+> **Part 2: Antenna current when $m = 0.8$**
+> $$I_t = I_c\sqrt{1 + \frac{m^2}{2}} = 8\sqrt{1 + \frac{0.8^2}{2}} = 8\sqrt{1 + \frac{0.64}{2}}$$
+> $$I_t = 8\sqrt{1.32} = 8 \times 1.149 = 9.19\text{ A}$$
+
+---
+
+> [!example] Example 3.5: Simultaneous Modulation (Power)
+> **Problem:** A certain transmitter radiates $9\text{ kW}$ with the carrier unmodulated, and $10.125\text{ kW}$ when the carrier is sinusoidally modulated. Calculate the modulation index. If another sine wave is simultaneously transmitted with modulation index $0.4$, determine the total radiated power.
+> 
+> **Given Data:**
+> - Carrier power, $P_c = 9\text{ kW}$
+> - Modulated power, $P_t = 10.125\text{ kW}$
+> - Second modulation index, $m_2 = 0.4$
+> 
+> **Solution:**
+> **Part 1: Finding first modulation index ($m_1$)**
+> $$\frac{m^2}{2} = \frac{P_t}{P_c} - 1 = \frac{10.125}{9} - 1 = 1.125 - 1 = 0.125$$
+> $$m^2 = 0.125 \times 2 = 0.250 \implies m = \sqrt{0.25} = 0.50$$
+> 
+> **Part 2: Total radiated power with simultaneous modulation**
+> $$m_t = \sqrt{m_1^2 + m_2^2} = \sqrt{0.5^2 + 0.4^2} = \sqrt{0.25 + 0.16} = \sqrt{0.41} = 0.64$$
+> $$P_{AM} = P_c\left(1 + \frac{m_t^2}{2}\right) = 9\left(1 + \frac{0.64^2}{2}\right) = 9(1 + 0.205) = 10.84\text{ kW}$$
+
+---
+
+> [!example] Example 3.6: Simultaneous Modulation (Current)
+> **Problem:** The antenna current of an AM broadcast transmitter, modulated to a depth of $40\text{ percent}$ by an audio sine wave, is $11\text{ A}$. It increases to $12\text{ A}$ as a result of simultaneous modulation by another audio sine wave. What is the modulation index due to this second wave?
+> 
+> **Given Data:**
+> - First modulation index, $m_1 = 40\% = 0.4$
+> - Initial modulated current, $I_{t1} = 11\text{ A}$
+> - Final modulated current, $I_{t2} = 12\text{ A}$
+> 
+> **Solution:**
+> First, finding the unmodulated carrier current ($I_c$):
+> $$I_c = \frac{I_t}{\sqrt{1 + m^2/2}} = \frac{11}{\sqrt{1 + 0.4^2/2}} = \frac{11}{\sqrt{1 + 0.08}} = 10.58\text{ A}$$
+> 
+> Finding the total modulation index ($m_t$):
+> $$m_t = \sqrt{2\left[\left(\frac{I_t}{I_c}\right)^2 - 1\right]} = \sqrt{2\left[\left(\frac{12}{10.58}\right)^2 - 1\right]} = \sqrt{2(1.286 - 1)}$$
+> $$m_t = \sqrt{2 \times 0.286} = 0.757$$
+> 
+> Finding the modulation index of the second wave ($m_2$):
+> $$m_2 = \sqrt{m_t^2 - m_1^2} = \sqrt{0.757^2 - 0.4^2} = \sqrt{0.573 - 0.16} = \sqrt{0.413} = 0.643$$
+
+---
+
+> [!example] Example 3.7: Power Comparison Between AM and DSBSC
+> **Problem:** A $400\text{ W}$ carrier is amplitude modulated to a depth of $100\%$. Calculate the total power in case of AM and DSBSC techniques. How much power saving (in $\text{W}$) is achieved for DSBSC? If the depth of modulation is changed to $75\%$, then how much power (in $\text{W}$) is required for transmitting the DSBSC wave? Compare the powers required for DSBSC in both the cases and comment on the reason for change in the power levels.
+> 
+> **Solution:**
+> **Case 1:** Given, $P_c = 400\text{ W}$ and $m = 1$
+> - Total power in AM:
+> $$P_{AM} = P_c\left(1 + \frac{m^2}{2}\right) = 400\left(1 + \frac{1^2}{2}\right) = 600\text{ W}$$
+> - Total power in DSBSC:
+> $$P_{DSBSC} = P_c\left(\frac{m^2}{2}\right) = 400\left(\frac{1^2}{2}\right) = 200\text{ W}$$
+> - Power saving (in $\text{W}$) $= P_{AM} - P_{DSBSC} = 600 - 200 = 400\text{ W}$
+> 
+> *(Thus we require only $200\text{ W}$ in case of DSBSC which is one-third of total AM power! This is the gain we achieve using DSBSC.)*
+> 
+> **Case 2:** Given, $P_c = 400\text{ W}$ and $m = 0.75$
+> - Total power in DSBSC:
+> $$P_{DSBSC} = P_c\left(\frac{m^2}{2}\right) = 400\left(\frac{0.75^2}{2}\right) = 112.5\text{ W}$$
+> 
+> **Comment:** The power required in this case ($112.5\text{ W}$) is lower than $m = 1$ case ($200\text{ W}$). This infers that the total power in DSBSC also depends on the depth of modulation. It will be maximum (one-third of total AM power) when $m = 1$ and less for $m < 1$.
+
+---
+
+> [!example] Example 3.8: Carrier Power Required from DSBSC Data
+> **Problem:** A DSBSC transmitter radiates $1\text{ kW}$ when the modulation percentage is $60\%$. How much of carrier power (in $\text{kW}$) is required if we want to transmit the same message by an AM transmitter?
+> 
+> **Given Data:**
+> - DSBSC Power, $P_{DSBSC} = 1\text{ kW}$
+> - Modulation index, $m = 60\% = 0.6$
+> 
+> **Solution:**
+> $$P_c = P_{DSBSC}\left(\frac{2}{m^2}\right) = 1\left(\frac{2}{0.6^2}\right) = 1\left(\frac{2}{0.36}\right) = 5.56\text{ kW}$$
+> 
+> We require **$5.56\text{ kW}$** to transmit the carrier component along with the existing $1\text{ kW}$ for the sidebands when $m = 0.6$.
+
+---
+
+> [!example] Example 3.9: Power Comparison for SSB Technique
+> **Problem:** A $400\text{ W}$ carrier is amplitude modulated to a depth of $100\%$. Calculate the total power in case of SSB technique. How much power saving (in $\text{W}$) is achieved for SSB compared to AM and DSBSC of Example 3.7? If the depth of modulation is changed to $75\%$, then how much power (in $\text{W}$) is required for transmitting the SSB wave? Compare the powers required for SSB in both the cases and comment on the reason for change in the power levels.
+> 
+> **Solution:**
+> **Case 1:** Given, $P_c = 400\text{ W}$ and $m = 1$
+> - Total power in SSB:
+> $$P_{SSB} = P_c\left(\frac{m^2}{4}\right) = 400\left(\frac{1^2}{4}\right) = 100\text{ W}$$
+> - Power saving (in $\text{W}$) compared to AM $= P_{AM} - P_{SSB} = 600 - 100 = 500\text{ W}$
+> - Power saving (in $\text{W}$) compared to DSBSC $= P_{DSBSC} - P_{SSB} = 200 - 100 = 100\text{ W}$
+> 
+> *(Thus we require only $100\text{ W}$ in case of SSB which is one-sixth of total AM power!)*
+> 
+> **Case 2:** Given, $P_c = 400\text{ W}$ and $m = 0.75$
+> - Total power in SSB:
+> $$P_{SSB} = P_c\left(\frac{m^2}{4}\right) = 400\left(\frac{0.75^2}{4}\right) = 56.25\text{ W}$$
+> 
+> **Comment:** The power required in this case ($56.25\text{ W}$) is lower than $m = 1$ case ($100\text{ W}$). This infers that the total power in SSB also depends on the depth of modulation. It will be maximum (one-sixth of total AM power) when $m = 1$ and less for $m < 1$.
+
+---
+
+> [!example] Example 3.10: Carrier & Total AM Power from SSB Data
+> **Problem:** A SSB transmitter radiates $0.5\text{ kW}$ when the modulation percentage is $60\%$. How much of carrier power (in $\text{kW}$) is required if we want to transmit the same message by an AM transmitter?
+> 
+> **Given Data:**
+> - SSB Power, $P_{SSB} = 0.5\text{ kW}$
+> - Modulation index, $m = 60\% = 0.6$
+> 
+> **Solution:**
+> $$P_c = P_{SSB}\left(\frac{4}{m^2}\right) = 0.5\left(\frac{4}{0.36}\right) = 5.56\text{ kW}$$
+> 
+> We require **$5.56\text{ kW}$** to transmit the carrier component along with the existing $0.5\text{ kW}$ for one sideband and $0.5\text{ kW}$ more for another sideband when $m = 0.6$. In total **$6.56\text{ kW}$** is required by the AM transmitter.
+
+---
+
+> [!example] Example 3.11: Percentage Power Saving in SSB
+> **Problem:** Calculate the percentage power saving when the carrier and one of the sidebands are suppressed in an AM wave modulated to a depth of (a) $100\text{ percent}$, and (b) $50\text{ percent}$.
+> 
+> **Solution:**
+> **(a) For $100\%$ modulation ($m = 1$):**
+> $$P_{AM} = P_c\left(1 + \frac{m^2}{2}\right) = P_c\left(1 + \frac{1^2}{2}\right) = 1.5 P_c$$
+> $$P_{SSB} = P_c\left(\frac{m^2}{4}\right) = P_c\left(\frac{1^2}{4}\right) = 0.25 P_c$$
+> $$\text{Saving} = \frac{1.5 - 0.25}{1.5} = \frac{1.25}{1.5} = 0.833 = 83.3\%$$
+> 
+> **(b) For $50\%$ modulation ($m = 0.5$):**
+> $$P_{AM} = P_c\left(1 + \frac{0.5^2}{2}\right) = 1.125 P_c$$
+> $$P_{SSB} = P_c\left(\frac{0.5^2}{4}\right) = 0.0625 P_c$$
+> $$\text{Saving} = \frac{1.125 - 0.0625}{1.125} = \frac{1.0625}{1.125} = 0.944 = 94.4\%$$
+
+
+
+
+
