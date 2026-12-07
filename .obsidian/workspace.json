@@ -28,8 +28,8 @@
               "type": "markdown",
               "state": {
                 "file": "Stat Daily Class Note.md",
-                "mode": "preview",
-                "source": true
+                "mode": "source",
+                "source": false
               },
               "icon": "lucide-file",
               "title": "Stat Daily Class Note"
@@ -232,6 +232,9 @@
   },
   "active": "eb533b53a2cbb833",
   "lastOpenFiles": [
+    "Stat Daily Class Note-1796661899209.webp",
+    "Stat Daily Class Note-1796661767579.webp",
+    "Stat Daily Class Note-1796661648098.webp",
     "stat Importent math.md",
     "Stat Daily Class Note.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
@@ -247,8 +250,6 @@
     "IMG_20261207_113606.webp",
     "IMG_20261207_093324.webp",
     "IMG_20261207_093315.webp",
-    "IMG_20261207_093309.webp",
-    "IMG_20261207_093247.webp",
     "02_Daily_Notes/2026-12-07.md",
     "403 Communication system '3+1'/Communication system.md",
     "Communication Daily Class Note.md",
@@ -277,7 +278,6 @@
     "Communication Systems/Chapter 2 -NOISE.md",
     "Communication Systems/PREVIOUS YEAR ANALYSED QUESTION.md",
     "Mechanical Engineering/Chapter 1 - Thermodynmics and 1st law.md",
-    "Mechanical Engineering/PREVIOUS YEAR ANALYSED QUESTION.md",
     "Untitled.canvas"
   ]
 }

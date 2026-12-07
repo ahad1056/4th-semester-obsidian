@@ -1177,11 +1177,12 @@ For a normal / bell-shaped distribution, symmetric intervals around the mean ($\
 - $\bar{x} \pm MD$ includes approximately **$57.51\%$** of observations.
 - $\bar{x} \pm SD$ includes approximately **$68.27\%$** of observations.
 
+
 **Empirical Rule (68–95–99.7 / "Almost All"):**
 - $\bar{x} \pm \sigma$ contains approximately **$68\%$** of observations.
 - $\bar{x} \pm 2\sigma$ contains approximately **$95\%$** of observations.
 - $\bar{x} \pm 3\sigma$ contains **almost all** ($\approx 99.7\%$) of observations.
-
+![[Stat Daily Class Note-1796661899209.webp|236]]
 ### Symmetry vs. Skewness ($\beta_1$)
 - **Symmetrical Distribution:** $\text{Mean} = \text{Median} = \text{Mode}$ (and $Q_1, Q_3$ are equidistant from $Me, Q_2$).
 - **Negatively Skewed ($-$ skewed, $\beta_1 < 0$):** Tail extends to the left; $\text{Mode} > \text{Median} > \text{Mean}$. *(Correction note: Handwritten arrow in the diagram shows $\beta_1 < 0$ for negative skewness.)*
