@@ -128,3 +128,87 @@
 > * **Standard Deviation ($SD$ or $\sigma$):** The positive square root of the variance.
 >   $$SD = \sigma = +\sqrt{V(x)} = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{N}}$$
 
+
+
+---
+
+## Measures of Dispersion: Mean Deviation, Variance & Standard Deviation
+
+> [!example] Example 4: Calculation of Mean Deviation ($MD$), Variance ($V(x)$), and Standard Deviation ($\sigma$)
+> **Problem:** Calculate the **Mean Deviation about Mean ($MD$)**, **Variance ($\sigma^2$)**, and **Standard Deviation ($\sigma$)** from the following frequency distribution table:
+> 
+> | Class Interval | Frequency ($f_i$) |
+> | :---: | :---: |
+> | $2 - 4$ | $1$ |
+> | $4 - 6$ | $2$ |
+> | $6 - 8$ | $5$ |
+> | $8 - 10$ | $4$ |
+> | $10 - 12$ | $3$ |
+> 
+> **Solution:**
+> First, we calculate the Arithmetic Mean ($\bar{x}$) and construct the complete calculation table:
+> 
+> | Class Interval | Mid-value ($x_i$) | Frequency ($f_i$) | $f_i x_i$ | $f_i x_i^2$ | $x_i - \bar{x}$ | $|x_i - \bar{x}|$ | $(x_i - \bar{x})^2$ | $f_i |x_i - \bar{x}|$ | $f_i (x_i - \bar{x})^2$ |
+> | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+> | $2 - 4$ | $3$ | $1$ | $3$ | $9$ | $-4.8$ | $4.8$ | $23.04$ | $4.8$ | $23.04$ |
+> | $4 - 6$ | $5$ | $2$ | $10$ | $50$ | $-2.8$ | $2.8$ | $7.84$ | $5.6$ | $15.68$ |
+> | $6 - 8$ | $7$ | $5$ | $35$ | $245$ | $-0.8$ | $0.8$ | $0.64$ | $4.0$ | $3.20$ |
+> | $8 - 10$ | $9$ | $4$ | $36$ | $324$ | $1.2$ | $1.2$ | $1.44$ | $4.8$ | $5.76$ |
+> | $10 - 12$ | $11$ | $3$ | $33$ | $363$ | $3.2$ | $3.2$ | $10.24$ | $9.6$ | $30.72$ |
+> | **Total** | | $N = 15$ | $\sum f_i x_i = 117$ | $\sum f_i x_i^2 = 991$ | | | | $\sum f_i |x_i - \bar{x}| = 28.8$ | $\sum f_i (x_i - \bar{x})^2 = 78.4$ |
+> 
+> **Step 1: Arithmetic Mean ($\bar{x}$)**
+> $$\bar{x} = \frac{\sum f_i x_i}{N} = \frac{117}{15} = 7.8$$
+> 
+> **Step 2: Mean Deviation about Mean ($MD$)**
+> $$MD = \frac{\sum f_i |x_i - \bar{x}|}{N} = \frac{28.8}{15} = 1.92$$
+> 
+> **Step 3: Variance ($V(x)$ or $\sigma^2$)**
+> * **Method 1 (Definition Formula):**
+>   $$V(x) = \sigma^2 = \frac{\sum f_i (x_i - \bar{x})^2}{N} = \frac{78.4}{15} = 5.2267 \approx 5.23$$
+> * **Method 2 (Alternative / Computational Formula):**
+>   $$V(x) = \frac{1}{N} \left[ \sum f_i x_i^2 - \frac{(\sum f_i x_i)^2}{N} \right]$$
+>   $$V(x) = \frac{1}{15} \left[ 991 - \frac{(117)^2}{15} \right] = \frac{1}{15} \left[ 991 - \frac{13689}{15} \right]$$
+>   $$V(x) = \frac{1}{15} [991 - 912.6] = \frac{78.4}{15} = 5.2267 \approx 5.23$$
+> 
+> **Step 4: Standard Deviation ($SD$ or $\sigma$)**
+> $$\sigma = \sqrt{V(x)} = \sqrt{5.2267} \approx 2.286 \approx 2.29$$
+> 
+> **Answer:** $MD = \mathbf{1.92}$, $\text{Variance} = \mathbf{5.23}$, and $\text{Standard Deviation} = \mathbf{2.29}$.
+
+---
+
+## Important Exam Question (Theory & Formulas)
+
+> [!question] Question: Define Mean Deviation, Variance, and Standard Deviation. Write down their formulas (for both ungrouped and grouped data) along with their advantages and disadvantages.
+> 
+> ### 1. Mean Deviation ($MD$)
+> * **Definition:** Mean Deviation is the arithmetic average of the absolute deviations of all observations from a central value (Mean, Median, or Mode).
+> * **Formulas (about Mean):**
+>   * **For Ungrouped Data:** $MD = \frac{\sum_{i=1}^{n} |x_i - \bar{x}|}{N}$
+>   * **For Grouped Data:** $MD = \frac{\sum_{i=1}^{n} f_i |x_i - \bar{x}|}{N}$
+> * **Advantages:**
+>   1. Easy to understand and simple to compute compared to Standard Deviation.
+>   2. Based on all observations in the dataset.
+>   3. Less affected by extreme values than Standard Deviation.
+> * **Disadvantages:**
+>   1. It ignores algebraic signs ($+$ and $-$) by taking absolute values, making it mathematically illogical for further algebraic treatment.
+>   2. Not suitable for advanced statistical inference.
+> 
+> ---
+> 
+> ### 2. Variance ($V(x)$ or $\sigma^2$) & Standard Deviation ($SD$ or $\sigma$)
+> * **Definition of Variance:** Variance is the arithmetic mean of the squared deviations of all observations from their arithmetic mean.
+> * **Definition of Standard Deviation:** Standard Deviation is the positive square root of the variance. It is the most widely used measure of dispersion.
+> * **Formulas:**
+>   * **For Ungrouped Data:**
+>     $$\text{Variance } (\sigma^2) = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{N} \quad \text{and} \quad SD \, (\sigma) = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{N}}$$
+>   * **For Grouped Data:**
+>     $$\text{Variance } (\sigma^2) = \frac{\sum_{i=1}^{n} f_i (x_i - \bar{x})^2}{N} \quad \text{and} \quad SD \, (\sigma) = \sqrt{\frac{\sum_{i=1}^{n} f_i (x_i - \bar{x})^2}{N}}$$
+> * **Advantages:**
+>   1. Rigidly defined and based on all observations.
+>   2. Mathematically sound because squaring eliminates negative signs logically, making it suitable for further algebraic and statistical analysis (like correlation, regression, hypothesis testing).
+>   3. Least affected by fluctuations of sampling.
+> * **Disadvantages:**
+>   1. Difficult to calculate manually compared to Range or Mean Deviation.
+>   2. Gives more weight to extreme values because deviations are squared.
