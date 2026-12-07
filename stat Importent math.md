@@ -148,14 +148,14 @@
 > **Solution:**
 > First, we calculate the Arithmetic Mean ($\bar{x}$) and construct the complete calculation table:
 > 
-> | Class Interval | Mid-value ($x_i$) | Frequency ($f_i$) | $f_i x_i$ | $f_i x_i^2$ | $x_i - \bar{x}$ | $|x_i - \bar{x}|$ | $(x_i - \bar{x})^2$ | $f_i |x_i - \bar{x}|$ | $f_i (x_i - \bar{x})^2$ |
+> | Class Interval | Mid-value ($x_i$) | Frequency ($f_i$) | $f_i x_i$ | $f_i x_i^2$ | $x_i - \bar{x}$ | $\lvert x_i - \bar{x} \rvert$ | $(x_i - \bar{x})^2$ | $f_i \lvert x_i - \bar{x} \rvert$ | $f_i (x_i - \bar{x})^2$ |
 > | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 > | $2 - 4$ | $3$ | $1$ | $3$ | $9$ | $-4.8$ | $4.8$ | $23.04$ | $4.8$ | $23.04$ |
 > | $4 - 6$ | $5$ | $2$ | $10$ | $50$ | $-2.8$ | $2.8$ | $7.84$ | $5.6$ | $15.68$ |
 > | $6 - 8$ | $7$ | $5$ | $35$ | $245$ | $-0.8$ | $0.8$ | $0.64$ | $4.0$ | $3.20$ |
 > | $8 - 10$ | $9$ | $4$ | $36$ | $324$ | $1.2$ | $1.2$ | $1.44$ | $4.8$ | $5.76$ |
 > | $10 - 12$ | $11$ | $3$ | $33$ | $363$ | $3.2$ | $3.2$ | $10.24$ | $9.6$ | $30.72$ |
-> | **Total** | | $N = 15$ | $\sum f_i x_i = 117$ | $\sum f_i x_i^2 = 991$ | | | | $\sum f_i |x_i - \bar{x}| = 28.8$ | $\sum f_i (x_i - \bar{x})^2 = 78.4$ |
+> | **Total** | | $N = 15$ | $\sum f_i x_i = 117$ | $\sum f_i x_i^2 = 991$ | | | | $\sum f_i \lvert x_i - \bar{x} \rvert = 28.8$ | $\sum f_i (x_i - \bar{x})^2 = 78.4$ |
 > 
 > **Step 1: Arithmetic Mean ($\bar{x}$)**
 > $$\bar{x} = \frac{\sum f_i x_i}{N} = \frac{117}{15} = 7.8$$
