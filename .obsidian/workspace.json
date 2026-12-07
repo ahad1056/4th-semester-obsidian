@@ -50,7 +50,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -230,10 +230,10 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "547cde93aaf11ea9",
+  "active": "eb533b53a2cbb833",
   "lastOpenFiles": [
-    "Stat Daily Class Note.md",
     "stat Importent math.md",
+    "Stat Daily Class Note.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "305 Statistics/Important Formulas, Data Tables & Z-T-Tables.md",
     "Dashboard.md",
