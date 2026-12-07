@@ -517,3 +517,110 @@
 
 
 --- 
+
+
+## Laws of Probability & Dice / Contingency Table Problems
+
+> [!note] Fundamental Laws of Probability & Proof
+> * **Statistical (Empirical) Definition of Probability:** If an experiment is repeated $n$ times under identical conditions and an event $A$ occurs $m$ times, then:
+>   $$P(A) = \lim_{n \to \infty} \frac{m}{n}$$
+> * **1. Additive Law of Probability:**
+>   * **For Not Mutually Exclusive Events (General Rule):**
+>     $$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
+>   * **For Mutually Exclusive Events ($A \cap B = \emptyset \implies P(A \cap B) = 0$):**
+>     $$P(A \cup B) = P(A) + P(B)$$
+>   * **For Three Events ($A, B, C$):**
+>     $$P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(B \cap C) - P(A \cap C) + P(A \cap B \cap C)$$
+> * **Proof of Additive Law (Using Venn Diagram):**
+>   Let $n(S)$ be the total number of sample points in sample space $S$. From the Venn diagram, the total number of outcomes in $(A \cup B)$ is:
+>   $$n(A \cup B) = n(A) + n(B) - n(A \cap B)$$
+>   Dividing both sides by $n(S)$:
+>   $$\frac{n(A \cup B)}{n(S)} = \frac{n(A)}{n(S)} + \frac{n(B)}{n(S)} - \frac{n(A \cap B)}{n(S)}$$
+>   $$\therefore P(A \cup B) = P(A) + P(B) - P(A \cap B) \quad \text{(Proved)}$$
+> * **2. Multiplicative Law of Probability:**
+>   * **For Dependent Events:** $P(A \cap B) = P(A) \cdot P(B \mid A) = P(B) \cdot P(A \mid B)$
+>   * **For Independent Events:** $P(A \cap B) = P(A) \cdot P(B)$
+> * **Bayes' Theorem (Key Concepts):** Used to update probabilities based on new evidence, connecting **Prior Probability** $P(A_i)$ and Likelihood $P(B \mid A_i)$ to find **Posterior Probability**:
+>   $$P(A_i \mid B) = \frac{P(A_i) \cdot P(B \mid A_i)}{\sum P(A_j) \cdot P(B \mid A_j)}$$
+
+---
+
+> [!example] Example 10: Conditional Probability Calculation
+> **Problem:** Given that $P(A) = 0.7$, $P(B) = 0.6$, and $P(A \cap B) = 0.6$. Find $P(A \mid B)$ and $P(B \mid A)$.
+> 
+> **Solution:**
+> 1. **Probability of $A$ given $B$:**
+>    $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{0.6}{0.6} = \mathbf{1.0}$$
+> 2. **Probability of $B$ given $A$:**
+>    $$P(B \mid A) = \frac{P(A \cap B)}{P(A)} = \frac{0.6}{0.7} = \frac{6}{7} \approx \mathbf{0.857}$$
+
+---
+
+> [!example] Example 11: Two Dice Experiment & Expectation/Variance of a Single Die
+> **Problem:** Suppose two fair dice (one Red and one White) are thrown simultaneously. Let $X$ denote the uppermost face of the Red die and $Y$ denote the uppermost face of the White die.
+> 1. Write down the Sample Space ($S$).
+> 2. Find $P(X = Y)$, $P(X > Y)$, and $P(X + Y \ge 7)$.
+> 3. Find the Expectation $E(X)$ and Variance $V(X)$ for the uppermost face $X$ of a single fair die.
+> 
+> **Solution:**
+> 
+> **1. Sample Space ($S$):**
+> For $n = 2$ dice, total outcomes $= 6^2 = 36$:
+> $$S = \begin{Bmatrix} (1,1), & (1,2), & (1,3), & (1,4), & (1,5), & (1,6), \\ (2,1), & (2,2), & (2,3), & (2,4), & (2,5), & (2,6), \\ (3,1), & (3,2), & (3,3), & (3,4), & (3,5), & (3,6), \\ (4,1), & (4,2), & (4,3), & (4,4), & (4,5), & (4,6), \\ (5,1), & (5,2), & (5,3), & (5,4), & (5,5), & (5,6), \\ (6,1), & (6,2), & (6,3), & (6,4), & (6,5), & (6,6) \end{Bmatrix}$$
+> Here, $n(S) = 36$.
+> 
+> **2. Probabilities of Events:**
+> * **Case (i): $P(X = Y)$ (Both faces show the same number):**
+>   Favorable outcomes $= \{(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)\} \implies 6 \text{ outcomes}$.
+>   $$P(X = Y) = \frac{6}{36} = \mathbf{\frac{1}{6}}$$
+> * **Case (ii): $P(X > Y)$ (Red die shows a larger number than White die):**
+>   Favorable outcomes $= \{(2,1), (3,1), (3,2), (4,1), (4,2), (4,3), (5,1), (5,2), (5,3), (5,4), (6,1), (6,2), (6,3), (6,4), (6,5)\} \implies 15 \text{ outcomes}$.
+>   $$P(X > Y) = \frac{15}{36} = \mathbf{\frac{5}{12}}$$
+> * **Case (iii): $P(X + Y \ge 7)$ (Sum of the two faces is at least $7$):**
+>   Favorable outcomes $= \{(1,6), (2,5), (2,6), (3,4), (3,5), (3,6), (4,3), (4,4), (4,5), (4,6), (5,2), (5,3), (5,4), (5,5), (5,6), (6,1), (6,2), (6,3), (6,4), (6,5), (6,6)\} \implies 21 \text{ outcomes}$.
+>   $$P(X + Y \ge 7) = \frac{21}{36} = \mathbf{\frac{7}{12}}$$
+> 
+> **3. Expectation $E(X)$ and Variance $V(X)$ of a Single Die:**
+> For a single fair die, $X \in \{1, 2, 3, 4, 5, 6\}$ with equal probability $P(X = x) = \frac{1}{6}$ for each outcome:
+> 
+> | $X = x$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+> | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+> | $P(X = x)$ | $\frac{1}{6}$ | $\frac{1}{6}$ | $\frac{1}{6}$ | $\frac{1}{6}$ | $\frac{1}{6}$ | $\frac{1}{6}$ |
+> 
+> * **Expectation $E(X)$:**
+>   $$E(X) = \sum_{x=1}^{6} x \cdot P(x) = \frac{1}{6}(1 + 2 + 3 + 4 + 5 + 6) = \frac{1}{6} \cdot \frac{6(6 + 1)}{2} = \frac{21}{6} = \mathbf{3.5}$$
+> * **Second Raw Moment $E(X^2)$:**
+>   $$E(X^2) = \sum_{x=1}^{6} x^2 \cdot P(x) = \frac{1}{6}(1^2 + 2^2 + 3^2 + 4^2 + 5^2 + 6^2) = \frac{1}{6} \cdot \frac{6(6 + 1)(2 \times 6 + 1)}{6} = \frac{91}{6} \approx 15.167$$
+> * **Variance $V(X)$:**
+>   $$V(X) = E(X^2) - [E(X)]^2 = 15.167 - (3.5)^2 = 15.167 - 12.25 = \mathbf{2.917} \quad \left(\text{or } \frac{35}{12}\right)$$
+
+---
+
+> [!example] Example 12: Contingency Table & Urn (Ball Drawing) Problems
+> **Part A (Contingency Table):** From the following $2 \times 2$ classification table of $100$ observations for events $F$ and $C$:
+> 
+> | | $C$ | $\bar{C}$ | **Total** |
+> | :---: | :---: | :---: | :---: |
+> | **$F$** | $40$ | $10$ | $50$ |
+> | **$\bar{F}$** | $20$ | $30$ | $50$ |
+> | **Total** | $60$ | $40$ | **$100$** |
+> 
+> Find $P(F)$, $P(C)$, $P(\bar{F} \cap \bar{C})$, and $P(F \cup C)$.
+> 
+> **Solution (Part A):**
+> * $P(F) = \frac{50}{100} = \mathbf{0.5}$
+> * $P(C) = \frac{60}{100} = \mathbf{0.6}$
+> * $P(\bar{F} \cap \bar{C}) = \frac{30}{100} = \mathbf{0.3}$
+> * Using De Morgan's Law, $(F \cup C)' = \bar{F} \cap \bar{C}$:
+>   $$P(F \cup C) = 1 - P(\bar{F} \cap \bar{C}) = 1 - 0.3 = \mathbf{0.7}$$
+>   *(Verification via Additive Law: $P(F \cup C) = P(F) + P(C) - P(F \cap C) = 0.5 + 0.6 - 0.4 = 0.7$)*
+> 
+> ---
+> 
+> **Part B (Drawing a Ball from a Box):** A box contains $3$ Red ($R$), $4$ White ($W$), and $3$ Black ($B$) balls. If $1$ ball is drawn at random, find the probability of getting a Black ball, $P(1B)$.
+> 
+> **Solution (Part B):**
+> * Total number of balls $= 3 + 4 + 3 = 10$
+> * Number of Black balls $= 3$
+> * Probability of drawing $1$ Black ball:
+>   $$P(1B) = \frac{{}^3C_1}{{}^ {10}C_1} = \frac{3}{10} = \mathbf{0.3}$$
