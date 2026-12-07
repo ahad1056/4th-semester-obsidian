@@ -434,3 +434,86 @@
 
 
 --- 
+
+## Probability, Random Variables & Mathematical Expectation
+
+> [!note] Key Definitions & Formulas (Probability & Expectation)
+> * **Probability Function:** A function $f(x)$ is said to be a probability function if it satisfies the following two conditions:
+>   1. Non-negativity: $f(x) \ge 0$ for all $x$
+>   2. Total Probability is $1$: $\sum f(x) = 1$ (for discrete) or $\int_{-\infty}^{\infty} f(x) \, dx = 1$ (for continuous)
+> * **Types of Probability Functions:**
+>   1. **Probability Mass Function (PMF):** Used for discrete random variables.
+>   2. **Probability Density Function (PDF):** Used for continuous random variables.
+> * **Mathematical Expectation ($E(X)$):**
+>   * **For Discrete Random Variable:** Suppose $X$ is a discrete random variable taking values $x_1, x_2, \dots, x_n$ with corresponding probabilities $P(x_1), P(x_2), \dots, P(x_n)$. Then:
+>     $$E(X) = \sum_{i=1}^{n} x_i P(x_i)$$
+>     And for any function $g(X)$:
+>     $$E[g(X)] = \sum_{i=1}^{n} g(x_i) P(x_i)$$
+>   * **For Continuous Random Variable:** If $X$ has probability density function $f(x)$ over $[a, b]$:
+>     $$E(X) = \int_{a}^{b} x f(x) \, dx$$
+> * **Variance of a Random Variable ($V(X)$):**
+>   $$V(X) = E(X^2) - [E(X)]^2 \quad \text{(provided the expectations exist)}$$
+> * **Conditional Probability:** Suppose $A$ and $B$ are two events. The conditional probability of event $A$ given that $B$ has already occurred is:
+>   $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{P(AB)}{P(B)}, \quad P(B) > 0$$
+>   Similarly,
+>   $$P(B \mid A) = \frac{P(A \cap B)}{P(A)} = \frac{P(AB)}{P(A)}, \quad P(A) > 0$$
+>   *(Note: If $A$ and $B$ are **independent events**, then $P(A \cap B) = P(A) \cdot P(B)$, which implies $P(B \mid A) = \frac{P(A) \cdot P(B)}{P(A)} = P(B)$.)*
+> * **Joint & Marginal PDF (Continuous Bivariate):**
+>   * Total probability condition: $\iint f(x, y) \, dx \, dy = 1$
+>   * Marginal PDF of $X$: $g(x) = \int_y f(x, y) \, dy$
+>   * Marginal PDF of $Y$: $h(y) = \int_x f(x, y) \, dx$
+
+---
+## .
+> [!example] Example 9: Probability Distribution, Expectation & Variance (3 Children Problem)
+> **Problem:** Consider a family with $3$ children (where $B = \text{Boy}$ and $G = \text{Girl}$ are equally likely). 
+> 1. Write down the Sample Space ($S$).
+> 2. Create a discrete random variable $X$ representing the **number of boys**.
+> 3. Find the probability distribution $P(X = x)$.
+> 4. Find the Mathematical Expectation $E(X)$.
+> 5. Find the Variance $V(X)$.
+> 
+> **Solution:**
+> 
+> **1. Sample Space ($S$):**
+> For a family with $3$ children, there are $2^3 = 8$ equally likely outcomes, each with probability $P(\omega_i) = \frac{1}{8}$:
+> $$S = \{BBB, \; BBG, \; BGB, \; GBB, \; GBG, \; GGB, \; BGG, \; GGG\}$$
+> 
+> **2. Sample Space Mapping to Random Variable $X$ ($X = \text{No. of Boys}$):**
+> 
+> | Sample Space | Sample Point ($\omega_i$) | Probability $P(\omega_i)$ | Random Variable ($X = x$) |
+> | :---: | :---: | :---: | :---: |
+> | $BBB$ | $\omega_1$ | $1/8$ | $3$ |
+> | $BBG$ | $\omega_2$ | $1/8$ | $2$ |
+> | $BGB$ | $\omega_3$ | $1/8$ | $2$ |
+> | $GBB$ | $\omega_4$ | $1/8$ | $2$ |
+> | $GBG$ | $\omega_5$ | $1/8$ | $1$ |
+> | $GGB$ | $\omega_6$ | $1/8$ | $1$ |
+> | $BGG$ | $\omega_7$ | $1/8$ | $1$ |
+> | $GGG$ | $\omega_8$ | $1/8$ | $0$ |
+> 
+> **3. Probability Distribution & Calculation Table for $E(X)$ and $V(X)$:**
+> Grouping the outcomes by the values of $X \in \{0, 1, 2, 3\}$:
+> 
+> | $X = x$ | $P(X = x)$ | $x \cdot P(x)$ | $x^2 \cdot P(x)$ |
+> | :---: | :---: | :---: | :---: |
+> | $0$ | $\frac{1}{8}$ | $0 \times \frac{1}{8} = 0$ | $0^2 \times \frac{1}{8} = 0$ |
+> | $1$ | $\frac{3}{8}$ | $1 \times \frac{3}{8} = \frac{3}{8}$ | $1^2 \times \frac{3}{8} = \frac{3}{8}$ |
+> | $2$ | $\frac{3}{8}$ | $2 \times \frac{3}{8} = \frac{6}{8}$ | $2^2 \times \frac{3}{8} = \frac{12}{8}$ |
+> | $3$ | $\frac{1}{8}$ | $3 \times \frac{1}{8} = \frac{3}{8}$ | $3^2 \times \frac{1}{8} = \frac{9}{8}$ |
+> | **Total** | $\sum P(x) = \frac{8}{8} = 1$ | $\sum x P(x) = \frac{12}{8}$ | $\sum x^2 P(x) = \frac{24}{8} = 3$ |
+> 
+> **4. Expectation of $X$, $E(X)$:**
+> $$E(X) = \sum_{x=0}^{3} x \cdot P(X = x) = \frac{12}{8} = \frac{3}{2} = \mathbf{1.5}$$
+> 
+> **5. Variance of $X$, $V(X)$:**
+> First, calculate $E(X^2)$:
+> $$E(X^2) = \sum_{x=0}^{3} x^2 \cdot P(X = x) = \frac{24}{8} = 3$$
+> Now, using the variance formula:
+> $$V(X) = E(X^2) - [E(X)]^2$$
+> $$V(X) = 3 - (1.5)^2 = 3 - 2.25 = \mathbf{0.75} \quad \left(\text{or } \frac{3}{4}\right)$$
+> 
+> **Answer:** $E(X) = \mathbf{1.5}$ and $V(X) = \mathbf{0.75}$.
+
+
+--- 
