@@ -417,6 +417,8 @@
 
 ## General Comments on Dispersion & Introduction to Probability
 
+
+
 > [!note] General Properties of Absolute Measures of Dispersion
 > 1. **High Variation:** The larger the spread or variation in a dataset, the larger the values of Range, Quartile Deviation ($QD$), Variance, and Standard Deviation ($SD$).
 > 2. **Low Variation (Homogeneity):** The smaller the spread (or higher concentration/homogeneity) in a dataset, the smaller the values of Range, $QD$, Variance, and $SD$.
@@ -429,3 +431,6 @@
 > 6. **Subjective Probability:** Based on personal judgment, intuition, or belief rather than exact mathematical calculation.
 > 7. **Empirical (Relative Frequency) Probability:** Based on historical data, past experiments, or actual observations: $P(A) = \frac{\text{Number of times event } A \text{ occurs}}{\text{Total number of trials}}$.
 > 8. **Axiomatic Probability:** Modern mathematical approach defined by Kolmogorov's three axioms (where $0 \le P(A) \le 1$, $P(S) = 1$, and for mutually exclusive events $P(A \cup B) = P(A) + P(B)$).
+
+
+--- 
