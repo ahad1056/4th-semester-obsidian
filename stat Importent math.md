@@ -544,7 +544,7 @@
 >   $$P(A_i \mid B) = \frac{P(A_i) \cdot P(B \mid A_i)}{\sum P(A_j) \cdot P(B \mid A_j)}$$
 
 ---
-
+## .
 > [!example] Example 10: Conditional Probability Calculation
 > **Problem:** Given that $P(A) = 0.7$, $P(B) = 0.6$, and $P(A \cap B) = 0.6$. Find $P(A \mid B)$ and $P(B \mid A)$.
 > 
@@ -624,3 +624,4 @@
 > * Number of Black balls $= 3$
 > * Probability of drawing $1$ Black ball:
 >   $$P(1B) = \frac{{}^3C_1}{{}^ {10}C_1} = \frac{3}{10} = \mathbf{0.3}$$
+
