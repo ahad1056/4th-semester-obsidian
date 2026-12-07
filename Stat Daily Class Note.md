@@ -1553,3 +1553,16 @@ From the table with total $N = 100$:
 
 ---
 **Tags:** #statistics #probability #addition-rule #multiplication-rule #two-dice #expectation #variance #contingency-table #bayes-theorem #class-notes
+
+# 6 December class 11 
+![[IMG_20261207_093242.webp]]
+![[IMG_20261207_093229.webp]]
+![[IMG_20261207_093222.webp]]
+
+# 7 December class 12
+![[Screenshot_2026-12-07-11-02-10-107_com.android.chrome.webp]]
+![[Screenshot_2026-12-07-11-02-17-700_com.android.chrome.webp]]
+![[Screenshot_2026-12-07-15-38-26-402_com.flyersoft.moonreaderp.webp]]
+![[IMG_20261207_113606.webp]]
+![[IMG_20261207_113617.webp]]
+![[IMG_20261207_113623.webp]]
