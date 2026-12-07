@@ -320,3 +320,112 @@
 > **8. 5-Number Summary:**
 > The 5-Number Summary consists of: $(\text{Minimum}, \; Q_1, \; \text{Median}, \; Q_3, \; \text{Maximum})$
 > $$\mathbf{5\text{-Number Summary} = (30, \; 47.75, \; 54, \; 68.25, \; 110)}$$
+
+
+--- 
+
+## Empirical Relationships & Important Algebraic Proofs
+
+> [!example] Example 6: Empirical Relationship among $QD$, $MD$, and $SD$
+> **Problem:** Suppose $Q_1 = 15$ and $Q_3 = 40$ for a symmetrical (or moderately skewed) distribution. Find the **Quartile Deviation ($QD$)**, **Standard Deviation ($SD$)**, and **Mean Deviation ($MD$)**.
+> 
+> **Given Data:**
+> * First Quartile, $Q_1 = 15$
+> * Third Quartile, $Q_3 = 40$
+> 
+> **Empirical Formulas (for Symmetrical / Moderately Skewed Distribution):**
+> $$QD = \frac{2}{3} SD \implies SD = \frac{3}{2} QD$$
+> $$MD = \frac{4}{5} SD \implies SD = \frac{5}{4} MD$$
+> 
+> **Solution:**
+> 
+> **1. Interquartile Range ($IQR$) & Quartile Deviation ($QD$):**
+> $$IQR = Q_3 - Q_1 = 40 - 15 = 25$$
+> $$QD = \frac{IQR}{2} = \frac{25}{2} = \mathbf{12.5}$$
+> 
+> **2. Standard Deviation ($SD$ or $\sigma$):**
+> $$SD = \frac{3}{2} \times QD = \frac{3}{2} \times \frac{25}{2} = \frac{75}{4} = \mathbf{18.75}$$
+> 
+> **3. Mean Deviation ($MD$):**
+> $$MD = \frac{4}{5} \times SD = \frac{4}{5} \times 18.75 = 4 \times 3.75 = \mathbf{15}$$
+> 
+> **Answer:** $QD = \mathbf{12.5}$, $SD = \mathbf{18.75}$, and $MD = \mathbf{15}$.
+
+---
+
+> [!example] Example 7: Important Algebraic Proofs of Mean & Sum of Squares
+> **Problem:** Suppose $x_1, x_2, x_3, \dots, x_n$ are $n$ observations and their arithmetic mean is $\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n}$. Prove that:
+> 1. $\sum_{i=1}^{n} (x_i - \bar{x}) = 0$
+> 2. $\sum_{i=1}^{n} (x_i - \bar{x})^2 = \sum_{i=1}^{n} x_i^2 - \frac{(\sum_{i=1}^{n} x_i)^2}{n} = \text{RSS} - \text{CT}$
+> 
+> **Proof (i):**
+> $$\text{LHS} = \sum_{i=1}^{n} (x_i - \bar{x})$$
+> $$= \sum_{i=1}^{n} x_i - \sum_{i=1}^{n} \bar{x}$$
+> Since $\bar{x}$ is a constant with respect to the summation index $i$, $\sum_{i=1}^{n} \bar{x} = n\bar{x}$:
+> $$= \sum_{i=1}^{n} x_i - n\bar{x}$$
+> Substituting $\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n}$:
+> $$= \sum_{i=1}^{n} x_i - n \left( \frac{\sum_{i=1}^{n} x_i}{n} \right)$$
+> $$= \sum_{i=1}^{n} x_i - \sum_{i=1}^{n} x_i = \mathbf{0} \quad \text{(Proved)}$$
+> 
+> **Proof (ii):**
+> $$\text{LHS} = \sum_{i=1}^{n} (x_i - \bar{x})^2$$
+> Expanding $(a - b)^2 = a^2 - 2ab + b^2$:
+> $$= \sum_{i=1}^{n} (x_i^2 - 2x_i\bar{x} + \bar{x}^2)$$
+> $$= \sum_{i=1}^{n} x_i^2 - 2\bar{x} \sum_{i=1}^{n} x_i + \sum_{i=1}^{n} \bar{x}^2$$
+> Since $\sum_{i=1}^{n} x_i = n\bar{x}$ and $\sum_{i=1}^{n} \bar{x}^2 = n\bar{x}^2$:
+> $$= \sum_{i=1}^{n} x_i^2 - 2\bar{x}(n\bar{x}) + n\bar{x}^2$$
+> $$= \sum_{i=1}^{n} x_i^2 - 2n\bar{x}^2 + n\bar{x}^2$$
+> $$= \sum_{i=1}^{n} x_i^2 - n\bar{x}^2$$
+> Substituting $\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n}$:
+> $$= \sum_{i=1}^{n} x_i^2 - n \left( \frac{\sum_{i=1}^{n} x_i}{n} \right)^2$$
+> $$= \sum_{i=1}^{n} x_i^2 - \frac{\left(\sum_{i=1}^{n} x_i\right)^2}{n}$$
+> $$= \text{Raw Sum of Squares (RSS)} - \text{Correction Term (CT)} \quad \text{(Proved)}$$
+
+---
+
+> [!example] Example 8: Mean, Variance, SD & CV for First $n$ Natural Numbers
+> **Problem:** Find the **Arithmetic Mean ($\bar{x}$)**, **Variance ($V(x)$)**, **Standard Deviation ($SD$)**, and **Coefficient of Variation ($CV$)** for the first $n$ natural numbers.
+> 
+> **Solution:**
+> Let the first $n$ natural numbers be $1, 2, 3, \dots, n$.
+> 
+> **Standard Summation Formulas:**
+> * Sum of first $n$ natural numbers: $\sum_{i=1}^{n} x_i = 1 + 2 + 3 + \dots + n = \frac{n(n + 1)}{2}$
+> * Sum of squares of first $n$ natural numbers: $\sum_{i=1}^{n} x_i^2 = 1^2 + 2^2 + 3^2 + \dots + n^2 = \frac{n(n + 1)(2n + 1)}{6}$
+> 
+> **1. Arithmetic Mean ($\bar{x}$):**
+> $$\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n} = \frac{n(n + 1)}{2} \times \frac{1}{n} = \mathbf{\frac{n + 1}{2}}$$
+> 
+> **2. Variance ($V(x)$ or $\sigma^2$):**
+> $$V(x) = \frac{1}{n} \left[ \sum_{i=1}^{n} x_i^2 - \frac{\left(\sum_{i=1}^{n} x_i\right)^2}{n} \right]$$
+> $$V(x) = \frac{1}{n} \left[ \frac{n(n + 1)(2n + 1)}{6} - \frac{\left(\frac{n(n + 1)}{2}\right)^2}{n} \right]$$
+> $$V(x) = \frac{1}{n} \left[ \frac{n(n + 1)(2n + 1)}{6} - \frac{n^2(n + 1)^2}{4n} \right]$$
+> Taking $\frac{n(n + 1)}{2}$ common:
+> $$V(x) = \frac{1}{n} \cdot \frac{n(n + 1)}{2} \left[ \frac{2n + 1}{3} - \frac{n + 1}{2} \right]$$
+> $$V(x) = \frac{n + 1}{2} \left[ \frac{2(2n + 1) - 3(n + 1)}{6} \right]$$
+> $$V(x) = \frac{n + 1}{2} \left[ \frac{4n + 2 - 3n - 3}{6} \right] = \frac{(n + 1)(n - 1)}{12} = \mathbf{\frac{n^2 - 1}{12}}$$
+> 
+> **3. Standard Deviation ($SD$ or $\sigma$):**
+> $$\sigma = \sqrt{V(x)} = \mathbf{\sqrt{\frac{n^2 - 1}{12}}}$$
+> 
+> **4. Coefficient of Variation ($CV$):**
+> $$CV = \frac{\sigma}{\bar{x}} \times 100\% = \frac{\sqrt{\frac{n^2 - 1}{12}}}{\frac{n + 1}{2}} \times 100\%$$
+> $$CV = \frac{2}{n + 1} \sqrt{\frac{(n - 1)(n + 1)}{12}} \times 100\% = \sqrt{\frac{4(n - 1)(n + 1)}{12(n + 1)^2}} \times 100\%$$
+> $$CV = \mathbf{\sqrt{\frac{n - 1}{3(n + 1)}} \times 100\%}$$
+
+---
+
+## General Comments on Dispersion & Introduction to Probability
+
+> [!note] General Properties of Absolute Measures of Dispersion
+> 1. **High Variation:** The larger the spread or variation in a dataset, the larger the values of Range, Quartile Deviation ($QD$), Variance, and Standard Deviation ($SD$).
+> 2. **Low Variation (Homogeneity):** The smaller the spread (or higher concentration/homogeneity) in a dataset, the smaller the values of Range, $QD$, Variance, and $SD$.
+> 3. **Zero Variation:** If all observations in a dataset are identical (same), there is no variation; therefore, all absolute measures of dispersion are **always zero ($0$)**.
+> 4. **Non-negativity:** All absolute measures of dispersion are **always non-negative ($\ge 0$)** (i.e., always positive when variation exists).
+> 5. **Symmetrical Distribution:** For a symmetrical (bell-shaped / normal) distribution curve, **$\text{Mean} = \text{Median} = \text{Mode}$**.
+
+> [!note] Introduction to Probability (3 Approaches / Types)
+> There are **3 main types (approaches) of probability**:
+> 6. **Subjective Probability:** Based on personal judgment, intuition, or belief rather than exact mathematical calculation.
+> 7. **Empirical (Relative Frequency) Probability:** Based on historical data, past experiments, or actual observations: $P(A) = \frac{\text{Number of times event } A \text{ occurs}}{\text{Total number of trials}}$.
+> 8. **Axiomatic Probability:** Modern mathematical approach defined by Kolmogorov's three axioms (where $0 \le P(A) \le 1$, $P(S) = 1$, and for mutually exclusive events $P(A \cup B) = P(A) + P(B)$).
