@@ -212,3 +212,111 @@
 > * **Disadvantages:**
 >   1. Difficult to calculate manually compared to Range or Mean Deviation.
 >   2. Gives more weight to extreme values because deviations are squared.
+
+
+---
+
+## Relative Measures of Dispersion & Complete Summary Problem
+
+> [!note] Relative Measures of Dispersion (Formulas & Definitions)
+> * **Mid-range:** The average of the largest observation ($L$) and the smallest observation ($S$) is known as the mid-range.
+>   $$\text{Mid-range} = \frac{L + S}{2}$$
+> * **Coefficient of Range:**
+>   $$\text{Coeff. of Range} = \frac{L - S}{L + S} \times 100\%$$
+> * **Coefficient of Quartile Deviation ($QD$):**
+>   $$\text{Coeff. of } QD = \frac{Q_3 - Q_1}{Q_3 + Q_1} \times 100\%$$
+> * **Coefficient of Mean Deviation ($MD$):**
+>   $$\text{Coeff. of } MD = \frac{MD(\bar{x})}{\bar{x}} \times 100\%$$
+> * **Coefficient of Variation ($CV$):** The percentage ratio of Standard Deviation ($\sigma$) to the Arithmetic Mean ($\bar{x}$) is known as the Coefficient of Variation.
+>   $$CV = \frac{\sigma}{\bar{x}} \times 100\%$$
+
+---
+
+> [!question] Theory: Distinguish between Standard Deviation ($SD$) and Coefficient of Variation ($CV$)
+> 
+> | Basis of Comparison | Standard Deviation ($SD$) | Coefficient of Variation ($CV$) |
+> | :--- | :--- | :--- |
+> | **Type of Measure** | It is an **absolute measure** of dispersion. | It is a **relative measure** of dispersion. |
+> | **Unit** | It has a **unit** (same as the unit of the original data). | It is a **unit-free** (pure) number. |
+> | **Ratio / Percentage** | It is **not** a ratio or percentage. | It is a **ratio**, usually expressed as a **percentage** (or lies between $0$ and $1$ when expressed as a pure ratio). |
+> | **Comparison Capability** | It can only compare **2 sets of data having the same unit**. | It can compare **2 or more different datasets having different units**. |
+
+---
+
+> [!example] Example 5: Complete Descriptive Statistics Analysis (Ungrouped Data)
+> **Problem:** Suppose we have the following values for salaries (in thousands of dollars) shown in increasing order:
+> $$30, \; 36, \; 47, \; 50, \; 52, \; 52, \; 56, \; 60, \; 63, \; 70, \; 70, \; 110$$
+> Find:
+> 1. Maximum and Minimum value
+> 2. Range & Mid-range
+> 3. Arithmetic Mean ($\bar{x}$), Median, and Mode
+> 4. First Quartile ($Q_1$), Third Quartile ($Q_3$), and Interquartile Range ($IQR$)
+> 5. Mean Deviation about Mean ($MD$)
+> 6. Variance ($\sigma^2$) and Standard Deviation ($\sigma$)
+> 7. Coefficient of Variation ($CV$)
+> 8. 5-Number Summary
+> 
+> **Solution:**
+> Here, the data is already arranged in ascending order. Total number of observations, **$N = 12$**.
+> 
+> **1. Maximum & Minimum Value:**
+> * **Minimum Value ($S$):** $30$
+> * **Maximum Value ($L$):** $110$
+> 
+> **2. Range & Mid-range:**
+> * **Range:** $L - S = 110 - 30 = \mathbf{80}$
+> * **Mid-range:** $\frac{L + S}{2} = \frac{110 + 30}{2} = \frac{140}{2} = \mathbf{70}$
+> 
+> **3. Mean, Median & Mode:**
+> * **Arithmetic Mean ($\bar{x}$):**
+>   $$\bar{x} = \frac{\sum x_i}{N} = \frac{30 + 36 + 47 + 50 + 52 + 52 + 56 + 60 + 63 + 70 + 70 + 110}{12}$$
+>   $$\bar{x} = \frac{696}{12} = \mathbf{58}$$
+> * **Median:** Since $N = 12$ (even), the median is the average of the $\left(\frac{N}{2}\right)^{\text{th}}$ and $\left(\frac{N}{2} + 1\right)^{\text{th}}$ observations (i.e., $6^{\text{th}}$ and $7^{\text{th}}$ values):
+>   $$\text{Median} = \frac{52 + 56}{2} = \frac{108}{2} = \mathbf{54}$$
+> * **Mode:** Both **$52$** and **$70$** occur twice (maximum frequency). Therefore, this is a **bimodal** dataset with:
+>   $$\text{Mode} = \mathbf{52 \text{ and } 70}$$
+> 
+> **4. Quartiles ($Q_1, Q_3$) & Interquartile Range ($IQR$):**
+> * **First Quartile ($Q_1$):** Position $= \frac{N + 1}{4} = \frac{12 + 1}{4} = 3.25^{\text{th}}$ observation.
+>   $$Q_1 = 3^{\text{rd}} \text{ value} + 0.25 \times (4^{\text{th}} \text{ value} - 3^{\text{rd}} \text{ value})$$
+>   $$Q_1 = 47 + 0.25 \times (50 - 47) = 47 + 0.75 = \mathbf{47.75}$$
+>   *(Note: Using the median-of-lower-half method gives $\frac{47+50}{2} = 48.5$. In standard statistics exams, the $\frac{N+1}{4}$ interpolation formula above is preferred.)*
+> * **Third Quartile ($Q_3$):** Position $= \frac{3(N + 1)}{4} = \frac{3 \times 13}{4} = 9.75^{\text{th}}$ observation.
+>   $$Q_3 = 9^{\text{th}} \text{ value} + 0.75 \times (10^{\text{th}} \text{ value} - 9^{\text{th}} \text{ value})$$
+>   $$Q_3 = 63 + 0.75 \times (70 - 63) = 63 + 5.25 = \mathbf{68.25}$$
+> * **Interquartile Range ($IQR$):**
+>   $$IQR = Q_3 - Q_1 = 68.25 - 47.75 = \mathbf{20.5}$$
+> 
+> **5. Calculation Table for $MD$, Variance, and $SD$ (with $\bar{x} = 58$):**
+> 
+> | Observation ($x_i$) | $x_i - \bar{x}$ | $\lvert x_i - \bar{x} \rvert$ | $(x_i - \bar{x})^2$ |
+> | :---: | :---: | :---: | :---: |
+> | $30$ | $-28$ | $28$ | $784$ |
+> | $36$ | $-22$ | $22$ | $484$ |
+> | $47$ | $-11$ | $11$ | $121$ |
+> | $50$ | $-8$ | $8$ | $64$ |
+> | $52$ | $-6$ | $6$ | $36$ |
+> | $52$ | $-6$ | $6$ | $36$ |
+> | $56$ | $-2$ | $2$ | $4$ |
+> | $60$ | $2$ | $2$ | $4$ |
+> | $63$ | $5$ | $5$ | $25$ |
+> | $70$ | $12$ | $12$ | $144$ |
+> | $70$ | $12$ | $12$ | $144$ |
+> | $110$ | $52$ | $52$ | $2704$ |
+> | **Total ($\sum$)** | $\sum (x_i - \bar{x}) = 0$ | $\sum \lvert x_i - \bar{x} \rvert = 166$ | $\sum (x_i - \bar{x})^2 = 4550$ |
+> 
+> **6. Mean Deviation ($MD$), Variance ($\sigma^2$), & Standard Deviation ($\sigma$):**
+> * **Mean Deviation about Mean ($MD$):**
+>   $$MD = \frac{\sum \lvert x_i - \bar{x} \rvert}{N} = \frac{166}{12} \approx \mathbf{13.83}$$
+> * **Population Variance ($\sigma^2$):**
+>   $$\sigma^2 = \frac{\sum (x_i - \bar{x})^2}{N} = \frac{4550}{12} \approx \mathbf{379.17}$$
+>   *(Note: If treated as a **Sample**, divide by $N - 1 = 11$, which gives Sample Variance $s^2 = \frac{4550}{11} \approx 413.64$ and Sample $SD \, (s) \approx 20.34$.)*
+> * **Standard Deviation ($\sigma$):**
+>   $$\sigma = \sqrt{379.17} \approx \mathbf{19.47}$$
+> 
+> **7. Coefficient of Variation ($CV$):**
+> $$CV = \frac{\sigma}{\bar{x}} \times 100\% = \frac{19.47}{58} \times 100\% \approx \mathbf{33.57\%}$$
+> 
+> **8. 5-Number Summary:**
+> The 5-Number Summary consists of: $(\text{Minimum}, \; Q_1, \; \text{Median}, \; Q_3, \; \text{Maximum})$
+> $$\mathbf{5\text{-Number Summary} = (30, \; 47.75, \; 54, \; 68.25, \; 110)}$$
