@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Machine Daily Class Notes.md",
+                "file": "Dashboard.md",
                 "mode": "preview",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "Machine Daily Class Notes"
+              "title": "Dashboard"
             }
           },
           {
@@ -197,8 +197,13 @@
   },
   "active": "7049c109541acbd1",
   "lastOpenFiles": [
-    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
+    "481 Statistics and Probability '3'/statistics and probability.md",
     "Dashboard.md",
+    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
+    "Machine Daily Class Notes.md",
+    "IMG_20261207_093324.webp",
+    "IMG_20261207_093315.webp",
+    "IMG_20261207_093153.webp",
     "403 Communication system '3+1'/Communication system.md",
     "Communication Systems/Important Maths.md",
     "Communication Daily Class Note.md",
@@ -210,15 +215,10 @@
     "401 Solid state Electronics '3'/solid state electronics.md",
     "Solid State Daily Class Note.md",
     "IMG_20261203_020730.webp",
-    "481 Statistics and Probability '3'/statistics and probability.md",
     "Stat Daily Class Note.md",
     "vesta/New structure.vesta",
     "Stat Daily Class Note-1796136093789.webp",
-    "Stat Daily Class Note-1796136071788.webp",
-    "Stat Daily Class Note-1796136027503.webp",
-    "Stat Daily Class Note-1796136003166.webp",
     "vesta",
-    "Machine Daily Class Notes.md",
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
     "Projects/Buzzer game/test/README",
     "Projects/Buzzer game/src/main.cpp",
@@ -242,7 +242,6 @@
     "Course Syllabus Communication Systems (0714-403).md",
     "Untitled.canvas",
     "Electrical Machines/Chapter 1 - Induction Motor.md",
-    "02_Daily_Notes/2026-11-20.md",
-    "02_Daily_Notes/2026-11-19.md"
+    "02_Daily_Notes/2026-11-20.md"
   ]
 }

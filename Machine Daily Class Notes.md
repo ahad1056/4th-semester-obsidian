@@ -432,3 +432,10 @@ The notes show the per-phase equivalent circuit referred to the stator side:
 
 ---
 **Tags:** #electrical-machines #induction-motor #equivalent-circuit #cogging #crawling #rotor-copper-loss #class-notes
+
+# 4 December class 10
+![[IMG_20261207_093153.webp]]
+
+# 6 December class 11
+![[IMG_20261207_093315.webp]]
+![[IMG_20261207_093324.webp]]
