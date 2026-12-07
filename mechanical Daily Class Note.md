@@ -269,6 +269,9 @@ The second page introduces **Entropy**[^16] and marks key topics/derivations to 
 **Tags:** #mechanical-engineering #thermodynamics #heat-engine #efficiency #carnot-cycle #entropy #ts-diagram #class-notes
 
 
+# 6 December class 6
+![[IMG_20261207_093247.webp]]
+![[IMG_20261207_093309.webp]]
 
 
 
@@ -317,3 +320,4 @@ The second page introduces **Entropy**[^16] and marks key topics/derivations to 
 [^9]: **Kelvin statement:** it is impossible to get a continuous supply of work from a body by cooling it to a temperature lower than that of its surroundings.
 [^10]: **Planck statement:** it is not possible to construct an engine which, working in a complete cycle, will produce no other effect than the absorption of heat from a reservoir and its conversion into an equivalent amount of work.
 [^11]: **Edser statement :** The heat itself flows from a body of higher temperature to a body of lower temperature.
+
