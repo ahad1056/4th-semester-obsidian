@@ -13,7 +13,7 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 - [Y18,Q1a,M1] a) What is statistics? Write the role of statistics in Engineering. [2.75] #theory #definition
 - [Y23,Q1a,M1] a) Define statistics. Write down some functions of Statistics. Being a student of EEE, discuss the importance of studying statistics in various fields especially in engineering research. [3] #theory #definition
 - [Y16,Q1b,M1] b) Differentiate the followings: (i) Population and Sample (ii) Variable and Random Variable (iii) Discrete Variable and Continuous Variable (iv) Primary data and Secondary data.[^1] [4] #theory #definition
-- [Y18,Q2a,M1] a) Define variable. Distinguish between qualitative variable and quantitative variable. [1.75] #theory #definition
+- [Y18,Q2a,M1] a) Define variable. Distinguish between qualitative variable and quantitative variable.[^2] [1.75] #theory #definition
 - [Y18,Q2b,M1] b) What do you mean by measurement of scale? Write down the different scales of measurement. Identify the following variables as proper scaling measurement: Blood Pressure, Temperature in an equipment, No. of defect, Economic Status, Sugar Level, Eye Color, Electric Fuse, IQ test score, General Knowledge, Teaching Performance. [5] #theory #definition #applied
 - [Y23,Q1f,M1] f) State the type of scale (nominal/ordinal/interval/ratio) of the following case: i) Economic status of worker working in a factory; ii) Body temperature of patients in a hospital. [1] #theory #applied
 - [Y16,Q2a,M1] a) Define frequency and frequency distribution. Describe the various steps involved in the construction of a frequency distribution from raw data. [3.75] #theory #definition
@@ -201,10 +201,10 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 
 [^1]: **(i) Difference between Population and Sample:**
 	
-	|**Basis**|**Population**|**Sample**|
-	|---|---|---|
-	|**Definition**|A population is the complete set or aggregate of all individuals, objects, or measurements having some common observable characteristics.|A sample is a finite subset or representative part selected from a population for statistical investigation.|
-	|**Example**|All students currently studying at a university.|100 students randomly selected from that university for a survey.|
+	| **Basis**      | **Population**                                                                                                                | **Sample**                                                                                                   |
+	| -------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+	| **Definition** | A population is the complete set  of all individuals, objects, or measurements having some common observable characteristics. | A sample is a finite subset or representative part selected from a population for statistical investigation. |
+	| **Example**    | All students currently studying at a university.                                                                              | 100 students randomly selected from that university for a survey.                                            |
 	
 	**(ii) Difference between Variable and Random Variable:**
 	
@@ -226,3 +226,19 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	|---|---|---|
 	|**Definition**|Data collected directly by the investigator for the first time for a specific statistical purpose are called primary data.|Data that have already been collected, processed, and published by some other agency or person are called secondary data.|
 	|**Example**|Data collected directly by a researcher through a personal interview or questionnaire.|Population data collected from the Bangladesh Bureau of Statistics (BBS) report.|
+[^2]: ### **Answer to the Question No. 2(a)**
+	
+	#### **Definition of Variable:**
+	A **variable** is a measurable characteristic, attribute, or quantity that can assume different values from individual to individual, object to object, or over time. 
+	* **Example:** Age, height, weight, income, or gender of a group of people.
+	
+	---
+	
+	#### **Distinction between Qualitative Variable and Quantitative Variable:**
+	
+	| Basis | Qualitative Variable | Quantitative Variable |
+	| :--- | :--- | :--- |
+	| **1. Definition** | A variable whose values cannot be measured numerically and can only be classified into distinct categories or attributes is called a qualitative variable. | A variable whose values can be measured numerically and expressed in numbers is called a quantitative variable. |
+	| **2. Mathematical Operations** | Arithmetic operations (such as addition, subtraction, or averaging) cannot be performed meaningfully on qualitative variables. | Arithmetic operations can be performed meaningfully on quantitative variables. |
+	| **3. Sub-types** | It is categorized into **Nominal** and **Ordinal** scales. | It is classified into **Discrete** and **Continuous** variables. |
+	| **4. Example** | Gender (Male/Female), Blood group (A, B, AB, O), Religion, Marital status. | Height (170 cm), Weight (65 kg), Monthly income, Number of students. |
