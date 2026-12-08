@@ -16,7 +16,7 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 - [Y18,Q2a,M1] a) Define variable. Distinguish between qualitative variable and quantitative variable.[^2] [1.75] #theory #definition
 - [Y18,Q2b,M1] b) What do you mean by measurement of scale? Write down the different scales of measurement. Identify the following variables as proper scaling measurement: Blood Pressure, Temperature in an equipment, No. of defect, Economic Status, Sugar Level, Eye Color, Electric Fuse, IQ test score, General Knowledge, Teaching Performance. [5] #theory #definition #applied
 - [Y23,Q1f,M1] f) State the type of scale (nominal/ordinal/interval/ratio) of the following case: i) Economic status of worker working in a factory; ii) Body temperature of patients in a hospital. [1] #theory #applied
-- [Y16,Q2a,M1] a) Define frequency and frequency distribution. Describe the various steps involved in the construction of a frequency distribution from raw data. [3.75] #theory #definition
+- [Y16,Q2a,M1] a) Define frequency and frequency distribution. Describe the various steps involved in the construction of a frequency distribution from raw data. [^3][3.75] #theory #definition
 - [Y16,Q2c,M1] c) What are the important graphs for representing a frequency distribution of quantitative data? Describe any one of them. [3] #theory
 - [Y18,Q2c,M1] c) What is graphical presentation of data? Distinguish between ogive curve and cumulative frequency polygon. [2] #theory #definition
 - [Y16,Q3a,M1] a) Define mean, median and mode for a discrete distribution after explaining the concept of mean, median and mode. State the important properties of arithmetic mean and prove any one of them. [3] #theory #definition #derivation
@@ -242,3 +242,40 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	| **2. Mathematical Operations** | Arithmetic operations (such as addition, subtraction, or averaging) cannot be performed meaningfully on qualitative variables. | Arithmetic operations can be performed meaningfully on quantitative variables. |
 	| **3. Sub-types** | It is categorized into **Nominal** and **Ordinal** scales. | It is classified into **Discrete** and **Continuous** variables. |
 	| **4. Example** | Gender (Male/Female), Blood group (A, B, AB, O), Religion, Marital status. | Height (170 cm), Weight (65 kg), Monthly income, Number of students. |
+[^3]: # **Answer to the Question No. 2(a)**
+	
+	#### **1. Definition of Frequency:**
+	**Frequency** refers to the number of times a particular value or observation occurs in a given dataset, or the number of observations falling within a specific class interval. It is usually denoted by $f$.
+	* **Example:** If the score $80$ appears $5$ times in a test result, the frequency of $80$ is $5$.
+	
+	#### **2. Definition of Frequency Distribution:**
+	A **frequency distribution** is a tabular arrangement of raw statistical data that organizes observations into mutually exclusive classes or categories along with their corresponding frequencies. It summarizes large datasets into a compact and easily interpretable form.
+	
+	---
+	
+	#### **3. Steps Involved in the Construction of a Frequency Distribution:**
+	
+	The construction of a grouped frequency distribution from raw data involves the following systematic steps:
+	
+	**Step 1: Find the Range ($R$)**
+	Identify the largest (maximum) value and the smallest (minimum) value in the raw dataset, and calculate the range using the formula:
+	$$R = \text{Largest Value } (L) - \text{Smallest Value } (S)$$
+	
+	**Step 2: Determine the Number of Classes ($k$)**
+	Decide on an appropriate number of class intervals (typically between $5$ and $15$). A standard statistical formula used for this is **Sturges’ Rule**:
+	$$k = 1 + 3.322 \log_{10}(N)$$
+	*(where $N$ is the total number of observations; the result is rounded to the nearest integer).*
+	
+	**Step 3: Determine the Class Width or Interval ($h$)**
+	Divide the range by the number of classes to find the class width:
+	$$h = \frac{\text{Range } (R)}{\text{Number of Classes } (k)}$$
+	*(The value of $h$ is usually rounded up to a convenient whole number, such as $5$ or $10$).*
+	
+	**Step 4: Set the Class Limits**
+	Start the first class with a convenient number equal to or slightly less than the smallest observation ($S$). Add the class width ($h$) successively to form consecutive, non-overlapping class intervals until the largest observation ($L$) is covered.
+	
+	**Step 5: Tally the Observations**
+	Go through each value in the raw data one by one and place a vertical tally mark (`|`) against the corresponding class interval. Every fifth mark is drawn diagonally across the previous four (`||||` with a slash) to form a block of five for easy counting.
+	
+	**Step 6: Count the Frequencies ($f$)**
+	Count the total number of tally marks in each class interval and record the numerical value in the frequency column. Finally, verify that the sum of all frequencies equals the total number of observations ($\sum f = N$).
