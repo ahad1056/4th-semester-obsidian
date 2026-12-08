@@ -20,7 +20,7 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 - [Y16,Q2c,M1] c) What are the important graphs for representing a frequency distribution of quantitative data? Describe any one of them. [3] #theory
 - [Y18,Q2c,M1] c) What is graphical presentation of data? Distinguish between ogive curve and cumulative frequency polygon. [2] #theory #definition
 - [Y16,Q3a,M1] a) Define mean, median and mode for a discrete distribution after explaining the concept of mean, median and mode. State the important properties of arithmetic mean and prove any one of them.[^4]  [3] #theory #definition #derivation
-- [Y16,Q3b,M1] b) What are the desirable properties of a good measure of central tendency? Which one is the best? Why? [2.75] #theory
+- [Y16,Q3b,M1] b) What are the desirable properties of a good measure of central tendency? Which one is the best? Why?[^5] [2.75] #theory
 - [Y18,Q3a,M1] a) What is central tendency? Mention the different measures of central tendency. Which measure do you consider the best and why? Prove that for two positive non zero observations: i) A.M. \ge G.M. \ge H.M. ii) A.M. \times H.M. = (G.M.)^2 [6] #theory #definition #derivation
 - [Y18,Q3b,M1] b) Show that for first n natural numbers arithmetic mean is equal to \frac{n+1}{2}. [2.75] #derivation
 - [Y22,Q1a,M1] a) What do you mean by dispersion? What are the important measures of dispersion? [2] #theory #definition
@@ -282,6 +282,7 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	**Step 6: Count the Frequencies ($f$)**
 	Count the total number of tally marks in each class interval and record the numerical value in the frequency column. Finally, verify that the sum of all frequencies equals the total number of observations ($\sum f = N$).
 
+
 [^4]: ### **Answer to the Question No. 3(a)**
 	
 	#### **1. Concept and Definition of Mean, Median, and Mode (for a Discrete Distribution):**
@@ -324,3 +325,28 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	&= N\bar{x} - N\bar{x} \\
 	&= 0 = \text{R.H.S.} \quad \textbf{(Proved)}
 	\end{aligned}$$
+
+[^5]: ### **Answer to the Question No. 3(b)**
+	
+	#### **1. Desirable Properties of a Good Measure of Central Tendency:**
+	According to **Prof. Yule**, an ideal or good measure of central tendency should possess the following essential properties:
+	1. **Rigidly Defined:** It should be clearly and mathematically defined so that different people calculate the exact same value from the same dataset, leaving no room for personal bias.
+	2. **Easy to Understand and Calculate:** It should be simple to comprehend and straightforward to compute without requiring overly complex mathematical operations.
+	3. **Based on All Observations:** It should take into account every single observation in the dataset so that changing any value affects the measure.
+	4. **Capable of Further Algebraic Treatment:** It should be suitable for further statistical and mathematical analysis (such as calculating combined averages, standard deviation, etc.).
+	5. **Sampling Stability:** It should be least affected by fluctuations of sampling; that is, different random samples drawn from the same population should yield nearly identical values.
+	6. **Not Unduly Affected by Extreme Values:** It should not be excessively distorted by unusually large or small extreme observations (outliers).
+	
+	---
+	
+	#### **2. Which One is the Best Measure?**
+	Among all measures of central tendency (Mean, Median, Mode, Geometric Mean, and Harmonic Mean), the **Arithmetic Mean (AM)** is universally regarded as the **best** and most widely used measure of central tendency.
+	
+	---
+	
+	#### **3. Why Arithmetic Mean is Considered the Best:**
+	The Arithmetic Mean is considered the best because it satisfies almost all the desirable properties of an ideal average except one (sensitivity to extreme values):
+	* **Rigidly Defined:** It has an exact mathematical formula ($\bar{x} = \frac{\sum x_i}{N}$), ensuring complete objectivity.
+	* **Uses Every Observation:** Unlike Median and Mode, it incorporates every single data value in its calculation.
+	* **Algebraic Versatility:** It is widely used in advanced statistical theories and tests (e.g., Variance, Correlation, Regression, t-test, and ANOVA).
+	* **High Sampling Stability:** Among all averages, the arithmetic mean shows the least variation from sample to sample drawn from the same population.
