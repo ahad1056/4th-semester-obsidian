@@ -13,6 +13,20 @@
             "state": {
               "type": "markdown",
               "state": {
+                "file": "Electrical Machines/Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed).md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed)"
+            }
+          },
+          {
+            "id": "820c2418bc0699cc",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
                 "file": "Machine Daily Class Notes.md",
                 "mode": "source",
                 "source": false
@@ -22,20 +36,21 @@
             }
           },
           {
-            "id": "547cde93aaf11ea9",
+            "id": "3075d6c3c8549115",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "stat Importent math.md",
+                "file": "Course Syllabus Electrical Machine II (0713-405).md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "stat Importent math"
+              "title": "Course Syllabus Electrical Machine II (0713-405)"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -215,16 +230,17 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "eb533b53a2cbb833",
+  "active": "3075d6c3c8549115",
   "lastOpenFiles": [
-    "ANIMATIONS AND HTML/rotating_magnetic_field_3_phase_visualizer.html",
-    "Machine Daily Class Notes.md",
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
+    "Machine Daily Class Notes.md",
+    "Electrical Machines/Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed).md",
     "Dashboard.md",
+    "stat Importent math.md",
+    "ANIMATIONS AND HTML/rotating_magnetic_field_3_phase_visualizer.html",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "305 Statistics/PREVIOUS YEAR original question.md",
     "Communication Systems/Important Maths.md",
-    "stat Importent math.md",
     "Stat Daily Class Note.md",
     "Stat Daily Class Note-1796661899209.webp",
     "Stat Daily Class Note-1796661767579.webp",
@@ -248,7 +264,6 @@
     "401 Solid state Electronics '3'/solid state electronics.md",
     "491 Professional Law and Ethics '3'/491 Professional Law and Ethics - Course Index.md",
     "Solid State Daily Class Note.md",
-    "Electrical Machines/Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed).md",
     "Electrical Machines/Chapter 1 - Induction Motor.md",
     "Solid State ANALYSED QUESTION.md",
     "LAW daily class notes.md",
@@ -259,7 +274,6 @@
     "Projects/Buzzer game/lib/README",
     "Projects/Buzzer game/lib",
     "Projects/Buzzer game/include/README",
-    "Projects/Buzzer game/include",
     "Communication Systems/Chapter 1 - Introduction to Communication Systems & Signals.md",
     "Communication Systems/Chapter 2 -NOISE.md",
     "Communication Systems/PREVIOUS YEAR ANALYSED QUESTION.md",
