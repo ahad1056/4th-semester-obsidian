@@ -8,35 +8,34 @@
         "type": "tabs",
         "children": [
           {
-            "id": "d7f4187ec429627a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Machine Daily Class Notes.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Machine Daily Class Notes"
-            }
-          },
-          {
             "id": "eb533b53a2cbb833",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Communication Systems/Important Maths.md",
-                "mode": "preview",
-                "source": true
+                "file": "305 Statistics/STAT-471 Exam Questions Archive (Clustered by Syllabus).md",
+                "mode": "source",
+                "source": false
               },
               "icon": "lucide-file",
-              "title": "Important Maths"
+              "title": "STAT-471 Exam Questions Archive (Clustered by Syllabus)"
+            }
+          },
+          {
+            "id": "547cde93aaf11ea9",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "stat Importent math.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "stat Importent math"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -218,31 +217,36 @@
   },
   "active": "eb533b53a2cbb833",
   "lastOpenFiles": [
-    "403 Communication system '3+1'/Communication system.md",
+    "481 Statistics and Probability '3'/statistics and probability.md",
+    "305 Statistics/PREVIOUS YEAR original question.md",
     "Dashboard.md",
-    "Communication Daily Class Note.md",
+    "Communication Systems/Important Maths.md",
+    "stat Importent math.md",
+    "Stat Daily Class Note.md",
+    "Stat Daily Class Note-1796661899209.webp",
+    "Stat Daily Class Note-1796661767579.webp",
+    "Stat Daily Class Note-1796661648098.webp",
+    "305 Statistics/Important Formulas, Data Tables & Z-T-Tables.md",
     "Machine Daily Class Notes.md",
+    "Screenshot_2026-12-07-15-38-26-402_com.flyersoft.moonreaderp.webp",
+    "Screenshot_2026-12-07-11-02-17-700_com.android.chrome.webp",
+    "Screenshot_2026-12-07-11-02-10-107_com.android.chrome.webp",
+    "IMG_20261207_113623.webp",
+    "IMG_20261207_113617.webp",
+    "IMG_20261207_113606.webp",
+    "IMG_20261207_093324.webp",
+    "02_Daily_Notes/2026-12-07.md",
+    "403 Communication system '3+1'/Communication system.md",
+    "Communication Daily Class Note.md",
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
     "Mechanical Engineering/Important Formulas, Material Constants & Thermodynamic Tables.md",
-    "IMG_20261203_020807.webp",
-    "IMG_20261203_020800.webp",
-    "IMG_20261203_020752.webp",
-    "IMG_20261203_020742.webp",
-    "IMG_20261203_020730.webp",
     "vesta/New structure.vesta",
     "vesta",
     "New folder",
     "401 Solid state Electronics '3'/solid state electronics.md",
-    "Stat Daily Class Note.md",
-    "481 Statistics and Probability '3'/statistics and probability.md",
     "491 Professional Law and Ethics '3'/491 Professional Law and Ethics - Course Index.md",
     "Solid State Daily Class Note.md",
-    "Solid State Daily Class Note-1796137580752.webp",
-    "Stat Daily Class Note-1796136093789.webp",
-    "Stat Daily Class Note-1796136071788.webp",
-    "Stat Daily Class Note-1796136027503.webp",
-    "Stat Daily Class Note-1796136003166.webp",
     "Electrical Machines/Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed).md",
     "Electrical Machines/Chapter 1 - Induction Motor.md",
     "Solid State ANALYSED QUESTION.md",
@@ -257,12 +261,8 @@
     "Projects/Buzzer game/include",
     "Communication Systems/Chapter 1 - Introduction to Communication Systems & Signals.md",
     "Communication Systems/Chapter 2 -NOISE.md",
-    "Communication Systems/Important Maths.md",
     "Communication Systems/PREVIOUS YEAR ANALYSED QUESTION.md",
     "Mechanical Engineering/Chapter 1 - Thermodynmics and 1st law.md",
-    "Mechanical Engineering/PREVIOUS YEAR ANALYSED QUESTION.md",
-    "02_Daily_Notes/2026-11-23.md",
-    "02_Daily_Notes/2026-11-20.md",
     "Untitled.canvas"
   ]
 }

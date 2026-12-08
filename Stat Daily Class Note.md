@@ -1177,11 +1177,12 @@ For a normal / bell-shaped distribution, symmetric intervals around the mean ($\
 - $\bar{x} \pm MD$ includes approximately **$57.51\%$** of observations.
 - $\bar{x} \pm SD$ includes approximately **$68.27\%$** of observations.
 
+
 **Empirical Rule (68–95–99.7 / "Almost All"):**
 - $\bar{x} \pm \sigma$ contains approximately **$68\%$** of observations.
 - $\bar{x} \pm 2\sigma$ contains approximately **$95\%$** of observations.
 - $\bar{x} \pm 3\sigma$ contains **almost all** ($\approx 99.7\%$) of observations.
-
+![[Stat Daily Class Note-1796661899209.webp|236]]
 ### Symmetry vs. Skewness ($\beta_1$)
 - **Symmetrical Distribution:** $\text{Mean} = \text{Median} = \text{Mode}$ (and $Q_1, Q_3$ are equidistant from $Me, Q_2$).
 - **Negatively Skewed ($-$ skewed, $\beta_1 < 0$):** Tail extends to the left; $\text{Mode} > \text{Median} > \text{Mean}$. *(Correction note: Handwritten arrow in the diagram shows $\beta_1 < 0$ for negative skewness.)*
@@ -1555,14 +1556,7 @@ From the table with total $N = 100$:
 **Tags:** #statistics #probability #addition-rule #multiplication-rule #two-dice #expectation #variance #contingency-table #bayes-theorem #class-notes
 
 # 6 December class 11 
-![[IMG_20261207_093242.webp]]
-![[IMG_20261207_093229.webp]]
-![[IMG_20261207_093222.webp]]
+![[IMG_20261207_093242.webp|155]]![[IMG_20261207_093229.webp|161]]![[IMG_20261207_093222.webp|167]]
 
 # 7 December class 12
-![[Screenshot_2026-12-07-11-02-10-107_com.android.chrome.webp]]
-![[Screenshot_2026-12-07-11-02-17-700_com.android.chrome.webp]]
-![[Screenshot_2026-12-07-15-38-26-402_com.flyersoft.moonreaderp.webp]]
-![[IMG_20261207_113606.webp]]
-![[IMG_20261207_113617.webp]]
-![[IMG_20261207_113623.webp]]
+![[Screenshot_2026-12-07-11-02-10-107_com.android.chrome.webp|143]]![[Screenshot_2026-12-07-11-02-17-700_com.android.chrome.webp|141]]![[Screenshot_2026-12-07-15-38-26-402_com.flyersoft.moonreaderp.webp|163]]![[IMG_20261207_113606.webp|251]]![[IMG_20261207_113617.webp|162]]![[IMG_20261207_113623.webp|165]]

@@ -12,24 +12,24 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 - [Y16,Q1a,M1] a) Define and distinguish between Statistic and Applied Statistics. Discuss in brief the role of statistics in Engineering & Technology. [2.75] #theory #definition
 - [Y18,Q1a,M1] a) What is statistics? Write the role of statistics in Engineering. [2.75] #theory #definition
 - [Y23,Q1a,M1] a) Define statistics. Write down some functions of Statistics. Being a student of EEE, discuss the importance of studying statistics in various fields especially in engineering research. [3] #theory #definition
-- [Y16,Q1b,M1] b) Differentiate the followings: (i) Population and Sample (ii) Variable and Random Variable (iii) Discrete Variable and Continuous Variable (iv) Primary data and Secondary data. [4] #theory #definition
-- [Y18,Q2a,M1] a) Define variable. Distinguish between qualitative variable and quantitative variable. [1.75] #theory #definition
+- [Y16,Q1b,M1] b) Differentiate the followings: (i) Population and Sample (ii) Variable and Random Variable (iii) Discrete Variable and Continuous Variable (iv) Primary data and Secondary data.[^1] [4] #theory #definition
+- [Y18,Q2a,M1] a) Define variable. Distinguish between qualitative variable and quantitative variable.[^2] [1.75] #theory #definition
 - [Y18,Q2b,M1] b) What do you mean by measurement of scale? Write down the different scales of measurement. Identify the following variables as proper scaling measurement: Blood Pressure, Temperature in an equipment, No. of defect, Economic Status, Sugar Level, Eye Color, Electric Fuse, IQ test score, General Knowledge, Teaching Performance. [5] #theory #definition #applied
 - [Y23,Q1f,M1] f) State the type of scale (nominal/ordinal/interval/ratio) of the following case: i) Economic status of worker working in a factory; ii) Body temperature of patients in a hospital. [1] #theory #applied
-- [Y16,Q2a,M1] a) Define frequency and frequency distribution. Describe the various steps involved in the construction of a frequency distribution from raw data. [3.75] #theory #definition
+- [Y16,Q2a,M1] a) Define frequency and frequency distribution. Describe the various steps involved in the construction of a frequency distribution from raw data. [^3][3.75] #theory #definition
 - [Y16,Q2c,M1] c) What are the important graphs for representing a frequency distribution of quantitative data? Describe any one of them. [3] #theory
 - [Y18,Q2c,M1] c) What is graphical presentation of data? Distinguish between ogive curve and cumulative frequency polygon. [2] #theory #definition
-- [Y16,Q3a,M1] a) Define mean, median and mode for a discrete distribution after explaining the concept of mean, median and mode. State the important properties of arithmetic mean and prove any one of them. [3] #theory #definition #derivation
-- [Y16,Q3b,M1] b) What are the desirable properties of a good measure of central tendency? Which one is the best? Why? [2.75] #theory
-- [Y18,Q3a,M1] a) What is central tendency? Mention the different measures of central tendency. Which measure do you consider the best and why? Prove that for two positive non zero observations: i) A.M. \ge G.M. \ge H.M. ii) A.M. \times H.M. = (G.M.)^2 [6] #theory #definition #derivation
-- [Y18,Q3b,M1] b) Show that for first n natural numbers arithmetic mean is equal to \frac{n+1}{2}. [2.75] #derivation
-- [Y22,Q1a,M1] a) What do you mean by dispersion? What are the important measures of dispersion? [2] #theory #definition
-- [Y16,Q4a,M1] a) What is meant by dispersion of a set of data? What are its important measures? What are the differences between standard deviation and coefficient of variation? [2.75] #theory #definition
-- [Y18,Q4a,M1] a) Explain the term dispersion. Why do you need to study dispersion? What are different absolute and relative measures of dispersion? Distinguish between standard deviation and co-efficient of variation. [3.75] #theory #definition
-- [Y21,Q1a,M1] a) What do you mean by dispersion? What are its measures? How does an absolute measure differ from relative measures? [3] #theory #definition
-- [Y21,Q1b,M1] b) Explain any one absolute measure of dispersion. [2] #theory
-- [Y23,Q2a,M1] a) Define measures of dispersion and explain why they are important in statistics. [2] #theory #definition
-- [Y24,Q1a,M1] a) Define measure of dispersion. Show that for any two positive observations, the standard deviation is equal to half of their range. [3] #theory #definition #derivation
+- [Y16,Q3a,M1] a) Define mean, median and mode for a discrete distribution after explaining the concept of mean, median and mode. State the important properties of arithmetic mean and prove any one of them.[^4]  [3] #theory #definition #derivation
+- [Y16,Q3b,M1] b) What are the desirable properties of a good measure of central tendency? Which one is the best? Why?[^5] [2.75] #theory
+- [Y18,Q3a,M1] a) What is central tendency? Mention the different measures of central tendency. Which measure do you consider the best and why? Prove that for two positive non zero observations:$i) A.M. \ge G.M. \ge H.M.$   $ii) A.M. \times H.M. = (G.M.)^2$ [6] [^6] #theory #definition #derivation
+- [Y18,Q3b,M1] b) Show that for first n natural numbers arithmetic mean is equal to $\frac{n+1}{2}.$ [2.75] #derivation
+- [Y22,Q1a,M1] a) What do you mean by dispersion? What are the important measures of dispersion?[^7] [2] #theory #definition
+- [Y16,Q4a,M1] a) What is meant by dispersion of a set of data? What are its important measures? What are the differences between standard deviation and coefficient of variation? [^8][2.75] #theory #definition
+- [Y18,Q4a,M1] a) Explain the term dispersion. Why do you need to study dispersion? What are different absolute and relative measures of dispersion? Distinguish between standard deviation and co-efficient of variation.[^9] [3.75] #theory #definition
+- [Y21,Q1a,M1] a) What do you mean by dispersion? What are its measures? How does an absolute measure differ from relative measures?[^10] [3] #theory #definition
+- [Y21,Q1b,M1] b) Explain any one absolute measure of dispersion.[^11] [2] #theory
+- [Y23,Q2a,M1] a) Define measures of dispersion and explain why they are important in statistics.[^12]  [2] #theory #definition
+- [Y24,Q1a,M1] a) Define measure of dispersion. Show that for any two positive observations, the standard deviation is equal to half of their range. [^13] [3] #theory #definition #derivation
 - [Y22,Q1b,M1] b) Define standard deviation and coefficient of variation. Why sometimes coefficient of variation is better than standard deviation as a measure of dispersion? [3] #theory #definition
 - [Y21,Q2a,M1] a) In which situations would you prefer coefficient of variation over standard deviation? [2] #theory
 - [Y21,Q2b,M1] b) Distinguish between standard deviation and coefficient of variation. Find the mean and standard deviation of the first n natural numbers. [3.5] #theory #definition #derivation
@@ -198,3 +198,424 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 - [Y24,Q5c,M3.5] c) An electronics firm evaluated whether worker disabilities affect performance. Using a significance level of $\alpha = 0.05$, determine whether disabilities impact performance based on the sample data below: (table provided). (Given critical value: $\chi^2_{0.05,2} = 5.99$) [3.5]
 
 ---
+
+[^1]: **(i) Difference between Population and Sample:**
+	
+	| **Basis**      | **Population**                                                                                                                | **Sample**                                                                                                   |
+	| -------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+	| **Definition** | A population is the complete set  of all individuals, objects, or measurements having some common observable characteristics. | A sample is a finite subset or representative part selected from a population for statistical investigation. |
+	| **Example**    | All students currently studying at a university.                                                                              | 100 students randomly selected from that university for a survey.                                            |
+	
+	**(ii) Difference between Variable and Random Variable:**
+	
+	|**Basis**|**Variable**|**Random Variable**|
+	|---|---|---|
+	|**Definition**|A variable is a measurable characteristic or attribute that can take different values from individual to individual or over time.|A random variable is a real-valued function defined over the sample space of a random experiment whose values are determined by chance.|
+	|**Example**|Height or weight of students in a class.|Number of heads obtained when tossing a coin 3 times ($X = 0, 1, 2, 3$).|
+	
+	**(iii) Difference between Discrete Variable and Continuous Variable:**
+	
+	|**Basis**|**Discrete Variable**|**Continuous Variable**|
+	|---|---|---|
+	|**Definition**|A variable that can assume only isolated, countable, or integer values within a given range is called a discrete variable.|A variable that can take any numerical value (including fractions and decimals) within a specified interval is called a continuous variable.|
+	|**Example**|Number of children in a family, number of road accidents per day.|Temperature of a city, height or weight of a person.|
+	
+	**(iv) Difference between Primary Data and Secondary Data:**
+	
+	|**Basis**|**Primary Data**|**Secondary Data**|
+	|---|---|---|
+	|**Definition**|Data collected directly by the investigator for the first time for a specific statistical purpose are called primary data.|Data that have already been collected, processed, and published by some other agency or person are called secondary data.|
+	|**Example**|Data collected directly by a researcher through a personal interview or questionnaire.|Population data collected from the Bangladesh Bureau of Statistics (BBS) report.|
+[^2]:  ### **Answer to the Question No. 2(a)**
+	
+	#### **Definition of Variable:**
+	A **variable** is a measurable characteristic, attribute, or quantity that can assume different values from individual to individual, object to object, or over time. 
+	* **Example:** Age, height, weight, income, or gender of a group of people.
+	
+	---
+	
+	#### **Distinction between Qualitative Variable and Quantitative Variable:**
+	
+	| Basis | Qualitative Variable | Quantitative Variable |
+	| :--- | :--- | :--- |
+	| **1. Definition** | A variable whose values cannot be measured numerically and can only be classified into distinct categories or attributes is called a qualitative variable. | A variable whose values can be measured numerically and expressed in numbers is called a quantitative variable. |
+	| **2. Mathematical Operations** | Arithmetic operations (such as addition, subtraction, or averaging) cannot be performed meaningfully on qualitative variables. | Arithmetic operations can be performed meaningfully on quantitative variables. |
+	| **3. Sub-types** | It is categorized into **Nominal** and **Ordinal** scales. | It is classified into **Discrete** and **Continuous** variables. |
+	| **4. Example** | Gender (Male/Female), Blood group (A, B, AB, O), Religion, Marital status. | Height (170 cm), Weight (65 kg), Monthly income, Number of students. |
+
+
+[^3]: # **Answer to the Question No. 2(a)**
+	
+	#### **1. Definition of Frequency:**
+	**Frequency** refers to the number of times a particular value or observation occurs in a given dataset, or the number of observations falling within a specific class interval. It is usually denoted by $f$.
+	* **Example:** If the score $80$ appears $5$ times in a test result, the frequency of $80$ is $5$.
+	
+	#### **2. Definition of Frequency Distribution:**
+	A **frequency distribution** is a tabular arrangement of raw statistical data that organizes observations into mutually exclusive classes or categories along with their corresponding frequencies. It summarizes large datasets into a compact and easily interpretable form.
+	
+	---
+	
+	#### **3. Steps Involved in the Construction of a Frequency Distribution:**
+	
+	The construction of a grouped frequency distribution from raw data involves the following systematic steps:
+	
+	**Step 1: Find the Range ($R$)**
+	Identify the largest (maximum) value and the smallest (minimum) value in the raw dataset, and calculate the range using the formula:
+	$$R = \text{Largest Value } (L) - \text{Smallest Value } (S)$$
+	
+	**Step 2: Determine the Number of Classes ($k$)**
+	Decide on an appropriate number of class intervals (typically between $5$ and $15$). A standard statistical formula used for this is **Sturges’ Rule**:
+	$$k = 1 + 3.322 \log_{10}(N)$$
+	*(where $N$ is the total number of observations; the result is rounded to the nearest integer).*
+	
+	**Step 3: Determine the Class Width or Interval ($h$)**
+	Divide the range by the number of classes to find the class width:
+	$$h = \frac{\text{Range } (R)}{\text{Number of Classes } (k)}$$
+	*(The value of $h$ is usually rounded up to a convenient whole number, such as $5$ or $10$).*
+	
+	**Step 4: Set the Class Limits**
+	Start the first class with a convenient number equal to or slightly less than the smallest observation ($S$). Add the class width ($h$) successively to form consecutive, non-overlapping class intervals until the largest observation ($L$) is covered.
+	
+	**Step 5: Tally the Observations**
+	Go through each value in the raw data one by one and place a vertical tally mark (`|`) against the corresponding class interval. Every fifth mark is drawn diagonally across the previous four (`||||` with a slash) to form a block of five for easy counting.
+	
+	**Step 6: Count the Frequencies ($f$)**
+	Count the total number of tally marks in each class interval and record the numerical value in the frequency column. Finally, verify that the sum of all frequencies equals the total number of observations ($\sum f = N$).
+
+
+[^4]: ### **Answer to the Question No. 3(a)**
+	
+	#### **1. Concept and Definition of Mean, Median, and Mode (for a Discrete Distribution):**
+	
+	* **Arithmetic Mean:**
+	  * **Concept:** Mean is the most common measure of central tendency that represents the average value or center of gravity of a dataset.
+	  * **Definition:** For a discrete distribution where values $x_1, x_2, \dots, x_n$ occur with corresponding frequencies $f_1, f_2, \dots, f_n$, the arithmetic mean ($\bar{x}$) is defined as the sum of the products of values and their frequencies divided by the total frequency ($N$):
+	    $$\bar{x} = \frac{\sum_{i=1}^{n} f_i x_i}{N}, \quad \text{where } N = \sum_{i=1}^{n} f_i$$
+	
+	* **Median:**
+	  * **Concept:** Median is a positional average that divides an ordered dataset into two equal halves, such that $50\%$ of the observations lie below it and $50\%$ lie above it.
+	  * **Definition:** In a discrete frequency distribution arranged in ascending order of magnitude, the median is the value of the variable corresponding to the cumulative frequency just greater than or equal to $\frac{N}{2}$ (or the value of the $\left(\frac{N+1}{2}\right)^{\text{th}}$ observation).
+	
+	* **Mode:**
+	  * **Concept:** Mode is the most typical or fashionable value in a distribution around which observations tend to concentrate most heavily.
+	  * **Definition:** For a discrete frequency distribution, the mode is defined as the value of the variable ($x_i$) that possesses the **maximum frequency** ($f_i$).
+	
+	---
+	
+	#### **2. Important Properties of Arithmetic Mean:**
+	1. The algebraic sum of deviations of a set of observations from their arithmetic mean is always zero: $\sum f_i (x_i - \bar{x}) = 0$.
+	2. The sum of squares of deviations of a set of observations is minimum when taken about the arithmetic mean: $\sum f_i (x_i - \bar{x})^2$ is minimum.
+	3. Arithmetic mean is affected by both change of origin and change of scale (i.e., if $y_i = \frac{x_i - a}{h}$, then $\bar{x} = a + h\bar{y}$).
+	4. If two or more groups have sizes $N_1, N_2$ and means $\bar{x}_1, \bar{x}_2$, their combined mean is $\bar{x}_{12} = \frac{N_1\bar{x}_1 + N_2\bar{x}_2}{N_1 + N_2}$.
+	
+	---
+	
+	#### **3. Proof of Property 1: $\sum_{i=1}^{n} f_i (x_i - \bar{x}) = 0$**
+	
+	**Proof:**
+	We know that for a discrete frequency distribution, the arithmetic mean is:
+	$$\bar{x} = \frac{\sum_{i=1}^{n} f_i x_i}{N} \implies \sum_{i=1}^{n} f_i x_i = N\bar{x} \quad \text{--- (i)}$$
+	
+	Now, taking the left-hand side (L.H.S.):
+	$$\begin{aligned}
+	\text{L.H.S.} &= \sum_{i=1}^{n} f_i (x_i - \bar{x}) \\
+	&= \sum_{i=1}^{n} (f_i x_i - f_i \bar{x}) \\
+	&= \sum_{i=1}^{n} f_i x_i - \bar{x} \sum_{i=1}^{n} f_i \quad [\text{since } \bar{x} \text{ is a constant}] \\
+	&= N\bar{x} - \bar{x}(N) \quad [\text{from equation (i) and } \sum_{i=1}^{n} f_i = N] \\
+	&= N\bar{x} - N\bar{x} \\
+	&= 0 = \text{R.H.S.} \quad \textbf{(Proved)}
+	\end{aligned}$$
+
+
+
+[^5]: ### **Answer to the Question No. 3(b)**
+	
+	#### **1. Desirable Properties of a Good Measure of Central Tendency:**
+	According to **Prof. Yule**, an ideal or good measure of central tendency should possess the following essential properties:
+	1. **Rigidly Defined:** It should be clearly and mathematically defined so that different people calculate the exact same value from the same dataset, leaving no room for personal bias.
+	2. **Easy to Understand and Calculate:** It should be simple to comprehend and straightforward to compute without requiring overly complex mathematical operations.
+	3. **Based on All Observations:** It should take into account every single observation in the dataset so that changing any value affects the measure.
+	4. **Capable of Further Algebraic Treatment:** It should be suitable for further statistical and mathematical analysis (such as calculating combined averages, standard deviation, etc.).
+	5. **Sampling Stability:** It should be least affected by fluctuations of sampling; that is, different random samples drawn from the same population should yield nearly identical values.
+	6. **Not Unduly Affected by Extreme Values:** It should not be excessively distorted by unusually large or small extreme observations (outliers).
+	
+	---
+	
+	#### **2. Which One is the Best Measure?**
+	Among all measures of central tendency (Mean, Median, Mode, Geometric Mean, and Harmonic Mean), the **Arithmetic Mean (AM)** is universally regarded as the **best** and most widely used measure of central tendency.
+	
+	---
+	
+	#### **3. Why Arithmetic Mean is Considered the Best:**
+	The Arithmetic Mean is considered the best because it satisfies almost all the desirable properties of an ideal average except one (sensitivity to extreme values):
+	* **Rigidly Defined:** It has an exact mathematical formula ($\bar{x} = \frac{\sum x_i}{N}$), ensuring complete objectivity.
+	* **Uses Every Observation:** Unlike Median and Mode, it incorporates every single data value in its calculation.
+	* **Algebraic Versatility:** It is widely used in advanced statistical theories and tests (e.g., Variance, Correlation, Regression, t-test, and ANOVA).
+	* **High Sampling Stability:** Among all averages, the arithmetic mean shows the least variation from sample to sample drawn from the same population.
+
+
+
+[^6]: ### **Answer to the Question No. 3(a)**
+	
+	#### **1. Definition of Central Tendency:**
+	**Central tendency** is the statistical property of a dataset by which observations tend to cluster or concentrate around a central or typical value. A single representative value that summarizes the entire distribution by locating its center is called a **measure of central tendency** (or an average).
+	
+	---
+	
+	#### **2. Different Measures of Central Tendency:**
+	The five standard measures of central tendency are:
+	1. **Arithmetic Mean (A.M.)**
+	2. **Median**
+	3. **Mode**
+	4. **Geometric Mean (G.M.)**
+	5. **Harmonic Mean (H.M.)**
+	
+	---
+	
+	#### **3. Which Measure is Considered the Best and Why?**
+	Among all measures, the **Arithmetic Mean (A.M.)** is considered the **best** measure of central tendency because it fulfills almost all the criteria of an ideal average (as stated by Prof. Yule):
+	* **Rigidly Defined:** It is defined by an exact mathematical formula, leaving no scope for personal bias.
+	* **Based on All Observations:** Unlike Median and Mode, it takes every single value in the dataset into account.
+	* **Capable of Further Algebraic Treatment:** It serves as the foundation for advanced statistical analyses (such as Variance, Standard Deviation, Correlation, Regression, and Hypothesis Testing).
+	* **Sampling Stability:** It is least affected by sampling fluctuations compared to other positional averages.
+	
+	---
+	
+	#### **4. Mathematical Proofs for Two Positive Non-Zero Observations:**
+	
+	Let the two positive non-zero observations be $a$ and $b$ (where $a > 0, b > 0$). By definition:
+	* $\text{Arithmetic Mean (A.M.)} = \frac{a + b}{2}$
+	* $\text{Geometric Mean (G.M.)} = \sqrt{ab}$
+	* $\text{Harmonic Mean (H.M.)} = \frac{2}{\frac{1}{a} + \frac{1}{b}} = \frac{2ab}{a + b}$
+	
+	---
+	
+	##### **Proof of (i): $\text{A.M.} \ge \text{G.M.} \ge \text{H.M.}$**
+	
+	**Part 1: To prove $\text{A.M.} \ge \text{G.M.}$**
+	
+	Since $a$ and $b$ are positive real numbers, the square of the difference between their square roots is always non-negative:
+	$$(\sqrt{a} - \sqrt{b})^2 \ge 0$$
+	$$\implies a - 2\sqrt{ab} + b \ge 0$$
+	$$\implies a + b \ge 2\sqrt{ab}$$
+	
+	Dividing both sides by $2$:
+	$$\frac{a + b}{2} \ge \sqrt{ab}$$
+	$$\therefore \text{A.M.} \ge \text{G.M.} \quad \text{--- (Equation 1)}$$
+	
+	**Part 2: To prove $\text{G.M.} \ge \text{H.M.}$**
+	
+	From Equation (1), we have:
+	$$\frac{a + b}{2} \ge \sqrt{ab}$$
+	
+	Taking reciprocals on both sides (which reverses the inequality sign):
+	$$\frac{2}{a + b} \le \frac{1}{\sqrt{ab}}$$
+	
+	Multiplying both sides by the positive quantity $ab$:
+	$$\frac{2ab}{a + b} \le \frac{ab}{\sqrt{ab}}$$
+	$$\implies \frac{2ab}{a + b} \le \sqrt{ab}$$
+	$$\therefore \text{H.M.} \le \text{G.M.} \quad \text{or} \quad \text{G.M.} \ge \text{H.M.} \quad \text{--- (Equation 2)}$$
+	
+	Combining Equation (1) and Equation (2), we get:
+	$$\text{A.M.} \ge \text{G.M.} \ge \text{H.M.} \quad \textbf{(Proved)}$$
+	*(Note: Equality holds if and only if $a = b$.)*
+	
+	---
+	
+	##### **Proof of (ii): $\text{A.M.} \times \text{H.M.} = (\text{G.M.})^2$**
+	
+	Taking the Left-Hand Side (L.H.S.):
+	$$\begin{aligned}
+	\text{L.H.S.} &= \text{A.M.} \times \text{H.M.} \\
+	&= \left(\frac{a + b}{2}\right) \times \left(\frac{2ab}{a + b}\right) \\
+	&= ab \\
+	&= \left(\sqrt{ab}\right)^2 \\
+	&= (\text{G.M.})^2 = \text{R.H.S.} \quad \textbf{(Proved)}
+	\end{aligned}$$
+
+
+[^7]: ### **Answer to the Question No. 1(a)**
+	
+	#### **1. Meaning of Dispersion:**
+	**Dispersion** (or variation) refers to the degree or extent to which numerical data tend to spread, scatter, or vary about a central value (such as the mean or median). It measures the lack of uniformity or consistency among the observations in a dataset.
+	* **Example:** Two datasets $\{10, 10, 10\}$ and $\{0, 10, 20\}$ both have the same mean ($10$), but the second dataset has higher dispersion because its values are spread out.
+	
+	---
+	
+	#### **2. Important Measures of Dispersion:**
+	Measures of dispersion are broadly classified into two categories:
+	
+	**A. Absolute Measures of Dispersion:**
+	1. **Range ($R$)**
+	2. **Quartile Deviation ($Q.D.$)** (or Semi-interquartile Range)
+	3. **Mean Deviation ($M.D.$)**
+	4. **Standard Deviation ($\sigma$ or $s$)** and **Variance ($\sigma^2$ or $s^2$)**
+	
+	**B. Relative Measures of Dispersion:**
+	1. **Coefficient of Range**
+	2. **Coefficient of Quartile Deviation**
+	3. **Coefficient of Mean Deviation**
+	4. **Coefficient of Variation ($C.V.$)**
+
+
+
+[^8]: ### **Answer to the Question No. 4(a)**
+	
+	#### **1. Meaning of Dispersion:**
+	**Dispersion** refers to the degree or extent to which individual observations in a dataset scatter or spread out from a central value (such as the arithmetic mean or median). It indicates the variability or lack of uniformity within the data.
+	
+	---
+	
+	#### **2. Important Measures of Dispersion:**
+	The important measures of dispersion are divided into two types:
+	* **Absolute Measures:** Range, Quartile Deviation ($Q.D.$), Mean Deviation ($M.D.$), Standard Deviation ($\sigma$), and Variance ($\sigma^2$).
+	* **Relative Measures:** Coefficient of Range, Coefficient of Quartile Deviation, Coefficient of Mean Deviation, and Coefficient of Variation ($C.V.$).
+	
+	---
+	
+	#### **3. Differences between Standard Deviation and Coefficient of Variation:**
+	
+	| Basis | Standard Deviation ($\sigma$) | Coefficient of Variation ($C.V.$) |
+	| :--- | :--- | :--- |
+	| **1. Type of Measure** | It is an **absolute measure** of dispersion. | It is a **relative measure** of dispersion. |
+	| **2. Formula** | $\sigma = \sqrt{\frac{\sum (x_i - \bar{x})^2}{N}}$ | $C.V. = \frac{\sigma}{\bar{x}} \times 100$ |
+	| **3. Unit of Measurement** | It is expressed in the **same unit** as the original data (e.g., kg, cm, Taka). | It is a **unit-free** (pure) number, always expressed as a percentage ($\%$). |
+	| **4. Purpose / Use** | Used to measure the spread within a single dataset having the same unit. | Used to compare the variability or consistency between two or more datasets with different units or widely different means. |
+
+
+[^9]: ### **Answer to the Question No. 4(a)**
+	
+	#### **1. Explanation of the Term Dispersion:**
+	**Dispersion** (also known as variation or spread) refers to the degree or extent to which numerical observations in a dataset scatter or spread out around a central value (such as the arithmetic mean or median). While central tendency locates the center of the data, dispersion reveals how tightly or widely the data points are distributed around that center.
+	* **Example:** The datasets $\{48, 50, 52\}$ and $\{10, 50, 90\}$ both have the same mean ($50$), but the second dataset has much higher dispersion because its values are widely spread out.
+	
+	---
+	
+	#### **2. Why We Need to Study Dispersion:**
+	Studying dispersion is essential in statistical analysis for the following reasons:
+	1. **To Judge the Reliability of an Average:** It shows how well a central value represents the data. Smaller dispersion indicates a more reliable and representative average.
+	2. **To Compare Variability Between Datasets:** It enables us to compare two or more distributions with respect to their consistency, uniformity, or stability.
+	3. **To Control Variability:** In quality control, economics, and medicine, measuring dispersion helps identify causes of unwanted fluctuations and keep variations within acceptable limits.
+	
+	---
+	
+	#### **3. Absolute and Relative Measures of Dispersion:**
+	
+	| Absolute Measures of Dispersion | Relative Measures of Dispersion |
+	| :--- | :--- |
+	| 1. Range ($R$) | 1. Coefficient of Range |
+	| 2. Quartile Deviation ($Q.D.$) | 2. Coefficient of Quartile Deviation |
+	| 3. Mean Deviation ($M.D.$) | 3. Coefficient of Mean Deviation |
+	| 4. Standard Deviation ($\sigma$) and Variance ($\sigma^2$) | 4. Coefficient of Variation ($C.V.$) |
+	
+	---
+	
+	#### **4. Distinction between Standard Deviation and Coefficient of Variation:**
+	
+	| Basis | Standard Deviation ($\sigma$) | Coefficient of Variation ($C.V.$) |
+	| :--- | :--- | :--- |
+	| **1. Nature of Measure** | It is an **absolute measure** of dispersion. | It is a **relative measure** of dispersion. |
+	| **2. Formula** | $\sigma = \sqrt{\frac{\sum (x_i - \bar{x})^2}{N}}$ | $C.V. = \frac{\sigma}{\bar{x}} \times 100$ |
+	| **3. Unit of Expression** | Expressed in the **same unit** as the original observations (e.g., cm, kg, Taka). | It is a **unit-free** (pure) number, always expressed as a percentage ($\%$). |
+	| **4. Primary Use** | Used to measure the spread within a single dataset. | Used to compare the consistency or variability of two or more datasets having different units or widely different means. |
+
+
+[^10]: ### **Answer to the Question No. 1(a)**
+	
+	#### **1. Meaning of Dispersion:**
+	**Dispersion** (or variation) refers to the degree or extent to which individual observations in a dataset scatter or spread out around a central value (such as the arithmetic mean or median). It indicates the variability or lack of uniformity within the data.
+	
+	---
+	
+	#### **2. Measures of Dispersion:**
+	The main measures of dispersion are:
+	1. **Range** (and Coefficient of Range)
+	2. **Quartile Deviation** (and Coefficient of Quartile Deviation)
+	3. **Mean Deviation** (and Coefficient of Mean Deviation)
+	4. **Standard Deviation & Variance** (and Coefficient of Variation)
+	
+	---
+	
+	#### **3. Difference between Absolute and Relative Measures of Dispersion:**
+	
+	| Basis | Absolute Measure of Dispersion | Relative Measure of Dispersion |
+	| :--- | :--- | :--- |
+	| **1. Definition** | It measures the actual amount of variation present in a dataset. | It expresses dispersion as a pure ratio or percentage relative to a central value. |
+	| **2. Unit** | Expressed in the **same unit** as the original data (e.g., cm, kg, Taka). | It is a **unit-free** (dimensionless) pure number or percentage ($\%$). |
+	| **3. Purpose** | Used to describe the spread within a **single** dataset. | Used to **compare** the variability between two or more datasets having different units or different averages. |
+	| **4. Examples** | Range, Quartile Deviation ($Q.D.$), Mean Deviation ($M.D.$), Standard Deviation ($\sigma$). | Coefficient of Range, Coefficient of $Q.D.$, Coefficient of $M.D.$, Coefficient of Variation ($C.V.$). |
+
+
+
+[^11]: ### **Answer to the Question No. 1(b)**
+	
+	#### **Standard Deviation (An Absolute Measure of Dispersion):**
+	
+	**Definition:**
+	**Standard Deviation** is the most important and widely used absolute measure of dispersion. It is defined as the positive square root of the arithmetic mean of the squares of deviations of all observations from their arithmetic mean. It is usually denoted by the Greek letter $\sigma$ (for population) or $s$ (for sample).
+	
+	**Formula:**
+	* For ungrouped data with $N$ observations ($x_1, x_2, \dots, x_N$):
+	  $$\sigma = \sqrt{\frac{\sum_{i=1}^{N} (x_i - \bar{x})^2}{N}}$$
+	
+	* For grouped (frequency) data:
+	  $$\sigma = \sqrt{\frac{\sum_{i=1}^{n} f_i (x_i - \bar{x})^2}{N}}, \quad \text{where } N = \sum_{i=1}^{n} f_i$$
+	
+	**Key Features:**
+	* It is rigidly defined, based on all observations, and expressed in the **same unit** as the original data.
+	* A smaller standard deviation indicates that the data points are closely clustered around the mean (high consistency), whereas a larger value indicates greater spread.
+
+
+
+[^12]: ### **Answer to the Question No. 2(a)**
+	
+	#### **1. Definition of Measures of Dispersion:**
+	**Measures of dispersion** are statistical summary metrics that quantify the degree or extent to which numerical observations in a dataset scatter, spread, or vary around a central value (such as the mean or median). Common measures include Range, Quartile Deviation, Mean Deviation, and Standard Deviation.
+	
+	---
+	
+	#### **2. Importance in Statistics:**
+	Measures of dispersion are essential in statistics for the following reasons:
+	* **Judging the Reliability of an Average:** They indicate how well a measure of central tendency represents the dataset. Smaller dispersion means the average is more reliable and representative.
+	* **Comparing Variability:** They allow us to compare two or more datasets with respect to their consistency, stability, or uniformity (e.g., comparing the consistency of two batsmen or two investment portfolios).
+	* **Controlling Quality and Risk:** They serve as the foundation for statistical quality control, risk analysis, and advanced inferential statistics (such as hypothesis testing and regression analysis).
+
+[^13]: ### **Answer to the Question No. 1(a)**
+	
+	#### **1. Definition of Measure of Dispersion:**
+	A **measure of dispersion** is a statistical metric that quantifies the degree or extent to which numerical observations in a dataset scatter, spread, or vary around a central value (such as the arithmetic mean or median). Common measures include Range, Quartile Deviation, Mean Deviation, and Standard Deviation.
+	
+	---
+	
+	#### **2. Proof: For any two positive observations, Standard Deviation is equal to half of their Range**
+	
+	Let the two positive observations be $a$ and $b$, where $a > b > 0$ (and total number of observations, $N = 2$).
+	
+	**Step 1: Find the Range ($R$)**
+	By definition, the range is the difference between the largest and smallest observations:
+	$$\text{Range } (R) = a - b \quad \text{--- (Equation 1)}$$
+	
+	**Step 2: Find the Arithmetic Mean ($\bar{x}$)**
+	$$\bar{x} = \frac{a + b}{2}$$
+	
+	**Step 3: Find the Standard Deviation ($\sigma$)**
+	By definition, the standard deviation for $N = 2$ observations is:
+	$$\sigma = \sqrt{\frac{(a - \bar{x})^2 + (b - \bar{x})^2}{2}}$$
+	
+	Substituting $\bar{x} = \frac{a + b}{2}$ into the formula:
+	$$\begin{aligned}
+	\sigma &= \sqrt{\frac{\left(a - \frac{a + b}{2}\right)^2 + \left(b - \frac{a + b}{2}\right)^2}{2}} \\
+	&= \sqrt{\frac{\left(\frac{2a - a - b}{2}\right)^2 + \left(\frac{2b - a - b}{2}\right)^2}{2}} \\
+	&= \sqrt{\frac{\left(\frac{a - b}{2}\right)^2 + \left(\frac{b - a}{2}\right)^2}{2}}
+	\end{aligned}$$
+	
+	Since $(b - a)^2 = [-(a - b)]^2 = (a - b)^2$:
+	$$\begin{aligned}
+	\sigma &= \sqrt{\frac{\frac{(a - b)^2}{4} + \frac{(a - b)^2}{4}}{2}} \\
+	&= \sqrt{\frac{\frac{2(a - b)^2}{4}}{2}} \\
+	&= \sqrt{\frac{(a - b)^2}{4}} \\
+	&= \frac{a - b}{2} \quad [\text{since } a > b, \text{ so } a - b > 0]
+	\end{aligned}$$
+	
+	Substituting $a - b = \text{Range}$ from Equation (1):
+	$$\sigma = \frac{\text{Range}}{2} \quad \textbf{(Proved)}$$

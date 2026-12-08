@@ -1,0 +1,627 @@
+## Frequency Distribution & Measures of Central Tendency
+
+> [!example] Example 1: Calculation of Arithmetic Mean from Grouped Data
+> **Problem:** Find the Arithmetic Mean ($\bar{x}$) from the following frequency distribution table:
+> 
+> | Class Interval | Frequency ($f_i$) |
+> | :---: | :---: |
+> | $0 - 2$ | $1$ |
+> | $2 - 4$ | $2$ |
+> | $4 - 6$ | $5$ |
+> | $6 - 8$ | $4$ |
+> | $8 - 10$ | $3$ |
+> 
+> **Solution:**
+> To calculate the Arithmetic Mean, we construct the calculation table below by finding the mid-values ($x_i$) of each class interval:
+> 
+> | Class Interval | Mid-value ($x_i$) | Frequency ($f_i$) | Cumulative Frequency ($cf$) | $f_i \cdot x_i$ |
+> | :---: | :---: | :---: | :---: | :---: |
+> | $0 - 2$ | $1$ | $1$ | $1$ | $1 \times 1 = 1$ |
+> | $2 - 4$ | $3$ | $2$ | $3$ | $2 \times 3 = 6$ |
+> | $4 - 6$ | $5$ | $5$ | $8$ | $5 \times 5 = 25$ |
+> | $6 - 8$ | $7$ | $4$ | $12$ | $4 \times 7 = 28$ |
+> | $8 - 10$ | $9$ | $3$ | $15$ | $3 \times 9 = 27$ |
+> | **Total** | | $N = \sum f_i = 15$ | | $\sum f_i x_i = 87$ |
+> 
+> **Formula:**
+> $$\bar{x} = \frac{\sum f_i x_i}{N}$$
+> 
+> **Calculation:**
+> $$\bar{x} = \frac{87}{15}$$
+> $$\bar{x} = 5.8$$
+> 
+> **Answer:** The required Arithmetic Mean is **$5.8$**.
+
+
+## kye concept
+> [!note] Key Formulas & Concepts (From Class Discussion)
+> * **Mid-value ($x_i$):** $\frac{\text{Lower Limit} + \text{Upper Limit}}{2}$
+> * **Number of Classes ($k$) [Sturges' Rule]:** $k = 1 + 3.222 \log_{10}(N)$ *(Note: Sometimes written as $1 + 3.322 \log_{10}(N)$)*
+> * **Class Interval ($I$):** $I = \frac{\text{Range}}{k}$ (where $\text{Range} = \text{Highest Value} - \text{Lowest Value}$)
+> * **Quartiles & Median:** The 2nd Quartile ($Q_2$) divides the dataset into two equal halves, therefore **$Q_2 = \text{Median}$**.
+
+---
+
+## Measures of Central Tendency: Mode & Shortcut Mean
+
+> [!example] Example 2: Calculation of Mode ($M_o$) from Grouped Data
+> **Problem:** Find the Mode ($M_o$) from the following frequency distribution table:
+> 
+> | Class Interval | Mid-value ($x_i$) | Frequency ($f_i$) |
+> | :---: | :---: | :---: |
+> | $2 - 4$ | $3$ | $1$ |
+> | $4 - 6$ | $5$ | $2$ |
+> | $6 - 8$ | $7$ | $5$ |
+> | $8 - 10$ | $9$ | $4$ |
+> | $10 - 12$ | $11$ | $3$ |
+> | **Total** | | $N = \sum f_i = 15$ |
+> 
+> **Solution:**
+> Here, the maximum frequency is **$5$**, which lies in the class interval **$6 - 8$**. 
+> Therefore, the **Modal Class** is **$6 - 8$**.
+> 
+> **Given Data:**
+> * Lower limit of the modal class, $L = 6$
+> * Frequency of the modal class, $f_0 = 5$
+> * Frequency of the pre-modal class, $f_{-1} = 2$
+> * Frequency of the post-modal class, $f_1 = 4$
+> * Class interval (width), $c = 8 - 6 = 2$
+> * $\Delta_1 = f_0 - f_{-1} = 5 - 2 = 3$
+> * $\Delta_2 = f_0 - f_1 = 5 - 4 = 1$
+> 
+> **Formula:**
+> $$M_o = L + \frac{\Delta_1}{\Delta_1 + \Delta_2} \times c$$
+> 
+> **Calculation:**
+> $$M_o = 6 + \frac{3}{3 + 1} \times 2$$
+> $$M_o = 6 + \frac{3}{4} \times 2$$
+> $$M_o = 6 + 1.5 = 7.5$$
+> 
+> **Answer:** The required Mode is **$7.5$**.
+
+---
+
+> [!example] Example 3: Arithmetic Mean using Shortcut (Coded) Method
+> **Problem:** Calculate the Arithmetic Mean ($\bar{x}$) using the Shortcut (Coded) Method from the given frequency distribution:
+> 
+> **Solution:**
+> Let the assumed mean (origin/arbitrary value) be $A = 7$, and the class interval (scale) be $c = 2$.
+> The coded variable is defined as: $u_i = \frac{x_i - A}{c}$
+> 
+> | Class Interval | Mid-value ($x_i$) | $u_i = \frac{x_i - 7}{2}$ | Frequency ($f_i$) | $f_i u_i$ |
+> | :---: | :---: | :---: | :---: | :---: |
+> | $2 - 4$ | $3$ | $-2$ | $1$ | $-2$ |
+> | $4 - 6$ | $5$ | $-1$ | $2$ | $-2$ |
+> | $6 - 8$ | $7$ ($A$) | $0$ | $5$ | $0$ |
+> | $8 - 10$ | $9$ | $1$ | $4$ | $4$ |
+> | $10 - 12$ | $11$ | $2$ | $3$ | $6$ |
+> | **Total** | | | $N = \sum f_i = 15$ | $\sum f_i u_i = 6$ |
+> 
+> **Formula:**
+> $$\bar{u} = \frac{\sum f_i u_i}{N}$$
+> $$\bar{x} = A + c\bar{u}$$
+> 
+> **Calculation:**
+> $$\bar{u} = \frac{6}{15} = 0.4$$
+> $$\bar{x} = 7 + (2 \times 0.4)$$
+> $$\bar{x} = 7 + 0.8 = 7.8$$
+> 
+> **Answer:** The Arithmetic Mean is **$7.8$**.
+
+---
+
+## Measures of Dispersion (Key Concepts & Formulas)
+
+> [!note] Definitions & Important Properties
+> * **Mode:** The value that occurs most frequently in a dataset. Based on the number of modes, a distribution can be **Unimodal** (1 mode), **Bimodal** (2 modes, e.g., $2, 2, 4, 5, 6, 6$), or **Multimodal** (more than 2 modes, e.g., $2, 2, 4, 5, 6, 6, 7, 7$).
+> * **Symmetric Distribution:** When a distribution is perfectly symmetric, **$\text{Mean} = \text{Median} = \text{Mode}$**.
+> * **Property of Arithmetic Mean:** 
+>   1. Arithmetic mean depends on both **origin** ($A$) and **scale** ($c$).
+>   2. The algebraic sum of the deviations of all observations from their arithmetic mean is always zero: $\sum (x_i - \bar{x}) = 0$.
+> * **Measure of Dispersion:** It measures how far the observations are scattered from the central value.
+>   * **Absolute Measures:** Range, Quartile Deviation ($QD$), Mean Deviation ($MD$), Variance, Standard Deviation ($SD$).
+>   * **Relative Measures:** Coefficient of Range, Coefficient of $QD$, Coefficient of $MD$, Coefficient of Variation ($CV$).
+> * **Mean Deviation ($MD$):** The average of the absolute deviations of observations from a central value (Mean, Median, or Mode).
+>   $$MD = \frac{\sum |D_i|}{N} = \frac{\sum |x_i - \bar{x}|}{N}$$
+> * **Variance ($\sigma^2$ or $V(x)$):** The average of the squared deviations of all observations from their arithmetic mean.
+>   $$\text{Variance}, \sigma^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{N} \quad \text{where } \bar{x} = \frac{\sum x_i}{N}$$
+> * **Standard Deviation ($SD$ or $\sigma$):** The positive square root of the variance.
+>   $$SD = \sigma = +\sqrt{V(x)} = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{N}}$$
+
+
+
+---
+
+## Measures of Dispersion: Mean Deviation, Variance & Standard Deviation
+
+> [!example] Example 4: Calculation of Mean Deviation ($MD$), Variance ($V(x)$), and Standard Deviation ($\sigma$)
+> **Problem:** Calculate the **Mean Deviation about Mean ($MD$)**, **Variance ($\sigma^2$)**, and **Standard Deviation ($\sigma$)** from the following frequency distribution table:
+> 
+> | Class Interval | Frequency ($f_i$) |
+> | :---: | :---: |
+> | $2 - 4$ | $1$ |
+> | $4 - 6$ | $2$ |
+> | $6 - 8$ | $5$ |
+> | $8 - 10$ | $4$ |
+> | $10 - 12$ | $3$ |
+> 
+> **Solution:**
+> First, we calculate the Arithmetic Mean ($\bar{x}$) and construct the complete calculation table:
+> 
+> | Class Interval | Mid-value ($x_i$) | Frequency ($f_i$) | $f_i x_i$ | $f_i x_i^2$ | $x_i - \bar{x}$ | $\lvert x_i - \bar{x} \rvert$ | $(x_i - \bar{x})^2$ | $f_i \lvert x_i - \bar{x} \rvert$ | $f_i (x_i - \bar{x})^2$ |
+> | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+> | $2 - 4$ | $3$ | $1$ | $3$ | $9$ | $-4.8$ | $4.8$ | $23.04$ | $4.8$ | $23.04$ |
+> | $4 - 6$ | $5$ | $2$ | $10$ | $50$ | $-2.8$ | $2.8$ | $7.84$ | $5.6$ | $15.68$ |
+> | $6 - 8$ | $7$ | $5$ | $35$ | $245$ | $-0.8$ | $0.8$ | $0.64$ | $4.0$ | $3.20$ |
+> | $8 - 10$ | $9$ | $4$ | $36$ | $324$ | $1.2$ | $1.2$ | $1.44$ | $4.8$ | $5.76$ |
+> | $10 - 12$ | $11$ | $3$ | $33$ | $363$ | $3.2$ | $3.2$ | $10.24$ | $9.6$ | $30.72$ |
+> | **Total** | | $N = 15$ | $\sum f_i x_i = 117$ | $\sum f_i x_i^2 = 991$ | | | | $\sum f_i \lvert x_i - \bar{x} \rvert = 28.8$ | $\sum f_i (x_i - \bar{x})^2 = 78.4$ |
+> 
+> **Step 1: Arithmetic Mean ($\bar{x}$)**
+> $$\bar{x} = \frac{\sum f_i x_i}{N} = \frac{117}{15} = 7.8$$
+> 
+> **Step 2: Mean Deviation about Mean ($MD$)**
+> $$MD = \frac{\sum f_i |x_i - \bar{x}|}{N} = \frac{28.8}{15} = 1.92$$
+> 
+> **Step 3: Variance ($V(x)$ or $\sigma^2$)**
+> * **Method 1 (Definition Formula):**
+>   $$V(x) = \sigma^2 = \frac{\sum f_i (x_i - \bar{x})^2}{N} = \frac{78.4}{15} = 5.2267 \approx 5.23$$
+> * **Method 2 (Alternative / Computational Formula):**
+>   $$V(x) = \frac{1}{N} \left[ \sum f_i x_i^2 - \frac{(\sum f_i x_i)^2}{N} \right]$$
+>   $$V(x) = \frac{1}{15} \left[ 991 - \frac{(117)^2}{15} \right] = \frac{1}{15} \left[ 991 - \frac{13689}{15} \right]$$
+>   $$V(x) = \frac{1}{15} [991 - 912.6] = \frac{78.4}{15} = 5.2267 \approx 5.23$$
+> 
+> **Step 4: Standard Deviation ($SD$ or $\sigma$)**
+> $$\sigma = \sqrt{V(x)} = \sqrt{5.2267} \approx 2.286 \approx 2.29$$
+> 
+> **Answer:** $MD = \mathbf{1.92}$, $\text{Variance} = \mathbf{5.23}$, and $\text{Standard Deviation} = \mathbf{2.29}$.
+
+---
+
+## Important Exam Question (Theory & Formulas)
+
+> [!question] Question: Define Mean Deviation, Variance, and Standard Deviation. Write down their formulas (for both ungrouped and grouped data) along with their advantages and disadvantages.
+> 
+> ### 1. Mean Deviation ($MD$)
+> * **Definition:** Mean Deviation is the arithmetic average of the absolute deviations of all observations from a central value (Mean, Median, or Mode).
+> * **Formulas (about Mean):**
+>   * **For Ungrouped Data:** $MD = \frac{\sum_{i=1}^{n} |x_i - \bar{x}|}{N}$
+>   * **For Grouped Data:** $MD = \frac{\sum_{i=1}^{n} f_i |x_i - \bar{x}|}{N}$
+> * **Advantages:**
+>   1. Easy to understand and simple to compute compared to Standard Deviation.
+>   2. Based on all observations in the dataset.
+>   3. Less affected by extreme values than Standard Deviation.
+> * **Disadvantages:**
+>   1. It ignores algebraic signs ($+$ and $-$) by taking absolute values, making it mathematically illogical for further algebraic treatment.
+>   2. Not suitable for advanced statistical inference.
+> 
+> ---
+> 
+> ### 2. Variance ($V(x)$ or $\sigma^2$) & Standard Deviation ($SD$ or $\sigma$)
+> * **Definition of Variance:** Variance is the arithmetic mean of the squared deviations of all observations from their arithmetic mean.
+> * **Definition of Standard Deviation:** Standard Deviation is the positive square root of the variance. It is the most widely used measure of dispersion.
+> * **Formulas:**
+>   * **For Ungrouped Data:**
+>     $$\text{Variance } (\sigma^2) = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{N} \quad \text{and} \quad SD \, (\sigma) = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{N}}$$
+>   * **For Grouped Data:**
+>     $$\text{Variance } (\sigma^2) = \frac{\sum_{i=1}^{n} f_i (x_i - \bar{x})^2}{N} \quad \text{and} \quad SD \, (\sigma) = \sqrt{\frac{\sum_{i=1}^{n} f_i (x_i - \bar{x})^2}{N}}$$
+> * **Advantages:**
+>   1. Rigidly defined and based on all observations.
+>   2. Mathematically sound because squaring eliminates negative signs logically, making it suitable for further algebraic and statistical analysis (like correlation, regression, hypothesis testing).
+>   3. Least affected by fluctuations of sampling.
+> * **Disadvantages:**
+>   1. Difficult to calculate manually compared to Range or Mean Deviation.
+>   2. Gives more weight to extreme values because deviations are squared.
+
+
+---
+
+## Relative Measures of Dispersion & Complete Summary Problem
+
+> [!note] Relative Measures of Dispersion (Formulas & Definitions)
+> * **Mid-range:** The average of the largest observation ($L$) and the smallest observation ($S$) is known as the mid-range.
+>   $$\text{Mid-range} = \frac{L + S}{2}$$
+> * **Coefficient of Range:**
+>   $$\text{Coeff. of Range} = \frac{L - S}{L + S} \times 100\%$$
+> * **Coefficient of Quartile Deviation ($QD$):**
+>   $$\text{Coeff. of } QD = \frac{Q_3 - Q_1}{Q_3 + Q_1} \times 100\%$$
+> * **Coefficient of Mean Deviation ($MD$):**
+>   $$\text{Coeff. of } MD = \frac{MD(\bar{x})}{\bar{x}} \times 100\%$$
+> * **Coefficient of Variation ($CV$):** The percentage ratio of Standard Deviation ($\sigma$) to the Arithmetic Mean ($\bar{x}$) is known as the Coefficient of Variation.
+>   $$CV = \frac{\sigma}{\bar{x}} \times 100\%$$
+
+---
+
+> [!question] Theory: Distinguish between Standard Deviation ($SD$) and Coefficient of Variation ($CV$)
+> 
+> | Basis of Comparison | Standard Deviation ($SD$) | Coefficient of Variation ($CV$) |
+> | :--- | :--- | :--- |
+> | **Type of Measure** | It is an **absolute measure** of dispersion. | It is a **relative measure** of dispersion. |
+> | **Unit** | It has a **unit** (same as the unit of the original data). | It is a **unit-free** (pure) number. |
+> | **Ratio / Percentage** | It is **not** a ratio or percentage. | It is a **ratio**, usually expressed as a **percentage** (or lies between $0$ and $1$ when expressed as a pure ratio). |
+> | **Comparison Capability** | It can only compare **2 sets of data having the same unit**. | It can compare **2 or more different datasets having different units**. |
+
+---
+
+> [!example] Example 5: Complete Descriptive Statistics Analysis (Ungrouped Data)
+> **Problem:** Suppose we have the following values for salaries (in thousands of dollars) shown in increasing order:
+> $$30, \; 36, \; 47, \; 50, \; 52, \; 52, \; 56, \; 60, \; 63, \; 70, \; 70, \; 110$$
+> Find:
+> 1. Maximum and Minimum value
+> 2. Range & Mid-range
+> 3. Arithmetic Mean ($\bar{x}$), Median, and Mode
+> 4. First Quartile ($Q_1$), Third Quartile ($Q_3$), and Interquartile Range ($IQR$)
+> 5. Mean Deviation about Mean ($MD$)
+> 6. Variance ($\sigma^2$) and Standard Deviation ($\sigma$)
+> 7. Coefficient of Variation ($CV$)
+> 8. 5-Number Summary
+> 
+> **Solution:**
+> Here, the data is already arranged in ascending order. Total number of observations, **$N = 12$**.
+> 
+> **1. Maximum & Minimum Value:**
+> * **Minimum Value ($S$):** $30$
+> * **Maximum Value ($L$):** $110$
+> 
+> **2. Range & Mid-range:**
+> * **Range:** $L - S = 110 - 30 = \mathbf{80}$
+> * **Mid-range:** $\frac{L + S}{2} = \frac{110 + 30}{2} = \frac{140}{2} = \mathbf{70}$
+> 
+> **3. Mean, Median & Mode:**
+> * **Arithmetic Mean ($\bar{x}$):**
+>   $$\bar{x} = \frac{\sum x_i}{N} = \frac{30 + 36 + 47 + 50 + 52 + 52 + 56 + 60 + 63 + 70 + 70 + 110}{12}$$
+>   $$\bar{x} = \frac{696}{12} = \mathbf{58}$$
+> * **Median:** Since $N = 12$ (even), the median is the average of the $\left(\frac{N}{2}\right)^{\text{th}}$ and $\left(\frac{N}{2} + 1\right)^{\text{th}}$ observations (i.e., $6^{\text{th}}$ and $7^{\text{th}}$ values):
+>   $$\text{Median} = \frac{52 + 56}{2} = \frac{108}{2} = \mathbf{54}$$
+> * **Mode:** Both **$52$** and **$70$** occur twice (maximum frequency). Therefore, this is a **bimodal** dataset with:
+>   $$\text{Mode} = \mathbf{52 \text{ and } 70}$$
+> 
+> **4. Quartiles ($Q_1, Q_3$) & Interquartile Range ($IQR$):**
+> * **First Quartile ($Q_1$):** Position $= \frac{N + 1}{4} = \frac{12 + 1}{4} = 3.25^{\text{th}}$ observation.
+>   $$Q_1 = 3^{\text{rd}} \text{ value} + 0.25 \times (4^{\text{th}} \text{ value} - 3^{\text{rd}} \text{ value})$$
+>   $$Q_1 = 47 + 0.25 \times (50 - 47) = 47 + 0.75 = \mathbf{47.75}$$
+>   *(Note: Using the median-of-lower-half method gives $\frac{47+50}{2} = 48.5$. In standard statistics exams, the $\frac{N+1}{4}$ interpolation formula above is preferred.)*
+> * **Third Quartile ($Q_3$):** Position $= \frac{3(N + 1)}{4} = \frac{3 \times 13}{4} = 9.75^{\text{th}}$ observation.
+>   $$Q_3 = 9^{\text{th}} \text{ value} + 0.75 \times (10^{\text{th}} \text{ value} - 9^{\text{th}} \text{ value})$$
+>   $$Q_3 = 63 + 0.75 \times (70 - 63) = 63 + 5.25 = \mathbf{68.25}$$
+> * **Interquartile Range ($IQR$):**
+>   $$IQR = Q_3 - Q_1 = 68.25 - 47.75 = \mathbf{20.5}$$
+> 
+> **5. Calculation Table for $MD$, Variance, and $SD$ (with $\bar{x} = 58$):**
+> 
+> | Observation ($x_i$) | $x_i - \bar{x}$ | $\lvert x_i - \bar{x} \rvert$ | $(x_i - \bar{x})^2$ |
+> | :---: | :---: | :---: | :---: |
+> | $30$ | $-28$ | $28$ | $784$ |
+> | $36$ | $-22$ | $22$ | $484$ |
+> | $47$ | $-11$ | $11$ | $121$ |
+> | $50$ | $-8$ | $8$ | $64$ |
+> | $52$ | $-6$ | $6$ | $36$ |
+> | $52$ | $-6$ | $6$ | $36$ |
+> | $56$ | $-2$ | $2$ | $4$ |
+> | $60$ | $2$ | $2$ | $4$ |
+> | $63$ | $5$ | $5$ | $25$ |
+> | $70$ | $12$ | $12$ | $144$ |
+> | $70$ | $12$ | $12$ | $144$ |
+> | $110$ | $52$ | $52$ | $2704$ |
+> | **Total ($\sum$)** | $\sum (x_i - \bar{x}) = 0$ | $\sum \lvert x_i - \bar{x} \rvert = 166$ | $\sum (x_i - \bar{x})^2 = 4550$ |
+> 
+> **6. Mean Deviation ($MD$), Variance ($\sigma^2$), & Standard Deviation ($\sigma$):**
+> * **Mean Deviation about Mean ($MD$):**
+>   $$MD = \frac{\sum \lvert x_i - \bar{x} \rvert}{N} = \frac{166}{12} \approx \mathbf{13.83}$$
+> * **Population Variance ($\sigma^2$):**
+>   $$\sigma^2 = \frac{\sum (x_i - \bar{x})^2}{N} = \frac{4550}{12} \approx \mathbf{379.17}$$
+>   *(Note: If treated as a **Sample**, divide by $N - 1 = 11$, which gives Sample Variance $s^2 = \frac{4550}{11} \approx 413.64$ and Sample $SD \, (s) \approx 20.34$.)*
+> * **Standard Deviation ($\sigma$):**
+>   $$\sigma = \sqrt{379.17} \approx \mathbf{19.47}$$
+> 
+> **7. Coefficient of Variation ($CV$):**
+> $$CV = \frac{\sigma}{\bar{x}} \times 100\% = \frac{19.47}{58} \times 100\% \approx \mathbf{33.57\%}$$
+> 
+> **8. 5-Number Summary:**
+> The 5-Number Summary consists of: $(\text{Minimum}, \; Q_1, \; \text{Median}, \; Q_3, \; \text{Maximum})$
+> $$\mathbf{5\text{-Number Summary} = (30, \; 47.75, \; 54, \; 68.25, \; 110)}$$
+
+
+--- 
+
+## Empirical Relationships & Important Algebraic Proofs
+
+> [!example] Example 6: Empirical Relationship among $QD$, $MD$, and $SD$
+> **Problem:** Suppose $Q_1 = 15$ and $Q_3 = 40$ for a symmetrical (or moderately skewed) distribution. Find the **Quartile Deviation ($QD$)**, **Standard Deviation ($SD$)**, and **Mean Deviation ($MD$)**.
+> 
+> **Given Data:**
+> * First Quartile, $Q_1 = 15$
+> * Third Quartile, $Q_3 = 40$
+> 
+> **Empirical Formulas (for Symmetrical / Moderately Skewed Distribution):**
+> $$QD = \frac{2}{3} SD \implies SD = \frac{3}{2} QD$$
+> $$MD = \frac{4}{5} SD \implies SD = \frac{5}{4} MD$$
+> 
+> **Solution:**
+> 
+> **1. Interquartile Range ($IQR$) & Quartile Deviation ($QD$):**
+> $$IQR = Q_3 - Q_1 = 40 - 15 = 25$$
+> $$QD = \frac{IQR}{2} = \frac{25}{2} = \mathbf{12.5}$$
+> 
+> **2. Standard Deviation ($SD$ or $\sigma$):**
+> $$SD = \frac{3}{2} \times QD = \frac{3}{2} \times \frac{25}{2} = \frac{75}{4} = \mathbf{18.75}$$
+> 
+> **3. Mean Deviation ($MD$):**
+> $$MD = \frac{4}{5} \times SD = \frac{4}{5} \times 18.75 = 4 \times 3.75 = \mathbf{15}$$
+> 
+> **Answer:** $QD = \mathbf{12.5}$, $SD = \mathbf{18.75}$, and $MD = \mathbf{15}$.
+
+---
+
+> [!example] Example 7: Important Algebraic Proofs of Mean & Sum of Squares
+> **Problem:** Suppose $x_1, x_2, x_3, \dots, x_n$ are $n$ observations and their arithmetic mean is $\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n}$. Prove that:
+> 1. $\sum_{i=1}^{n} (x_i - \bar{x}) = 0$
+> 2. $\sum_{i=1}^{n} (x_i - \bar{x})^2 = \sum_{i=1}^{n} x_i^2 - \frac{(\sum_{i=1}^{n} x_i)^2}{n} = \text{RSS} - \text{CT}$
+> 
+> **Proof (i):**
+> $$\text{LHS} = \sum_{i=1}^{n} (x_i - \bar{x})$$
+> $$= \sum_{i=1}^{n} x_i - \sum_{i=1}^{n} \bar{x}$$
+> Since $\bar{x}$ is a constant with respect to the summation index $i$, $\sum_{i=1}^{n} \bar{x} = n\bar{x}$:
+> $$= \sum_{i=1}^{n} x_i - n\bar{x}$$
+> Substituting $\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n}$:
+> $$= \sum_{i=1}^{n} x_i - n \left( \frac{\sum_{i=1}^{n} x_i}{n} \right)$$
+> $$= \sum_{i=1}^{n} x_i - \sum_{i=1}^{n} x_i = \mathbf{0} \quad \text{(Proved)}$$
+> 
+> **Proof (ii):**
+> $$\text{LHS} = \sum_{i=1}^{n} (x_i - \bar{x})^2$$
+> Expanding $(a - b)^2 = a^2 - 2ab + b^2$:
+> $$= \sum_{i=1}^{n} (x_i^2 - 2x_i\bar{x} + \bar{x}^2)$$
+> $$= \sum_{i=1}^{n} x_i^2 - 2\bar{x} \sum_{i=1}^{n} x_i + \sum_{i=1}^{n} \bar{x}^2$$
+> Since $\sum_{i=1}^{n} x_i = n\bar{x}$ and $\sum_{i=1}^{n} \bar{x}^2 = n\bar{x}^2$:
+> $$= \sum_{i=1}^{n} x_i^2 - 2\bar{x}(n\bar{x}) + n\bar{x}^2$$
+> $$= \sum_{i=1}^{n} x_i^2 - 2n\bar{x}^2 + n\bar{x}^2$$
+> $$= \sum_{i=1}^{n} x_i^2 - n\bar{x}^2$$
+> Substituting $\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n}$:
+> $$= \sum_{i=1}^{n} x_i^2 - n \left( \frac{\sum_{i=1}^{n} x_i}{n} \right)^2$$
+> $$= \sum_{i=1}^{n} x_i^2 - \frac{\left(\sum_{i=1}^{n} x_i\right)^2}{n}$$
+> $$= \text{Raw Sum of Squares (RSS)} - \text{Correction Term (CT)} \quad \text{(Proved)}$$
+
+---
+
+> [!example] Example 8: Mean, Variance, SD & CV for First $n$ Natural Numbers
+> **Problem:** Find the **Arithmetic Mean ($\bar{x}$)**, **Variance ($V(x)$)**, **Standard Deviation ($SD$)**, and **Coefficient of Variation ($CV$)** for the first $n$ natural numbers.
+> 
+> **Solution:**
+> Let the first $n$ natural numbers be $1, 2, 3, \dots, n$.
+> 
+> **Standard Summation Formulas:**
+> * Sum of first $n$ natural numbers: $\sum_{i=1}^{n} x_i = 1 + 2 + 3 + \dots + n = \frac{n(n + 1)}{2}$
+> * Sum of squares of first $n$ natural numbers: $\sum_{i=1}^{n} x_i^2 = 1^2 + 2^2 + 3^2 + \dots + n^2 = \frac{n(n + 1)(2n + 1)}{6}$
+> 
+> **1. Arithmetic Mean ($\bar{x}$):**
+> $$\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n} = \frac{n(n + 1)}{2} \times \frac{1}{n} = \mathbf{\frac{n + 1}{2}}$$
+> 
+> **2. Variance ($V(x)$ or $\sigma^2$):**
+> $$V(x) = \frac{1}{n} \left[ \sum_{i=1}^{n} x_i^2 - \frac{\left(\sum_{i=1}^{n} x_i\right)^2}{n} \right]$$
+> $$V(x) = \frac{1}{n} \left[ \frac{n(n + 1)(2n + 1)}{6} - \frac{\left(\frac{n(n + 1)}{2}\right)^2}{n} \right]$$
+> $$V(x) = \frac{1}{n} \left[ \frac{n(n + 1)(2n + 1)}{6} - \frac{n^2(n + 1)^2}{4n} \right]$$
+> Taking $\frac{n(n + 1)}{2}$ common:
+> $$V(x) = \frac{1}{n} \cdot \frac{n(n + 1)}{2} \left[ \frac{2n + 1}{3} - \frac{n + 1}{2} \right]$$
+> $$V(x) = \frac{n + 1}{2} \left[ \frac{2(2n + 1) - 3(n + 1)}{6} \right]$$
+> $$V(x) = \frac{n + 1}{2} \left[ \frac{4n + 2 - 3n - 3}{6} \right] = \frac{(n + 1)(n - 1)}{12} = \mathbf{\frac{n^2 - 1}{12}}$$
+> 
+> **3. Standard Deviation ($SD$ or $\sigma$):**
+> $$\sigma = \sqrt{V(x)} = \mathbf{\sqrt{\frac{n^2 - 1}{12}}}$$
+> 
+> **4. Coefficient of Variation ($CV$):**
+> $$CV = \frac{\sigma}{\bar{x}} \times 100\% = \frac{\sqrt{\frac{n^2 - 1}{12}}}{\frac{n + 1}{2}} \times 100\%$$
+> $$CV = \frac{2}{n + 1} \sqrt{\frac{(n - 1)(n + 1)}{12}} \times 100\% = \sqrt{\frac{4(n - 1)(n + 1)}{12(n + 1)^2}} \times 100\%$$
+> $$CV = \mathbf{\sqrt{\frac{n - 1}{3(n + 1)}} \times 100\%}$$
+
+---
+
+## General Comments on Dispersion & Introduction to Probability
+
+
+
+> [!note] General Properties of Absolute Measures of Dispersion
+> 1. **High Variation:** The larger the spread or variation in a dataset, the larger the values of Range, Quartile Deviation ($QD$), Variance, and Standard Deviation ($SD$).
+> 2. **Low Variation (Homogeneity):** The smaller the spread (or higher concentration/homogeneity) in a dataset, the smaller the values of Range, $QD$, Variance, and $SD$.
+> 3. **Zero Variation:** If all observations in a dataset are identical (same), there is no variation; therefore, all absolute measures of dispersion are **always zero ($0$)**.
+> 4. **Non-negativity:** All absolute measures of dispersion are **always non-negative ($\ge 0$)** (i.e., always positive when variation exists).
+> 5. **Symmetrical Distribution:** For a symmetrical (bell-shaped / normal) distribution curve, **$\text{Mean} = \text{Median} = \text{Mode}$**.
+
+> [!note] Introduction to Probability (3 Approaches / Types)
+> There are **3 main types (approaches) of probability**:
+> 6. **Subjective Probability:** Based on personal judgment, intuition, or belief rather than exact mathematical calculation.
+> 7. **Empirical (Relative Frequency) Probability:** Based on historical data, past experiments, or actual observations: $P(A) = \frac{\text{Number of times event } A \text{ occurs}}{\text{Total number of trials}}$.
+> 8. **Axiomatic Probability:** Modern mathematical approach defined by Kolmogorov's three axioms (where $0 \le P(A) \le 1$, $P(S) = 1$, and for mutually exclusive events $P(A \cup B) = P(A) + P(B)$).
+
+
+--- 
+
+## Probability, Random Variables & Mathematical Expectation
+
+> [!note] Key Definitions & Formulas (Probability & Expectation)
+> * **Probability Function:** A function $f(x)$ is said to be a probability function if it satisfies the following two conditions:
+>   1. Non-negativity: $f(x) \ge 0$ for all $x$
+>   2. Total Probability is $1$: $\sum f(x) = 1$ (for discrete) or $\int_{-\infty}^{\infty} f(x) \, dx = 1$ (for continuous)
+> * **Types of Probability Functions:**
+>   1. **Probability Mass Function (PMF):** Used for discrete random variables.
+>   2. **Probability Density Function (PDF):** Used for continuous random variables.
+> * **Mathematical Expectation ($E(X)$):**
+>   * **For Discrete Random Variable:** Suppose $X$ is a discrete random variable taking values $x_1, x_2, \dots, x_n$ with corresponding probabilities $P(x_1), P(x_2), \dots, P(x_n)$. Then:
+>     $$E(X) = \sum_{i=1}^{n} x_i P(x_i)$$
+>     And for any function $g(X)$:
+>     $$E[g(X)] = \sum_{i=1}^{n} g(x_i) P(x_i)$$
+>   * **For Continuous Random Variable:** If $X$ has probability density function $f(x)$ over $[a, b]$:
+>     $$E(X) = \int_{a}^{b} x f(x) \, dx$$
+> * **Variance of a Random Variable ($V(X)$):**
+>   $$V(X) = E(X^2) - [E(X)]^2 \quad \text{(provided the expectations exist)}$$
+> * **Conditional Probability:** Suppose $A$ and $B$ are two events. The conditional probability of event $A$ given that $B$ has already occurred is:
+>   $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{P(AB)}{P(B)}, \quad P(B) > 0$$
+>   Similarly,
+>   $$P(B \mid A) = \frac{P(A \cap B)}{P(A)} = \frac{P(AB)}{P(A)}, \quad P(A) > 0$$
+>   *(Note: If $A$ and $B$ are **independent events**, then $P(A \cap B) = P(A) \cdot P(B)$, which implies $P(B \mid A) = \frac{P(A) \cdot P(B)}{P(A)} = P(B)$.)*
+> * **Joint & Marginal PDF (Continuous Bivariate):**
+>   * Total probability condition: $\iint f(x, y) \, dx \, dy = 1$
+>   * Marginal PDF of $X$: $g(x) = \int_y f(x, y) \, dy$
+>   * Marginal PDF of $Y$: $h(y) = \int_x f(x, y) \, dx$
+
+---
+## .
+> [!example] Example 9: Probability Distribution, Expectation & Variance (3 Children Problem)
+> **Problem:** Consider a family with $3$ children (where $B = \text{Boy}$ and $G = \text{Girl}$ are equally likely). 
+> 1. Write down the Sample Space ($S$).
+> 2. Create a discrete random variable $X$ representing the **number of boys**.
+> 3. Find the probability distribution $P(X = x)$.
+> 4. Find the Mathematical Expectation $E(X)$.
+> 5. Find the Variance $V(X)$.
+> 
+> **Solution:**
+> 
+> **1. Sample Space ($S$):**
+> For a family with $3$ children, there are $2^3 = 8$ equally likely outcomes, each with probability $P(\omega_i) = \frac{1}{8}$:
+> $$S = \{BBB, \; BBG, \; BGB, \; GBB, \; GBG, \; GGB, \; BGG, \; GGG\}$$
+> 
+> **2. Sample Space Mapping to Random Variable $X$ ($X = \text{No. of Boys}$):**
+> 
+> | Sample Space | Sample Point ($\omega_i$) | Probability $P(\omega_i)$ | Random Variable ($X = x$) |
+> | :---: | :---: | :---: | :---: |
+> | $BBB$ | $\omega_1$ | $1/8$ | $3$ |
+> | $BBG$ | $\omega_2$ | $1/8$ | $2$ |
+> | $BGB$ | $\omega_3$ | $1/8$ | $2$ |
+> | $GBB$ | $\omega_4$ | $1/8$ | $2$ |
+> | $GBG$ | $\omega_5$ | $1/8$ | $1$ |
+> | $GGB$ | $\omega_6$ | $1/8$ | $1$ |
+> | $BGG$ | $\omega_7$ | $1/8$ | $1$ |
+> | $GGG$ | $\omega_8$ | $1/8$ | $0$ |
+> 
+> **3. Probability Distribution & Calculation Table for $E(X)$ and $V(X)$:**
+> Grouping the outcomes by the values of $X \in \{0, 1, 2, 3\}$:
+> 
+> | $X = x$ | $P(X = x)$ | $x \cdot P(x)$ | $x^2 \cdot P(x)$ |
+> | :---: | :---: | :---: | :---: |
+> | $0$ | $\frac{1}{8}$ | $0 \times \frac{1}{8} = 0$ | $0^2 \times \frac{1}{8} = 0$ |
+> | $1$ | $\frac{3}{8}$ | $1 \times \frac{3}{8} = \frac{3}{8}$ | $1^2 \times \frac{3}{8} = \frac{3}{8}$ |
+> | $2$ | $\frac{3}{8}$ | $2 \times \frac{3}{8} = \frac{6}{8}$ | $2^2 \times \frac{3}{8} = \frac{12}{8}$ |
+> | $3$ | $\frac{1}{8}$ | $3 \times \frac{1}{8} = \frac{3}{8}$ | $3^2 \times \frac{1}{8} = \frac{9}{8}$ |
+> | **Total** | $\sum P(x) = \frac{8}{8} = 1$ | $\sum x P(x) = \frac{12}{8}$ | $\sum x^2 P(x) = \frac{24}{8} = 3$ |
+> 
+> **4. Expectation of $X$, $E(X)$:**
+> $$E(X) = \sum_{x=0}^{3} x \cdot P(X = x) = \frac{12}{8} = \frac{3}{2} = \mathbf{1.5}$$
+> 
+> **5. Variance of $X$, $V(X)$:**
+> First, calculate $E(X^2)$:
+> $$E(X^2) = \sum_{x=0}^{3} x^2 \cdot P(X = x) = \frac{24}{8} = 3$$
+> Now, using the variance formula:
+> $$V(X) = E(X^2) - [E(X)]^2$$
+> $$V(X) = 3 - (1.5)^2 = 3 - 2.25 = \mathbf{0.75} \quad \left(\text{or } \frac{3}{4}\right)$$
+> 
+> **Answer:** $E(X) = \mathbf{1.5}$ and $V(X) = \mathbf{0.75}$.
+
+
+--- 
+
+
+## Laws of Probability & Dice / Contingency Table Problems
+
+> [!note] Fundamental Laws of Probability & Proof
+> * **Statistical (Empirical) Definition of Probability:** If an experiment is repeated $n$ times under identical conditions and an event $A$ occurs $m$ times, then:
+>   $$P(A) = \lim_{n \to \infty} \frac{m}{n}$$
+> * **1. Additive Law of Probability:**
+>   * **For Not Mutually Exclusive Events (General Rule):**
+>     $$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
+>   * **For Mutually Exclusive Events ($A \cap B = \emptyset \implies P(A \cap B) = 0$):**
+>     $$P(A \cup B) = P(A) + P(B)$$
+>   * **For Three Events ($A, B, C$):**
+>     $$P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(B \cap C) - P(A \cap C) + P(A \cap B \cap C)$$
+> * **Proof of Additive Law (Using Venn Diagram):**
+>   Let $n(S)$ be the total number of sample points in sample space $S$. From the Venn diagram, the total number of outcomes in $(A \cup B)$ is:
+>   $$n(A \cup B) = n(A) + n(B) - n(A \cap B)$$
+>   Dividing both sides by $n(S)$:
+>   $$\frac{n(A \cup B)}{n(S)} = \frac{n(A)}{n(S)} + \frac{n(B)}{n(S)} - \frac{n(A \cap B)}{n(S)}$$
+>   $$\therefore P(A \cup B) = P(A) + P(B) - P(A \cap B) \quad \text{(Proved)}$$
+> * **2. Multiplicative Law of Probability:**
+>   * **For Dependent Events:** $P(A \cap B) = P(A) \cdot P(B \mid A) = P(B) \cdot P(A \mid B)$
+>   * **For Independent Events:** $P(A \cap B) = P(A) \cdot P(B)$
+> * **Bayes' Theorem (Key Concepts):** Used to update probabilities based on new evidence, connecting **Prior Probability** $P(A_i)$ and Likelihood $P(B \mid A_i)$ to find **Posterior Probability**:
+>   $$P(A_i \mid B) = \frac{P(A_i) \cdot P(B \mid A_i)}{\sum P(A_j) \cdot P(B \mid A_j)}$$
+
+---
+## .
+> [!example] Example 10: Conditional Probability Calculation
+> **Problem:** Given that $P(A) = 0.7$, $P(B) = 0.6$, and $P(A \cap B) = 0.6$. Find $P(A \mid B)$ and $P(B \mid A)$.
+> 
+> **Solution:**
+> 1. **Probability of $A$ given $B$:**
+>    $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{0.6}{0.6} = \mathbf{1.0}$$
+> 2. **Probability of $B$ given $A$:**
+>    $$P(B \mid A) = \frac{P(A \cap B)}{P(A)} = \frac{0.6}{0.7} = \frac{6}{7} \approx \mathbf{0.857}$$
+
+---
+
+> [!example] Example 11: Two Dice Experiment & Expectation/Variance of a Single Die
+> **Problem:** Suppose two fair dice (one Red and one White) are thrown simultaneously. Let $X$ denote the uppermost face of the Red die and $Y$ denote the uppermost face of the White die.
+> 1. Write down the Sample Space ($S$).
+> 2. Find $P(X = Y)$, $P(X > Y)$, and $P(X + Y \ge 7)$.
+> 3. Find the Expectation $E(X)$ and Variance $V(X)$ for the uppermost face $X$ of a single fair die.
+> 
+> **Solution:**
+> 
+> **1. Sample Space ($S$):**
+> For $n = 2$ dice, total outcomes $= 6^2 = 36$:
+> $$S = \begin{Bmatrix} (1,1), & (1,2), & (1,3), & (1,4), & (1,5), & (1,6), \\ (2,1), & (2,2), & (2,3), & (2,4), & (2,5), & (2,6), \\ (3,1), & (3,2), & (3,3), & (3,4), & (3,5), & (3,6), \\ (4,1), & (4,2), & (4,3), & (4,4), & (4,5), & (4,6), \\ (5,1), & (5,2), & (5,3), & (5,4), & (5,5), & (5,6), \\ (6,1), & (6,2), & (6,3), & (6,4), & (6,5), & (6,6) \end{Bmatrix}$$
+> Here, $n(S) = 36$.
+> 
+> **2. Probabilities of Events:**
+> * **Case (i): $P(X = Y)$ (Both faces show the same number):**
+>   Favorable outcomes $= \{(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)\} \implies 6 \text{ outcomes}$.
+>   $$P(X = Y) = \frac{6}{36} = \mathbf{\frac{1}{6}}$$
+> * **Case (ii): $P(X > Y)$ (Red die shows a larger number than White die):**
+>   Favorable outcomes $= \{(2,1), (3,1), (3,2), (4,1), (4,2), (4,3), (5,1), (5,2), (5,3), (5,4), (6,1), (6,2), (6,3), (6,4), (6,5)\} \implies 15 \text{ outcomes}$.
+>   $$P(X > Y) = \frac{15}{36} = \mathbf{\frac{5}{12}}$$
+> * **Case (iii): $P(X + Y \ge 7)$ (Sum of the two faces is at least $7$):**
+>   Favorable outcomes $= \{(1,6), (2,5), (2,6), (3,4), (3,5), (3,6), (4,3), (4,4), (4,5), (4,6), (5,2), (5,3), (5,4), (5,5), (5,6), (6,1), (6,2), (6,3), (6,4), (6,5), (6,6)\} \implies 21 \text{ outcomes}$.
+>   $$P(X + Y \ge 7) = \frac{21}{36} = \mathbf{\frac{7}{12}}$$
+> 
+> **3. Expectation $E(X)$ and Variance $V(X)$ of a Single Die:**
+> For a single fair die, $X \in \{1, 2, 3, 4, 5, 6\}$ with equal probability $P(X = x) = \frac{1}{6}$ for each outcome:
+> 
+> | $X = x$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+> | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+> | $P(X = x)$ | $\frac{1}{6}$ | $\frac{1}{6}$ | $\frac{1}{6}$ | $\frac{1}{6}$ | $\frac{1}{6}$ | $\frac{1}{6}$ |
+> 
+> * **Expectation $E(X)$:**
+>   $$E(X) = \sum_{x=1}^{6} x \cdot P(x) = \frac{1}{6}(1 + 2 + 3 + 4 + 5 + 6) = \frac{1}{6} \cdot \frac{6(6 + 1)}{2} = \frac{21}{6} = \mathbf{3.5}$$
+> * **Second Raw Moment $E(X^2)$:**
+>   $$E(X^2) = \sum_{x=1}^{6} x^2 \cdot P(x) = \frac{1}{6}(1^2 + 2^2 + 3^2 + 4^2 + 5^2 + 6^2) = \frac{1}{6} \cdot \frac{6(6 + 1)(2 \times 6 + 1)}{6} = \frac{91}{6} \approx 15.167$$
+> * **Variance $V(X)$:**
+>   $$V(X) = E(X^2) - [E(X)]^2 = 15.167 - (3.5)^2 = 15.167 - 12.25 = \mathbf{2.917} \quad \left(\text{or } \frac{35}{12}\right)$$
+
+---
+
+> [!example] Example 12: Contingency Table & Urn (Ball Drawing) Problems
+> **Part A (Contingency Table):** From the following $2 \times 2$ classification table of $100$ observations for events $F$ and $C$:
+> 
+> | | $C$ | $\bar{C}$ | **Total** |
+> | :---: | :---: | :---: | :---: |
+> | **$F$** | $40$ | $10$ | $50$ |
+> | **$\bar{F}$** | $20$ | $30$ | $50$ |
+> | **Total** | $60$ | $40$ | **$100$** |
+> 
+> Find $P(F)$, $P(C)$, $P(\bar{F} \cap \bar{C})$, and $P(F \cup C)$.
+> 
+> **Solution (Part A):**
+> * $P(F) = \frac{50}{100} = \mathbf{0.5}$
+> * $P(C) = \frac{60}{100} = \mathbf{0.6}$
+> * $P(\bar{F} \cap \bar{C}) = \frac{30}{100} = \mathbf{0.3}$
+> * Using De Morgan's Law, $(F \cup C)' = \bar{F} \cap \bar{C}$:
+>   $$P(F \cup C) = 1 - P(\bar{F} \cap \bar{C}) = 1 - 0.3 = \mathbf{0.7}$$
+>   *(Verification via Additive Law: $P(F \cup C) = P(F) + P(C) - P(F \cap C) = 0.5 + 0.6 - 0.4 = 0.7$)*
+> 
+> ---
+> 
+> **Part B (Drawing a Ball from a Box):** A box contains $3$ Red ($R$), $4$ White ($W$), and $3$ Black ($B$) balls. If $1$ ball is drawn at random, find the probability of getting a Black ball, $P(1B)$.
+> 
+> **Solution (Part B):**
+> * Total number of balls $= 3 + 4 + 3 = 10$
+> * Number of Black balls $= 3$
+> * Probability of drawing $1$ Black ball:
+>   $$P(1B) = \frac{{}^3C_1}{{}^ {10}C_1} = \frac{3}{10} = \mathbf{0.3}$$
+
