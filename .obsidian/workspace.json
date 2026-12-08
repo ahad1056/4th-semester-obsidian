@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Stat Daily Class Note.md",
+                "file": "Dashboard.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Stat Daily Class Note"
+              "title": "Dashboard"
             }
           },
           {
@@ -50,7 +50,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -230,8 +230,9 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "eb533b53a2cbb833",
+  "active": "547cde93aaf11ea9",
   "lastOpenFiles": [
+    "Dashboard.md",
     "stat Importent math.md",
     "Stat Daily Class Note.md",
     "Stat Daily Class Note-1796661899209.webp",
@@ -239,7 +240,6 @@
     "Stat Daily Class Note-1796661648098.webp",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "305 Statistics/Important Formulas, Data Tables & Z-T-Tables.md",
-    "Dashboard.md",
     "Communication Systems/Important Maths.md",
     "Machine Daily Class Notes.md",
     "Screenshot_2026-12-07-15-38-26-402_com.flyersoft.moonreaderp.webp",
