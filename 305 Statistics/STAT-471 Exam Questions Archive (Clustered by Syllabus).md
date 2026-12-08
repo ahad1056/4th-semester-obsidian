@@ -22,9 +22,9 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 - [Y16,Q3a,M1] a) Define mean, median and mode for a discrete distribution after explaining the concept of mean, median and mode. State the important properties of arithmetic mean and prove any one of them.[^4]  [3] #theory #definition #derivation
 - [Y16,Q3b,M1] b) What are the desirable properties of a good measure of central tendency? Which one is the best? Why?[^5] [2.75] #theory
 - [Y18,Q3a,M1] a) What is central tendency? Mention the different measures of central tendency. Which measure do you consider the best and why? Prove that for two positive non zero observations:$i) A.M. \ge G.M. \ge H.M.$   $ii) A.M. \times H.M. = (G.M.)^2$ [6] [^6] #theory #definition #derivation
-- [Y18,Q3b,M1] b) Show that for first n natural numbers arithmetic mean is equal to \frac{n+1}{2}. [2.75] #derivation
-- [Y22,Q1a,M1] a) What do you mean by dispersion? What are the important measures of dispersion? [2] #theory #definition
-- [Y16,Q4a,M1] a) What is meant by dispersion of a set of data? What are its important measures? What are the differences between standard deviation and coefficient of variation? [2.75] #theory #definition
+- [Y18,Q3b,M1] b) Show that for first n natural numbers arithmetic mean is equal to $\frac{n+1}{2}.$ [2.75] #derivation
+- [Y22,Q1a,M1] a) What do you mean by dispersion? What are the important measures of dispersion?[^7] [2] #theory #definition
+- [Y16,Q4a,M1] a) What is meant by dispersion of a set of data? What are its important measures? What are the differences between standard deviation and coefficient of variation? [^8][2.75] #theory #definition
 - [Y18,Q4a,M1] a) Explain the term dispersion. Why do you need to study dispersion? What are different absolute and relative measures of dispersion? Distinguish between standard deviation and co-efficient of variation. [3.75] #theory #definition
 - [Y21,Q1a,M1] a) What do you mean by dispersion? What are its measures? How does an absolute measure differ from relative measures? [3] #theory #definition
 - [Y21,Q1b,M1] b) Explain any one absolute measure of dispersion. [2] #theory
@@ -326,6 +326,8 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	&= 0 = \text{R.H.S.} \quad \textbf{(Proved)}
 	\end{aligned}$$
 
+
+
 [^5]: ### **Answer to the Question No. 3(b)**
 	
 	#### **1. Desirable Properties of a Good Measure of Central Tendency:**
@@ -350,6 +352,8 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	* **Uses Every Observation:** Unlike Median and Mode, it incorporates every single data value in its calculation.
 	* **Algebraic Versatility:** It is widely used in advanced statistical theories and tests (e.g., Variance, Correlation, Regression, t-test, and ANOVA).
 	* **High Sampling Stability:** Among all averages, the arithmetic mean shows the least variation from sample to sample drawn from the same population.
+
+
 
 [^6]: ### **Answer to the Question No. 3(a)**
 	
@@ -428,3 +432,50 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	&= \left(\sqrt{ab}\right)^2 \\
 	&= (\text{G.M.})^2 = \text{R.H.S.} \quad \textbf{(Proved)}
 	\end{aligned}$$
+
+
+[^7]: ### **Answer to the Question No. 1(a)**
+	
+	#### **1. Meaning of Dispersion:**
+	**Dispersion** (or variation) refers to the degree or extent to which numerical data tend to spread, scatter, or vary about a central value (such as the mean or median). It measures the lack of uniformity or consistency among the observations in a dataset.
+	* **Example:** Two datasets $\{10, 10, 10\}$ and $\{0, 10, 20\}$ both have the same mean ($10$), but the second dataset has higher dispersion because its values are spread out.
+	
+	---
+	
+	#### **2. Important Measures of Dispersion:**
+	Measures of dispersion are broadly classified into two categories:
+	
+	**A. Absolute Measures of Dispersion:**
+	1. **Range ($R$)**
+	2. **Quartile Deviation ($Q.D.$)** (or Semi-interquartile Range)
+	3. **Mean Deviation ($M.D.$)**
+	4. **Standard Deviation ($\sigma$ or $s$)** and **Variance ($\sigma^2$ or $s^2$)**
+	
+	**B. Relative Measures of Dispersion:**
+	1. **Coefficient of Range**
+	2. **Coefficient of Quartile Deviation**
+	3. **Coefficient of Mean Deviation**
+	4. **Coefficient of Variation ($C.V.$)**
+
+[^8]: ### **Answer to the Question No. 4(a)**
+	
+	#### **1. Meaning of Dispersion:**
+	**Dispersion** refers to the degree or extent to which individual observations in a dataset scatter or spread out from a central value (such as the arithmetic mean or median). It indicates the variability or lack of uniformity within the data.
+	
+	---
+	
+	#### **2. Important Measures of Dispersion:**
+	The important measures of dispersion are divided into two types:
+	* **Absolute Measures:** Range, Quartile Deviation ($Q.D.$), Mean Deviation ($M.D.$), Standard Deviation ($\sigma$), and Variance ($\sigma^2$).
+	* **Relative Measures:** Coefficient of Range, Coefficient of Quartile Deviation, Coefficient of Mean Deviation, and Coefficient of Variation ($C.V.$).
+	
+	---
+	
+	#### **3. Differences between Standard Deviation and Coefficient of Variation:**
+	
+	| Basis | Standard Deviation ($\sigma$) | Coefficient of Variation ($C.V.$) |
+	| :--- | :--- | :--- |
+	| **1. Type of Measure** | It is an **absolute measure** of dispersion. | It is a **relative measure** of dispersion. |
+	| **2. Formula** | $\sigma = \sqrt{\frac{\sum (x_i - \bar{x})^2}{N}}$ | $C.V. = \frac{\sigma}{\bar{x}} \times 100$ |
+	| **3. Unit of Measurement** | It is expressed in the **same unit** as the original data (e.g., kg, cm, Taka). | It is a **unit-free** (pure) number, always expressed as a percentage ($\%$). |
+	| **4. Purpose / Use** | Used to measure the spread within a single dataset having the same unit. | Used to compare the variability or consistency between two or more datasets with different units or widely different means. |
