@@ -12,7 +12,7 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 - [Y16,Q1a,M1] a) Define and distinguish between Statistic and Applied Statistics. Discuss in brief the role of statistics in Engineering & Technology. [2.75] #theory #definition
 - [Y18,Q1a,M1] a) What is statistics? Write the role of statistics in Engineering. [2.75] #theory #definition
 - [Y23,Q1a,M1] a) Define statistics. Write down some functions of Statistics. Being a student of EEE, discuss the importance of studying statistics in various fields especially in engineering research. [3] #theory #definition
-- [Y16,Q1b,M1] b) Differentiate the followings: (i) Population and Sample (ii) Variable and Random Variable (iii) Discrete Variable and Continuous Variable (iv) Primary data and Secondary data. [4] #theory #definition
+- [Y16,Q1b,M1] b) Differentiate the followings: (i) Population and Sample (ii) Variable and Random Variable (iii) Discrete Variable and Continuous Variable (iv) Primary data and Secondary data.[^1] [4] #theory #definition
 - [Y18,Q2a,M1] a) Define variable. Distinguish between qualitative variable and quantitative variable. [1.75] #theory #definition
 - [Y18,Q2b,M1] b) What do you mean by measurement of scale? Write down the different scales of measurement. Identify the following variables as proper scaling measurement: Blood Pressure, Temperature in an equipment, No. of defect, Economic Status, Sugar Level, Eye Color, Electric Fuse, IQ test score, General Knowledge, Teaching Performance. [5] #theory #definition #applied
 - [Y23,Q1f,M1] f) State the type of scale (nominal/ordinal/interval/ratio) of the following case: i) Economic status of worker working in a factory; ii) Body temperature of patients in a hospital. [1] #theory #applied
@@ -198,3 +198,31 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 - [Y24,Q5c,M3.5] c) An electronics firm evaluated whether worker disabilities affect performance. Using a significance level of $\alpha = 0.05$, determine whether disabilities impact performance based on the sample data below: (table provided). (Given critical value: $\chi^2_{0.05,2} = 5.99$) [3.5]
 
 ---
+
+[^1]: **(i) Difference between Population and Sample:**
+	
+	|**Basis**|**Population**|**Sample**|
+	|---|---|---|
+	|**Definition**|A population is the complete set or aggregate of all individuals, objects, or measurements having some common observable characteristics.|A sample is a finite subset or representative part selected from a population for statistical investigation.|
+	|**Example**|All students currently studying at a university.|100 students randomly selected from that university for a survey.|
+	
+	**(ii) Difference between Variable and Random Variable:**
+	
+	|**Basis**|**Variable**|**Random Variable**|
+	|---|---|---|
+	|**Definition**|A variable is a measurable characteristic or attribute that can take different values from individual to individual or over time.|A random variable is a real-valued function defined over the sample space of a random experiment whose values are determined by chance.|
+	|**Example**|Height or weight of students in a class.|Number of heads obtained when tossing a coin 3 times ($X = 0, 1, 2, 3$).|
+	
+	**(iii) Difference between Discrete Variable and Continuous Variable:**
+	
+	|**Basis**|**Discrete Variable**|**Continuous Variable**|
+	|---|---|---|
+	|**Definition**|A variable that can assume only isolated, countable, or integer values within a given range is called a discrete variable.|A variable that can take any numerical value (including fractions and decimals) within a specified interval is called a continuous variable.|
+	|**Example**|Number of children in a family, number of road accidents per day.|Temperature of a city, height or weight of a person.|
+	
+	**(iv) Difference between Primary Data and Secondary Data:**
+	
+	|**Basis**|**Primary Data**|**Secondary Data**|
+	|---|---|---|
+	|**Definition**|Data collected directly by the investigator for the first time for a specific statistical purpose are called primary data.|Data that have already been collected, processed, and published by some other agency or person are called secondary data.|
+	|**Example**|Data collected directly by a researcher through a personal interview or questionnaire.|Population data collected from the Bangladesh Bureau of Statistics (BBS) report.|
