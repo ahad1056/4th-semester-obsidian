@@ -19,7 +19,7 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 - [Y16,Q2a,M1] a) Define frequency and frequency distribution. Describe the various steps involved in the construction of a frequency distribution from raw data. [^3][3.75] #theory #definition
 - [Y16,Q2c,M1] c) What are the important graphs for representing a frequency distribution of quantitative data? Describe any one of them. [3] #theory
 - [Y18,Q2c,M1] c) What is graphical presentation of data? Distinguish between ogive curve and cumulative frequency polygon. [2] #theory #definition
-- [Y16,Q3a,M1] a) Define mean, median and mode for a discrete distribution after explaining the concept of mean, median and mode. State the important properties of arithmetic mean and prove any one of them. [3] #theory #definition #derivation
+- [Y16,Q3a,M1] a) Define mean, median and mode for a discrete distribution after explaining the concept of mean, median and mode. State the important properties of arithmetic mean and prove any one of them.[^4]  [3] #theory #definition #derivation
 - [Y16,Q3b,M1] b) What are the desirable properties of a good measure of central tendency? Which one is the best? Why? [2.75] #theory
 - [Y18,Q3a,M1] a) What is central tendency? Mention the different measures of central tendency. Which measure do you consider the best and why? Prove that for two positive non zero observations: i) A.M. \ge G.M. \ge H.M. ii) A.M. \times H.M. = (G.M.)^2 [6] #theory #definition #derivation
 - [Y18,Q3b,M1] b) Show that for first n natural numbers arithmetic mean is equal to \frac{n+1}{2}. [2.75] #derivation
@@ -226,7 +226,7 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	|---|---|---|
 	|**Definition**|Data collected directly by the investigator for the first time for a specific statistical purpose are called primary data.|Data that have already been collected, processed, and published by some other agency or person are called secondary data.|
 	|**Example**|Data collected directly by a researcher through a personal interview or questionnaire.|Population data collected from the Bangladesh Bureau of Statistics (BBS) report.|
-[^2]: ### **Answer to the Question No. 2(a)**
+[^2]:  ### **Answer to the Question No. 2(a)**
 	
 	#### **Definition of Variable:**
 	A **variable** is a measurable characteristic, attribute, or quantity that can assume different values from individual to individual, object to object, or over time. 
@@ -242,6 +242,8 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	| **2. Mathematical Operations** | Arithmetic operations (such as addition, subtraction, or averaging) cannot be performed meaningfully on qualitative variables. | Arithmetic operations can be performed meaningfully on quantitative variables. |
 	| **3. Sub-types** | It is categorized into **Nominal** and **Ordinal** scales. | It is classified into **Discrete** and **Continuous** variables. |
 	| **4. Example** | Gender (Male/Female), Blood group (A, B, AB, O), Religion, Marital status. | Height (170 cm), Weight (65 kg), Monthly income, Number of students. |
+
+
 [^3]: # **Answer to the Question No. 2(a)**
 	
 	#### **1. Definition of Frequency:**
@@ -279,3 +281,46 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	
 	**Step 6: Count the Frequencies ($f$)**
 	Count the total number of tally marks in each class interval and record the numerical value in the frequency column. Finally, verify that the sum of all frequencies equals the total number of observations ($\sum f = N$).
+
+[^4]: ### **Answer to the Question No. 3(a)**
+	
+	#### **1. Concept and Definition of Mean, Median, and Mode (for a Discrete Distribution):**
+	
+	* **Arithmetic Mean:**
+	  * **Concept:** Mean is the most common measure of central tendency that represents the average value or center of gravity of a dataset.
+	  * **Definition:** For a discrete distribution where values $x_1, x_2, \dots, x_n$ occur with corresponding frequencies $f_1, f_2, \dots, f_n$, the arithmetic mean ($\bar{x}$) is defined as the sum of the products of values and their frequencies divided by the total frequency ($N$):
+	    $$\bar{x} = \frac{\sum_{i=1}^{n} f_i x_i}{N}, \quad \text{where } N = \sum_{i=1}^{n} f_i$$
+	
+	* **Median:**
+	  * **Concept:** Median is a positional average that divides an ordered dataset into two equal halves, such that $50\%$ of the observations lie below it and $50\%$ lie above it.
+	  * **Definition:** In a discrete frequency distribution arranged in ascending order of magnitude, the median is the value of the variable corresponding to the cumulative frequency just greater than or equal to $\frac{N}{2}$ (or the value of the $\left(\frac{N+1}{2}\right)^{\text{th}}$ observation).
+	
+	* **Mode:**
+	  * **Concept:** Mode is the most typical or fashionable value in a distribution around which observations tend to concentrate most heavily.
+	  * **Definition:** For a discrete frequency distribution, the mode is defined as the value of the variable ($x_i$) that possesses the **maximum frequency** ($f_i$).
+	
+	---
+	
+	#### **2. Important Properties of Arithmetic Mean:**
+	1. The algebraic sum of deviations of a set of observations from their arithmetic mean is always zero: $\sum f_i (x_i - \bar{x}) = 0$.
+	2. The sum of squares of deviations of a set of observations is minimum when taken about the arithmetic mean: $\sum f_i (x_i - \bar{x})^2$ is minimum.
+	3. Arithmetic mean is affected by both change of origin and change of scale (i.e., if $y_i = \frac{x_i - a}{h}$, then $\bar{x} = a + h\bar{y}$).
+	4. If two or more groups have sizes $N_1, N_2$ and means $\bar{x}_1, \bar{x}_2$, their combined mean is $\bar{x}_{12} = \frac{N_1\bar{x}_1 + N_2\bar{x}_2}{N_1 + N_2}$.
+	
+	---
+	
+	#### **3. Proof of Property 1: $\sum_{i=1}^{n} f_i (x_i - \bar{x}) = 0$**
+	
+	**Proof:**
+	We know that for a discrete frequency distribution, the arithmetic mean is:
+	$$\bar{x} = \frac{\sum_{i=1}^{n} f_i x_i}{N} \implies \sum_{i=1}^{n} f_i x_i = N\bar{x} \quad \text{--- (i)}$$
+	
+	Now, taking the left-hand side (L.H.S.):
+	$$\begin{aligned}
+	\text{L.H.S.} &= \sum_{i=1}^{n} f_i (x_i - \bar{x}) \\
+	&= \sum_{i=1}^{n} (f_i x_i - f_i \bar{x}) \\
+	&= \sum_{i=1}^{n} f_i x_i - \bar{x} \sum_{i=1}^{n} f_i \quad [\text{since } \bar{x} \text{ is a constant}] \\
+	&= N\bar{x} - \bar{x}(N) \quad [\text{from equation (i) and } \sum_{i=1}^{n} f_i = N] \\
+	&= N\bar{x} - N\bar{x} \\
+	&= 0 = \text{R.H.S.} \quad \textbf{(Proved)}
+	\end{aligned}$$
