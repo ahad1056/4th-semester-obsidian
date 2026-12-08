@@ -30,7 +30,7 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 - [Y21,Q1b,M1] b) Explain any one absolute measure of dispersion.[^11] [2] #theory
 - [Y23,Q2a,M1] a) Define measures of dispersion and explain why they are important in statistics.[^12]  [2] #theory #definition
 - [Y24,Q1a,M1] a) Define measure of dispersion. Show that for any two positive observations, the standard deviation is equal to half of their range. [^13] [3] #theory #definition #derivation
-- [Y22,Q1b,M1] b) Define standard deviation and coefficient of variation. Why sometimes coefficient of variation is better than standard deviation as a measure of dispersion? [3] #theory #definition
+- [Y22,Q1b,M1] b) Define standard deviation and coefficient of variation. Why sometimes coefficient of variation is better than standard deviation as a measure of dispersion?  [^14][3] #theory #definition
 - [Y21,Q2a,M1] a) In which situations would you prefer coefficient of variation over standard deviation? [2] #theory
 - [Y21,Q2b,M1] b) Distinguish between standard deviation and coefficient of variation. Find the mean and standard deviation of the first n natural numbers. [3.5] #theory #definition #derivation
 - [Y23,Q2b,M1] b) Define standard deviation and coefficient of variation. Why sometimes coefficient of variation is better than standard deviation as a measure of dispersion? [3] #theory #definition
@@ -619,3 +619,24 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	
 	Substituting $a - b = \text{Range}$ from Equation (1):
 	$$\sigma = \frac{\text{Range}}{2} \quad \textbf{(Proved)}$$
+
+[^14]: ### **Answer to the Question No. 1(b)**
+	
+	#### **1. Definition of Standard Deviation:**
+	**Standard Deviation** is the positive square root of the arithmetic mean of the squares of deviations of all observations from their arithmetic mean. It is an absolute measure of dispersion denoted by $\sigma$ (for population) or $s$ (for sample).
+	* **Formula:**
+	  $$\sigma = \sqrt{\frac{\sum (x_i - \bar{x})^2}{N}}$$
+	
+	#### **2. Definition of Coefficient of Variation:**
+	**Coefficient of Variation ($C.V.$)** is the relative measure of dispersion corresponding to standard deviation. It is defined as the percentage ratio of the standard deviation to the arithmetic mean of a dataset.
+	* **Formula:**
+	  $$C.V. = \frac{\sigma}{\bar{x}} \times 100\%$$
+	
+	---
+	
+	#### **3. Why Coefficient of Variation is Sometimes Better than Standard Deviation:**
+	Standard deviation is an **absolute measure** expressed in the unit of the original data, whereas the coefficient of variation is a **unit-free relative measure**. Therefore, $C.V.$ is better than standard deviation in the following situations:
+	
+	1. **Comparing Datasets with Different Units:** Standard deviation cannot compare the variability of two datasets measured in different units (e.g., height in centimeters vs. weight in kilograms). Since $C.V.$ is a pure, unit-free percentage, it makes such comparisons possible.
+	2. **Comparing Datasets with Widely Different Means:** When two datasets have the same unit but significantly different averages (e.g., daily wages of executives vs. factory workers, or prices of gold vs. rice), comparing absolute standard deviations can be misleading. $C.V.$ adjusts for the size of the mean, giving a true measure of relative consistency.
+	3. **Judging Consistency and Stability:** A dataset with a lower $C.V.$ is more consistent, stable, and uniform than one with a higher $C.V.$, making it ideal for comparing investment risks or player performance.
