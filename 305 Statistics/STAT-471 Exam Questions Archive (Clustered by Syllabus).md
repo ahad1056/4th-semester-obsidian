@@ -21,7 +21,7 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 - [Y18,Q2c,M1] c) What is graphical presentation of data? Distinguish between ogive curve and cumulative frequency polygon. [2] #theory #definition
 - [Y16,Q3a,M1] a) Define mean, median and mode for a discrete distribution after explaining the concept of mean, median and mode. State the important properties of arithmetic mean and prove any one of them.[^4]  [3] #theory #definition #derivation
 - [Y16,Q3b,M1] b) What are the desirable properties of a good measure of central tendency? Which one is the best? Why?[^5] [2.75] #theory
-- [Y18,Q3a,M1] a) What is central tendency? Mention the different measures of central tendency. Which measure do you consider the best and why? Prove that for two positive non zero observations: i) A.M. \ge G.M. \ge H.M. ii) A.M. \times H.M. = (G.M.)^2 [6] #theory #definition #derivation
+- [Y18,Q3a,M1] a) What is central tendency? Mention the different measures of central tendency. Which measure do you consider the best and why? Prove that for two positive non zero observations:$i) A.M. \ge G.M. \ge H.M.$   $ii) A.M. \times H.M. = (G.M.)^2$ [6] [^6] #theory #definition #derivation
 - [Y18,Q3b,M1] b) Show that for first n natural numbers arithmetic mean is equal to \frac{n+1}{2}. [2.75] #derivation
 - [Y22,Q1a,M1] a) What do you mean by dispersion? What are the important measures of dispersion? [2] #theory #definition
 - [Y16,Q4a,M1] a) What is meant by dispersion of a set of data? What are its important measures? What are the differences between standard deviation and coefficient of variation? [2.75] #theory #definition
@@ -350,3 +350,81 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	* **Uses Every Observation:** Unlike Median and Mode, it incorporates every single data value in its calculation.
 	* **Algebraic Versatility:** It is widely used in advanced statistical theories and tests (e.g., Variance, Correlation, Regression, t-test, and ANOVA).
 	* **High Sampling Stability:** Among all averages, the arithmetic mean shows the least variation from sample to sample drawn from the same population.
+
+[^6]: ### **Answer to the Question No. 3(a)**
+	
+	#### **1. Definition of Central Tendency:**
+	**Central tendency** is the statistical property of a dataset by which observations tend to cluster or concentrate around a central or typical value. A single representative value that summarizes the entire distribution by locating its center is called a **measure of central tendency** (or an average).
+	
+	---
+	
+	#### **2. Different Measures of Central Tendency:**
+	The five standard measures of central tendency are:
+	1. **Arithmetic Mean (A.M.)**
+	2. **Median**
+	3. **Mode**
+	4. **Geometric Mean (G.M.)**
+	5. **Harmonic Mean (H.M.)**
+	
+	---
+	
+	#### **3. Which Measure is Considered the Best and Why?**
+	Among all measures, the **Arithmetic Mean (A.M.)** is considered the **best** measure of central tendency because it fulfills almost all the criteria of an ideal average (as stated by Prof. Yule):
+	* **Rigidly Defined:** It is defined by an exact mathematical formula, leaving no scope for personal bias.
+	* **Based on All Observations:** Unlike Median and Mode, it takes every single value in the dataset into account.
+	* **Capable of Further Algebraic Treatment:** It serves as the foundation for advanced statistical analyses (such as Variance, Standard Deviation, Correlation, Regression, and Hypothesis Testing).
+	* **Sampling Stability:** It is least affected by sampling fluctuations compared to other positional averages.
+	
+	---
+	
+	#### **4. Mathematical Proofs for Two Positive Non-Zero Observations:**
+	
+	Let the two positive non-zero observations be $a$ and $b$ (where $a > 0, b > 0$). By definition:
+	* $\text{Arithmetic Mean (A.M.)} = \frac{a + b}{2}$
+	* $\text{Geometric Mean (G.M.)} = \sqrt{ab}$
+	* $\text{Harmonic Mean (H.M.)} = \frac{2}{\frac{1}{a} + \frac{1}{b}} = \frac{2ab}{a + b}$
+	
+	---
+	
+	##### **Proof of (i): $\text{A.M.} \ge \text{G.M.} \ge \text{H.M.}$**
+	
+	**Part 1: To prove $\text{A.M.} \ge \text{G.M.}$**
+	
+	Since $a$ and $b$ are positive real numbers, the square of the difference between their square roots is always non-negative:
+	$$(\sqrt{a} - \sqrt{b})^2 \ge 0$$
+	$$\implies a - 2\sqrt{ab} + b \ge 0$$
+	$$\implies a + b \ge 2\sqrt{ab}$$
+	
+	Dividing both sides by $2$:
+	$$\frac{a + b}{2} \ge \sqrt{ab}$$
+	$$\therefore \text{A.M.} \ge \text{G.M.} \quad \text{--- (Equation 1)}$$
+	
+	**Part 2: To prove $\text{G.M.} \ge \text{H.M.}$**
+	
+	From Equation (1), we have:
+	$$\frac{a + b}{2} \ge \sqrt{ab}$$
+	
+	Taking reciprocals on both sides (which reverses the inequality sign):
+	$$\frac{2}{a + b} \le \frac{1}{\sqrt{ab}}$$
+	
+	Multiplying both sides by the positive quantity $ab$:
+	$$\frac{2ab}{a + b} \le \frac{ab}{\sqrt{ab}}$$
+	$$\implies \frac{2ab}{a + b} \le \sqrt{ab}$$
+	$$\therefore \text{H.M.} \le \text{G.M.} \quad \text{or} \quad \text{G.M.} \ge \text{H.M.} \quad \text{--- (Equation 2)}$$
+	
+	Combining Equation (1) and Equation (2), we get:
+	$$\text{A.M.} \ge \text{G.M.} \ge \text{H.M.} \quad \textbf{(Proved)}$$
+	*(Note: Equality holds if and only if $a = b$.)*
+	
+	---
+	
+	##### **Proof of (ii): $\text{A.M.} \times \text{H.M.} = (\text{G.M.})^2$**
+	
+	Taking the Left-Hand Side (L.H.S.):
+	$$\begin{aligned}
+	\text{L.H.S.} &= \text{A.M.} \times \text{H.M.} \\
+	&= \left(\frac{a + b}{2}\right) \times \left(\frac{2ab}{a + b}\right) \\
+	&= ab \\
+	&= \left(\sqrt{ab}\right)^2 \\
+	&= (\text{G.M.})^2 = \text{R.H.S.} \quad \textbf{(Proved)}
+	\end{aligned}$$
