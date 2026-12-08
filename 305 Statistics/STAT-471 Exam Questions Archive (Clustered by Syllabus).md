@@ -25,11 +25,11 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 - [Y18,Q3b,M1] b) Show that for first n natural numbers arithmetic mean is equal to $\frac{n+1}{2}.$ [2.75] #derivation
 - [Y22,Q1a,M1] a) What do you mean by dispersion? What are the important measures of dispersion?[^7] [2] #theory #definition
 - [Y16,Q4a,M1] a) What is meant by dispersion of a set of data? What are its important measures? What are the differences between standard deviation and coefficient of variation? [^8][2.75] #theory #definition
-- [Y18,Q4a,M1] a) Explain the term dispersion. Why do you need to study dispersion? What are different absolute and relative measures of dispersion? Distinguish between standard deviation and co-efficient of variation. [3.75] #theory #definition
-- [Y21,Q1a,M1] a) What do you mean by dispersion? What are its measures? How does an absolute measure differ from relative measures? [3] #theory #definition
-- [Y21,Q1b,M1] b) Explain any one absolute measure of dispersion. [2] #theory
-- [Y23,Q2a,M1] a) Define measures of dispersion and explain why they are important in statistics. [2] #theory #definition
-- [Y24,Q1a,M1] a) Define measure of dispersion. Show that for any two positive observations, the standard deviation is equal to half of their range. [3] #theory #definition #derivation
+- [Y18,Q4a,M1] a) Explain the term dispersion. Why do you need to study dispersion? What are different absolute and relative measures of dispersion? Distinguish between standard deviation and co-efficient of variation.[^9] [3.75] #theory #definition
+- [Y21,Q1a,M1] a) What do you mean by dispersion? What are its measures? How does an absolute measure differ from relative measures?[^10] [3] #theory #definition
+- [Y21,Q1b,M1] b) Explain any one absolute measure of dispersion.[^11] [2] #theory
+- [Y23,Q2a,M1] a) Define measures of dispersion and explain why they are important in statistics.[^12]  [2] #theory #definition
+- [Y24,Q1a,M1] a) Define measure of dispersion. Show that for any two positive observations, the standard deviation is equal to half of their range. [^13] [3] #theory #definition #derivation
 - [Y22,Q1b,M1] b) Define standard deviation and coefficient of variation. Why sometimes coefficient of variation is better than standard deviation as a measure of dispersion? [3] #theory #definition
 - [Y21,Q2a,M1] a) In which situations would you prefer coefficient of variation over standard deviation? [2] #theory
 - [Y21,Q2b,M1] b) Distinguish between standard deviation and coefficient of variation. Find the mean and standard deviation of the first n natural numbers. [3.5] #theory #definition #derivation
@@ -457,6 +457,8 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	3. **Coefficient of Mean Deviation**
 	4. **Coefficient of Variation ($C.V.$)**
 
+
+
 [^8]: ### **Answer to the Question No. 4(a)**
 	
 	#### **1. Meaning of Dispersion:**
@@ -479,3 +481,141 @@ Topics Covered: Intro to Stats, Data Types, Frequency Distributions, Central Ten
 	| **2. Formula** | $\sigma = \sqrt{\frac{\sum (x_i - \bar{x})^2}{N}}$ | $C.V. = \frac{\sigma}{\bar{x}} \times 100$ |
 	| **3. Unit of Measurement** | It is expressed in the **same unit** as the original data (e.g., kg, cm, Taka). | It is a **unit-free** (pure) number, always expressed as a percentage ($\%$). |
 	| **4. Purpose / Use** | Used to measure the spread within a single dataset having the same unit. | Used to compare the variability or consistency between two or more datasets with different units or widely different means. |
+
+
+[^9]: ### **Answer to the Question No. 4(a)**
+	
+	#### **1. Explanation of the Term Dispersion:**
+	**Dispersion** (also known as variation or spread) refers to the degree or extent to which numerical observations in a dataset scatter or spread out around a central value (such as the arithmetic mean or median). While central tendency locates the center of the data, dispersion reveals how tightly or widely the data points are distributed around that center.
+	* **Example:** The datasets $\{48, 50, 52\}$ and $\{10, 50, 90\}$ both have the same mean ($50$), but the second dataset has much higher dispersion because its values are widely spread out.
+	
+	---
+	
+	#### **2. Why We Need to Study Dispersion:**
+	Studying dispersion is essential in statistical analysis for the following reasons:
+	1. **To Judge the Reliability of an Average:** It shows how well a central value represents the data. Smaller dispersion indicates a more reliable and representative average.
+	2. **To Compare Variability Between Datasets:** It enables us to compare two or more distributions with respect to their consistency, uniformity, or stability.
+	3. **To Control Variability:** In quality control, economics, and medicine, measuring dispersion helps identify causes of unwanted fluctuations and keep variations within acceptable limits.
+	
+	---
+	
+	#### **3. Absolute and Relative Measures of Dispersion:**
+	
+	| Absolute Measures of Dispersion | Relative Measures of Dispersion |
+	| :--- | :--- |
+	| 1. Range ($R$) | 1. Coefficient of Range |
+	| 2. Quartile Deviation ($Q.D.$) | 2. Coefficient of Quartile Deviation |
+	| 3. Mean Deviation ($M.D.$) | 3. Coefficient of Mean Deviation |
+	| 4. Standard Deviation ($\sigma$) and Variance ($\sigma^2$) | 4. Coefficient of Variation ($C.V.$) |
+	
+	---
+	
+	#### **4. Distinction between Standard Deviation and Coefficient of Variation:**
+	
+	| Basis | Standard Deviation ($\sigma$) | Coefficient of Variation ($C.V.$) |
+	| :--- | :--- | :--- |
+	| **1. Nature of Measure** | It is an **absolute measure** of dispersion. | It is a **relative measure** of dispersion. |
+	| **2. Formula** | $\sigma = \sqrt{\frac{\sum (x_i - \bar{x})^2}{N}}$ | $C.V. = \frac{\sigma}{\bar{x}} \times 100$ |
+	| **3. Unit of Expression** | Expressed in the **same unit** as the original observations (e.g., cm, kg, Taka). | It is a **unit-free** (pure) number, always expressed as a percentage ($\%$). |
+	| **4. Primary Use** | Used to measure the spread within a single dataset. | Used to compare the consistency or variability of two or more datasets having different units or widely different means. |
+
+
+[^10]: ### **Answer to the Question No. 1(a)**
+	
+	#### **1. Meaning of Dispersion:**
+	**Dispersion** (or variation) refers to the degree or extent to which individual observations in a dataset scatter or spread out around a central value (such as the arithmetic mean or median). It indicates the variability or lack of uniformity within the data.
+	
+	---
+	
+	#### **2. Measures of Dispersion:**
+	The main measures of dispersion are:
+	1. **Range** (and Coefficient of Range)
+	2. **Quartile Deviation** (and Coefficient of Quartile Deviation)
+	3. **Mean Deviation** (and Coefficient of Mean Deviation)
+	4. **Standard Deviation & Variance** (and Coefficient of Variation)
+	
+	---
+	
+	#### **3. Difference between Absolute and Relative Measures of Dispersion:**
+	
+	| Basis | Absolute Measure of Dispersion | Relative Measure of Dispersion |
+	| :--- | :--- | :--- |
+	| **1. Definition** | It measures the actual amount of variation present in a dataset. | It expresses dispersion as a pure ratio or percentage relative to a central value. |
+	| **2. Unit** | Expressed in the **same unit** as the original data (e.g., cm, kg, Taka). | It is a **unit-free** (dimensionless) pure number or percentage ($\%$). |
+	| **3. Purpose** | Used to describe the spread within a **single** dataset. | Used to **compare** the variability between two or more datasets having different units or different averages. |
+	| **4. Examples** | Range, Quartile Deviation ($Q.D.$), Mean Deviation ($M.D.$), Standard Deviation ($\sigma$). | Coefficient of Range, Coefficient of $Q.D.$, Coefficient of $M.D.$, Coefficient of Variation ($C.V.$). |
+
+
+
+[^11]: ### **Answer to the Question No. 1(b)**
+	
+	#### **Standard Deviation (An Absolute Measure of Dispersion):**
+	
+	**Definition:**
+	**Standard Deviation** is the most important and widely used absolute measure of dispersion. It is defined as the positive square root of the arithmetic mean of the squares of deviations of all observations from their arithmetic mean. It is usually denoted by the Greek letter $\sigma$ (for population) or $s$ (for sample).
+	
+	**Formula:**
+	* For ungrouped data with $N$ observations ($x_1, x_2, \dots, x_N$):
+	  $$\sigma = \sqrt{\frac{\sum_{i=1}^{N} (x_i - \bar{x})^2}{N}}$$
+	
+	* For grouped (frequency) data:
+	  $$\sigma = \sqrt{\frac{\sum_{i=1}^{n} f_i (x_i - \bar{x})^2}{N}}, \quad \text{where } N = \sum_{i=1}^{n} f_i$$
+	
+	**Key Features:**
+	* It is rigidly defined, based on all observations, and expressed in the **same unit** as the original data.
+	* A smaller standard deviation indicates that the data points are closely clustered around the mean (high consistency), whereas a larger value indicates greater spread.
+
+
+
+[^12]: ### **Answer to the Question No. 2(a)**
+	
+	#### **1. Definition of Measures of Dispersion:**
+	**Measures of dispersion** are statistical summary metrics that quantify the degree or extent to which numerical observations in a dataset scatter, spread, or vary around a central value (such as the mean or median). Common measures include Range, Quartile Deviation, Mean Deviation, and Standard Deviation.
+	
+	---
+	
+	#### **2. Importance in Statistics:**
+	Measures of dispersion are essential in statistics for the following reasons:
+	* **Judging the Reliability of an Average:** They indicate how well a measure of central tendency represents the dataset. Smaller dispersion means the average is more reliable and representative.
+	* **Comparing Variability:** They allow us to compare two or more datasets with respect to their consistency, stability, or uniformity (e.g., comparing the consistency of two batsmen or two investment portfolios).
+	* **Controlling Quality and Risk:** They serve as the foundation for statistical quality control, risk analysis, and advanced inferential statistics (such as hypothesis testing and regression analysis).
+
+[^13]: ### **Answer to the Question No. 1(a)**
+	
+	#### **1. Definition of Measure of Dispersion:**
+	A **measure of dispersion** is a statistical metric that quantifies the degree or extent to which numerical observations in a dataset scatter, spread, or vary around a central value (such as the arithmetic mean or median). Common measures include Range, Quartile Deviation, Mean Deviation, and Standard Deviation.
+	
+	---
+	
+	#### **2. Proof: For any two positive observations, Standard Deviation is equal to half of their Range**
+	
+	Let the two positive observations be $a$ and $b$, where $a > b > 0$ (and total number of observations, $N = 2$).
+	
+	**Step 1: Find the Range ($R$)**
+	By definition, the range is the difference between the largest and smallest observations:
+	$$\text{Range } (R) = a - b \quad \text{--- (Equation 1)}$$
+	
+	**Step 2: Find the Arithmetic Mean ($\bar{x}$)**
+	$$\bar{x} = \frac{a + b}{2}$$
+	
+	**Step 3: Find the Standard Deviation ($\sigma$)**
+	By definition, the standard deviation for $N = 2$ observations is:
+	$$\sigma = \sqrt{\frac{(a - \bar{x})^2 + (b - \bar{x})^2}{2}}$$
+	
+	Substituting $\bar{x} = \frac{a + b}{2}$ into the formula:
+	$$\begin{aligned}
+	\sigma &= \sqrt{\frac{\left(a - \frac{a + b}{2}\right)^2 + \left(b - \frac{a + b}{2}\right)^2}{2}} \\
+	&= \sqrt{\frac{\left(\frac{2a - a - b}{2}\right)^2 + \left(\frac{2b - a - b}{2}\right)^2}{2}} \\
+	&= \sqrt{\frac{\left(\frac{a - b}{2}\right)^2 + \left(\frac{b - a}{2}\right)^2}{2}}
+	\end{aligned}$$
+	
+	Since $(b - a)^2 = [-(a - b)]^2 = (a - b)^2$:
+	$$\begin{aligned}
+	\sigma &= \sqrt{\frac{\frac{(a - b)^2}{4} + \frac{(a - b)^2}{4}}{2}} \\
+	&= \sqrt{\frac{\frac{2(a - b)^2}{4}}{2}} \\
+	&= \sqrt{\frac{(a - b)^2}{4}} \\
+	&= \frac{a - b}{2} \quad [\text{since } a > b, \text{ so } a - b > 0]
+	\end{aligned}$$
+	
+	Substituting $a - b = \text{Range}$ from Equation (1):
+	$$\sigma = \frac{\text{Range}}{2} \quad \textbf{(Proved)}$$
