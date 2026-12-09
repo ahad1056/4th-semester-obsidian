@@ -50,7 +50,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -230,8 +230,9 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "3075d6c3c8549115",
+  "active": "820c2418bc0699cc",
   "lastOpenFiles": [
+    "Electrical Machines/Chapter 1 - Induction Motor.md",
     "ANIMATIONS AND HTML/rotating_magnetic_field_rmf_clean_visualizer.html",
     "Chapter 1 - Induction Motor-1796786190631.webp",
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
@@ -266,7 +267,6 @@
     "401 Solid state Electronics '3'/solid state electronics.md",
     "491 Professional Law and Ethics '3'/491 Professional Law and Ethics - Course Index.md",
     "Solid State Daily Class Note.md",
-    "Electrical Machines/Chapter 1 - Induction Motor.md",
     "Solid State ANALYSED QUESTION.md",
     "LAW daily class notes.md",
     "mechanical Daily Class Note.md",
@@ -275,7 +275,6 @@
     "Projects/Buzzer game/test",
     "Projects/Buzzer game/lib/README",
     "Projects/Buzzer game/lib",
-    "Projects/Buzzer game/include/README",
     "Communication Systems/Chapter 1 - Introduction to Communication Systems & Signals.md",
     "Communication Systems/Chapter 2 -NOISE.md",
     "Untitled.canvas"
