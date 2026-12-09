@@ -29,7 +29,7 @@
               "state": {
                 "file": "new note.md",
                 "mode": "source",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
               "title": "new note"
@@ -112,7 +112,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 922.9062614440918
+    "width": 200
   },
   "right": {
     "id": "6f01bfb913ba84a3",
@@ -228,7 +228,7 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "f4d14c3ea0c953cf",
+  "active": "820c2418bc0699cc",
   "lastOpenFiles": [
     "Dashboard.md",
     "new note.md",
