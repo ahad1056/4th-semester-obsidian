@@ -2,7 +2,7 @@
 
 [[4th_Semester_Master_Roadmap]]
 [[Daily_Note_Template]]
-
+[[new note ]]
 
 ## My Courses
 - [[solid state electronics|401 Solid State Electronics]]

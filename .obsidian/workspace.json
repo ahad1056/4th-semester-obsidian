@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard.md",
+                "file": "new note.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Dashboard"
+              "title": "new note"
             }
           },
           {
@@ -108,13 +108,11 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
-    "width": 922.9062614440918,
-    "collapsed": true
+    "width": 922.9062614440918
   },
   "right": {
     "id": "6f01bfb913ba84a3",
@@ -230,8 +228,10 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "820c2418bc0699cc",
+  "active": "f4d14c3ea0c953cf",
   "lastOpenFiles": [
+    "Dashboard.md",
+    "new note.md",
     "Electrical Machines/Chapter 1 - Induction Motor.md",
     "ANIMATIONS AND HTML/rotating_magnetic_field_rmf_clean_visualizer.html",
     "Chapter 1 - Induction Motor-1796786190631.webp",
@@ -239,7 +239,6 @@
     "Machine Daily Class Notes.md",
     "Course Syllabus Electrical Machine II (0713-405).md",
     "Electrical Machines/Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed).md",
-    "Dashboard.md",
     "stat Importent math.md",
     "ANIMATIONS AND HTML/rotating_magnetic_field_3_phase_visualizer.html",
     "481 Statistics and Probability '3'/statistics and probability.md",
