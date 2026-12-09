@@ -42,7 +42,7 @@ $$\Phi_B = \Phi_m \sin(\omega t - 240^\circ)$$
 Where $\Phi_m$ is the maximum flux due to any phase. Since the windings are displaced by $120^\circ$ in space, the resultant flux ($\Phi_r$) at any instant is the vector sum of these three fluxes.
 
 We evaluate $\Phi_r$ at four specific instants of time ($\omega t = 0^\circ, 60^\circ, 120^\circ, 180^\circ$):
-
+![[rotating_magnetic_field_rmf_clean_visualizer.html]]
 * **Case 1: At $\omega t = 0^\circ$**
   * $\Phi_R = 0$
   * $\Phi_Y = \Phi_m \sin(-120^\circ) = -\frac{\sqrt{3}}{2}\Phi_m$
