@@ -4,55 +4,6 @@
 
 
 
-### 1. Function, Domain, Co-domain & Range 
-Think of a function $y = f(x)$ like a machine:
-* **Domain ($D_f$):** The set of all valid real input values ($x$) that keep the function **defined** (i.e., no division by zero like $\frac{1}{0}$ and no negative numbers inside a square root).
-* **Range ($R_f$):** The set of all actual output values ($y$) produced after plugging in the domain values.
-* **Co-domain:** The set $B$ of all *possible* outputs (Range is always a subset of the Co-domain).
-
----
-
-### 2. Shortcut to Identify Even & Odd Functions
-Replace $x$ with $(-x)$ in the function and check the result:
-* **Even Function:** If $f(-x) = f(x)$. *(e.g., $x^2, x^4, \cos x$ — even powers absorb the negative sign).*
-* **Odd Function:** If $f(-x) = -f(x)$. *(e.g., $x^3, x^5, \sin x$ — odd powers bring the negative sign to the front).*
-
----
-
-### 3. Interval Notation Rules
-* **Parentheses `( )` or Open Interval:** Endpoints are **excluded**. Example: $1 < x < 2 \implies (1, 2)$.
-* **Square Brackets `[ ]` or Closed Interval:** Endpoints are **included**. Example: $1 \le x \le 2 \implies [1, 2]$.
-* **Infinity ($\infty$ or $-\infty$):** Always use **parentheses `( )`** next to infinity. Example: $(-\infty, \infty) = \mathbb{R}$.
-
----
-
-### 4. Four Golden Rules for Solving Problems 1–9
-
-#### Type 1: Rational / Fractional Functions $f(x) = \frac{\text{Numerator}}{\text{Denominator}}$ (Problems 1, 2, 3, 6, 9)
-* **Finding Domain:** The denominator can never be zero. Set `Denominator = 0`, solve for $x$, and exclude that value from all real numbers ($\mathbb{R}$).
-  * *Example (Problem 1):* $\frac{1}{x - 2} \implies x - 2 = 0 \implies x = 2$. Thus, $D_f = \mathbb{R} - \{2\}$.
-* **Finding Range:**
-  1. Set $y = f(x)$ and rearrange the equation to express $x$ in terms of $y$ (i.e., $x = \dots$).
-  2. Set the new denominator $= 0$, solve for $y$, and exclude that value from $\mathbb{R}$.
-  * **Special Case (Problem 6):** If the numerator and denominator cancel out, e.g., $\frac{x^2 - 16}{x - 4} = x + 4$ (where $x \neq 4$), plug the excluded domain value ($x = 4$) into the simplified equation to find the missing output ($y = 4 + 4 = 8$), and exclude it from the range: $R_f = \mathbb{R} - \{8\}$.
-
-#### Type 2: Square Root Functions $f(x) = \sqrt{\text{expression}}$ (Problem 7)
-* **Finding Domain:** The expression inside a square root must be zero or positive ($\ge 0$) to yield real numbers.
-  * *Formula:* $a^2 - x^2 \ge 0 \implies x^2 \le a^2 \implies -a \le x \le a \implies [-a, a]$.
-* **Finding Range:** The output of a principal square root ($\sqrt{\quad}$) is never negative, so start with the condition **$y \ge 0$**. Square both sides ($y^2 = \dots$), solve for $x$ in terms of $y$, find the valid interval for $y$, and combine it with $y \ge 0$.
-
-#### Type 3: Absolute Value / Modulus Function $y = \frac{|x|}{x}$ (Problem 4)
-* **Definition of Modulus:**
-  $$|x| = \begin{cases} +x, & \text{when } x > 0 \\ -x, & \text{when } x < 0 \end{cases}$$
-* Since $x$ is in the denominator, $x \neq 0 \implies D_f = \mathbb{R} - \{0\}$.
-* For $x > 0$, $y = \frac{x}{x} = 1$; for $x < 0$, $y = \frac{-x}{x} = -1$. Since only two discrete numbers are produced, use curly braces: $R_f = \{-1, 1\}$.
-
-#### Type 4: Piecewise Functions (Problems 5, 8)
-* **Finding Domain:** Take the **Union ($\cup$)** of all the $x$-intervals given in the conditions.
-  * *Tip:* If one condition ends with $< a$ and the next starts with $\ge a$, they connect seamlessly (as in Problem 8). If a point is excluded from both sides ($< 1$ and $> 1$), that specific point is left out of the domain (as in Problem 5).
-* **Finding Range:** If the function outputs constant numbers without any variables, simply list those numbers inside curly braces `{ }` (e.g., $\{5, 10, 15\}$ in Problem 5, and $\{-4, -1, 3\}$ in Problem 8).
-
-
 --- 
 ### 1. Function
 
@@ -277,3 +228,55 @@ Therefore, the Range of the function is:
 $$R_f = \mathbb{R} - \left\{\frac{1}{2}\right\} \quad \text{(Ans)}$$
 
 ---
+
+
+
+
+### 1. Function, Domain, Co-domain & Range 
+Think of a function $y = f(x)$ like a machine:
+* **Domain ($D_f$):** The set of all valid real input values ($x$) that keep the function **defined** (i.e., no division by zero like $\frac{1}{0}$ and no negative numbers inside a square root).
+* **Range ($R_f$):** The set of all actual output values ($y$) produced after plugging in the domain values.
+* **Co-domain:** The set $B$ of all *possible* outputs (Range is always a subset of the Co-domain).
+
+---
+
+### 2. Shortcut to Identify Even & Odd Functions
+Replace $x$ with $(-x)$ in the function and check the result:
+* **Even Function:** If $f(-x) = f(x)$. *(e.g., $x^2, x^4, \cos x$ — even powers absorb the negative sign).*
+* **Odd Function:** If $f(-x) = -f(x)$. *(e.g., $x^3, x^5, \sin x$ — odd powers bring the negative sign to the front).*
+
+---
+
+### 3. Interval Notation Rules
+* **Parentheses `( )` or Open Interval:** Endpoints are **excluded**. Example: $1 < x < 2 \implies (1, 2)$.
+* **Square Brackets `[ ]` or Closed Interval:** Endpoints are **included**. Example: $1 \le x \le 2 \implies [1, 2]$.
+* **Infinity ($\infty$ or $-\infty$):** Always use **parentheses `( )`** next to infinity. Example: $(-\infty, \infty) = \mathbb{R}$.
+
+---
+
+### 4. Four Golden Rules for Solving Problems 
+
+#### Type 1: Rational / Fractional Functions $f(x) = \frac{\text{Numerator}}{\text{Denominator}}$
+* **Finding Domain:** The denominator can never be zero. Set `Denominator = 0`, solve for $x$, and exclude that value from all real numbers ($\mathbb{R}$).
+  * *Example (Problem 1):* $\frac{1}{x - 2} \implies x - 2 = 0 \implies x = 2$. Thus, $D_f = \mathbb{R} - \{2\}$.
+* **Finding Range:**
+  1. Set $y = f(x)$ and rearrange the equation to express $x$ in terms of $y$ (i.e., $x = \dots$).
+  2. Set the new denominator $= 0$, solve for $y$, and exclude that value from $\mathbb{R}$.
+  * **Special Case (Problem 6):** If the numerator and denominator cancel out, e.g., $\frac{x^2 - 16}{x - 4} = x + 4$ (where $x \neq 4$), plug the excluded domain value ($x = 4$) into the simplified equation to find the missing output ($y = 4 + 4 = 8$), and exclude it from the range: $R_f = \mathbb{R} - \{8\}$.
+
+#### Type 2: Square Root Functions $f(x) = \sqrt{\text{expression}}$  
+* **Finding Domain:** The expression inside a square root must be zero or positive ($\ge 0$) to yield real numbers.
+  * *Formula:* $a^2 - x^2 \ge 0 \implies x^2 \le a^2 \implies -a \le x \le a \implies [-a, a]$.
+* **Finding Range:** The output of a principal square root ($\sqrt{\quad}$) is never negative, so start with the condition **$y \ge 0$**. Square both sides ($y^2 = \dots$), solve for $x$ in terms of $y$, find the valid interval for $y$, and combine it with $y \ge 0$.
+
+#### Type 3: Absolute Value / Modulus Function $y = \frac{|x|}{x}$ (Problem 4)
+* **Definition of Modulus:**
+  $$|x| = \begin{cases} +x, & \text{when } x > 0 \\ -x, & \text{when } x < 0 \end{cases}$$
+* Since $x$ is in the denominator, $x \neq 0 \implies D_f = \mathbb{R} - \{0\}$.
+* For $x > 0$, $y = \frac{x}{x} = 1$; for $x < 0$, $y = \frac{-x}{x} = -1$. Since only two discrete numbers are produced, use curly braces: $R_f = \{-1, 1\}$.
+
+#### Type 4: Piecewise Functions (Problems 5, 8)
+* **Finding Domain:** Take the **Union ($\cup$)** of all the $x$-intervals given in the conditions.
+  * *Tip:* If one condition ends with $< a$ and the next starts with $\ge a$, they connect seamlessly (as in Problem 8). If a point is excluded from both sides ($< 1$ and $> 1$), that specific point is left out of the domain (as in Problem 5).
+* **Finding Range:** If the function outputs constant numbers without any variables, simply list those numbers inside curly braces `{ }` (e.g., $\{5, 10, 15\}$ in Problem 5, and $\{-4, -1, 3\}$ in Problem 8).
+
