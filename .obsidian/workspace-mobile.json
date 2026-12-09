@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
+                "file": "Electrical Machines/Chapter 1 - Induction Motor.md",
                 "mode": "preview",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "ELECTRICAL MACHENE"
+              "title": "Chapter 1 - Induction Motor"
             }
           },
           {
@@ -197,18 +197,19 @@
   },
   "active": "7049c109541acbd1",
   "lastOpenFiles": [
+    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
+    "Machine Daily Class Notes.md",
+    "Dashboard.md",
+    "Electrical Machines/Chapter 1 - Induction Motor.md",
     "ANIMATIONS AND HTML/rotating_magnetic_field_rmf_clean_visualizer.html",
     "Chapter 1 - Induction Motor-1796786190631.webp",
-    "Dashboard.md",
     "IMG_20261208_113049.webp",
     "491 Professional Law and Ethics '3'/491 Professional Law and Ethics - Course Index.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "stat Importent math.md",
     "305 Statistics/STAT-471 Exam Questions Archive (Clustered by Syllabus).md",
     "Stat Daily Class Note-1796661899209.webp",
-    "Machine Daily Class Notes.md",
     "02_Daily_Notes/2026-12-07.md",
-    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
     "mechanical Daily Class Note.md",
     "IMG_20261207_093309.webp",
@@ -233,7 +234,6 @@
     "Projects/Buzzer game/platformio.ini",
     "Projects/Buzzer game/test",
     "Projects/Buzzer game/src",
-    "Projects/Buzzer game/lib",
     "Communication Systems/Chapter 1 - Introduction to Communication Systems & Signals.md",
     "Mechanical Engineering/Important Formulas, Material Constants & Thermodynamic Tables.md",
     "Mechanical Engineering/Chapter 1 - Thermodynmics and 1st law.md",
