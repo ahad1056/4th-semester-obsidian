@@ -63,3 +63,6 @@ To be valid, a contract must fulfill the following criteria:
 
 ---
 **Tags:** #law #mercantile-law #contract-act-1872 #legal-contract #class-notes
+
+# 8 December class 3
+![[IMG_20261208_113049.webp]]
