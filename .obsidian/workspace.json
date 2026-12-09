@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Course Syllabus Electrical Machine II (0713-405).md",
+                "file": "Electrical Machines/Chapter 1 - Induction Motor.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Course Syllabus Electrical Machine II (0713-405)"
+              "title": "Chapter 1 - Induction Motor"
             }
           }
         ],
@@ -234,6 +234,7 @@
   "lastOpenFiles": [
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "Machine Daily Class Notes.md",
+    "Course Syllabus Electrical Machine II (0713-405).md",
     "Electrical Machines/Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed).md",
     "Dashboard.md",
     "stat Importent math.md",

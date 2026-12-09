@@ -4,6 +4,27 @@
 ![[full_induction_motor_cross_section_animation.html]]
 
 
+A three-phase induction motor operates on the principle of **electromagnetic induction**—the same fundamental principle as a static transformer. Hence, it is called a **rotating transformer** (or generalized transformer) with a short-circuited rotating secondary.
+
+#### 1. Structural & Functional Analogy
+
+| Parameter | Static Transformer | 3-Phase Induction Motor |
+| :--- | :--- | :--- |
+| **Primary Winding** | Stationary primary connected to AC supply | Stationary **stator winding** connected to 3-phase AC supply |
+| **Secondary Winding** | Stationary secondary connected to load | Rotating **rotor winding** (short-circuited) |
+| **Energy Transfer** | Mutual magnetic flux in laminated iron core | Rotating magnetic field across a narrow **air gap** |
+| **Output Power** | Electrical power | Mechanical power (due to rotor rotation) |
+
+#### 2. Key Reasons for the Analogy
+
+* **Mutual Induction:** Similar to a transformer core, the rotating magnetic flux produced by the stator links the rotor conductors and induces an EMF ($E_2$) by Faraday’s law.
+* **Equivalent Circuit:** At standstill ($s = 1$), the motor behaves exactly like a short-circuited transformer. When running ($0 < s < 1$), its electrical equivalent circuit matches a transformer supplying a variable resistive load of $R_2'\left(\frac{1-s}{s}\right)$, representing the mechanical load.
+* **Phasor Behavior:** Both machines exhibit identical phasor relationships between applied voltage, magnetizing current, core-loss current, and load-reflected secondary current.
+
+#### 3. Major Operational Differences
+
+* **Air Gap:** The presence of an air gap increases magnetic reluctance, requiring a higher magnetizing current ($30\%–50\%$ of full-load current vs. $2\%–5\%$ in a transformer).
+* **Variable Frequency:** Unlike a transformer ($f_2 = f_1$), rotor frequency varies with slip ($f_2 = s f_1$).
 
 
 ## Question: Prove that an induction motor with a 3-phase supply can produce a rotating magnetic field at a constant magnitude and speed.
