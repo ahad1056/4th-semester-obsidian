@@ -66,3 +66,7 @@ To be valid, a contract must fulfill the following criteria:
 
 # 8 December class 3
 ![[IMG_20261208_113049.webp]]
+
+# 9 December class 4
+![[IMG_20261209_233056.webp]]
+![[IMG_20261209_233105.webp]]

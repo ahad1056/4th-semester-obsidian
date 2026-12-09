@@ -1,7 +1,8 @@
 
 # 8 November class 1 
 
-   ![[IMG_20261110_112229.webp|130]]      ![[IMG_20261110_112233.webp|124]]
+   ![[IMG_20261110_112229.webp|130]]     
+     ![[IMG_20261110_112233.webp|124]]
 
 Class Notes: Statistics Fundamentals
 
@@ -1560,3 +1561,7 @@ From the table with total $N = 100$:
 
 # 7 December class 12
 ![[Screenshot_2026-12-07-11-02-10-107_com.android.chrome.webp|143]]![[Screenshot_2026-12-07-11-02-17-700_com.android.chrome.webp|141]]![[Screenshot_2026-12-07-15-38-26-402_com.flyersoft.moonreaderp.webp|163]]![[IMG_20261207_113606.webp|251]]![[IMG_20261207_113617.webp|162]]![[IMG_20261207_113623.webp|165]]
+
+# 8 December class 13
+![[IMG_20261209_233414.webp]]
+![[IMG_20261209_233424.webp]]

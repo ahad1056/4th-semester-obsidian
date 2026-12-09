@@ -338,7 +338,9 @@ The notes sketch an **XRD**[^19] setup where an incoming **X-ray** beam strikes 
 
 
 
-# n December m Class 
+# 7 December 9 Class 
+![[IMG_20261209_233902.webp]]
+
 # n December m Class 
 # n December m Class 
 # n December m Class 
