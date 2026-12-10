@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Stat Daily Class Note.md",
-                "mode": "preview",
+                "file": "new note.md",
+                "mode": "source",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "Stat Daily Class Note"
+              "title": "new note"
             }
           },
           {
@@ -197,12 +197,16 @@
   },
   "active": "7049c109541acbd1",
   "lastOpenFiles": [
-    "481 Statistics and Probability '3'/statistics and probability.md",
     "Dashboard.md",
+    "JPEG_20261209_234945_5136231172493895254.webp",
+    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
+    "403 Communication system '3+1'/Communication system.md",
+    "Communication Daily Class Note.md",
     "401 Solid state Electronics '3'/solid state electronics.md",
     "Solid State Daily Class Note.md",
-    "IMG_20261209_233902.webp",
+    "481 Statistics and Probability '3'/statistics and probability.md",
     "Stat Daily Class Note.md",
+    "IMG_20261209_233902.webp",
     "IMG_20261209_233424.webp",
     "IMG_20261209_233414.webp",
     "491 Professional Law and Ethics '3'/491 Professional Law and Ethics - Course Index.md",
@@ -213,7 +217,6 @@
     "kowshik's study material.md",
     "Untitled.md",
     "Electrical Machines/Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed).md",
-    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "Course Syllabus Electrical Machine II (0713-405).md",
     "305 Statistics/STAT-471 Exam Questions Archive (Clustered by Syllabus).md",
     "491 Professional Law and Ethics '3'/Chapter 1 - CONTRACT AND AGREEMENTS.md",
@@ -228,10 +231,7 @@
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
     "mechanical Daily Class Note.md",
     "IMG_20261207_093309.webp",
-    "IMG_20261207_093247.webp",
-    "403 Communication system '3+1'/Communication system.md",
     "Communication Systems/Important Maths.md",
-    "Communication Daily Class Note.md",
     "vesta/New structure.vesta",
     "vesta",
     "Projects/Buzzer game/test/README",

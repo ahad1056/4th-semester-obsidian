@@ -322,8 +322,10 @@ Tracing power from stator input to mechanical shaft output (neglecting rotationa
 ---
 **Tags:** #electrical-machines #induction-motor #power-flow #torque #vfd #vector-control #magnetic-coupling #matlab #class-notes
 
+# 27 November class 8
+![[JPEG_20261209_234945_5136231172493895254.webp]]
 
-# 29 November class 8
+# 29 November class 9
 ![[IMG_20261129_122520.webp|206]]  
 
 ## Class Notes: Electrical Machines - Flux-Voltage/Frequency Relation, Speed Control & Rotor Equivalent Circuit (Nov 29)
