@@ -11,14 +11,10 @@
             "id": "7049c109541acbd1",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Dashboard.md",
-                "mode": "source",
-                "source": true
-              },
-              "icon": "lucide-file",
-              "title": "Dashboard"
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           },
           {
@@ -197,6 +193,8 @@
   },
   "active": "7049c109541acbd1",
   "lastOpenFiles": [
+    "ANIMATIONS AND HTML/math_115_limit_existence_visualizer.html",
+    "Dashboard.md",
     "ANIMATIONS AND HTML/plot of picewise _files/cu super enameld koto taka kg 26 number - Google Search_files/unnamed.png",
     "ANIMATIONS AND HTML/plot of picewise _files/cu super enameld koto taka kg 26 number - Google Search_files/stix.css",
     "ANIMATIONS AND HTML/plot of picewise _files/cu super enameld koto taka kg 26 number - Google Search_files/shim.html",
@@ -216,7 +214,6 @@
     "Untitled 1.md",
     "Math 115 Differential Calculus.md",
     "new note.md",
-    "Dashboard.md",
     "JPEG_20261209_234945_5136231172493895254.webp",
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "403 Communication system '3+1'/Communication system.md",
@@ -230,7 +227,6 @@
     "IMG_20261209_233414.webp",
     "491 Professional Law and Ethics '3'/491 Professional Law and Ethics - Course Index.md",
     "LAW daily class notes.md",
-    "IMG_20261209_233105.webp",
     "kowshik's study material.md",
     "Untitled.md",
     "Electrical Machines/Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed).md",
