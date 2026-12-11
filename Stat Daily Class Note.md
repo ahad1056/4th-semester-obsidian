@@ -1741,3 +1741,55 @@ Let $X$ = number of Heads (or Tails; both have identical symmetric probabilities
 
 # 8 December class 13
 ![[IMG_20261209_233414.webp|180]]  ![[IMG_20261209_233424.webp|179]] 
+
+## Class Notes: Statistics - Properties of Binomial Distribution, MGF & CGF (Dec 8, 2026)
+
+## 📊 Core Parameters & Shape Characteristics
+For a Binomial distribution $B(n, p)$ with $n$ trials, probability of success $p$, and probability of failure $q = 1 - p$                   ;   ($p + q = 1$):
+- **Mean ($\mu$):** $\mu = np$
+- **Variance ($\sigma^2$):** $\sigma^2 = npq$
+- **Mean vs. Variance Inequality:** Since $0 < q < 1$, multiplying $np$ by $q$ makes the variance strictly smaller than the mean:
+  $$npq < np \implies \text{Mean} > \text{Variance}$$
+- **Shape Characteristics:** Evaluated using **Moments**, **Skewness** ($\gamma_1 = \frac{q - p}{\sqrt{npq}}$), and **Kurtosis** ($\gamma_2 = \frac{1 - 6pq}{npq}$).
+- **Uniqueness Property:** **Mean and variance specify a Binomial distribution uniquely** (since knowing $\mu = np$ and $\sigma^2 = npq$ uniquely determines $q = \frac{\sigma^2}{\mu}$, $p = 1 - q$, and $n = \frac{\mu}{p}$).
+
+---
+
+## 📋 Properties of the Binomial Distribution
+1. **Total Probability is Unity:**
+   For $P(x) = \binom{n}{x} p^x q^{n-x}$ ($x = 0, 1, 2, \dots, n$):
+   $$\sum_{x=0}^{n} P(x) = \sum_{x=0}^{n} \binom{n}{x} p^x q^{n-x} = (p + q)^n = 1^n = 1$$
+   *(Correction note: In the handwritten summation on page 2, the lower index is written as `n=0` instead of `x=0`; the summation runs over $x = 0$ to $n$.)*
+2. **Mean:** The mean of the distribution is $np$.
+3. **Variance:** The variance of the distribution is $npq$.
+4. **Mean vs. Variance:** For a Binomial distribution, $\text{Mean} > \text{Variance}$ ($np > npq$ for $0 < q < 1$).
+5. **Symmetry Condition:** If $p = q = \frac{1}{2}$, the distribution is **symmetrical** ($\text{Skewness} = 0$).
+6. **Skewness Conditions:**
+   - **Correction Note:** The handwritten note writes `p > q => positively skewed` and `p < q => negatively skewed`. In standard probability theory (since skewness is $\gamma_1 = \frac{q - p}{\sqrt{npq}}$):
+     - When **$p < q$** ($p < 0.5$), $\gamma_1 > 0 \implies$ **positively skewed** (tail extends to the right, toward higher success counts).
+     - When **$p > q$** ($p > 0.5$), $\gamma_1 < 0 \implies$ **negatively skewed** (tail extends to the left, toward lower success counts).
+7. **Poisson Limiting Approximation:** As $n \to \infty$ and $p \to 0$ such that $np = \lambda$ remains finite and constant, the Binomial distribution tends to the **Poisson distribution**.
+8. **Moment Generating Function (MGF)[^67]:**
+   $$M_X(t) = E(e^{tX}) = (q + p e^t)^n$$
+9. **Cumulant Generating Function (CGF)[^68]:** *(written as `Q.G.F or qumulative generative function` in the notes)*
+   $$K_X(t) = \ln\big(M_X(t)\big) = n \ln(q + p e^t)$$
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **High-Priority Exam Proofs:**
+  1. Prove that total probability $\sum_{x=0}^n \binom{n}{x} p^x q^{n-x} = 1$.
+  2. Derive the MGF $M_X(t) = (q + p e^t)^n$ and use it to obtain $\text{Mean} = np$ and $\text{Variance} = npq$.
+- **Viva Questions:**
+  - *Why is Mean always greater than Variance in a Binomial distribution?* Because $\text{Mean} = np$, $\text{Variance} = npq$, and $0 < q < 1$, so $npq < np$.
+  - *Under what conditions does a Binomial distribution approximate a Poisson distribution?* When the number of trials $n$ is very large ($n \to \infty$), success probability $p$ is very small ($p \to 0$), and their product $np = \lambda$ is finite.
+- **Actionable Study Tip:** Remember the skewness rule by plugging in a concrete example: if $p = 0.1$ ($p < q$), most values cluster near $0$ with a long tail to the right (**positively skewed**); if $p = 0.9$ ($p > q$), values cluster near $n$ with a tail to the left (**negatively skewed**).
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^67]: **Moment Generating Function (MGF):** A function $M_X(t) = E(e^{tX})$ whose $r$-th derivative evaluated at $t = 0$ yields the $r$-th raw moment $E(X^r)$ of the random variable $X$; for a Binomial variable, $M_X(t) = (q + p e^t)^n$.
+[^68]: **Cumulant Generating Function (CGF):** The natural logarithm of the moment generating function, $K_X(t) = \ln M_X(t)$, whose derivatives at $t = 0$ generate the cumulants (such as the mean $\kappa_1 = np$ and variance $\kappa_2 = npq$).
+
+---
+**Tags:** #statistics #binomial-distribution #mgf #cgf #skewness #mean-and-variance #poisson-approximation #class-notes
