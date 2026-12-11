@@ -120,7 +120,7 @@
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 7
       }
     ],
     "direction": "vertical"
@@ -299,10 +299,10 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "b6e4bb263b9c5949",
+  "active": "d7c72c19b00df63b",
   "lastOpenFiles": [
-    "physics pre.md",
     "physics.md",
+    "physics pre.md",
     "Kowshik.md",
     "Math.md",
     "Untitled 2.md",
