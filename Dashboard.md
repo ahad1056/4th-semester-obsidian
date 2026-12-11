@@ -2,7 +2,7 @@
 
 [[4th_Semester_Master_Roadmap]]
 [[Daily_Note_Template]]
-[[new note ]]
+[[Math 115 Differential Calculus]]
 
 ## My Courses
 - [[solid state electronics|401 Solid State Electronics]]

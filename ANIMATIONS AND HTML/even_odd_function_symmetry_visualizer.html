@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Even & Odd Function Symmetry Visualizer</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter, JetBrains Mono & Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- MathJax for crisp mathematical formulas inside collapsible panels -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bengali: ['Hind Siliguri', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Custom Sleek Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.65);
+    }
+
+    /* Precision Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(51, 65, 85, 0.85);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    /* Glassmorphism Panels */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: rgba(148, 163, 184, 0.16);
+    }
+
+    .glass-card {
+      background: rgba(30, 41, 59, 0.48);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      transition: border-color 0.2s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    /* Radial Lab Background */
+    .lab-canvas-bg {
+      background: radial-gradient(circle at 50% 50%, #131c31 0%, #0b0f19 72%, #070a12 100%);
+    }
+
+    /* Drawer Slide Transition */
+    .drawer-slide {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.25s ease;
+    }
+
+    /* Clean Accordion Arrows */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-chevron {
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+<body class="relative w-screen h-screen overflow-hidden select-none">
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN PRIMARY VIEWPORT: PURE GRAPH & SYMMETRY DIAGRAM           -->
+  <!-- ===================================================================== -->
+  <main id="viewportRoot" class="relative w-full h-full lab-canvas-bg overflow-hidden">
+
+    <!-- SINGLE FOCUS VIEWPORT (Default: Clean full-screen graph of f(x)) -->
+    <div id="focusWrapper" class="relative w-full h-full overflow-hidden">
+      <canvas id="graphCanvas" class="block w-full h-full cursor-ew-resize touch-none"></canvas>
+    </div>
+
+    <!-- SIDE-BY-SIDE COMPARE VIEWPORT (Even f(x)=x² vs Odd f(x)=x³) -->
+    <div id="compareGrid" class="hidden w-full h-full grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-800/80">
+      <div class="relative w-full h-full overflow-hidden">
+        <canvas id="canvasEvenCompare" class="block w-full h-full cursor-ew-resize touch-none"></canvas>
+      </div>
+      <div class="relative w-full h-full overflow-hidden">
+        <canvas id="canvasOddCompare" class="block w-full h-full cursor-ew-resize touch-none"></canvas>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOP-LEFT: COLLAPSED BY DEFAULT -> INFO & PROOF PILL                 -->
+    <!-- =================================================================== -->
+    <div class="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 max-w-[calc(100vw-1.5rem)] sm:max-w-md">
+      
+      <!-- Collapsed Trigger Button (Zero explanatory text on initial screen) -->
+      <button id="btnExpandHud" title="তথ্য ও গাণিতিক প্রমাণ দেখুন"
+        class="glass-panel border hover:border-sky-400/50 text-slate-200 hover:text-sky-300 px-3 py-2 rounded-full text-xs font-medium shadow-xl flex items-center gap-2 transition active:scale-95">
+        <span id="hudDot" class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"></span>
+        <span class="font-bengali">তথ্য ও ব্যাখ্যা</span>
+        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <!-- Uncollapsed Live Proof & Symmetry Card (Hidden until clicked) -->
+      <div id="hudCard" class="hidden glass-panel border rounded-2xl p-4 shadow-2xl max-h-[82vh] overflow-y-auto space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="hudTypeBadge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-400/30">
+              Even Function
+            </span>
+            <h1 id="hudFuncTitle" class="text-base sm:text-lg font-bold font-mono text-white mt-1">
+              f(x) = x²
+            </h1>
+            <p id="hudRuleSubtitle" class="text-xs font-mono text-emerald-300 mt-0.5">
+              f(-x) = f(x) → Symmetric about Y-axis
+            </p>
+          </div>
+          <button id="btnCollapseHud" title="Collapse"
+            class="w-7 h-7 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Live Value Comparison Grid: f(x) vs f(-x) -->
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800/80 text-xs font-mono">
+          <div class="bg-slate-900/75 border border-sky-500/25 rounded-xl p-2.5">
+            <div class="text-[10px] text-sky-400 font-semibold">At +x = <span id="hudPosX">+1.50</span></div>
+            <div class="text-sm font-bold text-white mt-0.5">f(x) = <span id="hudValPos" class="text-sky-300">+2.25</span></div>
+          </div>
+          <div class="bg-slate-900/75 border border-amber-500/25 rounded-xl p-2.5">
+            <div class="text-[10px] text-amber-400 font-semibold">At -x = <span id="hudNegX">-1.50</span></div>
+            <div class="text-sm font-bold text-white mt-0.5">f(-x) = <span id="hudValNeg" class="text-amber-300">+2.25</span></div>
+          </div>
+        </div>
+
+        <!-- Step-by-step Substitution Proof -->
+        <div id="hudProofBox" class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 space-y-1.5 leading-relaxed"></div>
+
+        <!-- Sub-collapsible Bengali Note -->
+        <details class="pt-2 border-t border-slate-800/80">
+          <summary class="flex items-center justify-between text-xs font-bengali font-semibold text-indigo-300 cursor-pointer select-none">
+            <span>সহজ বাংলা ব্যাখ্যা পড়ুন</span>
+            <svg class="w-3.5 h-3.5 accordion-chevron text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p id="hudBengaliNote" class="text-xs font-bengali text-slate-300 mt-1.5 leading-relaxed"></p>
+        </details>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOP-CENTER: MINIMAL FUNCTION SWITCHER PILL (x² | x³ | Compare)      -->
+    <!-- =================================================================== -->
+    <div class="absolute top-3 left-1/2 -translate-x-1/2 sm:top-4 z-20">
+      <div class="glass-panel border rounded-full p-1 flex items-center gap-1 shadow-xl">
+        <button data-preset="even_x2" class="top-pill px-3 py-1 rounded-full text-xs font-mono font-semibold bg-sky-500/25 text-sky-300 border border-sky-400/40 transition">
+          Even (x²)
+        </button>
+        <button data-preset="odd_x3" class="top-pill px-3 py-1 rounded-full text-xs font-mono font-semibold text-slate-400 hover:text-slate-200 transition">
+          Odd (x³)
+        </button>
+        <button data-preset="compare" class="top-pill hidden sm:inline-block px-3 py-1 rounded-full text-xs font-semibold text-slate-400 hover:text-slate-200 transition">
+          Compare
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOP-RIGHT: COMPACT X-READOUT + COLLAPSED CONTROLS DRAWER TRIGGER    -->
+    <!-- =================================================================== -->
+    <div class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 flex items-center gap-2">
+      
+      <!-- Tiny Live x Coordinate Pill -->
+      <div class="hidden sm:flex glass-panel border rounded-full px-3 py-1.5 text-[11px] font-mono text-slate-300 shadow-xl items-center gap-1.5">
+        <span class="text-sky-400">x</span>=<strong id="quickXBadge" class="text-white">1.50</strong>
+      </div>
+
+      <!-- Collapsed Drawer Trigger -->
+      <button id="btnOpenDrawer" title="কন্ট্রোল ও পাঠ খুলুন"
+        class="glass-panel border hover:border-indigo-400/60 text-slate-100 hover:text-indigo-300 px-3.5 py-2 rounded-full text-xs font-medium shadow-xl flex items-center gap-2 transition active:scale-95">
+        <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+        </svg>
+        <span class="font-bengali">কন্ট্রোল ও পাঠ</span>
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BOTTOM-RIGHT: TINY COLLAPSED HINT BUTTON (?)                        -->
+    <!-- =================================================================== -->
+    <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex items-center gap-2">
+      <div id="hintPill" class="hidden glass-panel border rounded-full px-3.5 py-1.5 text-[11px] text-slate-300 shadow-xl">
+        <span>গ্রাফের ওপর মাউস/আঙুল দিয়ে ড্র্যাগ করে <strong>x</strong> ও <strong>-x</strong> বিন্দু সরান • উপরে <strong>কন্ট্রোল ও পাঠ</strong> থেকে উদাহরণ বদলান</span>
+      </div>
+      <button id="btnToggleHint" title="নির্দেশিকা"
+        class="glass-panel border hover:border-sky-400/50 w-8 h-8 rounded-full text-xs font-mono font-bold text-slate-300 hover:text-sky-300 shadow-xl flex items-center justify-center transition active:scale-95">
+        ?
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- COLLAPSIBLE RIGHT DRAWER: CONTROLS & STUDY NOTES                      -->
+  <!-- (Hidden off-screen until user clicks "কন্ট্রোল ও পাঠ")                 -->
+  <!-- ===================================================================== -->
+  <aside id="sidebarDrawer"
+    class="fixed top-0 right-0 h-full w-full sm:w-[410px] glass-panel border-l flex flex-col z-40 shadow-2xl drawer-slide translate-x-full opacity-0 pointer-events-none">
+    
+    <!-- Drawer Header -->
+    <div class="p-3.5 border-b border-slate-800/90 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex bg-slate-900/90 p-1 rounded-xl border border-slate-700/60">
+        <button id="tabBtnControls" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 transition">
+          Controls
+        </button>
+        <button id="tabBtnNotes" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition font-bengali">
+          সহজ পাঠ (Notes)
+        </button>
+      </div>
+
+      <button id="btnCloseDrawer" title="Close Panel"
+        class="w-8 h-8 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- TAB 1: INTERACTIVE FUNCTION CONTROLS -->
+    <div id="panelControls" class="p-4 space-y-3.5 overflow-y-auto flex-1">
+
+      <!-- 1. Function Presets (Even, Odd, Neither, Compare) -->
+      <section class="glass-card rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+            1. Select Function f(x)
+          </h3>
+          <span class="text-[11px] font-bengali text-slate-400">ফাংশন নির্বাচন</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button data-preset="even_x2" class="func-btn px-3 py-2 rounded-xl text-xs font-medium bg-sky-500/20 border border-sky-400/40 text-sky-200 text-left transition">
+            <div class="font-bold font-mono">f(x) = x²</div>
+            <div class="text-[10px] text-sky-300/80">Even: f(-x) = f(x)</div>
+          </button>
+
+          <button data-preset="odd_x3" class="func-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono text-amber-300">f(x) = x³</div>
+            <div class="text-[10px] text-slate-400">Odd: f(-x) = -f(x)</div>
+          </button>
+
+          <button data-preset="even_cos" class="func-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono text-sky-300">f(x) = cos(x)</div>
+            <div class="text-[10px] text-slate-400">Even (Y-axis mirror)</div>
+          </button>
+
+          <button data-preset="odd_sin" class="func-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono text-amber-300">f(x) = sin(x)</div>
+            <div class="text-[10px] text-slate-400">Odd (Origin mirror)</div>
+          </button>
+
+          <button data-preset="neither" class="func-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono text-rose-300">f(x) = x² + x</div>
+            <div class="text-[10px] text-slate-400">Neither Even nor Odd</div>
+          </button>
+
+          <button data-preset="compare" class="func-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold text-emerald-300">Side-by-Side</div>
+            <div class="text-[10px] text-slate-400 font-mono">x² vs x³ Compare</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Input Variable x Scrubber -->
+      <section class="glass-card rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+            2. Test Input Value (x)
+          </h3>
+          <span id="sliderXReadout" class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/30 text-sky-300 font-mono text-xs font-bold">
+            x = 1.50
+          </span>
+        </div>
+
+        <input id="xSlider" type="range" min="0.2" max="2.5" step="0.05" value="1.50" />
+        <div class="flex justify-between text-[10px] font-mono text-slate-400">
+          <span>0.20</span>
+          <span>1.00</span>
+          <span>1.50</span>
+          <span>2.00</span>
+          <span>2.50</span>
+        </div>
+      </section>
+
+      <!-- 3. Symmetry Visual Overlays -->
+      <section class="glass-card rounded-2xl p-3.5 space-y-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
+          3. Symmetry Visual Guides
+        </h3>
+
+        <label class="flex items-center justify-between p-2 rounded-xl bg-slate-900/55 hover:bg-slate-900/80 border border-slate-800 cursor-pointer transition">
+          <span class="text-xs font-medium text-emerald-300">Show Reflection / Origin Chord</span>
+          <input id="chkChord" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-400 cursor-pointer" />
+        </label>
+
+        <label class="flex items-center justify-between p-2 rounded-xl bg-slate-900/55 hover:bg-slate-900/80 border border-slate-800 cursor-pointer transition">
+          <span class="text-xs font-medium text-purple-300">Highlight Symmetry Axis / Origin</span>
+          <input id="chkAxisHighlight" type="checkbox" checked class="w-4 h-4 rounded accent-purple-400 cursor-pointer" />
+        </label>
+      </section>
+
+    </div>
+
+    <!-- TAB 2: COLLAPSIBLE STUDY NOTES (EXACT SYLLABUS DEFINITIONS + PROOFS) -->
+    <div id="panelNotes" class="hidden p-4 space-y-2.5 overflow-y-auto flex-1 font-bengali">
+
+      <details class="glass-card rounded-2xl border-l-4 border-l-sky-400 overflow-hidden" open>
+        <summary class="p-3.5 flex items-center justify-between cursor-pointer select-none">
+          <h3 class="text-sm font-bold text-sky-300 font-sans">1. Even Function: $f(-x) = f(x)$</h3>
+          <svg class="w-4 h-4 accordion-chevron text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div class="px-3.5 pb-3.5 text-xs text-slate-300 space-y-1.5 leading-relaxed border-t border-slate-800/70 pt-2">
+          <p>• যদি কোনো ফাংশনে $x$-এর পরিবর্তে $-x$ বসালে ফাংশনটির মান অপরিবর্তিত থাকে, অর্থাৎ <strong>$f(-x) = f(x)$</strong> হয়, তবে তাকে <strong>Even Function (জোড় ফাংশন)</strong> বলে।</p>
+          <div class="bg-slate-900/75 p-2.5 rounded-xl border border-slate-800 font-mono text-sky-300 text-[11px]">
+            Example: $f(x) = x^2$<br/>
+            $\Rightarrow f(-x) = (-x)^2 = x^2 = f(x)$<br/>
+            $\therefore f(-x) = f(x)$ (Even Function)
+          </div>
+          <p>• <strong>জ্যামিতিক বৈশিষ্ট্য:</strong> Even ফাংশনের লেখচিত্র সর্বদা <strong>Y-অক্ষের সাপেক্ষে প্রতিসম (Symmetric about Y-axis)</strong> হয়—অর্থাৎ Y-অক্ষের ডান পাশ ও বাম পাশ পরস্পরের দর্পণ প্রতিবিম্ব।</p>
+        </div>
+      </details>
+
+      <details class="glass-card rounded-2xl border-l-4 border-l-amber-400 overflow-hidden" open>
+        <summary class="p-3.5 flex items-center justify-between cursor-pointer select-none">
+          <h3 class="text-sm font-bold text-amber-300 font-sans">2. Odd Function: $f(-x) = -f(x)$</h3>
+          <svg class="w-4 h-4 accordion-chevron text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div class="px-3.5 pb-3.5 text-xs text-slate-300 space-y-1.5 leading-relaxed border-t border-slate-800/70 pt-2">
+          <p>• যদি কোনো ফাংশনে $x$-এর পরিবর্তে $-x$ বসালে ফাংশনটির মান ঋণাত্মক হয়, অর্থাৎ <strong>$f(-x) = -f(x)$</strong> হয়, তবে তাকে <strong>Odd Function (বিজোড় ফাংশন)</strong> বলে।</p>
+          <div class="bg-slate-900/75 p-2.5 rounded-xl border border-slate-800 font-mono text-amber-300 text-[11px]">
+            Example: $f(x) = x^3$<br/>
+            $\Rightarrow f(-x) = (-x)^3 = -x^3 = -f(x)$<br/>
+            $\therefore f(-x) = -f(x)$ (Odd Function)
+          </div>
+          <p>• <strong>জ্যামিতিক বৈশিষ্ট্য:</strong> Odd ফাংশনের লেখচিত্র সর্বদা <strong>মূলবিন্দুর (Origin $(0,0)$) সাপেক্ষে প্রতিসম</strong> হয়—অর্থাৎ মূলবিন্দুর সাপেক্ষে $180^\circ$ ঘোরালে গ্রাফটি হুবহু মিলে যায়।</p>
+        </div>
+      </details>
+
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE GRAPH & SYMMETRY RENDERING ENGINE                         -->
+  <!-- ===================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      // -------------------------------------------------------------------
+      // 1. STATE & FUNCTION DEFINITIONS
+      // -------------------------------------------------------------------
+      const state = {
+        preset: 'even_x2',      // 'even_x2' | 'odd_x3' | 'even_cos' | 'odd_sin' | 'neither' | 'compare'
+        xVal: 1.50,
+        showChord: true,
+        showAxisHighlight: true,
+        hintExpanded: false,
+      };
+
+      const functionsMap = {
+        even_x2: {
+          title: 'f(x) = x²',
+          type: 'Even Function',
+          badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-400/30',
+          dotColor: '#38bdf8',
+          curveColor: '#38bdf8',
+          rule: 'f(-x) = f(x) → Symmetric about Y-axis',
+          eval: (x) => x * x,
+          xRange: 3.2,
+          yRange: 6.5,
+          proof: (x, yPos, yNeg) => `
+            <p>• Given: $f(x) = x^2$</p>
+            <p>• Substitute $-x$: $f(-x) = (-x)^2 = x^2 = f(x)$</p>
+            <p class="text-emerald-300 font-semibold">• At $x = ${x.toFixed(2)}$: $f(-${x.toFixed(2)}) = ${yNeg.toFixed(2)} = f(${x.toFixed(2)})$ $\\therefore$ Even Function</p>
+          `,
+          note: 'এখানে x এবং -x উভয় বিন্দুর জন্যই y-এর মান সমান ও একই দিকে থাকে। তাই গ্রাফটি Y-অক্ষের দুই পাশে হুবহু দর্পণ প্রতিবিম্বের মতো প্রতিসম।'
+        },
+        odd_x3: {
+          title: 'f(x) = x³',
+          type: 'Odd Function',
+          badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-400/30',
+          dotColor: '#fbbf24',
+          curveColor: '#fbbf24',
+          rule: 'f(-x) = -f(x) → Symmetric about Origin (0,0)',
+          eval: (x) => x * x * x,
+          xRange: 2.6,
+          yRange: 8.5,
+          proof: (x, yPos, yNeg) => `
+            <p>• Given: $f(x) = x^3$</p>
+            <p>• Substitute $-x$: $f(-x) = (-x)^3 = -x^3 = -f(x)$</p>
+            <p class="text-emerald-300 font-semibold">• At $x = ${x.toFixed(2)}$: $f(-${x.toFixed(2)}) = ${yNeg.toFixed(2)} = -f(${x.toFixed(2)})$ $\\therefore$ Odd Function</p>
+          `,
+          note: 'এখানে x-এর চিহ্ন উল্টে -x করলে ফাংশনের মানও উল্টে -f(x) হয়ে যায়। সবুজ সংযোগকারী রেখাটি ঠিক মূলবিন্দু (0,0) দিয়ে অতিক্রম করে।'
+        },
+        even_cos: {
+          title: 'f(x) = cos(x)',
+          type: 'Even Function',
+          badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-400/30',
+          dotColor: '#38bdf8',
+          curveColor: '#38bdf8',
+          rule: 'cos(-x) = cos(x) → Symmetric about Y-axis',
+          eval: (x) => Math.cos(x),
+          xRange: 4.5,
+          yRange: 1.6,
+          proof: (x, yPos, yNeg) => `
+            <p>• Given: $f(x) = \\cos(x)$</p>
+            <p>• Substitute $-x$: $f(-x) = \\cos(-x) = \\cos(x) = f(x)$</p>
+            <p class="text-emerald-300 font-semibold">• At $x = ${x.toFixed(2)}$: $\\cos(-${x.toFixed(2)}) = ${yNeg.toFixed(2)} = \\cos(${x.toFixed(2)})$</p>
+          `,
+          note: 'কোসাইন ফাংশন একটি আদর্শ Even Function, কারণ ঋণাত্মক কোণের কোসাইন ধনাত্মক কোণের কোসাইনের সমান।'
+        },
+        odd_sin: {
+          title: 'f(x) = sin(x)',
+          type: 'Odd Function',
+          badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-400/30',
+          dotColor: '#fbbf24',
+          curveColor: '#fbbf24',
+          rule: 'sin(-x) = -sin(x) → Symmetric about Origin (0,0)',
+          eval: (x) => Math.sin(x),
+          xRange: 4.5,
+          yRange: 1.6,
+          proof: (x, yPos, yNeg) => `
+            <p>• Given: $f(x) = \\sin(x)$</p>
+            <p>• Substitute $-x$: $f(-x) = \\sin(-x) = -\\sin(x) = -f(x)$</p>
+            <p class="text-emerald-300 font-semibold">• At $x = ${x.toFixed(2)}$: $\\sin(-${x.toFixed(2)}) = ${yNeg.toFixed(2)} = -\\sin(${x.toFixed(2)})$</p>
+          `,
+          note: 'সাইন ফাংশন একটি আদর্শ Odd Function; মূলবিন্দুর সাপেক্ষে ১৮০° ঘোরালে গ্রাফটি নিজের ওপর মিলে যায়।'
+        },
+        neither: {
+          title: 'f(x) = x² + x',
+          type: 'Neither Even nor Odd',
+          badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-400/30',
+          dotColor: '#fb7185',
+          curveColor: '#fb7185',
+          rule: 'f(-x) ≠ f(x) and f(-x) ≠ -f(x)',
+          eval: (x) => x * x + x,
+          xRange: 3.0,
+          yRange: 7.0,
+          proof: (x, yPos, yNeg) => `
+            <p>• Given: $f(x) = x^2 + x$</p>
+            <p>• Substitute $-x$: $f(-x) = (-x)^2 + (-x) = x^2 - x$</p>
+            <p class="text-rose-300 font-semibold">• Since $f(-x) \\neq f(x)$ and $f(-x) \\neq -f(x)$, it is Neither.</p>
+          `,
+          note: 'একটি Even পদ (x²) এবং একটি Odd পদ (x)-এর যোগফল হওয়ায় এটি Y-অক্ষ বা মূলবিন্দু কোনোটির সাপেক্ষেই প্রতিসম নয়।'
+        }
+      };
+
+      // -------------------------------------------------------------------
+      // 2. DOM REFERENCES & COLLAPSIBLE UI HANDLERS
+      // -------------------------------------------------------------------
+      const focusWrapper = document.getElementById('focusWrapper');
+      const compareGrid = document.getElementById('compareGrid');
+      const graphCanvas = document.getElementById('graphCanvas');
+      const canvasEvenCompare = document.getElementById('canvasEvenCompare');
+      const canvasOddCompare = document.getElementById('canvasOddCompare');
+
+      const btnExpandHud = document.getElementById('btnExpandHud');
+      const btnCollapseHud = document.getElementById('btnCollapseHud');
+      const hudCard = document.getElementById('hudCard');
+      const btnOpenDrawer = document.getElementById('btnOpenDrawer');
+      const btnCloseDrawer = document.getElementById('btnCloseDrawer');
+      const sidebarDrawer = document.getElementById('sidebarDrawer');
+      const btnToggleHint = document.getElementById('btnToggleHint');
+      const hintPill = document.getElementById('hintPill');
+
+      const xSlider = document.getElementById('xSlider');
+      const sliderXReadout = document.getElementById('sliderXReadout');
+      const quickXBadge = document.getElementById('quickXBadge');
+
+      btnExpandHud.addEventListener('click', () => {
+        btnExpandHud.classList.add('hidden');
+        hudCard.classList.remove('hidden');
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([hudCard]).catch(() => {});
+        }
+      });
+
+      btnCollapseHud.addEventListener('click', () => {
+        hudCard.classList.add('hidden');
+        btnExpandHud.classList.remove('hidden');
+      });
+
+      btnOpenDrawer.addEventListener('click', () => {
+        sidebarDrawer.classList.remove('translate-x-full', 'opacity-0', 'pointer-events-none');
+        sidebarDrawer.classList.add('translate-x-0', 'opacity-100', 'pointer-events-auto');
+      });
+
+      btnCloseDrawer.addEventListener('click', () => {
+        sidebarDrawer.classList.remove('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        sidebarDrawer.classList.add('translate-x-full', 'opacity-0', 'pointer-events-none');
+      });
+
+      btnToggleHint.addEventListener('click', () => {
+        state.hintExpanded = !state.hintExpanded;
+        hintPill.classList.toggle('hidden', !state.hintExpanded);
+      });
+
+      // Drawer Tabs
+      const tabBtnControls = document.getElementById('tabBtnControls');
+      const tabBtnNotes = document.getElementById('tabBtnNotes');
+      const panelControls = document.getElementById('panelControls');
+      const panelNotes = document.getElementById('panelNotes');
+
+      tabBtnControls.addEventListener('click', () => {
+        panelControls.classList.remove('hidden');
+        panelNotes.classList.add('hidden');
+        tabBtnControls.classList.add('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/30');
+        tabBtnControls.classList.remove('text-slate-400');
+        tabBtnNotes.classList.remove('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/30');
+        tabBtnNotes.classList.add('text-slate-400');
+      });
+
+      tabBtnNotes.addEventListener('click', () => {
+        panelNotes.classList.remove('hidden');
+        panelControls.classList.add('hidden');
+        tabBtnNotes.classList.add('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/30');
+        tabBtnNotes.classList.remove('text-slate-400');
+        tabBtnControls.classList.remove('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/30');
+        tabBtnControls.classList.add('text-slate-400');
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([panelNotes]).catch(() => {});
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // 3. CANVAS COORDINATE GRAPH & SYMMETRY RENDERER
+      // -------------------------------------------------------------------
+      function resizeCanvas(cvs) {
+        const rect = cvs.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cvs.width = rect.width * dpr;
+        cvs.height = rect.height * dpr;
+        const ctx = cvs.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { width: rect.width, height: rect.height, ctx };
+      }
+
+      function drawFunctionGraph(cvs, fnDef, isCompareTile = false) {
+        const { width, height, ctx } = resizeCanvas(cvs);
+        if (width <= 0 || height <= 0) return;
+        ctx.clearRect(0, 0, width, height);
+
+        const padX = isCompareTile ? 36 : 56;
+        const padY = isCompareTile ? 42 : 56;
+        const plotW = Math.max(10, width - padX * 2);
+        const plotH = Math.max(10, height - padY * 2);
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+
+        const scaleX = (plotW * 0.5) / fnDef.xRange;
+        const scaleY = (plotH * 0.5) / fnDef.yRange;
+
+        const toScreen = (wx, wy) => ({
+          x: cx + wx * scaleX,
+          y: cy - wy * scaleY,
+        });
+
+        // 1. Subtle Cartesian Grid
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
+        ctx.lineWidth = 1;
+        const maxGridX = Math.floor(fnDef.xRange);
+        for (let gx = -maxGridX; gx <= maxGridX; gx++) {
+          const sx = cx + gx * scaleX;
+          ctx.beginPath(); ctx.moveTo(sx, padY * 0.6); ctx.lineTo(sx, height - padY * 0.6); ctx.stroke();
+        }
+        const yStep = fnDef.yRange > 4 ? 2 : 0.5;
+        for (let gy = -fnDef.yRange; gy <= fnDef.yRange; gy += yStep) {
+          const sy = cy - gy * scaleY;
+          ctx.beginPath(); ctx.moveTo(padX * 0.6, sy); ctx.lineTo(width - padX * 0.6, sy); ctx.stroke();
+        }
+        ctx.restore();
+
+        // 2. Symmetry Highlight (Y-Axis Glow for Even, Origin Glow for Odd)
+        if (state.showAxisHighlight) {
+          ctx.save();
+          if (fnDef.type === 'Even Function') {
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(cx, padY * 0.65);
+            ctx.lineTo(cx, height - padY * 0.65);
+            ctx.stroke();
+          } else if (fnDef.type === 'Odd Function') {
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+            ctx.beginPath();
+            ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // 3. Main X & Y Axes
+        ctx.save();
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.6;
+        // X-axis
+        ctx.beginPath();
+        ctx.moveTo(padX * 0.5, cy);
+        ctx.lineTo(width - padX * 0.5, cy);
+        ctx.stroke();
+        // Y-axis
+        ctx.beginPath();
+        ctx.moveTo(cx, padY * 0.5);
+        ctx.lineTo(cx, height - padY * 0.5);
+        ctx.stroke();
+
+        // Axis labels
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 12px "JetBrains Mono", monospace';
+        ctx.fillText('x', width - padX * 0.5 - 10, cy - 8);
+        ctx.fillText('y', cx + 8, padY * 0.5 + 10);
+        ctx.fillText('O', cx - 14, cy + 14);
+        ctx.restore();
+
+        // 4. Function Curve f(x)
+        ctx.save();
+        ctx.strokeStyle = fnDef.curveColor;
+        ctx.lineWidth = 3;
+        ctx.shadowColor = fnDef.curveColor;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        let started = false;
+        const steps = 240;
+        for (let i = 0; i <= steps; i++) {
+          const wx = -fnDef.xRange + (i / steps) * (2 * fnDef.xRange);
+          const wy = fnDef.eval(wx);
+          if (Math.abs(wy) > fnDef.yRange * 1.15) {
+            started = false;
+            continue;
+          }
+          const s = toScreen(wx, wy);
+          if (!started) {
+            ctx.moveTo(s.x, s.y);
+            started = true;
+          } else {
+            ctx.lineTo(s.x, s.y);
+          }
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // 5. Evaluate (+x, f(x)) and (-x, f(-x))
+        const xPos = Math.min(state.xVal, fnDef.xRange * 0.88);
+        const xNeg = -xPos;
+        const yPos = fnDef.eval(xPos);
+        const yNeg = fnDef.eval(xNeg);
+
+        const ptPos = toScreen(xPos, yPos);
+        const ptNeg = toScreen(xNeg, yNeg);
+        const axisXPos = toScreen(xPos, 0);
+        const axisXNeg = toScreen(xNeg, 0);
+
+        // Dashed Projection Lines to X and Y axes
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+        ctx.beginPath();
+        ctx.moveTo(axisXPos.x, axisXPos.y);
+        ctx.lineTo(ptPos.x, ptPos.y);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+        ctx.beginPath();
+        ctx.moveTo(axisXNeg.x, axisXNeg.y);
+        ctx.lineTo(ptNeg.x, ptNeg.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // Symmetry Chord connecting (-x, f(-x)) and (+x, f(x))
+        if (state.showChord) {
+          ctx.save();
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(ptNeg.x, ptNeg.y);
+          ctx.lineTo(ptPos.x, ptPos.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw (+x, f(x)) Point (Sky Blue)
+        ctx.save();
+        ctx.fillStyle = '#38bdf8';
+        ctx.shadowColor = '#38bdf8';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(ptPos.x, ptPos.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Draw (-x, f(-x)) Point (Amber)
+        ctx.save();
+        ctx.fillStyle = '#fbbf24';
+        ctx.shadowColor = '#fbbf24';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(ptNeg.x, ptNeg.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Clean Coordinate Tags near the two points
+        ctx.save();
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        const drawTag = (text, px, py, color, alignLeft = true) => {
+          const wText = ctx.measureText(text).width + 12;
+          const bx = alignLeft ? px + 10 : px - wText - 10;
+          const by = py - 10;
+          ctx.fillStyle = 'rgba(11, 15, 25, 0.85)';
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, wText, 20, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = color;
+          ctx.fillText(text, bx + 6, by + 14);
+        };
+
+        drawTag(`(x, f(x))`, ptPos.x, ptPos.y, '#7dd3fc', true);
+        drawTag(`(-x, f(-x))`, ptNeg.x, ptNeg.y, '#fcd34d', false);
+
+        // Minimalist corner label in Compare mode
+        if (isCompareTile) {
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.fillStyle = fnDef.curveColor;
+          ctx.fillText(`${fnDef.title} (${fnDef.type.split(' ')[0]})`, 16, height - 16);
+        }
+        ctx.restore();
+      }
+
+      // -------------------------------------------------------------------
+      // 4. UPDATE HUD & MASTER RENDER
+      // -------------------------------------------------------------------
+      function updateHudAndControls() {
+        sliderXReadout.textContent = `x = ${state.xVal.toFixed(2)}`;
+        quickXBadge.textContent = state.xVal.toFixed(2);
+        xSlider.value = state.xVal;
+
+        const activeKey = state.preset === 'compare' ? 'even_x2' : state.preset;
+        const fnDef = functionsMap[activeKey];
+        const yPos = fnDef.eval(state.xVal);
+        const yNeg = fnDef.eval(-state.xVal);
+
+        const hudTypeBadge = document.getElementById('hudTypeBadge');
+        hudTypeBadge.textContent = fnDef.type;
+        hudTypeBadge.className = `inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${fnDef.badgeClass}`;
+        document.getElementById('hudDot').style.backgroundColor = fnDef.dotColor;
+        document.getElementById('hudFuncTitle').textContent = fnDef.title;
+        document.getElementById('hudRuleSubtitle').textContent = fnDef.rule;
+
+        document.getElementById('hudPosX').textContent = `+${state.xVal.toFixed(2)}`;
+        document.getElementById('hudNegX').textContent = `-${state.xVal.toFixed(2)}`;
+        document.getElementById('hudValPos').textContent = `${yPos >= 0 ? '+' : ''}${yPos.toFixed(2)}`;
+        document.getElementById('hudValNeg').textContent = `${yNeg >= 0 ? '+' : ''}${yNeg.toFixed(2)}`;
+        document.getElementById('hudProofBox').innerHTML = fnDef.proof(state.xVal, yPos, yNeg);
+        document.getElementById('hudBengaliNote').textContent = fnDef.note;
+
+        if (!hudCard.classList.contains('hidden') && window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([hudCard]).catch(() => {});
+        }
+      }
+
+      function renderAll() {
+        if (state.preset === 'compare') {
+          focusWrapper.classList.add('hidden');
+          compareGrid.classList.remove('hidden');
+          drawFunctionGraph(canvasEvenCompare, functionsMap.even_x2, true);
+          drawFunctionGraph(canvasOddCompare, functionsMap.odd_x3, true);
+        } else {
+          compareGrid.classList.add('hidden');
+          focusWrapper.classList.remove('hidden');
+          drawFunctionGraph(graphCanvas, functionsMap[state.preset], false);
+        }
+        updateHudAndControls();
+      }
+
+      function selectPreset(presetKey) {
+        state.preset = presetKey;
+
+        // Update top pills
+        document.querySelectorAll('.top-pill').forEach((btn) => {
+          const active = btn.dataset.preset === presetKey;
+          btn.className = active
+            ? 'top-pill px-3 py-1 rounded-full text-xs font-mono font-semibold bg-sky-500/25 text-sky-300 border border-sky-400/40 transition'
+            : 'top-pill px-3 py-1 rounded-full text-xs font-mono font-semibold text-slate-400 hover:text-slate-200 transition';
+        });
+
+        // Update drawer buttons
+        document.querySelectorAll('.func-btn').forEach((btn) => {
+          const active = btn.dataset.preset === presetKey;
+          btn.className = active
+            ? 'func-btn px-3 py-2 rounded-xl text-xs font-medium bg-sky-500/20 border border-sky-400/40 text-sky-200 text-left transition'
+            : 'func-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition';
+        });
+
+        renderAll();
+      }
+
+      // -------------------------------------------------------------------
+      // 5. DIRECT CANVAS DRAGGING & CONTROL LISTENERS
+      // -------------------------------------------------------------------
+      function attachDragScrub(cvs, fnKeyProvider) {
+        let dragging = false;
+        const updateFromEvent = (e) => {
+          const rect = cvs.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const x = clientX - rect.left;
+          const cx = rect.width * 0.5;
+          const padX = state.preset === 'compare' ? 36 : 56;
+          const plotW = Math.max(10, rect.width - padX * 2);
+          const fnDef = functionsMap[fnKeyProvider()];
+          const scaleX = (plotW * 0.5) / fnDef.xRange;
+          const rawX = Math.abs((x - cx) / scaleX);
+          state.xVal = Math.max(0.2, Math.min(2.5, Number(rawX.toFixed(2))));
+          renderAll();
+        };
+
+        cvs.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          cvs.setPointerCapture(e.pointerId);
+          updateFromEvent(e);
+        });
+        cvs.addEventListener('pointermove', (e) => {
+          if (dragging) updateFromEvent(e);
+        });
+        cvs.addEventListener('pointerup', () => { dragging = false; });
+      }
+
+      attachDragScrub(graphCanvas, () => (state.preset === 'compare' ? 'even_x2' : state.preset));
+      attachDragScrub(canvasEvenCompare, () => 'even_x2');
+      attachDragScrub(canvasOddCompare, () => 'odd_x3');
+
+      document.querySelectorAll('.top-pill, .func-btn').forEach((btn) => {
+        btn.addEventListener('click', () => selectPreset(btn.dataset.preset));
+      });
+
+      xSlider.addEventListener('input', (e) => {
+        state.xVal = parseFloat(e.target.value);
+        renderAll();
+      });
+
+      document.getElementById('chkChord').addEventListener('change', (e) => {
+        state.showChord = e.target.checked;
+        renderAll();
+      });
+
+      document.getElementById('chkAxisHighlight').addEventListener('change', (e) => {
+        state.showAxisHighlight = e.target.checked;
+        renderAll();
+      });
+
+      window.addEventListener('resize', renderAll);
+      window.onload = renderAll;
+    })();
+  </script>
+</body>
+</html>
