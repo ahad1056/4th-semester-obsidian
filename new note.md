@@ -1,7 +1,8 @@
 ## Page 1
-
+Given that  ,  $$f(x) = 1 - x$$
 $$
 \begin{aligned}
+
 R f'\left(\frac{1}{2}\right) &= \lim_{h \to 0} \frac{f\left(\frac{1}{2} + h\right) - f\left(\frac{1}{2}\right)}{h} \\
 &= \lim_{h \to 0} \frac{1 - \left(\frac{1}{2} + h\right) - \left(1 - \frac{1}{2}\right)}{h} \\
 &= \lim_{h \to 0} \frac{1 - \frac{1}{2} - h - 1 + \frac{1}{2}}{h} \\
