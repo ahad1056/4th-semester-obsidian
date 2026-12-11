@@ -1361,3 +1361,82 @@ $$x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = n x^n f\left
 2. If $u = \frac{x^3 + y^3}{x - y}$, prove that:
    $$x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = 2u$$
    *(Note: If $u = \sin^{-1}\left(\frac{x^3+y^3}{x-y}\right)$, then the right-hand side is $\tan 2u$; as written in the note, $u$ is a homogeneous function of degree $2$, so by Euler's theorem the result is $2u$.)*
+
+
+
+
+## Practice Problems (Self-Assessment)
+
+### Set A: Function, Domain & Range
+1. Determine whether the following functions are **even**, **odd**, or **neither**:
+   * (a) $f(x) = x^4 - 3x^2 + 5$
+   * (b) $g(x) = x^3 - 4x$
+2. Find the Domain & Range of the function:
+   $$f(x) = \frac{1}{3x - 2}$$
+3. Find the Domain & Range of the function:
+   $$y = f(x) = \frac{x^2 - 25}{x - 5}$$
+4. Find the Domain & Range of $y = f(x) = \sqrt{9 - x^2}$.
+5. Find the Domain & Range of the function:
+   $$y = f(x) = \frac{2x + 1}{3x - 4}$$
+6. Find the Domain & Range of:
+   $$f(x) = \begin{cases} -2 ; & x < -1 \\ 0 ; & -1 \le x \le 1 \\ 4 ; & x > 1 \end{cases}$$
+7. Sketch the graph of:
+   $$f(x) = \begin{cases} 2 ; & x < 0 \\ 0 ; & x = 0 \\ x - 1 ; & x > 0 \end{cases}$$
+
+### Set B: Limit & Continuity
+8. If
+   $$f(x) = \begin{cases} 2 + 3x ; & 0 \le x < 1 \\ 8 - 3x ; & 1 \le x < 2 \\ 3x - 4 ; & x \ge 2 \end{cases}$$
+   Does the limit exist at $x = 1$ and $x = 2$?
+9. Examine the continuity of the function $f(x)$ at $x = 2$, where:
+   $$f(x) = \begin{cases} 5 - 2x ; & 0 \le x < 2 \\ 2x - 3 ; & x \ge 2 \end{cases}$$
+10. Discuss the continuity of the function at $x = 0$:
+    $$f(x) = \begin{cases} 2 - \cos x ; & x < 0 \\ 1 + x^2 ; & x \ge 0 \end{cases}$$
+
+### Set C: Differentiability & Differentiation
+11. Discuss the differentiability of the function at $x = 0$:
+    $$f(x) = \begin{cases} 2 - \cos x ; & x < 0 \\ 1 + x^2 ; & x \ge 0 \end{cases}$$
+12. Find $\frac{dy}{dx}$ of $\tan x$ with respect to first principle.
+13. Differentiate $(\sin x)^{\cos x}$ with respect to $x$.
+14. If $y = \tan^{-1}\sqrt{\frac{1 + x}{1 - x}}$, then find $\frac{dy}{dx}$.
+15. Find $\frac{dy}{dx}$ when $x = a(\theta - \sin\theta)$, $y = a(1 - \cos\theta)$.
+16. Find $\frac{dy}{dx}$ when $\cos y = \frac{1 - t^2}{1 + t^2}$ and $\tan x = \frac{2t}{1 - t^2}$.
+
+### Set D: Successive Differentiation, General Theorems & Maxima-Minima
+17. If $y = \cos^{-1} x$, then prove that:
+    $$(1 - x^2)y_{n+2} - (2n + 1)x y_{n+1} - n^2 y_n = 0$$
+18. Verify Rolle's Theorem for the function $f(x) = x^2 - 4x + 3$ in the interval $[1, 3]$.
+19. Show that the function $f(x) = x^3 - 6x^2 + 9x + 1$ decreases at $x = 2$ and increases at $x = 4$.
+20. Find the maximum and minimum value of the function $f(x) = x^3 - 3x^2 - 9x + 7$.
+
+### Set E: Partial Derivatives & Homogeneous Function
+21. If $u = \tan^{-1}\left(\frac{y}{x}\right)$, then show that:
+    $$\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0$$
+22. If $u = \frac{x^4 + y^4}{x + y}$, prove by Euler's theorem that:
+    $$x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = 3u$$
+23. If $u = \tan^{-1}\left(\frac{x^3 + y^3}{x - y}\right)$, show that:
+    $$x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = \sin 2u$$
+
+> [!check]- Answer Key & Hints (Self-Check)
+> 1. (a) **Even** ($f(-x) = f(x)$), (b) **Odd** ($g(-x) = -g(x)$)
+> 2. $D_f = \mathbb{R} - \left\{\frac{2}{3}\right\}$, $\quad R_f = \mathbb{R} - \{0\}$
+> 3. $D_f = \mathbb{R} - \{5\}$, $\quad R_f = \mathbb{R} - \{10\}$
+> 4. $D_f = [-3, 3]$, $\quad R_f = [0, 3]$
+> 5. $D_f = \mathbb{R} - \left\{\frac{4}{3}\right\}$, $\quad R_f = \mathbb{R} - \left\{\frac{2}{3}\right\}$
+> 6. $D_f = \mathbb{R}$, $\quad R_f = \{-2, 0, 4\}$
+> 7. For $x < 0$: horizontal ray $y = 2$ excluding $(0, 2)$; at $x = 0$: point $(0, 0)$; for $x > 0$: ray $y = x - 1$ excluding $(0, -1)$ with range $(-1, \infty)$.
+> 8. At $x = 1$: $\text{L.H.L.} = \text{R.H.L.} = 5$ (Limit exists); at $x = 2$: $\text{L.H.L.} = \text{R.H.L.} = 2$ (Limit exists).
+> 9. $\text{L.H.L.} = \text{R.H.L.} = f(2) = 1 \implies$ Continuous at $x = 2$.
+> 10. $\text{L.H.L.} = \text{R.H.L.} = f(0) = 1 \implies$ Continuous at $x = 0$.
+> 11. $R f'(0) = 0$ and $L f'(0) = 0 \implies$ Differentiable at $x = 0$.
+> 12. $\sec^2 x$
+> 13. $(\sin x)^{\cos x} \left[ \cos x \cot x - \sin x \ln(\sin x) \right]$
+> 14. $\frac{1}{2\sqrt{1 - x^2}}$ *(Hint: Put $x = \cos\theta$)*
+> 15. $\cot\frac{\theta}{2}$
+> 16. $1$ *(Hint: Both $x$ and $y$ simplify to $2\tan^{-1} t$)*
+> 17. Differentiate twice to get $(1 - x^2)y_2 - x y_1 = 0$, then apply Leibniz's Theorem $n$ times.
+> 18. $f(1) = f(3) = 0$; $f'(c) = 2c - 4 = 0 \implies c = 2 \in (1, 3)$.
+> 19. $f'(2) = -3 < 0$ (Decreasing); $f'(4) = 9 > 0$ (Increasing).
+> 20. Maximum value $= 12$ at $x = -1$; Minimum value $= -20$ at $x = 3$.
+> 21. $\frac{\partial^2 u}{\partial x^2} = \frac{2xy}{(x^2 + y^2)^2}$ and $\frac{\partial^2 u}{\partial y^2} = -\frac{2xy}{(x^2 + y^2)^2}$.
+> 22. Homogeneous function of degree $n = 3$, so by Euler's theorem $x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = 3u$.
+> 23. Let $z = \tan u = \frac{x^3 + y^3}{x - y}$ (degree $n = 2$), apply Euler's theorem to $z$.
