@@ -61,6 +61,8 @@ $$y = \frac{1}{x - 2} \Rightarrow x - 2 = \frac{1}{y} \Rightarrow x = \frac{1}{y
 $x$ is defined for all real values of $y$ except $y = 0$.
 Therefore, the Range of the function is:
 $$R_f = \mathbb{R} - \{0\} \quad \text{(Ans)}$$
+
+![[domain_range_function_visualizer.html]]
 --- 
 #### Problem 2:
 Find the Domain & Range of the function:
