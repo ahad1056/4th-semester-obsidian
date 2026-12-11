@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Math 115: Complete Function, Domain & Range Visualizer</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter, JetBrains Mono & Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- MathJax for crisp mathematical formulas inside collapsible panels -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bengali: ['Hind Siliguri', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Sleek Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.65);
+    }
+
+    /* Precision Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(51, 65, 85, 0.85);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    /* Glassmorphism Panels */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: rgba(148, 163, 184, 0.16);
+    }
+
+    .glass-card {
+      background: rgba(30, 41, 59, 0.48);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      transition: border-color 0.2s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    /* Radial Lab Background */
+    .lab-canvas-bg {
+      background: radial-gradient(circle at 50% 50%, #131c31 0%, #0b0f19 72%, #070a12 100%);
+    }
+
+    /* Drawer Slide Transition */
+    .drawer-slide {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.25s ease;
+    }
+
+    /* Clean Accordion Arrows */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-chevron {
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+<body class="relative w-screen h-screen overflow-hidden select-none">
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN PRIMARY VIEWPORT: PURE GRAPH, ASYMPTOTES & SET MAPPING    -->
+  <!-- ===================================================================== -->
+  <main id="viewportRoot" class="relative w-full h-full lab-canvas-bg overflow-hidden">
+    <canvas id="mainCanvas" class="block w-full h-full cursor-ew-resize touch-none"></canvas>
+
+    <!-- =================================================================== -->
+    <!-- TOP-LEFT: COLLAPSED BY DEFAULT -> SOLUTION & PROOF PILL             -->
+    <!-- =================================================================== -->
+    <div class="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 max-w-[calc(100vw-1.5rem)] sm:max-w-lg">
+      
+      <!-- Collapsed Trigger Pill (Zero text clutter on initial view) -->
+      <button id="btnExpandHud" title="সমাধান ও ব্যাখ্যা দেখুন"
+        class="glass-panel border hover:border-sky-400/50 text-slate-200 hover:text-sky-300 px-3 py-2 rounded-full text-xs font-medium shadow-xl flex items-center gap-2 transition active:scale-95">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+        <span class="font-bengali">সমাধান ও ব্যাখ্যা</span>
+        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <!-- Uncollapsed Step-by-Step Solution Card (Hidden until clicked) -->
+      <div id="hudCard" class="hidden glass-panel border rounded-2xl p-4 shadow-2xl max-h-[82vh] overflow-y-auto space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="hudBadge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-400/30">
+              Math 115 • Problem 1
+            </span>
+            <h1 id="hudFuncTitle" class="text-base sm:text-lg font-bold font-mono text-white mt-1">
+              y = f(x) = 1 / (x - 2)
+            </h1>
+          </div>
+          <button id="btnCollapseHud" title="Collapse"
+            class="w-7 h-7 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Domain & Range Answer Cards -->
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800/80 text-xs">
+          <div class="bg-slate-900/80 border border-sky-500/30 rounded-xl p-2.5">
+            <div id="hudLeftLabel" class="text-[10px] uppercase tracking-wider text-sky-400 font-semibold">Domain ($D_f$)</div>
+            <div id="hudDomainAns" class="text-sm font-bold text-white mt-0.5 font-mono">ℝ - {2}</div>
+            <div id="hudDomainSub" class="text-[10px] text-rose-300 mt-0.5">Excluded: x = 2</div>
+          </div>
+          <div class="bg-slate-900/80 border border-emerald-500/30 rounded-xl p-2.5">
+            <div id="hudRightLabel" class="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold">Range ($R_f$)</div>
+            <div id="hudRangeAns" class="text-sm font-bold text-white mt-0.5 font-mono">ℝ - {0}</div>
+            <div id="hudRangeSub" class="text-[10px] text-amber-300 mt-0.5">Excluded: y = 0</div>
+          </div>
+        </div>
+
+        <!-- Complete Step-by-Step Mathematical Proof -->
+        <div id="hudSolutionSteps" class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 space-y-2 leading-relaxed"></div>
+
+        <!-- Sub-collapsible Bengali Explanation -->
+        <details class="pt-2 border-t border-slate-800/80">
+          <summary class="flex items-center justify-between text-xs font-bengali font-semibold text-indigo-300 cursor-pointer select-none">
+            <span>সহজ বাংলা ব্যাখ্যা পড়ুন</span>
+            <svg class="w-3.5 h-3.5 accordion-chevron text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p id="hudBengaliNote" class="text-xs font-bengali text-slate-300 mt-1.5 leading-relaxed"></p>
+        </details>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOP-CENTER: MINIMAL TOPIC / PROBLEM SWITCHER PILL                   -->
+    <!-- =================================================================== -->
+    <div class="absolute top-3 left-1/2 -translate-x-1/2 sm:top-4 z-20">
+      <div class="glass-panel border rounded-full p-1 flex items-center gap-1 shadow-xl">
+        <button id="btnPrevTopic" title="Previous Topic" class="w-7 h-7 rounded-full hover:bg-slate-800 text-slate-300 flex items-center justify-center font-mono text-xs transition">‹</button>
+        <select id="topTopicSelect" class="bg-transparent text-xs font-mono font-semibold text-sky-300 px-1.5 py-1 focus:outline-none cursor-pointer">
+          <optgroup label="1. Function Definition" class="bg-slate-900 text-slate-200">
+            <option value="func_def" class="bg-slate-900">1. Set Mapping f: A → B</option>
+          </optgroup>
+          <optgroup label="2. Even & Odd Functions" class="bg-slate-900 text-slate-200">
+            <option value="even_x2" class="bg-slate-900">2A. Even: f(x) = x²</option>
+            <option value="odd_x3" class="bg-slate-900">2B. Odd: f(x) = x³</option>
+          </optgroup>
+          <optgroup label="3. Problems on Domain & Range" class="bg-slate-900 text-slate-200">
+            <option value="prob1" selected class="bg-slate-900">Prob 1: 1 / (x - 2)</option>
+            <option value="prob2" class="bg-slate-900">Prob 2: 1 / (x + 3)</option>
+            <option value="prob3" class="bg-slate-900">Prob 3: 1 / (2x + 1)</option>
+            <option value="prob4" class="bg-slate-900">Prob 4: |x| / x</option>
+            <option value="prob5" class="bg-slate-900">Prob 5: Piecewise {5, 10, 15}</option>
+            <option value="prob6" class="bg-slate-900">Prob 6: (x² - 16) / (x - 4)</option>
+            <option value="prob7" class="bg-slate-900">Prob 7: √(4 - x²)</option>
+            <option value="prob8" class="bg-slate-900">Prob 8: Piecewise {-4, -1, 3}</option>
+            <option value="prob9" class="bg-slate-900">Prob 9: (x - 3) / (2x + 1)</option>
+          </optgroup>
+        </select>
+        <button id="btnNextTopic" title="Next Topic" class="w-7 h-7 rounded-full hover:bg-slate-800 text-slate-300 flex items-center justify-center font-mono text-xs transition">›</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOP-RIGHT: LIVE (x, y) READOUT + COLLAPSED CONTROLS DRAWER TRIGGER  -->
+    <!-- =================================================================== -->
+    <div class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 flex items-center gap-2">
+      
+      <!-- Tiny Live Point Coordinate Badge -->
+      <div id="liveCoordPill" class="hidden sm:flex glass-panel border rounded-full px-3 py-1.5 text-[11px] font-mono text-slate-300 shadow-xl items-center gap-1.5">
+        <span class="text-sky-400">x</span>=<strong id="quickXBadge" class="text-white">3.00</strong>
+        <span class="text-slate-600">•</span>
+        <span class="text-emerald-400">y</span>=<strong id="quickYBadge" class="text-white">1.00</strong>
+      </div>
+
+      <!-- Collapsed Drawer Trigger -->
+      <button id="btnOpenDrawer" title="সব টপিক ও কন্ট্রোল খুলুন"
+        class="glass-panel border hover:border-indigo-400/60 text-slate-100 hover:text-indigo-300 px-3.5 py-2 rounded-full text-xs font-medium shadow-xl flex items-center gap-2 transition active:scale-95">
+        <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+        </svg>
+        <span class="font-bengali">সব টপিক ও পাঠ</span>
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BOTTOM-RIGHT: TINY COLLAPSED HINT BUTTON (?)                        -->
+    <!-- =================================================================== -->
+    <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex items-center gap-2">
+      <div id="hintPill" class="hidden glass-panel border rounded-full px-3.5 py-1.5 text-[11px] text-slate-300 shadow-xl">
+        <span>গ্রাফের ওপর ড্র্যাগ করে <strong>x</strong> বিন্দু সরান • উপরে ড্রপডাউন বা <strong>‹ ›</strong> বাটনে সব টপিক ও Problem 1–9 দেখুন</span>
+      </div>
+      <button id="btnToggleHint" title="নির্দেশিকা"
+        class="glass-panel border hover:border-sky-400/50 w-8 h-8 rounded-full text-xs font-mono font-bold text-slate-300 hover:text-sky-300 shadow-xl flex items-center justify-center transition active:scale-95">
+        ?
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- COLLAPSIBLE RIGHT DRAWER: ALL 12 TOPICS + CONTROLS + STUDY NOTES      -->
+  <!-- (Hidden off-screen until user clicks "সব টপিক ও পাঠ")                  -->
+  <!-- ===================================================================== -->
+  <aside id="sidebarDrawer"
+    class="fixed top-0 right-0 h-full w-full sm:w-[430px] glass-panel border-l flex flex-col z-40 shadow-2xl drawer-slide translate-x-full opacity-0 pointer-events-none">
+    
+    <!-- Drawer Header -->
+    <div class="p-3.5 border-b border-slate-800/90 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex bg-slate-900/90 p-1 rounded-xl border border-slate-700/60">
+        <button id="tabBtnControls" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 transition">
+          All Topics (12)
+        </button>
+        <button id="tabBtnNotes" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition font-bengali">
+          সম্পূর্ণ নোট (Notes)
+        </button>
+      </div>
+
+      <button id="btnCloseDrawer" title="Close Panel"
+        class="w-8 h-8 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- TAB 1: ALL TOPICS & INTERACTIVE CONTROLS -->
+    <div id="panelControls" class="p-4 space-y-3.5 overflow-y-auto flex-1">
+
+      <!-- 1. Input Variable x Scrubber -->
+      <section id="sliderSection" class="glass-card rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+            Interactive Input (x)
+          </h3>
+          <span id="sliderXReadout" class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/30 text-sky-300 font-mono text-xs font-bold">
+            x = 3.00
+          </span>
+        </div>
+
+        <input id="xSlider" type="range" min="-3.0" max="7.0" step="0.05" value="3.00" />
+        <div id="quickJumpRow" class="grid grid-cols-4 gap-1.5 pt-1"></div>
+      </section>
+
+      <!-- 2. Section 1 & 2: Function Definition, Even & Odd -->
+      <section class="glass-card rounded-2xl p-3.5 space-y-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+          Sec 1 & 2: Function, Even & Odd
+        </h3>
+        <div class="grid grid-cols-1 gap-1.5">
+          <button data-topic="func_def" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold text-indigo-300">1. Function: f: A → B (Set Mapping)</div>
+            <div class="text-[10px] text-slate-400">Domain A • Co-domain B • Range f(A)</div>
+          </button>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button data-topic="even_x2" class="topic-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+              <div class="font-bold font-mono text-sky-300">2A. Even: x²</div>
+              <div class="text-[10px] text-slate-400">f(-x) = f(x)</div>
+            </button>
+            <button data-topic="odd_x3" class="topic-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+              <div class="font-bold font-mono text-amber-300">2B. Odd: x³</div>
+              <div class="text-[10px] text-slate-400">f(-x) = -f(x)</div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Section 3: Problems 1 to 9 -->
+      <section class="glass-card rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+            Sec 3: Domain & Range (Prob 1–9)
+          </h3>
+          <span class="text-[10px] font-mono text-slate-400">11 Aug & 22 Sep</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-1.5">
+          <button data-topic="prob1" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-sky-500/20 border border-sky-400/40 text-sky-200 text-left transition">
+            <div class="font-bold font-mono">Prob 1: f(x) = 1 / (x - 2)</div>
+            <div class="text-[10px] text-slate-300 font-mono">D_f = ℝ - {2}  •  R_f = ℝ - {0}</div>
+          </button>
+
+          <button data-topic="prob2" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono">Prob 2: f(x) = 1 / (x + 3)</div>
+            <div class="text-[10px] text-slate-400 font-mono">D_f = ℝ - {-3}  •  R_f = ℝ - {0}</div>
+          </button>
+
+          <button data-topic="prob3" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono">Prob 3: f(x) = 1 / (2x + 1)</div>
+            <div class="text-[10px] text-slate-400 font-mono">D_f = ℝ - {-1/2}  •  R_f = ℝ - {0}</div>
+          </button>
+
+          <button data-topic="prob4" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono">Prob 4: y = |x| / x</div>
+            <div class="text-[10px] text-slate-400 font-mono">D_f = ℝ - {0}  •  R_f = {-1, 1}</div>
+          </button>
+
+          <button data-topic="prob5" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono">Prob 5: Piecewise {5, 10, 15}</div>
+            <div class="text-[10px] text-slate-400 font-mono">D_f = (0, 1) ∪ (1, 3]  •  R_f = {5, 10, 15}</div>
+          </button>
+
+          <button data-topic="prob6" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono">Prob 6: f(x) = (x² - 16) / (x - 4)</div>
+            <div class="text-[10px] text-slate-400 font-mono">D_f = ℝ - {4}  •  R_f = ℝ - {8} (Hole!)</div>
+          </button>
+
+          <button data-topic="prob7" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono">Prob 7: f(x) = √(4 - x²)</div>
+            <div class="text-[10px] text-slate-400 font-mono">D_f = [-2, 2]  •  R_f = [0, 2] (Semicircle)</div>
+          </button>
+
+          <button data-topic="prob8" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono">Prob 8: Piecewise {-4, -1, 3}</div>
+            <div class="text-[10px] text-slate-400 font-mono">D_f = ℝ  •  R_f = {-4, -1, 3}</div>
+          </button>
+
+          <button data-topic="prob9" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono">Prob 9: f(x) = (x - 3) / (2x + 1)</div>
+            <div class="text-[10px] text-slate-400 font-mono">D_f = ℝ - {-1/2}  •  R_f = ℝ - {1/2}</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Axis Overlays -->
+      <section class="glass-card rounded-2xl p-3.5 space-y-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
+          Visual Overlays
+        </h3>
+        <label class="flex items-center justify-between p-2 rounded-xl bg-slate-900/55 hover:bg-slate-900/80 border border-slate-800 cursor-pointer transition">
+          <span class="text-xs font-medium text-sky-300">Highlight Domain on X-Axis</span>
+          <input id="chkDomainBar" type="checkbox" checked class="w-4 h-4 rounded accent-sky-400 cursor-pointer" />
+        </label>
+        <label class="flex items-center justify-between p-2 rounded-xl bg-slate-900/55 hover:bg-slate-900/80 border border-slate-800 cursor-pointer transition">
+          <span class="text-xs font-medium text-emerald-300">Highlight Range on Y-Axis</span>
+          <input id="chkRangeBar" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-400 cursor-pointer" />
+        </label>
+        <label class="flex items-center justify-between p-2 rounded-xl bg-slate-900/55 hover:bg-slate-900/80 border border-slate-800 cursor-pointer transition">
+          <span class="text-xs font-medium text-rose-300">Asymptotes & Open/Closed Endpoints</span>
+          <input id="chkAsymptotes" type="checkbox" checked class="w-4 h-4 rounded accent-rose-400 cursor-pointer" />
+        </label>
+      </section>
+
+    </div>
+
+    <!-- TAB 2: COMPLETE MATH 115 LECTURE NOTES (COLLAPSIBLE ACCORDIONS) -->
+    <div id="panelNotes" class="hidden p-4 space-y-2.5 overflow-y-auto flex-1 font-bengali">
+
+      <!-- Note 1: Function Definition -->
+      <details class="glass-card rounded-2xl border-l-4 border-l-indigo-400 overflow-hidden" open>
+        <summary class="p-3.5 flex items-center justify-between cursor-pointer select-none">
+          <h3 class="text-sm font-bold text-indigo-300 font-sans">1. Function, Domain, Co-domain & Range</h3>
+          <svg class="w-4 h-4 accordion-chevron text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div class="px-3.5 pb-3.5 text-xs text-slate-300 space-y-2 leading-relaxed border-t border-slate-800/70 pt-2 font-sans">
+          <p><strong>Definition:</strong> If $A$ and $B$ are two non-empty sets and $f$ is a rule that assigns a unique element $y \in B$ for each $x \in A$, then $f$ is called a function from $A$ to $B$, denoted by $f: A \rightarrow B$.</p>
+          <p>• <strong>Domain:</strong> Set $A$ (all valid input elements).<br/>
+          • <strong>Co-domain:</strong> Set $B$ (all possible target elements).<br/>
+          • <strong>Range:</strong> The subset in $B$ of all $f$-related elements (or images).</p>
+        </div>
+      </details>
+
+      <!-- Note 2: Even & Odd Functions -->
+      <details class="glass-card rounded-2xl border-l-4 border-l-sky-400 overflow-hidden">
+        <summary class="p-3.5 flex items-center justify-between cursor-pointer select-none">
+          <h3 class="text-sm font-bold text-sky-300 font-sans">2. Even & Odd Functions</h3>
+          <svg class="w-4 h-4 accordion-chevron text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div class="px-3.5 pb-3.5 text-xs text-slate-300 space-y-2 leading-relaxed border-t border-slate-800/70 pt-2 font-sans">
+          <p>• <strong>Even Function:</strong> $f(-x) = f(x)$. Example: $f(x) = x^2 \Rightarrow f(-x) = (-x)^2 = x^2 = f(x)$. Symmetric about Y-axis.</p>
+          <p>• <strong>Odd Function:</strong> $f(-x) = -f(x)$. Example: $f(x) = x^3 \Rightarrow f(-x) = (-x)^3 = -x^3 = -f(x)$. Symmetric about Origin $(0,0)$.</p>
+        </div>
+      </details>
+
+      <!-- Note 3: Interval Notation -->
+      <details class="glass-card rounded-2xl border-l-4 border-l-emerald-400 overflow-hidden">
+        <summary class="p-3.5 flex items-center justify-between cursor-pointer select-none">
+          <h3 class="text-sm font-bold text-emerald-300 font-sans">3. Interval Notation Rules</h3>
+          <svg class="w-4 h-4 accordion-chevron text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div class="px-3.5 pb-3.5 text-xs text-slate-300 space-y-1.5 leading-relaxed border-t border-slate-800/70 pt-2 font-mono">
+          <p>• $1 < x < 2 \rightarrow (1, 2)$ (Open interval — open circles ○)</p>
+          <p>• $1 \le x \le 2 \rightarrow [1, 2]$ (Closed interval — solid dots ●)</p>
+          <p>• $1 < x \le 2 \rightarrow (1, 2]$ (Half-open: open at 1, closed at 2)</p>
+          <p>• $1 \le x < 2 \rightarrow [1, 2)$ (Half-open: closed at 1, open at 2)</p>
+        </div>
+      </details>
+
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- UNIFIED SIMULATION ENGINE (SET MAPPING + SYMMETRY + PROBLEMS 1 TO 9)  -->
+  <!-- ===================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      // -------------------------------------------------------------------
+      // 1. ALL 12 SYLLABUS TOPICS & PROBLEMS REGISTRY
+      // -------------------------------------------------------------------
+      const topicOrder = [
+        'func_def', 'even_x2', 'odd_x3',
+        'prob1', 'prob2', 'prob3', 'prob4', 'prob5', 'prob6', 'prob7', 'prob8', 'prob9'
+      ];
+
+      const state = {
+        topic: 'prob1',
+        xVal: 3.0,
+        showDomainBar: true,
+        showRangeBar: true,
+        showAsymptotes: true,
+        hintExpanded: false,
+        selectedSetAIndex: 0, // For Set Mapping diagram (0, 1, 2)
+      };
+
+      const topicsDB = {
+        func_def: {
+          mode: 'set_mapping',
+          badge: 'Section 1 • Function Definition (4 Aug 2026)',
+          title: 'f: A → B (Domain, Co-domain & Range)',
+          leftLabel: 'Domain (Set A)',
+          domainAns: 'A = {1, 2, 3}',
+          domainSub: 'All input elements in A',
+          rightLabel: 'Co-domain & Range',
+          rangeAns: 'R_f = {2, 4, 6}',
+          rangeSub: 'Co-domain B = {2, 4, 6, 8}',
+          defaultX: 1,
+          stepsHtml: `
+            <p><strong>Definition:</strong> If $A$ and $B$ are two non-empty sets and $f$ is a rule that assigns a unique element $y \\in B$ for each $x \\in A$, then $f: A \\rightarrow B$ is a function.</p>
+            <p>• <strong>Domain:</strong> $A = \\{1, 2, 3\\}$<br/>
+            • <strong>Co-domain:</strong> $B = \\{2, 4, 6, 8\\}$<br/>
+            • <strong>Range:</strong> Subset of images in $B$, $R_f = \\{2, 4, 6\\} \\subset B$ (element $8$ has no pre-image).</p>
+          `,
+          note: 'সেট A-এর প্রতিটি উপাদানের জন্য সেট B-তে একটি মাত্র অনন্য প্রতিবিম্ব (Unique image) থাকলে f: A → B একটি ফাংশন। এখানে B-এর সব উপাদান কো-ডোমেইন, কিন্তু কেবল তীরচিহ্ন যুক্ত উপাদানগুলো {2, 4, 6} হলো রেঞ্জ।'
+        },
+        even_x2: {
+          mode: 'symmetry_even',
+          badge: 'Section 2 • Even Function',
+          title: 'f(x) = x²  ⇒  f(-x) = f(x)',
+          leftLabel: 'Domain (D_f)',
+          domainAns: 'ℝ = (-∞, ∞)',
+          domainSub: 'Symmetric about Y-axis',
+          rightLabel: 'Range (R_f)',
+          rangeAns: '[0, ∞)',
+          rangeSub: 'f(-x) = (-x)² = x² = f(x)',
+          xMin: -3.2, xMax: 3.2, yMin: -1.5, yMax: 7.5,
+          defaultX: 1.8,
+          jumps: [0.5, 1.0, 1.8, 2.4],
+          eval: (x) => x * x,
+          stepsHtml: `
+            <p><strong>Even Function Rule:</strong> A function $f(x)$ is even if $f(-x) = f(x)$.</p>
+            <p>Given $f(x) = x^2 \\Rightarrow f(-x) = (-x)^2 = x^2 = f(x)$<br/>
+            $\\therefore f(-x) = f(x)$ (Even Function — Symmetric about Y-axis)</p>
+          `,
+          note: 'এখানে +x এবং -x উভয় বিন্দুর জন্য y-এর মান সমান ও একই দিকে থাকে। তাই গ্রাফটি Y-অক্ষের দুই পাশে দর্পণ প্রতিবিম্বের মতো প্রতিসম।'
+        },
+        odd_x3: {
+          mode: 'symmetry_odd',
+          badge: 'Section 2 • Odd Function',
+          title: 'f(x) = x³  ⇒  f(-x) = -f(x)',
+          leftLabel: 'Domain (D_f)',
+          domainAns: 'ℝ = (-∞, ∞)',
+          domainSub: 'Symmetric about Origin (0,0)',
+          rightLabel: 'Range (R_f)',
+          rangeAns: 'ℝ = (-∞, ∞)',
+          rangeSub: 'f(-x) = (-x)³ = -x³ = -f(x)',
+          xMin: -2.6, xMax: 2.6, yMin: -8.0, yMax: 8.0,
+          defaultX: 1.5,
+          jumps: [0.5, 1.0, 1.5, 1.9],
+          eval: (x) => x * x * x,
+          stepsHtml: `
+            <p><strong>Odd Function Rule:</strong> A function $f(x)$ is odd if $f(-x) = -f(x)$.</p>
+            <p>Given $f(x) = x^3 \\Rightarrow f(-x) = (-x)^3 = -x^3 = -f(x)$<br/>
+            $\\therefore f(-x) = -f(x)$ (Odd Function — Symmetric about Origin)</p>
+          `,
+          note: 'এখানে x-এর চিহ্ন উল্টে -x করলে y-এর মানও উল্টে -f(x) হয়ে যায়। সংযোগকারী সবুজ রেখাটি ঠিক মূলবিন্দু (0,0) দিয়ে যায়।'
+        },
+        prob1: {
+          mode: 'cartesian',
+          badge: 'Section 3 • Problem 1 (11 Aug 2026)',
+          title: 'y = f(x) = 1 / (x - 2)',
+          leftLabel: 'Domain (D_f)',
+          domainAns: 'ℝ - {2}',
+          domainSub: 'Excluded: x = 2',
+          rightLabel: 'Range (R_f)',
+          rangeAns: 'ℝ - {0}',
+          rangeSub: 'Excluded: y = 0',
+          xMin: -3.0, xMax: 7.0, yMin: -5.0, yMax: 5.0,
+          defaultX: 3.0,
+          jumps: [1.5, 2.0, 2.5, 4.0],
+          vAsymptote: 2.0,
+          hAsymptote: 0.0,
+          eval: (x) => (Math.abs(x - 2) < 1e-4 ? NaN : 1 / (x - 2)),
+          stepsHtml: `
+            <p><strong>Given:</strong> $y = f(x) = \\frac{1}{x - 2}$</p>
+            <p>• Defined for all real $x$ except $x - 2 = 0 \\Rightarrow x = 2$. $\\therefore D_f = \\mathbb{R} - \\{2\\}$</p>
+            <p>• $y = \\frac{1}{x - 2} \\Rightarrow x = \\frac{1}{y} + 2$, defined for all $y$ except $y = 0$. $\\therefore R_f = \\mathbb{R} - \\{0\\}$</p>
+          `,
+          note: 'ভগ্নাংশের হর (x - 2) শূন্য হলে ফাংশন অসংজ্ঞায়িত হয়, তাই ডোমেইন ℝ - {2}। আবার x = 1/y + 2 সমীকরণে y = 0 হতে পারে না, তাই রেঞ্জ ℝ - {0}।'
+        },
+        prob2: {
+          mode: 'cartesian',
+          badge: 'Section 3 • Problem 2',
+          title: 'y = f(x) = 1 / (x + 3)',
+          leftLabel: 'Domain (D_f)',
+          domainAns: 'ℝ - {-3}',
+          domainSub: 'Excluded: x = -3',
+          rightLabel: 'Range (R_f)',
+          rangeAns: 'ℝ - {0}',
+          rangeSub: 'Excluded: y = 0',
+          xMin: -8.0, xMax: 2.0, yMin: -5.0, yMax: 5.0,
+          defaultX: -2.0,
+          jumps: [-4.0, -3.0, -2.0, 0.0],
+          vAsymptote: -3.0,
+          hAsymptote: 0.0,
+          eval: (x) => (Math.abs(x + 3) < 1e-4 ? NaN : 1 / (x + 3)),
+          stepsHtml: `
+            <p><strong>Given:</strong> $f(x) = \\frac{1}{x + 3}$</p>
+            <p>• Defined for all real $x$ except $x + 3 = 0 \\Rightarrow x = -3$. $\\therefore D_f = \\mathbb{R} - \\{-3\\}$</p>
+            <p>• $y = \\frac{1}{x + 3} \\Rightarrow x = \\frac{1}{y} - 3$, defined for all $y$ except $y = 0$. $\\therefore R_f = \\mathbb{R} - \\{0\\}$</p>
+          `,
+          note: 'হর x + 3 = 0 অর্থাৎ x = -3 বিন্দুতে ফাংশনটি অসংজ্ঞায়িত, তাই ডোমেইন ℝ - {-3} এবং রেঞ্জ ℝ - {0}।'
+        },
+        prob3: {
+          mode: 'cartesian',
+          badge: 'Section 3 • Problem 3',
+          title: 'y = f(x) = 1 / (2x + 1)',
+          leftLabel: 'Domain (D_f)',
+          domainAns: 'ℝ - {-1/2}',
+          domainSub: 'Excluded: x = -0.5',
+          rightLabel: 'Range (R_f)',
+          rangeAns: 'ℝ - {0}',
+          rangeSub: 'Excluded: y = 0',
+          xMin: -4.5, xMax: 3.5, yMin: -5.0, yMax: 5.0,
+          defaultX: 0.5,
+          jumps: [-1.5, -0.5, 0.5, 2.0],
+          vAsymptote: -0.5,
+          hAsymptote: 0.0,
+          eval: (x) => (Math.abs(2 * x + 1) < 1e-4 ? NaN : 1 / (2 * x + 1)),
+          stepsHtml: `
+            <p><strong>Given:</strong> $f(x) = \\frac{1}{2x + 1}$</p>
+            <p>• Defined for all real $x$ except $2x + 1 = 0 \\Rightarrow x = -\\frac{1}{2}$. $\\therefore D_f = \\mathbb{R} - \\{-\\frac{1}{2}\\}$</p>
+            <p>• $y = \\frac{1}{2x + 1} \\Rightarrow x = \\frac{1}{2y} - \\frac{1}{2}$, defined for all $y \\neq 0$. $\\therefore R_f = \\mathbb{R} - \\{0\\}$</p>
+          `,
+          note: 'হর 2x + 1 = 0 হলে x = -1/2 পাওয়া যায়, যা ডোমেইন থেকে বাদ যাবে। আর রেঞ্জ হবে ℝ - {0}।'
+        },
+        prob4: {
+          mode: 'cartesian',
+          badge: 'Section 3 • Problem 4',
+          title: 'y = f(x) = |x| / x',
+          leftLabel: 'Domain (D_f)',
+          domainAns: 'ℝ - {0}',
+          domainSub: 'Excluded: x = 0',
+          rightLabel: 'Range (R_f)',
+          rangeAns: '{-1, 1}',
+          rangeSub: 'Discrete 2-element set',
+          xMin: -5.0, xMax: 5.0, yMin: -3.0, yMax: 3.0,
+          defaultX: 2.5,
+          jumps: [-2.5, 0.0, 2.5, 4.0],
+          vAsymptote: 0.0,
+          hAsymptote: null,
+          discreteRange: [-1, 1],
+          openPoints: [{ x: 0, y: 1 }, { x: 0, y: -1 }],
+          eval: (x) => (Math.abs(x) < 1e-4 ? NaN : Math.abs(x) / x),
+          stepsHtml: `
+            <p>• $y = \\frac{|x|}{x}$ is defined for all real $x$ except $x = 0$. $\\therefore D_f = \\mathbb{R} - \\{0\\}$</p>
+            <p>• $y = \\begin{cases} \\frac{+x}{x} = 1 ; & x > 0 \\\\ \\frac{-x}{x} = -1 ; & x < 0 \\end{cases} \\quad \\therefore R_f = \\{-1, 1\\}$</p>
+          `,
+          note: 'x = 0 হলে 0/0 অসংজ্ঞায়িত হয়। ধনাত্মক x-এর জন্য মান +1 এবং ঋণাত্মক x-এর জন্য মান -1 হওয়ায় রেঞ্জ কেবল দুটি নির্দিষ্ট সংখ্যা {-1, 1}।'
+        },
+        prob5: {
+          mode: 'cartesian',
+          badge: 'Section 3 • Problem 5 (Piecewise)',
+          title: 'f(x) = { 5 (0<x<1); 10 (1<x≤2); 15 (2<x≤3) }',
+          leftLabel: 'Domain (D_f)',
+          domainAns: '(0, 1) ∪ (1, 3]',
+          domainSub: 'x = 0 & x = 1 excluded!',
+          rightLabel: 'Range (R_f)',
+          rangeAns: '{5, 10, 15}',
+          rangeSub: 'Discrete 3-element set',
+          xMin: -1.0, xMax: 4.5, yMin: -2.0, yMax: 18.0,
+          defaultX: 1.5,
+          jumps: [0.5, 1.0, 1.5, 2.5],
+          vAsymptote: null,
+          hAsymptote: null,
+          domainSegments: [
+            { x1: 0, x2: 1, open1: true, open2: true },
+            { x1: 1, x2: 3, open1: true, open2: false },
+          ],
+          discreteRange: [5, 10, 15],
+          openPoints: [{ x: 0, y: 5 }, { x: 1, y: 5 }, { x: 1, y: 10 }, { x: 2, y: 15 }],
+          closedPoints: [{ x: 2, y: 10 }, { x: 3, y: 15 }],
+          eval: (x) => {
+            if (x > 0 && x < 1) return 5;
+            if (x > 1 && x <= 2) return 10;
+            if (x > 2 && x <= 3) return 15;
+            return NaN;
+          },
+          stepsHtml: `
+            <p>• <strong>Domain:</strong> $(0 < x < 1) \\cup (1 < x \\le 2) \\cup (2 < x \\le 3)$<br/>
+            $= (0, 1) \\cup (1, 2] \\cup (2, 3] = (0, 1) \\cup (1, 3]$ (Note: $x = 1$ is excluded!)</p>
+            <p>• <strong>Range:</strong> $R_f = \\{5, 10, 15\\}$</p>
+          `,
+          note: 'লক্ষ্য করুন x = 0 এবং x = 1 বিন্দুতে কোনো শর্ত নেই (খোলা বৃত্ত ○), কিন্তু x = 2 ও x = 3 অন্তর্ভুক্ত (ভরাট বৃত্ত ●)। তাই ডোমেইন (0, 1) ∪ (1, 3] এবং রেঞ্জ {5, 10, 15}।'
+        },
+        prob6: {
+          mode: 'cartesian',
+          badge: 'Section 3 • Problem 6 (Removable Hole)',
+          title: 'y = f(x) = (x² - 16) / (x - 4)',
+          leftLabel: 'Domain (D_f)',
+          domainAns: 'ℝ - {4}',
+          domainSub: 'Excluded: x = 4',
+          rightLabel: 'Range (R_f)',
+          rangeAns: 'ℝ - {8}',
+          rangeSub: 'Hole at (4, 8) ⇒ y ≠ 8',
+          xMin: -3.0, xMax: 7.0, yMin: -2.0, yMax: 12.0,
+          defaultX: 2.0,
+          jumps: [1.0, 3.0, 4.0, 5.5],
+          vAsymptote: null,
+          hAsymptote: null,
+          domainExclusions: [4.0],
+          rangeExclusions: [8.0],
+          openPoints: [{ x: 4, y: 8 }],
+          eval: (x) => (Math.abs(x - 4) < 1e-4 ? NaN : (x * x - 16) / (x - 4)),
+          stepsHtml: `
+            <p>• $y = \\frac{x^2 - 16}{x - 4}$ is defined for all real $x$ except $x - 4 = 0 \\Rightarrow x = 4$. $\\therefore D_f = \\mathbb{R} - \\{4\\}$</p>
+            <p>• $y = \\frac{(x + 4)(x - 4)}{x - 4} = x + 4 \\quad (x \\neq 4)$<br/>
+            When $x = 4$, $y = 4 + 4 = 8$. Since $x \\neq 4$, $y \\neq 8$. $\\therefore R_f = \\mathbb{R} - \\{8\\}$</p>
+          `,
+          note: 'x ≠ 4 হলে (x - 4) কাটাকাটি গিয়ে সরলরেখা y = x + 4 পাওয়া যায়। কিন্তু x = 4 নিষিদ্ধ হওয়ায় (4, 8) বিন্দুতে একটি খোলা ছিদ্র (Hole) তৈরি হয় এবং রেঞ্জ থেকে y = 8 বাদ যায়।'
+        },
+        prob7: {
+          mode: 'cartesian',
+          badge: 'Section 3 • Problem 7 (Upper Semicircle)',
+          title: 'y = f(x) = √(4 - x²)',
+          leftLabel: 'Domain (D_f)',
+          domainAns: '[-2, 2]',
+          domainSub: '4 - x² ≥ 0 ⇒ -2 ≤ x ≤ 2',
+          rightLabel: 'Range (R_f)',
+          rangeAns: '[0, 2]',
+          rangeSub: 'y ≥ 0 and 4 - y² ≥ 0',
+          xMin: -3.5, xMax: 3.5, yMin: -1.0, yMax: 3.0,
+          defaultX: 1.0,
+          jumps: [-2.0, 0.0, 1.2, 2.5],
+          vAsymptote: null,
+          hAsymptote: null,
+          domainSegments: [{ x1: -2, x2: 2, open1: false, open2: false }],
+          rangeSegment: { y1: 0, y2: 2, open1: false, open2: false },
+          closedPoints: [{ x: -2, y: 0 }, { x: 2, y: 0 }],
+          eval: (x) => (4 - x * x < -1e-6 ? NaN : Math.sqrt(Math.max(0, 4 - x * x))),
+          stepsHtml: `
+            <p>• For real $y$, $4 - x^2 \\ge 0 \\Rightarrow x^2 \\le 4 \\Rightarrow -2 \\le x \\le 2$. $\\therefore D_f = [-2, 2]$</p>
+            <p>• Since $y = \\sqrt{4 - x^2} \\ge 0$ and $x = \\pm\\sqrt{4 - y^2}$ requires $4 - y^2 \\ge 0 \\Rightarrow -2 \\le y \\le 2$.<br/>
+            Combining $y \\ge 0$ and $-2 \\le y \\le 2 \\Rightarrow 0 \\le y \\le 2$. $\\therefore R_f = [0, 2]$</p>
+          `,
+          note: 'এটি ২ ব্যাসার্ধবিশিষ্ট একটি অর্ধবৃত্তের সমীকরণ। x-এর মান -2 থেকে +2 এর মধ্যে সীমাবদ্ধ এবং y সর্বদা অঋণাত্মক হওয়ায় রেঞ্জ [0, 2]।'
+        },
+        prob8: {
+          mode: 'cartesian',
+          badge: 'Section 3 • Problem 8 (Piecewise on ℝ)',
+          title: 'f(x) = { -4 (x<-2); -1 (-2≤x≤2); 3 (x>2) }',
+          leftLabel: 'Domain (D_f)',
+          domainAns: 'ℝ = (-∞, ∞)',
+          domainSub: '(-∞, -2) ∪ [-2, 2] ∪ (2, ∞)',
+          rightLabel: 'Range (R_f)',
+          rangeAns: '{-4, -1, 3}',
+          rangeSub: 'Discrete 3-element set',
+          xMin: -5.0, xMax: 5.0, yMin: -5.5, yMax: 5.0,
+          defaultX: 0.0,
+          jumps: [-3.5, -2.0, 0.0, 3.5],
+          vAsymptote: null,
+          hAsymptote: null,
+          domainSegments: [{ x1: -5.0, x2: 5.0, open1: false, open2: false }],
+          discreteRange: [-4, -1, 3],
+          openPoints: [{ x: -2, y: -4 }, { x: 2, y: 3 }],
+          closedPoints: [{ x: -2, y: -1 }, { x: 2, y: -1 }],
+          eval: (x) => {
+            if (x < -2) return -4;
+            if (x <= 2) return -1;
+            return 3;
+          },
+          stepsHtml: `
+            <p>• <strong>Domain:</strong> $(-\\infty, -2) \\cup [-2, 2] \\cup (2, \\infty) = (-\\infty, \\infty) = \\mathbb{R}$</p>
+            <p>• <strong>Range:</strong> Only three constant output values exist: $R_f = \\{-4, -1, 3\\}$</p>
+          `,
+          note: 'এখানে বাস্তব সংখ্যারেখার প্রতিটি x-এর জন্যই ফাংশনটি সংজ্ঞায়িত (-2 ও +2 বিন্দুও [-2, 2] ব্যবধিতে আছে), তাই ডোমেইন সম্পূর্ণ ℝ এবং রেঞ্জ {-4, -1, 3}।'
+        },
+        prob9: {
+          mode: 'cartesian',
+          badge: 'Section 3 • Problem 9 (22 Sep 2026)',
+          title: 'y = f(x) = (x - 3) / (2x + 1)',
+          leftLabel: 'Domain (D_f)',
+          domainAns: 'ℝ - {-1/2}',
+          domainSub: 'Excluded: x = -0.5',
+          rightLabel: 'Range (R_f)',
+          rangeAns: 'ℝ - {1/2}',
+          rangeSub: 'Excluded: y = +0.5',
+          xMin: -4.5, xMax: 4.5, yMin: -4.0, yMax: 4.0,
+          defaultX: 1.5,
+          jumps: [-1.5, -0.5, 0.5, 3.0],
+          vAsymptote: -0.5,
+          hAsymptote: 0.5,
+          eval: (x) => (Math.abs(2 * x + 1) < 1e-4 ? NaN : (x - 3) / (2 * x + 1)),
+          stepsHtml: `
+            <p>• Defined for all real $x$ except $2x + 1 = 0 \\Rightarrow x = -\\frac{1}{2}$. $\\therefore D_f = \\mathbb{R} - \\{-\\frac{1}{2}\\}$</p>
+            <p>• $y(2x + 1) = x - 3 \\Rightarrow x(2y - 1) = -3 - y \\Rightarrow x = \\frac{y + 3}{1 - 2y}$<br/>
+            Defined for all $y$ except $2y - 1 = 0 \\Rightarrow y = \\frac{1}{2}$. $\\therefore R_f = \\mathbb{R} - \\{\\frac{1}{2}\\}$</p>
+          `,
+          note: 'হর 2x + 1 = 0 হওয়ায় ডোমেইন থেকে x = -1/2 বাদ যাবে। আবার x-কে y-এর মাধ্যমে প্রকাশ করলে হরে (1 - 2y) আসে, তাই রেঞ্জ থেকে y = 1/2 বাদ যাবে।'
+        }
+      };
+
+      // -------------------------------------------------------------------
+      // 2. DOM REFERENCES & COLLAPSIBLE UI HANDLERS
+      // -------------------------------------------------------------------
+      const mainCanvas = document.getElementById('mainCanvas');
+      const btnExpandHud = document.getElementById('btnExpandHud');
+      const btnCollapseHud = document.getElementById('btnCollapseHud');
+      const hudCard = document.getElementById('hudCard');
+      const btnOpenDrawer = document.getElementById('btnOpenDrawer');
+      const btnCloseDrawer = document.getElementById('btnCloseDrawer');
+      const sidebarDrawer = document.getElementById('sidebarDrawer');
+      const btnToggleHint = document.getElementById('btnToggleHint');
+      const hintPill = document.getElementById('hintPill');
+
+      const topTopicSelect = document.getElementById('topTopicSelect');
+      const btnPrevTopic = document.getElementById('btnPrevTopic');
+      const btnNextTopic = document.getElementById('btnNextTopic');
+      const xSlider = document.getElementById('xSlider');
+      const sliderXReadout = document.getElementById('sliderXReadout');
+      const quickXBadge = document.getElementById('quickXBadge');
+      const quickYBadge = document.getElementById('quickYBadge');
+
+      btnExpandHud.addEventListener('click', () => {
+        btnExpandHud.classList.add('hidden');
+        hudCard.classList.remove('hidden');
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([hudCard]).catch(() => {});
+        }
+      });
+
+      btnCollapseHud.addEventListener('click', () => {
+        hudCard.classList.add('hidden');
+        btnExpandHud.classList.remove('hidden');
+      });
+
+      btnOpenDrawer.addEventListener('click', () => {
+        sidebarDrawer.classList.remove('translate-x-full', 'opacity-0', 'pointer-events-none');
+        sidebarDrawer.classList.add('translate-x-0', 'opacity-100', 'pointer-events-auto');
+      });
+
+      btnCloseDrawer.addEventListener('click', () => {
+        sidebarDrawer.classList.remove('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        sidebarDrawer.classList.add('translate-x-full', 'opacity-0', 'pointer-events-none');
+      });
+
+      btnToggleHint.addEventListener('click', () => {
+        state.hintExpanded = !state.hintExpanded;
+        hintPill.classList.toggle('hidden', !state.hintExpanded);
+      });
+
+      // Drawer Tabs
+      const tabBtnControls = document.getElementById('tabBtnControls');
+      const tabBtnNotes = document.getElementById('tabBtnNotes');
+      const panelControls = document.getElementById('panelControls');
+      const panelNotes = document.getElementById('panelNotes');
+
+      tabBtnControls.addEventListener('click', () => {
+        panelControls.classList.remove('hidden');
+        panelNotes.classList.add('hidden');
+        tabBtnControls.classList.add('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/30');
+        tabBtnControls.classList.remove('text-slate-400');
+        tabBtnNotes.classList.remove('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/30');
+        tabBtnNotes.classList.add('text-slate-400');
+      });
+
+      tabBtnNotes.addEventListener('click', () => {
+        panelNotes.classList.remove('hidden');
+        panelControls.classList.add('hidden');
+        tabBtnNotes.classList.add('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/30');
+        tabBtnNotes.classList.remove('text-slate-400');
+        tabBtnControls.classList.remove('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/30');
+        tabBtnControls.classList.add('text-slate-400');
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([panelNotes]).catch(() => {});
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // 3. SET MAPPING RENDERER (TOPIC 1: f: A -> B)
+      // -------------------------------------------------------------------
+      function renderSetMapping(ctx, width, height) {
+        const setA = [1, 2, 3];
+        const setB = [2, 4, 6, 8]; // f(x) = 2x
+
+        const leftX = width * 0.34;
+        const rightX = width * 0.66;
+        const centerY = height * 0.52;
+        const ovalRx = Math.min(78, width * 0.14);
+        const ovalRy = Math.min(165, height * 0.32);
+
+        // Domain Oval A
+        ctx.save();
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(leftX, centerY, ovalRx, ovalRy, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#7dd3fc';
+        ctx.font = '700 13px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('Set A (Domain)', leftX, centerY - ovalRy - 14);
+
+        // Co-domain Oval B
+        ctx.fillStyle = 'rgba(168, 85, 247, 0.07)';
+        ctx.strokeStyle = '#a855f7';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(rightX, centerY, ovalRx, ovalRy, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#d8b4fe';
+        ctx.fillText('Set B (Co-domain)', rightX, centerY - ovalRy - 14);
+
+        // Inner Range Highlight Subset in B {2, 4, 6}
+        const rangeCenterY = centerY - ovalRy * 0.16;
+        const rangeRy = ovalRy * 0.66;
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.12)';
+        ctx.strokeStyle = '#34d399';
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.ellipse(rightX, rangeCenterY, ovalRx * 0.72, rangeRy, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.fillText('Range f(A)', rightX, rangeCenterY - rangeRy - 8);
+        ctx.restore();
+
+        // Compute Element Positions
+        const posA = setA.map((val, idx) => ({
+          val,
+          x: leftX,
+          y: centerY + (idx - 1) * (ovalRy * 0.52),
+        }));
+        const posB = setB.map((val, idx) => ({
+          val,
+          x: rightX,
+          y: centerY + (idx - 1.5) * (ovalRy * 0.44),
+        }));
+
+        // Mapping Arrows f(x) = 2x
+        posA.forEach((aItem, idx) => {
+          const bItem = posB[idx];
+          const isSelected = state.selectedSetAIndex === idx;
+          ctx.save();
+          ctx.strokeStyle = isSelected ? '#34d399' : 'rgba(148, 163, 184, 0.45)';
+          ctx.fillStyle = isSelected ? '#34d399' : 'rgba(148, 163, 184, 0.45)';
+          ctx.lineWidth = isSelected ? 3 : 1.8;
+
+          const startX = aItem.x + 22;
+          const endX = bItem.x - 24;
+          ctx.beginPath();
+          ctx.moveTo(startX, aItem.y);
+          ctx.lineTo(endX, bItem.y);
+          ctx.stroke();
+
+          // Arrowhead
+          const ang = Math.atan2(bItem.y - aItem.y, endX - startX);
+          ctx.beginPath();
+          ctx.moveTo(endX, bItem.y);
+          ctx.lineTo(endX - 10 * Math.cos(ang - 0.4), bItem.y - 10 * Math.sin(ang - 0.4));
+          ctx.lineTo(endX - 10 * Math.cos(ang + 0.4), bItem.y - 10 * Math.sin(ang + 0.4));
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // Draw Nodes in Set A & Set B
+        ctx.font = '700 14px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        posA.forEach((item, idx) => {
+          const active = state.selectedSetAIndex === idx;
+          ctx.fillStyle = active ? '#0284c7' : '#1e293b';
+          ctx.strokeStyle = active ? '#7dd3fc' : '#38bdf8';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(item.x, item.y, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(item.val.toString(), item.x, item.y);
+        });
+
+        posB.forEach((item, idx) => {
+          const isImage = idx < 3;
+          const active = state.selectedSetAIndex === idx;
+          ctx.fillStyle = active ? '#059669' : isImage ? '#1e293b' : '#0f172a';
+          ctx.strokeStyle = active ? '#6ee7b7' : isImage ? '#34d399' : '#64748b';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(item.x, item.y, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = isImage ? '#f8fafc' : '#64748b';
+          ctx.fillText(item.val.toString(), item.x, item.y);
+        });
+
+        // Rule Label at Top Center
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 13px "JetBrains Mono", monospace';
+        ctx.fillText('f: A → B,  f(x) = 2x', width * 0.5, centerY - ovalRy - 14);
+      }
+
+      // -------------------------------------------------------------------
+      // 4. CARTESIAN & SYMMETRY GRAPH RENDERER (TOPICS 2A–2B & PROB 1–9)
+      // -------------------------------------------------------------------
+      function renderCartesian(ctx, width, height, item) {
+        const padX = 56;
+        const padY = 56;
+        const plotW = Math.max(20, width - padX * 2);
+        const plotH = Math.max(20, height - padY * 2);
+
+        const toScreen = (wx, wy) => ({
+          x: padX + ((wx - item.xMin) / (item.xMax - item.xMin)) * plotW,
+          y: height - padY - ((wy - item.yMin) / (item.yMax - item.yMin)) * plotH,
+        });
+
+        const origin = toScreen(0, 0);
+
+        // 1. Subtle Cartesian Grid
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
+        ctx.lineWidth = 1;
+        for (let gx = Math.ceil(item.xMin); gx <= Math.floor(item.xMax); gx++) {
+          const sx = toScreen(gx, 0).x;
+          ctx.beginPath(); ctx.moveTo(sx, padY * 0.6); ctx.lineTo(sx, height - padY * 0.6); ctx.stroke();
+        }
+        const yStep = (item.yMax - item.yMin) > 14 ? 3 : 1;
+        for (let gy = Math.ceil(item.yMin); gy <= Math.floor(item.yMax); gy += yStep) {
+          const sy = toScreen(0, gy).y;
+          ctx.beginPath(); ctx.moveTo(padX * 0.6, sy); ctx.lineTo(width - padX * 0.6, sy); ctx.stroke();
+        }
+        ctx.restore();
+
+        // 2. Symmetry Highlight (Even Y-axis mirror / Odd Origin mirror)
+        if (item.mode === 'symmetry_even') {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(origin.x, padY * 0.6);
+          ctx.lineTo(origin.x, height - padY * 0.6);
+          ctx.stroke();
+          ctx.restore();
+        } else if (item.mode === 'symmetry_odd') {
+          ctx.save();
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+          ctx.beginPath(); ctx.arc(origin.x, origin.y, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
+        // 3. Main X & Y Axes
+        ctx.save();
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(padX * 0.5, origin.y);
+        ctx.lineTo(width - padX * 0.5, origin.y);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(origin.x, padY * 0.5);
+        ctx.lineTo(origin.x, height - padY * 0.5);
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        for (let gx = Math.ceil(item.xMin); gx <= Math.floor(item.xMax); gx++) {
+          if (gx === 0) continue;
+          ctx.fillText(gx.toString(), toScreen(gx, 0).x, origin.y + 16);
+        }
+        ctx.textAlign = 'right';
+        for (let gy = Math.ceil(item.yMin); gy <= Math.floor(item.yMax); gy += yStep) {
+          if (gy === 0) continue;
+          ctx.fillText(gy.toString(), origin.x - 8, toScreen(0, gy).y + 4);
+        }
+        ctx.fillText('O', origin.x - 8, origin.y + 15);
+        ctx.restore();
+
+        // 4. Domain Highlight Strip along X-Axis (Sky Blue)
+        if (state.showDomainBar) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.58)';
+          ctx.lineWidth = 5;
+          if (item.domainSegments) {
+            item.domainSegments.forEach((seg) => {
+              const p1 = toScreen(seg.x1, 0);
+              const p2 = toScreen(seg.x2, 0);
+              ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+            });
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(padX * 0.65, origin.y);
+            ctx.lineTo(width - padX * 0.65, origin.y);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // 5. Range Highlight Strip along Y-Axis (Emerald Green)
+        if (state.showRangeBar) {
+          ctx.save();
+          if (item.discreteRange) {
+            item.discreteRange.forEach((ry) => {
+              const ptY = toScreen(0, ry);
+              ctx.fillStyle = 'rgba(52, 211, 153, 0.25)';
+              ctx.beginPath(); ctx.arc(ptY.x, ptY.y, 10, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#34d399';
+              ctx.beginPath(); ctx.arc(ptY.x, ptY.y, 5, 0, Math.PI * 2); ctx.fill();
+            });
+          } else if (item.rangeSegment) {
+            const r1 = toScreen(0, item.rangeSegment.y1);
+            const r2 = toScreen(0, item.rangeSegment.y2);
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.6)';
+            ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.moveTo(r1.x, r1.y); ctx.lineTo(r2.x, r2.y); ctx.stroke();
+          } else if (item.mode === 'symmetry_even') {
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.58)';
+            ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.moveTo(origin.x, origin.y); ctx.lineTo(origin.x, padY * 0.65); ctx.stroke();
+          } else {
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+            ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.moveTo(origin.x, height - padY * 0.65); ctx.lineTo(origin.x, padY * 0.65); ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // 6. Asymptotes, Exclusions, Open Holes (○) & Closed Dots (●)
+        if (state.showAsymptotes) {
+          ctx.save();
+          if (item.vAsymptote !== undefined && item.vAsymptote !== null) {
+            const vx = toScreen(item.vAsymptote, 0).x;
+            ctx.setLineDash([6, 5]);
+            ctx.strokeStyle = 'rgba(251, 113, 133, 0.75)';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.moveTo(vx, padY * 0.55); ctx.lineTo(vx, height - padY * 0.55); ctx.stroke();
+
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#0b0f19';
+            ctx.strokeStyle = '#fb7185';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(vx, origin.y, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+            ctx.fillStyle = '#fda4af';
+            ctx.font = '700 11px "JetBrains Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText(`x = ${item.vAsymptote}`, vx + 8, padY * 0.55 + 12);
+          }
+
+          if (item.hAsymptote !== undefined && item.hAsymptote !== null) {
+            const hy = toScreen(0, item.hAsymptote).y;
+            ctx.setLineDash([6, 5]);
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.moveTo(padX * 0.55, hy); ctx.lineTo(width - padX * 0.55, hy); ctx.stroke();
+
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#0b0f19';
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(origin.x, hy, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+            ctx.fillStyle = '#fcd34d';
+            ctx.font = '700 11px "JetBrains Mono", monospace';
+            ctx.textAlign = 'right';
+            ctx.fillText(`y = ${item.hAsymptote}`, width - padX * 0.55, hy - 8);
+          }
+
+          if (item.domainExclusions) {
+            item.domainExclusions.forEach((ex) => {
+              const ep = toScreen(ex, 0);
+              ctx.fillStyle = '#0b0f19';
+              ctx.strokeStyle = '#fb7185';
+              ctx.lineWidth = 2.5;
+              ctx.beginPath(); ctx.arc(ep.x, ep.y, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            });
+          }
+
+          if (item.rangeExclusions) {
+            item.rangeExclusions.forEach((ey) => {
+              const ep = toScreen(0, ey);
+              ctx.fillStyle = '#0b0f19';
+              ctx.strokeStyle = '#fbbf24';
+              ctx.lineWidth = 2.5;
+              ctx.beginPath(); ctx.arc(ep.x, ep.y, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            });
+          }
+          ctx.restore();
+        }
+
+        // 7. Function Curve y = f(x)
+        ctx.save();
+        ctx.strokeStyle = item.mode === 'symmetry_odd' ? '#fbbf24' : '#38bdf8';
+        ctx.lineWidth = 3;
+        ctx.shadowColor = ctx.strokeStyle;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        let drawing = false;
+        const steps = 700;
+        for (let i = 0; i <= steps; i++) {
+          const wx = item.xMin + (i / steps) * (item.xMax - item.xMin);
+          if (item.vAsymptote !== undefined && item.vAsymptote !== null && Math.abs(wx - item.vAsymptote) < 0.025) {
+            drawing = false;
+            continue;
+          }
+          if (item.domainExclusions && item.domainExclusions.some((ex) => Math.abs(wx - ex) < 0.03)) {
+            drawing = false;
+            continue;
+          }
+          const wy = item.eval(wx);
+          if (Number.isNaN(wy) || wy < item.yMin - 0.5 || wy > item.yMax + 0.5) {
+            drawing = false;
+            continue;
+          }
+          const pt = toScreen(wx, wy);
+          if (!drawing) {
+            ctx.moveTo(pt.x, pt.y);
+            drawing = true;
+          } else {
+            ctx.lineTo(pt.x, pt.y);
+          }
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Draw Open Circles (○) & Closed Dots (●) on Curve
+        if (state.showAsymptotes) {
+          if (item.openPoints) {
+            item.openPoints.forEach((op) => {
+              const p = toScreen(op.x, op.y);
+              ctx.save();
+              ctx.fillStyle = '#0b0f19';
+              ctx.strokeStyle = '#fb7185';
+              ctx.lineWidth = 2.5;
+              ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.restore();
+            });
+          }
+          if (item.closedPoints) {
+            item.closedPoints.forEach((cp) => {
+              const p = toScreen(cp.x, cp.y);
+              ctx.save();
+              ctx.fillStyle = '#34d399';
+              ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            });
+          }
+        }
+
+        // 8. Interactive Point(s)
+        if (item.mode === 'symmetry_even' || item.mode === 'symmetry_odd') {
+          const xPos = Math.max(0.2, Math.min(item.xMax * 0.85, Math.abs(state.xVal)));
+          const xNeg = -xPos;
+          const yPos = item.eval(xPos);
+          const yNeg = item.eval(xNeg);
+          const pPos = toScreen(xPos, yPos);
+          const pNeg = toScreen(xNeg, yNeg);
+
+          ctx.save();
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.moveTo(pNeg.x, pNeg.y); ctx.lineTo(pPos.x, pPos.y); ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath(); ctx.arc(pPos.x, pPos.y, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath(); ctx.arc(pNeg.x, pNeg.y, 6, 0, Math.PI * 2); ctx.fill();
+          return;
+        }
+
+        const xCurr = Math.max(item.xMin, Math.min(item.xMax, state.xVal));
+        const yCurr = item.eval(xCurr);
+        const xAxisPt = toScreen(xCurr, 0);
+
+        if (!Number.isNaN(yCurr)) {
+          const clampedY = Math.max(item.yMin, Math.min(item.yMax, yCurr));
+          const curvePt = toScreen(xCurr, clampedY);
+          const yAxisPt = toScreen(0, clampedY);
+
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.6)';
+          ctx.beginPath(); ctx.moveTo(xAxisPt.x, xAxisPt.y); ctx.lineTo(curvePt.x, curvePt.y); ctx.stroke();
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.6)';
+          ctx.beginPath(); ctx.moveTo(yAxisPt.x, yAxisPt.y); ctx.lineTo(curvePt.x, curvePt.y); ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath(); ctx.arc(xAxisPt.x, xAxisPt.y, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#34d399';
+          ctx.beginPath(); ctx.arc(yAxisPt.x, yAxisPt.y, 4.5, 0, Math.PI * 2); ctx.fill();
+
+          ctx.save();
+          ctx.fillStyle = '#f8fafc';
+          ctx.shadowColor = '#38bdf8';
+          ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(curvePt.x, curvePt.y, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          ctx.font = '600 11px "JetBrains Mono", monospace';
+          const tag = `(${xCurr.toFixed(2)}, ${yCurr.toFixed(2)})`;
+          const tw = ctx.measureText(tag).width + 12;
+          const bx = Math.min(width - tw - 10, curvePt.x + 10);
+          const by = Math.max(12, curvePt.y - 26);
+          ctx.fillStyle = 'rgba(11, 15, 25, 0.88)';
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
+          ctx.beginPath(); ctx.roundRect(bx, by, tw, 20, 6); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#7dd3fc';
+          ctx.fillText(tag, bx + 6, by + 14);
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.font = '700 11px "JetBrains Mono", monospace';
+          const msg = `Undefined at x = ${xCurr.toFixed(2)}`;
+          const mw = ctx.measureText(msg).width + 14;
+          const bx = Math.max(12, Math.min(width - mw - 12, xAxisPt.x - mw * 0.5));
+          const by = origin.y - 34;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+          ctx.strokeStyle = '#fb7185';
+          ctx.beginPath(); ctx.roundRect(bx, by, mw, 22, 6); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fda4af';
+          ctx.fillText(msg, bx + 7, by + 15);
+          ctx.restore();
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // 5. MASTER RENDER & UI SYNCHRONIZATION
+      // -------------------------------------------------------------------
+      function renderCanvas() {
+        const rect = mainCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        mainCanvas.width = rect.width * dpr;
+        mainCanvas.height = rect.height * dpr;
+        const ctx = mainCanvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const width = rect.width;
+        const height = rect.height;
+        if (width <= 0 || height <= 0) return;
+        ctx.clearRect(0, 0, width, height);
+
+        const item = topicsDB[state.topic];
+        if (item.mode === 'set_mapping') {
+          renderSetMapping(ctx, width, height);
+        } else {
+          renderCartesian(ctx, width, height, item);
+        }
+      }
+
+      function updateUI() {
+        const item = topicsDB[state.topic];
+        topTopicSelect.value = state.topic;
+
+        document.getElementById('hudBadge').textContent = item.badge;
+        document.getElementById('hudFuncTitle').textContent = item.title;
+        document.getElementById('hudLeftLabel').innerHTML = item.leftLabel;
+        document.getElementById('hudDomainAns').textContent = item.domainAns;
+        document.getElementById('hudDomainSub').textContent = item.domainSub;
+        document.getElementById('hudRightLabel').innerHTML = item.rightLabel;
+        document.getElementById('hudRangeAns').textContent = item.rangeAns;
+        document.getElementById('hudRangeSub').textContent = item.rangeSub;
+        document.getElementById('hudSolutionSteps').innerHTML = item.stepsHtml;
+        document.getElementById('hudBengaliNote').textContent = item.note;
+
+        const sliderSection = document.getElementById('sliderSection');
+        const liveCoordPill = document.getElementById('liveCoordPill');
+
+        if (item.mode === 'set_mapping') {
+          sliderSection.classList.add('hidden');
+          liveCoordPill.classList.add('hidden');
+        } else {
+          sliderSection.classList.remove('hidden');
+          liveCoordPill.classList.remove('hidden');
+          const xCurr = Math.max(item.xMin, Math.min(item.xMax, state.xVal));
+          const yCurr = item.eval(xCurr);
+
+          xSlider.min = item.xMin;
+          xSlider.max = item.xMax;
+          xSlider.value = xCurr;
+          sliderXReadout.textContent = `x = ${xCurr.toFixed(2)}`;
+          quickXBadge.textContent = xCurr.toFixed(2);
+          quickYBadge.textContent = Number.isNaN(yCurr) ? 'Undef' : yCurr.toFixed(2);
+        }
+
+        document.querySelectorAll('.topic-btn').forEach((btn) => {
+          const active = btn.dataset.topic === state.topic;
+          btn.classList.toggle('bg-sky-500/20', active);
+          btn.classList.toggle('border-sky-400/40', active);
+          btn.classList.toggle('bg-slate-900/70', !active);
+          btn.classList.toggle('border-slate-800', !active);
+        });
+
+        if (!hudCard.classList.contains('hidden') && window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([hudCard]).catch(() => {});
+        }
+      }
+
+      function renderAll() {
+        renderCanvas();
+        updateUI();
+      }
+
+      function selectTopic(topicKey) {
+        state.topic = topicKey;
+        const item = topicsDB[topicKey];
+        state.xVal = item.defaultX;
+
+        const quickJumpRow = document.getElementById('quickJumpRow');
+        if (item.jumps) {
+          quickJumpRow.innerHTML = item.jumps.map((jv) => `
+            <button data-jumpx="${jv}" class="jump-x-btn py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-[11px] font-mono text-slate-200 transition">x = ${jv}</button>
+          `).join('');
+          quickJumpRow.querySelectorAll('.jump-x-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+              state.xVal = parseFloat(b.dataset.jumpx);
+              renderAll();
+            });
+          });
+        }
+        renderAll();
+      }
+
+      // -------------------------------------------------------------------
+      // 6. POINTER INTERACTIONS & NAVIGATION
+      // -------------------------------------------------------------------
+      let dragging = false;
+      function updateFromPointer(e) {
+        const rect = mainCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        const item = topicsDB[state.topic];
+        if (item.mode === 'set_mapping') {
+          const centerY = rect.height * 0.52;
+          const ovalRy = Math.min(165, rect.height * 0.32);
+          if (y < centerY - ovalRy * 0.25) state.selectedSetAIndex = 0;
+          else if (y > centerY + ovalRy * 0.25) state.selectedSetAIndex = 2;
+          else state.selectedSetAIndex = 1;
+          renderAll();
+          return;
+        }
+
+        const padX = 56;
+        const plotW = Math.max(20, rect.width - padX * 2);
+        const ratio = Math.max(0, Math.min(1, (x - padX) / plotW));
+        let rawX = item.xMin + ratio * (item.xMax - item.xMin);
+
+        if (item.vAsymptote !== undefined && item.vAsymptote !== null && Math.abs(rawX - item.vAsymptote) < 0.08) {
+          rawX = item.vAsymptote;
+        }
+        state.xVal = Number(rawX.toFixed(2));
+        renderAll();
+      }
+
+      mainCanvas.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        mainCanvas.setPointerCapture(e.pointerId);
+        updateFromPointer(e);
+      });
+      mainCanvas.addEventListener('pointermove', (e) => {
+        if (dragging) updateFromPointer(e);
+      });
+      mainCanvas.addEventListener('pointerup', () => { dragging = false; });
+
+      topTopicSelect.addEventListener('change', (e) => selectTopic(e.target.value));
+      btnPrevTopic.addEventListener('click', () => {
+        const idx = topicOrder.indexOf(state.topic);
+        selectTopic(topicOrder[(idx - 1 + topicOrder.length) % topicOrder.length]);
+      });
+      btnNextTopic.addEventListener('click', () => {
+        const idx = topicOrder.indexOf(state.topic);
+        selectTopic(topicOrder[(idx + 1) % topicOrder.length]);
+      });
+
+      document.querySelectorAll('.topic-btn').forEach((btn) => {
+        btn.addEventListener('click', () => selectTopic(btn.dataset.topic));
+      });
+
+      xSlider.addEventListener('input', (e) => {
+        state.xVal = parseFloat(e.target.value);
+        renderAll();
+      });
+
+      document.getElementById('chkDomainBar').addEventListener('change', (e) => {
+        state.showDomainBar = e.target.checked;
+        renderAll();
+      });
+      document.getElementById('chkRangeBar').addEventListener('change', (e) => {
+        state.showRangeBar = e.target.checked;
+        renderAll();
+      });
+      document.getElementById('chkAsymptotes').addEventListener('change', (e) => {
+        state.showAsymptotes = e.target.checked;
+        renderAll();
+      });
+
+      window.addEventListener('resize', renderAll);
+      window.onload = () => selectTopic('prob1');
+    })();
+  </script>
+</body>
+</html>

@@ -223,6 +223,8 @@ $x$ is defined for all real values of $y$ except $2y - 1 = 0 \implies y = \frac{
 Therefore, the Range of the function is:
 $$R_f = \mathbb{R} - \left\{\frac{1}{2}\right\} \quad \text{(Ans)}$$
 
+
+![[math_115_complete_function_domain_range_visualizer.html]]
 ---
 
 #### Problem 10:
