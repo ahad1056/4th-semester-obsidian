@@ -71,7 +71,7 @@
               "state": {
                 "file": "Math 115 Differential Calculus.md",
                 "mode": "source",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
               "title": "Math 115 Differential Calculus"
