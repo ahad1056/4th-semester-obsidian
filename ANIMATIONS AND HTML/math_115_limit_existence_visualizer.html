@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Math 115: Limit & Existence Visualizer</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter, JetBrains Mono & Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- MathJax for crisp mathematical formulas inside collapsible panels -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bengali: ['Hind Siliguri', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Sleek Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.65);
+    }
+
+    /* Precision Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(51, 65, 85, 0.85);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    /* Glassmorphism Panels */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: rgba(148, 163, 184, 0.16);
+    }
+
+    .glass-card {
+      background: rgba(30, 41, 59, 0.48);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      transition: border-color 0.2s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    /* Radial Lab Background */
+    .lab-canvas-bg {
+      background: radial-gradient(circle at 50% 50%, #131c31 0%, #0b0f19 72%, #070a12 100%);
+    }
+
+    /* Drawer Slide Transition */
+    .drawer-slide {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.25s ease;
+    }
+
+    /* Clean Accordion Arrows */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-chevron {
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+<body class="relative w-screen h-screen overflow-hidden select-none">
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN PRIMARY VIEWPORT: PURE LIMIT GRAPH & LHL/RHL CONVERGENCE  -->
+  <!-- ===================================================================== -->
+  <main id="viewportRoot" class="relative w-full h-full lab-canvas-bg overflow-hidden">
+    <canvas id="mainCanvas" class="block w-full h-full cursor-ew-resize touch-none"></canvas>
+
+    <!-- =================================================================== -->
+    <!-- TOP-LEFT: COLLAPSED BY DEFAULT -> SOLUTION & PROOF PILL             -->
+    <!-- =================================================================== -->
+    <div class="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 max-w-[calc(100vw-1.5rem)] sm:max-w-lg">
+      
+      <!-- Collapsed Trigger Pill (Zero clutter on initial view) -->
+      <button id="btnExpandHud" title="সমাধান ও ব্যাখ্যা দেখুন"
+        class="glass-panel border hover:border-sky-400/50 text-slate-200 hover:text-sky-300 px-3 py-2 rounded-full text-xs font-medium shadow-xl flex items-center gap-2 transition active:scale-95">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+        <span class="font-bengali">সমাধান ও ব্যাখ্যা</span>
+        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <!-- Uncollapsed Step-by-Step Solution Card (Hidden until clicked) -->
+      <div id="hudCard" class="hidden glass-panel border rounded-2xl p-4 shadow-2xl max-h-[82vh] overflow-y-auto space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="hudBadge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-400/30">
+              Problems on Limit • Problem 1
+            </span>
+            <h1 id="hudFuncTitle" class="text-base sm:text-lg font-bold font-mono text-white mt-1">
+              lim (x → 2) (x² - 4) / (x - 2) = 4
+            </h1>
+          </div>
+          <button id="btnCollapseHud" title="Collapse"
+            class="w-7 h-7 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Live LHL vs RHL Convergence Cards -->
+        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800/80 text-xs">
+          <div class="bg-slate-900/80 border border-amber-500/30 rounded-xl p-2">
+            <div class="text-[10px] uppercase tracking-wider text-amber-400 font-semibold">LHL ($x \to a^-$)</div>
+            <div id="hudLhlVal" class="text-sm font-bold text-white mt-0.5 font-mono">3.500</div>
+            <div id="hudLhlX" class="text-[10px] text-slate-400 font-mono">x = 1.500</div>
+          </div>
+          <div class="bg-slate-900/80 border border-sky-500/30 rounded-xl p-2">
+            <div class="text-[10px] uppercase tracking-wider text-sky-400 font-semibold">RHL ($x \to a^+$)</div>
+            <div id="hudRhlVal" class="text-sm font-bold text-white mt-0.5 font-mono">4.500</div>
+            <div id="hudRhlX" class="text-[10px] text-slate-400 font-mono">x = 2.500</div>
+          </div>
+          <div class="bg-slate-900/80 border border-emerald-500/30 rounded-xl p-2">
+            <div class="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold">Limit ($l$)</div>
+            <div id="hudLimitAns" class="text-sm font-bold text-emerald-300 mt-0.5 font-mono">4</div>
+            <div id="hudLimitStatus" class="text-[10px] text-emerald-400">Exists</div>
+          </div>
+        </div>
+
+        <!-- Complete Step-by-Step Mathematical Solution -->
+        <div id="hudSolutionSteps" class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 space-y-2 leading-relaxed"></div>
+
+        <!-- Sub-collapsible Bengali Explanation -->
+        <details class="pt-2 border-t border-slate-800/80">
+          <summary class="flex items-center justify-between text-xs font-bengali font-semibold text-indigo-300 cursor-pointer select-none">
+            <span>সহজ বাংলা ব্যাখ্যা পড়ুন</span>
+            <svg class="w-3.5 h-3.5 accordion-chevron text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p id="hudBengaliNote" class="text-xs font-bengali text-slate-300 mt-1.5 leading-relaxed"></p>
+        </details>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOP-CENTER: MINIMAL TOPIC / PROBLEM SWITCHER PILL                   -->
+    <!-- =================================================================== -->
+    <div class="absolute top-3 left-1/2 -translate-x-1/2 sm:top-4 z-20">
+      <div class="glass-panel border rounded-full p-1 flex items-center gap-1 shadow-xl">
+        <button id="btnPrevTopic" title="Previous Topic" class="w-7 h-7 rounded-full hover:bg-slate-800 text-slate-300 flex items-center justify-center font-mono text-xs transition">‹</button>
+        <select id="topTopicSelect" class="bg-transparent text-xs font-mono font-semibold text-sky-300 px-1.5 py-1 focus:outline-none cursor-pointer">
+          <optgroup label="Limit Concept & Existence" class="bg-slate-900 text-slate-200">
+            <option value="exists_demo" class="bg-slate-900">Concept A: Limit Exists (LHL = RHL)</option>
+            <option value="dne_demo" class="bg-slate-900">Concept B: Does Not Exist (LHL ≠ RHL)</option>
+          </optgroup>
+          <optgroup label="Problems on Limit (1–5)" class="bg-slate-900 text-slate-200">
+            <option value="prob1" selected class="bg-slate-900">Prob 1: (x² - 4) / (x - 2)</option>
+            <option value="prob2" class="bg-slate-900">Prob 2: (x³ - 8) / (x - 2)</option>
+            <option value="prob3" class="bg-slate-900">Prob 3: (1 - cos 2x) / x²</option>
+            <option value="prob4" class="bg-slate-900">Prob 4: sin(3x) / x</option>
+            <option value="prob5" class="bg-slate-900">Prob 5: tan(5x) / x</option>
+          </optgroup>
+        </select>
+        <button id="btnNextTopic" title="Next Topic" class="w-7 h-7 rounded-full hover:bg-slate-800 text-slate-300 flex items-center justify-center font-mono text-xs transition">›</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOP-RIGHT: APPROACH ANIMATE BUTTON + COLLAPSED CONTROLS DRAWER      -->
+    <!-- =================================================================== -->
+    <div class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 flex items-center gap-2">
+      
+      <!-- Compact Approach Animation Pill -->
+      <div class="glass-panel border rounded-full p-1 flex items-center gap-1 shadow-xl">
+        <button id="btnAnimateApproach" title="Animate x → a from both sides"
+          class="w-7 h-7 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 flex items-center justify-center transition">
+          <svg id="iconPlay" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+          <svg id="iconPause" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/></svg>
+        </button>
+        <span id="quickDeltaBadge" class="hidden sm:inline-block text-[11px] font-mono font-semibold text-slate-300 px-2">δ = 0.50</span>
+      </div>
+
+      <!-- Collapsed Drawer Trigger -->
+      <button id="btnOpenDrawer" title="সব প্রবলেম ও কন্ট্রোল খুলুন"
+        class="glass-panel border hover:border-indigo-400/60 text-slate-100 hover:text-indigo-300 px-3.5 py-2 rounded-full text-xs font-medium shadow-xl flex items-center gap-2 transition active:scale-95">
+        <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+        </svg>
+        <span class="font-bengali">কন্ট্রোল ও পাঠ</span>
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BOTTOM-RIGHT: TINY COLLAPSED HINT BUTTON (?)                        -->
+    <!-- =================================================================== -->
+    <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex items-center gap-2">
+      <div id="hintPill" class="hidden glass-panel border rounded-full px-3.5 py-1.5 text-[11px] text-slate-300 shadow-xl">
+        <span>গ্রাফের ওপর ড্র্যাগ করে বাম (<strong>a⁻</strong>) ও ডান (<strong>a⁺</strong>) দিক থেকে <strong>a</strong>-এর কাছে আসুন • Play বাটনে অ্যানিমেশন দেখুন</span>
+      </div>
+      <button id="btnToggleHint" title="নির্দেশিকা"
+        class="glass-panel border hover:border-sky-400/50 w-8 h-8 rounded-full text-xs font-mono font-bold text-slate-300 hover:text-sky-300 shadow-xl flex items-center justify-center transition active:scale-95">
+        ?
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- COLLAPSIBLE RIGHT DRAWER: ALL LIMIT PROBLEMS + CONTROLS + NOTES       -->
+  <!-- ===================================================================== -->
+  <aside id="sidebarDrawer"
+    class="fixed top-0 right-0 h-full w-full sm:w-[430px] glass-panel border-l flex flex-col z-40 shadow-2xl drawer-slide translate-x-full opacity-0 pointer-events-none">
+    
+    <!-- Drawer Header -->
+    <div class="p-3.5 border-b border-slate-800/90 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex bg-slate-900/90 p-1 rounded-xl border border-slate-700/60">
+        <button id="tabBtnControls" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 transition">
+          Problems & Lab
+        </button>
+        <button id="tabBtnNotes" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition font-bengali">
+          সংজ্ঞা ও সূত্র (Notes)
+        </button>
+      </div>
+
+      <button id="btnCloseDrawer" title="Close Panel"
+        class="w-8 h-8 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- TAB 1: INTERACTIVE APPROACH LAB & PROBLEMS -->
+    <div id="panelControls" class="p-4 space-y-3.5 overflow-y-auto flex-1">
+
+      <!-- 1. Approach Distance δ = |x - a| Scrubber -->
+      <section class="glass-card rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+            1. Approach Distance (δ = |x - a|)
+          </h3>
+          <span id="sliderDeltaReadout" class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-bold">
+            δ = 0.500
+          </span>
+        </div>
+
+        <input id="deltaSlider" type="range" min="0.005" max="1.20" step="0.005" value="0.50" />
+        <div class="flex justify-between text-[10px] font-mono text-slate-400">
+          <span class="text-emerald-400">0.005 (Near a)</span>
+          <span>0.40</span>
+          <span>0.80</span>
+          <span>1.20 (Far)</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1.5 pt-1">
+          <button data-delta="0.5" class="jump-delta-btn py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-[11px] font-mono text-slate-200 transition">δ = 0.5</button>
+          <button data-delta="0.1" class="jump-delta-btn py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-[11px] font-mono text-slate-200 transition">δ = 0.1</button>
+          <button data-delta="0.02" class="jump-delta-btn py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-[11px] font-mono text-slate-200 transition">δ = 0.02</button>
+          <button data-delta="0.005" class="jump-delta-btn py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-[11px] font-mono text-emerald-300 font-bold transition">δ → 0</button>
+        </div>
+      </section>
+
+      <!-- 2. Concept: Limit Existence -->
+      <section class="glass-card rounded-2xl p-3.5 space-y-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+          2. Existence of Limit (LHL vs RHL)
+        </h3>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button data-topic="exists_demo" class="topic-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold text-emerald-300">Limit Exists</div>
+            <div class="text-[10px] text-slate-400 font-mono">f(a⁻) = f(a⁺) = l</div>
+          </button>
+          <button data-topic="dne_demo" class="topic-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold text-rose-300">Does Not Exist</div>
+            <div class="text-[10px] text-slate-400 font-mono">f(a⁻) ≠ f(a⁺)</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Problems on Limit (1 to 5 from Notes) -->
+      <section class="glass-card rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-sky-300">
+            3. Problems on Limit (Prob 1–5)
+          </h3>
+          <span class="text-[10px] font-mono text-slate-400">22 Sep 2026</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-1.5">
+          <button data-topic="prob1" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-sky-500/20 border border-sky-400/40 text-sky-200 text-left transition">
+            <div class="font-bold font-mono">Prob 1: lim (x→2) (x² - 4) / (x - 2)</div>
+            <div class="text-[10px] text-emerald-300 font-mono">Factorization → Ans = 4</div>
+          </button>
+
+          <button data-topic="prob2" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono">Prob 2: lim (x→2) (x³ - 8) / (x - 2)</div>
+            <div class="text-[10px] text-slate-400 font-mono">Cubic Factor (a³ - b³) → Ans = 12</div>
+          </button>
+
+          <button data-topic="prob3" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono">Prob 3: lim (x→0) (1 - cos 2x) / x²</div>
+            <div class="text-[10px] text-slate-400 font-mono">2 sin²x / x² → Ans = 2</div>
+          </button>
+
+          <button data-topic="prob4" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono">Prob 4: lim (x→0) sin(3x) / x</div>
+            <div class="text-[10px] text-slate-400 font-mono">Standard Limit sin(u)/u → Ans = 3</div>
+          </button>
+
+          <button data-topic="prob5" class="topic-btn px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-300 hover:border-slate-700 text-left transition">
+            <div class="font-bold font-mono">Prob 5: lim (x→0) tan(5x) / x</div>
+            <div class="text-[10px] text-slate-400 font-mono">Standard Limit tan(u)/u → Ans = 5</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Visual Overlays -->
+      <section class="glass-card rounded-2xl p-3.5 space-y-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
+          4. Visual Guides
+        </h3>
+        <label class="flex items-center justify-between p-2 rounded-xl bg-slate-900/55 hover:bg-slate-900/80 border border-slate-800 cursor-pointer transition">
+          <span class="text-xs font-medium text-amber-300">Show Left-Hand Approach (x → a⁻)</span>
+          <input id="chkShowLHL" type="checkbox" checked class="w-4 h-4 rounded accent-amber-400 cursor-pointer" />
+        </label>
+        <label class="flex items-center justify-between p-2 rounded-xl bg-slate-900/55 hover:bg-slate-900/80 border border-slate-800 cursor-pointer transition">
+          <span class="text-xs font-medium text-sky-300">Show Right-Hand Approach (x → a⁺)</span>
+          <input id="chkShowRHL" type="checkbox" checked class="w-4 h-4 rounded accent-sky-400 cursor-pointer" />
+        </label>
+        <label class="flex items-center justify-between p-2 rounded-xl bg-slate-900/55 hover:bg-slate-900/80 border border-slate-800 cursor-pointer transition">
+          <span class="text-xs font-medium text-emerald-300">Show Target Limit Line (y = l)</span>
+          <input id="chkShowTarget" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-400 cursor-pointer" />
+        </label>
+      </section>
+
+    </div>
+
+    <!-- TAB 2: COMPLETE LIMIT DEFINITIONS & STANDARD FORMULAS -->
+    <div id="panelNotes" class="hidden p-4 space-y-2.5 overflow-y-auto flex-1 font-bengali">
+
+      <details class="glass-card rounded-2xl border-l-4 border-l-sky-400 overflow-hidden" open>
+        <summary class="p-3.5 flex items-center justify-between cursor-pointer select-none">
+          <h3 class="text-sm font-bold text-sky-300 font-sans">1. Definition of Limit ($\lim_{x \to a} f(x) = l$)</h3>
+          <svg class="w-4 h-4 accordion-chevron text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div class="px-3.5 pb-3.5 text-xs text-slate-300 space-y-2 leading-relaxed border-t border-slate-800/70 pt-2 font-sans">
+          <p>Let $f(x)$ be a function and $x$ approaches to $a$, i.e. $x \to a$. If $f(x)$ approaches to $l$, i.e. $f(x) \to l$, then $l$ is called the <strong>limit</strong> of $f(x)$ as $x$ approaches to $a$:</p>
+          <div class="bg-slate-900/80 p-2 rounded-xl border border-slate-800 text-center text-emerald-300 font-bold">
+            $\lim_{x \to a} f(x) = l$
+          </div>
+        </div>
+      </details>
+
+      <details class="glass-card rounded-2xl border-l-4 border-l-amber-400 overflow-hidden" open>
+        <summary class="p-3.5 flex items-center justify-between cursor-pointer select-none">
+          <h3 class="text-sm font-bold text-amber-300 font-sans">2. LHL, RHL & Existence of Limit</h3>
+          <svg class="w-4 h-4 accordion-chevron text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div class="px-3.5 pb-3.5 text-xs text-slate-300 space-y-2 leading-relaxed border-t border-slate-800/70 pt-2 font-sans">
+          <p>• <strong>Left-Hand Limit (LHL):</strong> If $x \to a^-$ (from the left), denoted by $\lim_{x \to a^-} f(x) = f(a^-)$.</p>
+          <p>• <strong>Right-Hand Limit (RHL):</strong> If $x \to a^+$ (from the right), denoted by $\lim_{x \to a^+} f(x) = f(a^+)$.</p>
+          <div class="bg-slate-900/80 p-2 rounded-xl border border-slate-800 text-center text-sky-300 font-semibold">
+            Limit exists iff $\;\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x)$
+          </div>
+        </div>
+      </details>
+
+      <details class="glass-card rounded-2xl border-l-4 border-l-emerald-400 overflow-hidden" open>
+        <summary class="p-3.5 flex items-center justify-between cursor-pointer select-none">
+          <h3 class="text-sm font-bold text-emerald-300 font-sans">3. Essential Trigonometric Limit Formulas</h3>
+          <svg class="w-4 h-4 accordion-chevron text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div class="px-3.5 pb-3.5 text-xs text-slate-300 space-y-1.5 leading-relaxed border-t border-slate-800/70 pt-2 font-sans">
+          <p>• $\lim_{x \to 0} \frac{\sin x}{x} = 1$ &nbsp;(where $x$ is in radians)</p>
+          <p>• $\lim_{x \to 0} \frac{\tan x}{x} = 1$</p>
+          <p>• $1 - \cos 2x = 2 \sin^2 x$</p>
+          <p>• $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$</p>
+        </div>
+      </details>
+
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE LIMIT & CONVERGENCE SIMULATION ENGINE                     -->
+  <!-- ===================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      // -------------------------------------------------------------------
+      // 1. ALL LIMIT TOPICS & PROBLEMS REGISTRY (FROM HANDWRITTEN NOTES)
+      // -------------------------------------------------------------------
+      const topicOrder = [
+        'exists_demo', 'dne_demo', 'prob1', 'prob2', 'prob3', 'prob4', 'prob5'
+      ];
+
+      const state = {
+        topic: 'prob1',
+        delta: 0.50,
+        showLHL: true,
+        showRHL: true,
+        showTarget: true,
+        animating: false,
+        hintExpanded: false,
+      };
+
+      const topicsDB = {
+        exists_demo: {
+          badge: 'Limit Concept • Existence of Limit',
+          title: 'lim (x → 1) (x² + 1) = 2  (LHL = RHL)',
+          a: 1.0,
+          limitVal: 2.0,
+          exists: true,
+          holeAtA: false,
+          xMin: -1.5, xMax: 3.5, yMin: -0.5, yMax: 6.5,
+          maxDelta: 1.2,
+          defaultDelta: 0.65,
+          eval: (x) => x * x + 1,
+          stepsHtml: `
+            <p>• <strong>Left-Hand Limit:</strong> $\\lim_{x \\to 1^-} (x^2 + 1) = 1^2 + 1 = 2$</p>
+            <p>• <strong>Right-Hand Limit:</strong> $\\lim_{x \\to 1^+} (x^2 + 1) = 1^2 + 1 = 2$</p>
+            <p class="text-emerald-300 font-semibold">• Since $\\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^+} f(x) = 2$, the limit <strong>exists</strong>!</p>
+          `,
+          note: 'এখানে বাম দিক (x → 1⁻) এবং ডান দিক (x → 1⁺) উভয় দিক থেকে x যখন 1-এর কাছে আসে, তখন f(x) একই মান l = 2-এর দিকে ধাবিত হয়। তাই লিমিটটির অস্তিত্ব আছে।'
+        },
+        dne_demo: {
+          badge: 'Limit Concept • Non-Existence (Jump)',
+          title: 'lim (x → 0) |x| / x  (LHL ≠ RHL ⇒ DNE)',
+          a: 0.0,
+          limitVal: null,
+          lhlLimit: -1.0,
+          rhlLimit: 1.0,
+          exists: false,
+          holeAtA: true,
+          jumpPoints: [{ x: 0, y: -1 }, { x: 0, y: 1 }],
+          xMin: -3.0, xMax: 3.0, yMin: -2.2, yMax: 2.2,
+          maxDelta: 1.5,
+          defaultDelta: 0.85,
+          eval: (x) => (Math.abs(x) < 1e-6 ? NaN : Math.abs(x) / x),
+          stepsHtml: `
+            <p>• <strong>Left-Hand Limit:</strong> $\\lim_{x \\to 0^-} \\frac{|x|}{x} = -1$</p>
+            <p>• <strong>Right-Hand Limit:</strong> $\\lim_{x \\to 0^+} \\frac{|x|}{x} = +1$</p>
+            <p class="text-rose-300 font-semibold">• Since $\\lim_{x \\to 0^-} f(x) \\neq \\lim_{x \\to 0^+} f(x)$, $\\lim_{x \\to 0} \\frac{|x|}{x}$ <strong>does not exist (DNE)</strong>!</p>
+          `,
+          note: 'লক্ষ্য করুন! বাম দিক (0⁻) থেকে এলে ফাংশনের মান -1 এবং ডান দিক (0⁺) থেকে এলে +1। যেহেতু LHL ≠ RHL, তাই x = 0 বিন্দুতে লিমিটটির কোনো অস্তিত্ব নেই।'
+        },
+        prob1: {
+          badge: 'Problems on Limit • Problem 1',
+          title: 'lim (x → 2) (x² - 4) / (x - 2) = 4',
+          a: 2.0,
+          limitVal: 4.0,
+          exists: true,
+          holeAtA: true,
+          xMin: -1.0, xMax: 5.0, yMin: 0.0, yMax: 8.0,
+          maxDelta: 1.2,
+          defaultDelta: 0.60,
+          eval: (x) => (Math.abs(x - 2) < 1e-6 ? NaN : (x * x - 4) / (x - 2)),
+          stepsHtml: `
+            <p>Direct substitution at $x = 2$ gives $\\frac{0}{0}$ (indeterminate form). Factorize numerator:</p>
+            <p>$\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2} = \\lim_{x \\to 2} \\frac{(x + 2)(x - 2)}{x - 2}$</p>
+            <p class="text-emerald-300 font-semibold">$= \\lim_{x \\to 2} (x + 2) = 2 + 2 = \\mathbf{4}$ (Ans)</p>
+          `,
+          note: 'ঠিক x = 2 বিন্দুতে 0/0 হওয়ায় গ্রাফে (2, 4) বিন্দুতে একটি খোলা ছিদ্র (Hole) আছে। কিন্তু x যখন বাম ও ডান দিক থেকে 2-এর খুব কাছে আসে, y ঠিক 4-এর দিকে এগিয়ে যায়।'
+        },
+        prob2: {
+          badge: 'Problems on Limit • Problem 2',
+          title: 'lim (x → 2) (x³ - 8) / (x - 2) = 12',
+          a: 2.0,
+          limitVal: 12.0,
+          exists: true,
+          holeAtA: true,
+          xMin: -1.5, xMax: 4.5, yMin: 0.0, yMax: 24.0,
+          maxDelta: 1.1,
+          defaultDelta: 0.55,
+          eval: (x) => (Math.abs(x - 2) < 1e-6 ? NaN : (x * x * x - 8) / (x - 2)),
+          stepsHtml: `
+            <p>Using $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$:</p>
+            <p>$\\lim_{x \\to 2} \\frac{x^3 - 8}{x - 2} = \\lim_{x \\to 2} \\frac{(x - 2)(x^2 + 2x + 4)}{x - 2}$</p>
+            <p class="text-emerald-300 font-semibold">$= \\lim_{x \\to 2} (x^2 + 2x + 4) = 4 + 4 + 4 = \\mathbf{12}$ (Ans)</p>
+          `,
+          note: 'x³ - 8 কে (x - 2)(x² + 2x + 4) আকারে উৎপাদকে বিশ্লেষণ করলে (x - 2) কাটাকাটি যায়। ফলে পরাবৃত্তটির (2, 12) ছিদ্রের দিকে উভয় দিক থেকে মান 12-তে মিলে যায়।'
+        },
+        prob3: {
+          badge: 'Problems on Limit • Problem 3',
+          title: 'lim (x → 0) (1 - cos 2x) / x² = 2',
+          a: 0.0,
+          limitVal: 2.0,
+          exists: true,
+          holeAtA: true,
+          xMin: -3.2, xMax: 3.2, yMin: -0.4, yMax: 2.8,
+          maxDelta: 1.4,
+          defaultDelta: 0.70,
+          eval: (x) => (Math.abs(x) < 1e-6 ? NaN : (1 - Math.cos(2 * x)) / (x * x)),
+          stepsHtml: `
+            <p>Using trigonometry identity $1 - \\cos 2x = 2\\sin^2 x$ and $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$:</p>
+            <p>$\\lim_{x \\to 0} \\frac{1 - \\cos 2x}{x^2} = \\lim_{x \\to 0} \\frac{2\\sin^2 x}{x^2} = 2 \\lim_{x \\to 0} \\left(\\frac{\\sin x}{x}\\right)^2$</p>
+            <p class="text-emerald-300 font-semibold">$= 2 \\cdot 1^2 = \\mathbf{2}$ (Ans)</p>
+          `,
+          note: 'এখানে 1 - cos 2x = 2 sin²x সূত্রটি বসিয়ে আদর্শ লিমিট sin(x)/x → 1 ব্যবহার করা হয়েছে। x → 0 হলে বাম ও ডান উভয় পাশ থেকে বক্ররেখাটি y = 2 উচ্চতায় এসে মেশে।'
+        },
+        prob4: {
+          badge: 'Problems on Limit • Problem 4',
+          title: 'lim (x → 0) sin(3x) / x = 3',
+          a: 0.0,
+          limitVal: 3.0,
+          exists: true,
+          holeAtA: true,
+          xMin: -2.4, xMax: 2.4, yMin: -1.2, yMax: 4.0,
+          maxDelta: 1.0,
+          defaultDelta: 0.50,
+          eval: (x) => (Math.abs(x) < 1e-6 ? NaN : Math.sin(3 * x) / x),
+          stepsHtml: `
+            <p>Multiply and divide by $3$ to match $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$:</p>
+            <p>$\\lim_{x \\to 0} \\frac{\\sin 3x}{x} = \\lim_{x \\to 0} \\frac{\\sin 3x}{3x} \\cdot 3 = 3 \\lim_{3x \\to 0} \\frac{\\sin 3x}{3x}$</p>
+            <p class="text-emerald-300 font-semibold">$= 3 \\cdot 1 = \\mathbf{3}$ (Ans)</p>
+          `,
+          note: 'sin(3x)-এর কোণ 3x হওয়ায় হরেও 3x আনতে লব ও হরকে ৩ দিয়ে গুণ করা হয়েছে। x → 0 হলে 3x → 0 হয়, তাই লিমিটের মান ঠিক 3।'
+        },
+        prob5: {
+          badge: 'Problems on Limit • Problem 5',
+          title: 'lim (x → 0) tan(5x) / x = 5',
+          a: 0.0,
+          limitVal: 5.0,
+          exists: true,
+          holeAtA: true,
+          asymptotesX: [-Math.PI / 10, Math.PI / 10],
+          xMin: -0.45, xMax: 0.45, yMin: 0.0, yMax: 12.0,
+          maxDelta: 0.25,
+          defaultDelta: 0.16,
+          eval: (x) => {
+            if (Math.abs(x) < 1e-6) return NaN;
+            if (Math.abs(Math.cos(5 * x)) < 0.03) return NaN;
+            return Math.tan(5 * x) / x;
+          },
+          stepsHtml: `
+            <p>Multiply and divide by $5$ to use $\\lim_{u \\to 0} \\frac{\\tan u}{u} = 1$:</p>
+            <p>$\\lim_{x \\to 0} \\frac{\\tan 5x}{x} = \\lim_{x \\to 0} \\frac{\\tan 5x}{5x} \\cdot 5 = 5 \\lim_{5x \\to 0} \\frac{\\tan 5x}{5x}$</p>
+            <p class="text-emerald-300 font-semibold">$= 5 \\cdot 1 = \\mathbf{5}$ (Ans)</p>
+          `,
+          note: 'tan(5x)/5x এর লিমিট 1 (যখন 5x → 0)। তাই x শূন্যের কাছাকাছি এলে বক্ররেখাটি নিচে নেমে ঠিক (0, 5) ছিদ্রের দিকে ধাবিত হয়।'
+        }
+      };
+
+      // -------------------------------------------------------------------
+      // 2. DOM REFERENCES & COLLAPSIBLE UI HANDLERS
+      // -------------------------------------------------------------------
+      const mainCanvas = document.getElementById('mainCanvas');
+      const btnExpandHud = document.getElementById('btnExpandHud');
+      const btnCollapseHud = document.getElementById('btnCollapseHud');
+      const hudCard = document.getElementById('hudCard');
+      const btnOpenDrawer = document.getElementById('btnOpenDrawer');
+      const btnCloseDrawer = document.getElementById('btnCloseDrawer');
+      const sidebarDrawer = document.getElementById('sidebarDrawer');
+      const btnToggleHint = document.getElementById('btnToggleHint');
+      const hintPill = document.getElementById('hintPill');
+
+      const topTopicSelect = document.getElementById('topTopicSelect');
+      const btnPrevTopic = document.getElementById('btnPrevTopic');
+      const btnNextTopic = document.getElementById('btnNextTopic');
+      const btnAnimateApproach = document.getElementById('btnAnimateApproach');
+      const iconPlay = document.getElementById('iconPlay');
+      const iconPause = document.getElementById('iconPause');
+      const quickDeltaBadge = document.getElementById('quickDeltaBadge');
+      const deltaSlider = document.getElementById('deltaSlider');
+      const sliderDeltaReadout = document.getElementById('sliderDeltaReadout');
+
+      btnExpandHud.addEventListener('click', () => {
+        btnExpandHud.classList.add('hidden');
+        hudCard.classList.remove('hidden');
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([hudCard]).catch(() => {});
+        }
+      });
+
+      btnCollapseHud.addEventListener('click', () => {
+        hudCard.classList.add('hidden');
+        btnExpandHud.classList.remove('hidden');
+      });
+
+      btnOpenDrawer.addEventListener('click', () => {
+        sidebarDrawer.classList.remove('translate-x-full', 'opacity-0', 'pointer-events-none');
+        sidebarDrawer.classList.add('translate-x-0', 'opacity-100', 'pointer-events-auto');
+      });
+
+      btnCloseDrawer.addEventListener('click', () => {
+        sidebarDrawer.classList.remove('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        sidebarDrawer.classList.add('translate-x-full', 'opacity-0', 'pointer-events-none');
+      });
+
+      btnToggleHint.addEventListener('click', () => {
+        state.hintExpanded = !state.hintExpanded;
+        hintPill.classList.toggle('hidden', !state.hintExpanded);
+      });
+
+      // Drawer Tabs
+      const tabBtnControls = document.getElementById('tabBtnControls');
+      const tabBtnNotes = document.getElementById('tabBtnNotes');
+      const panelControls = document.getElementById('panelControls');
+      const panelNotes = document.getElementById('panelNotes');
+
+      tabBtnControls.addEventListener('click', () => {
+        panelControls.classList.remove('hidden');
+        panelNotes.classList.add('hidden');
+        tabBtnControls.classList.add('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/30');
+        tabBtnControls.classList.remove('text-slate-400');
+        tabBtnNotes.classList.remove('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/30');
+        tabBtnNotes.classList.add('text-slate-400');
+      });
+
+      tabBtnNotes.addEventListener('click', () => {
+        panelNotes.classList.remove('hidden');
+        panelControls.classList.add('hidden');
+        tabBtnNotes.classList.add('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/30');
+        tabBtnNotes.classList.remove('text-slate-400');
+        tabBtnControls.classList.remove('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/30');
+        tabBtnControls.classList.add('text-slate-400');
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([panelNotes]).catch(() => {});
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // 3. CARTESIAN LIMIT & LHL/RHL RENDERER
+      // -------------------------------------------------------------------
+      function drawLabelTag(ctx, text, x, y, textColor, borderColor) {
+        ctx.save();
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        const w = ctx.measureText(text).width + 12;
+        const bx = x - w * 0.5;
+        const by = y - 10;
+        ctx.fillStyle = 'rgba(11, 15, 25, 0.90)';
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, w, 20, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = textColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y + 0.5);
+        ctx.restore();
+      }
+
+      function renderCanvas() {
+        const rect = mainCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        mainCanvas.width = rect.width * dpr;
+        mainCanvas.height = rect.height * dpr;
+        const ctx = mainCanvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const width = rect.width;
+        const height = rect.height;
+        if (width <= 0 || height <= 0) return;
+        ctx.clearRect(0, 0, width, height);
+
+        const item = topicsDB[state.topic];
+        const padX = 58;
+        const padY = 58;
+        const plotW = Math.max(20, width - padX * 2);
+        const plotH = Math.max(20, height - padY * 2);
+
+        const toScreen = (wx, wy) => ({
+          x: padX + ((wx - item.xMin) / (item.xMax - item.xMin)) * plotW,
+          y: height - padY - ((wy - item.yMin) / (item.yMax - item.yMin)) * plotH,
+        });
+
+        const origin = toScreen(0, 0);
+
+        // 1. Subtle Grid
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
+        ctx.lineWidth = 1;
+        const xSpan = item.xMax - item.xMin;
+        const xStep = xSpan < 1.5 ? 0.1 : xSpan < 5 ? 0.5 : 1;
+        for (let gx = Math.ceil(item.xMin / xStep) * xStep; gx <= item.xMax; gx += xStep) {
+          const sx = toScreen(gx, 0).x;
+          ctx.beginPath(); ctx.moveTo(sx, padY * 0.6); ctx.lineTo(sx, height - padY * 0.6); ctx.stroke();
+        }
+        const ySpan = item.yMax - item.yMin;
+        const yStep = ySpan > 16 ? 4 : ySpan > 8 ? 2 : 1;
+        for (let gy = Math.ceil(item.yMin / yStep) * yStep; gy <= item.yMax; gy += yStep) {
+          const sy = toScreen(0, gy).y;
+          ctx.beginPath(); ctx.moveTo(padX * 0.6, sy); ctx.lineTo(width - padX * 0.6, sy); ctx.stroke();
+        }
+        ctx.restore();
+
+        // 2. X & Y Axes
+        ctx.save();
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.6;
+        const axisY = Math.max(padY * 0.5, Math.min(height - padY * 0.5, origin.y));
+        const axisX = Math.max(padX * 0.5, Math.min(width - padX * 0.5, origin.x));
+
+        ctx.beginPath();
+        ctx.moveTo(padX * 0.5, axisY);
+        ctx.lineTo(width - padX * 0.5, axisY);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(axisX, padY * 0.5);
+        ctx.lineTo(axisX, height - padY * 0.5);
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        for (let gx = Math.ceil(item.xMin / xStep) * xStep; gx <= item.xMax + 1e-6; gx += xStep) {
+          if (Math.abs(gx) < 1e-5) continue;
+          const label = xStep < 1 ? gx.toFixed(1) : gx.toFixed(0);
+          ctx.fillText(label, toScreen(gx, 0).x, axisY + 16);
+        }
+        ctx.textAlign = 'right';
+        for (let gy = Math.ceil(item.yMin / yStep) * yStep; gy <= item.yMax + 1e-6; gy += yStep) {
+          if (Math.abs(gy) < 1e-5) continue;
+          ctx.fillText(gy.toFixed(0), axisX - 8, toScreen(0, gy).y + 4);
+        }
+        ctx.restore();
+
+        // 3. Optional Vertical Asymptotes (e.g., Prob 5 tan(5x)/x at ±π/10)
+        if (item.asymptotesX) {
+          ctx.save();
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = 'rgba(251, 113, 133, 0.5)';
+          ctx.lineWidth = 1.4;
+          item.asymptotesX.forEach((ax) => {
+            const sx = toScreen(ax, 0).x;
+            ctx.beginPath(); ctx.moveTo(sx, padY * 0.6); ctx.lineTo(sx, height - padY * 0.6); ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        // 4. Target x = a Vertical Guide & y = l Horizontal Guide
+        const axScreen = toScreen(item.a, 0).x;
+        ctx.save();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(axScreen, padY * 0.55);
+        ctx.lineTo(axScreen, height - padY * 0.55);
+        ctx.stroke();
+
+        if (state.showTarget && item.exists && item.limitVal !== null) {
+          const lyScreen = toScreen(0, item.limitVal).y;
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(padX * 0.55, lyScreen);
+          ctx.lineTo(width - padX * 0.55, lyScreen);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#34d399';
+          ctx.font = '700 11px "JetBrains Mono", monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText(`l = ${item.limitVal}`, width - padX * 0.55, lyScreen - 8);
+        }
+        ctx.restore();
+
+        // 5. Function Curve f(x)
+        ctx.save();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 3;
+        ctx.shadowColor = '#38bdf8';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        let drawing = false;
+        const steps = 650;
+        for (let i = 0; i <= steps; i++) {
+          const wx = item.xMin + (i / steps) * (item.xMax - item.xMin);
+          if (item.holeAtA && Math.abs(wx - item.a) < (item.xMax - item.xMin) * 0.006) {
+            drawing = false;
+            continue;
+          }
+          const wy = item.eval(wx);
+          if (Number.isNaN(wy) || wy < item.yMin - 0.5 || wy > item.yMax + 0.5) {
+            drawing = false;
+            continue;
+          }
+          const pt = toScreen(wx, wy);
+          if (!drawing) {
+            ctx.moveTo(pt.x, pt.y);
+            drawing = true;
+          } else {
+            ctx.lineTo(pt.x, pt.y);
+          }
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // 6. Open Removable Hole(s) or Solid Limit Point at x = a
+        if (item.exists && item.limitVal !== null) {
+          const lp = toScreen(item.a, item.limitVal);
+          ctx.save();
+          if (item.holeAtA) {
+            ctx.fillStyle = '#0b0f19';
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 2.8;
+            ctx.beginPath(); ctx.arc(lp.x, lp.y, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          } else {
+            ctx.fillStyle = '#34d399';
+            ctx.beginPath(); ctx.arc(lp.x, lp.y, 6, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        } else if (item.jumpPoints) {
+          item.jumpPoints.forEach((jp) => {
+            const p = toScreen(jp.x, jp.y);
+            ctx.save();
+            ctx.fillStyle = '#0b0f19';
+            ctx.strokeStyle = '#fb7185';
+            ctx.lineWidth = 2.6;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.restore();
+          });
+        }
+
+        // 7. Left-Hand Point (a - δ, f(a - δ)) — Amber
+        const xLeft = item.a - state.delta;
+        const yLeft = item.eval(xLeft);
+        if (state.showLHL && !Number.isNaN(yLeft) && yLeft >= item.yMin && yLeft <= item.yMax) {
+          const pL = toScreen(xLeft, yLeft);
+          const axL = toScreen(xLeft, 0);
+
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(axL.x, axisY); ctx.lineTo(pL.x, pL.y); ctx.stroke();
+          ctx.restore();
+
+          ctx.save();
+          ctx.fillStyle = '#fbbf24';
+          ctx.shadowColor = '#fbbf24';
+          ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(pL.x, pL.y, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          drawLabelTag(ctx, `a⁻ → ${yLeft.toFixed(2)}`, Math.max(54, pL.x - 42), Math.max(24, pL.y - 18), '#fcd34d', 'rgba(251, 191, 36, 0.45)');
+        }
+
+        // 8. Right-Hand Point (a + δ, f(a + δ)) — Sky Blue
+        const xRight = item.a + state.delta;
+        const yRight = item.eval(xRight);
+        if (state.showRHL && !Number.isNaN(yRight) && yRight >= item.yMin && yRight <= item.yMax) {
+          const pR = toScreen(xRight, yRight);
+          const axR = toScreen(xRight, 0);
+
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(axR.x, axisY); ctx.lineTo(pR.x, pR.y); ctx.stroke();
+          ctx.restore();
+
+          ctx.save();
+          ctx.fillStyle = '#38bdf8';
+          ctx.shadowColor = '#38bdf8';
+          ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(pR.x, pR.y, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          drawLabelTag(ctx, `a⁺ → ${yRight.toFixed(2)}`, Math.min(width - 54, pR.x + 42), Math.max(24, pR.y - 18), '#7dd3fc', 'rgba(56, 189, 248, 0.45)');
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // 4. UI SYNCHRONIZATION & ANIMATION LOOP
+      // -------------------------------------------------------------------
+      function updateUI() {
+        const item = topicsDB[state.topic];
+        topTopicSelect.value = state.topic;
+
+        const xL = item.a - state.delta;
+        const xR = item.a + state.delta;
+        const yL = item.eval(xL);
+        const yR = item.eval(xR);
+
+        deltaSlider.max = item.maxDelta;
+        deltaSlider.value = state.delta;
+        sliderDeltaReadout.textContent = `δ = ${state.delta.toFixed(3)}`;
+        quickDeltaBadge.textContent = `δ = ${state.delta.toFixed(2)}`;
+
+        document.getElementById('hudBadge').textContent = item.badge;
+        document.getElementById('hudFuncTitle').textContent = item.title;
+        document.getElementById('hudLhlVal').textContent = Number.isNaN(yL) ? 'Undef' : yL.toFixed(3);
+        document.getElementById('hudLhlX').textContent = `x = ${xL.toFixed(3)}`;
+        document.getElementById('hudRhlVal').textContent = Number.isNaN(yR) ? 'Undef' : yR.toFixed(3);
+        document.getElementById('hudRhlX').textContent = `x = ${xR.toFixed(3)}`;
+
+        const ansEl = document.getElementById('hudLimitAns');
+        const statusEl = document.getElementById('hudLimitStatus');
+        if (item.exists) {
+          ansEl.textContent = item.limitVal.toString();
+          ansEl.className = 'text-sm font-bold text-emerald-300 mt-0.5 font-mono';
+          statusEl.textContent = 'LHL = RHL (Exists)';
+          statusEl.className = 'text-[10px] text-emerald-400';
+        } else {
+          ansEl.textContent = 'DNE';
+          ansEl.className = 'text-sm font-bold text-rose-400 mt-0.5 font-mono';
+          statusEl.textContent = 'LHL ≠ RHL';
+          statusEl.className = 'text-[10px] text-rose-300';
+        }
+
+        document.getElementById('hudSolutionSteps').innerHTML = item.stepsHtml;
+        document.getElementById('hudBengaliNote').textContent = item.note;
+
+        document.querySelectorAll('.topic-btn').forEach((btn) => {
+          const active = btn.dataset.topic === state.topic;
+          btn.classList.toggle('bg-sky-500/20', active);
+          btn.classList.toggle('border-sky-400/40', active);
+          btn.classList.toggle('bg-slate-900/70', !active);
+          btn.classList.toggle('border-slate-800', !active);
+        });
+
+        if (!hudCard.classList.contains('hidden') && window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([hudCard]).catch(() => {});
+        }
+      }
+
+      function renderAll() {
+        renderCanvas();
+        updateUI();
+      }
+
+      function selectTopic(topicKey) {
+        stopAnimation();
+        state.topic = topicKey;
+        const item = topicsDB[topicKey];
+        state.delta = item.defaultDelta;
+        renderAll();
+      }
+
+      let animFrameId = null;
+      function stopAnimation() {
+        state.animating = false;
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+      }
+
+      function toggleAnimation() {
+        if (state.animating) {
+          stopAnimation();
+          return;
+        }
+        state.animating = true;
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+        const item = topicsDB[state.topic];
+        if (state.delta <= 0.015) state.delta = item.maxDelta;
+
+        const step = () => {
+          if (!state.animating) return;
+          state.delta *= 0.965;
+          if (state.delta < 0.005) {
+            state.delta = 0.005;
+            renderAll();
+            stopAnimation();
+            return;
+          }
+          renderAll();
+          animFrameId = requestAnimationFrame(step);
+        };
+        animFrameId = requestAnimationFrame(step);
+      }
+
+      // -------------------------------------------------------------------
+      // 5. DIRECT CANVAS DRAGGING & NAVIGATION
+      // -------------------------------------------------------------------
+      let dragging = false;
+      function updateDeltaFromPointer(e) {
+        const rect = mainCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const x = clientX - rect.left;
+        const padX = 58;
+        const plotW = Math.max(20, rect.width - padX * 2);
+        const item = topicsDB[state.topic];
+        const ratio = Math.max(0, Math.min(1, (x - padX) / plotW));
+        const worldX = item.xMin + ratio * (item.xMax - item.xMin);
+        const dist = Math.abs(worldX - item.a);
+        state.delta = Math.max(0.005, Math.min(item.maxDelta, Number(dist.toFixed(3))));
+        renderAll();
+      }
+
+      mainCanvas.addEventListener('pointerdown', (e) => {
+        stopAnimation();
+        dragging = true;
+        mainCanvas.setPointerCapture(e.pointerId);
+        updateDeltaFromPointer(e);
+      });
+      mainCanvas.addEventListener('pointermove', (e) => {
+        if (dragging) updateDeltaFromPointer(e);
+      });
+      mainCanvas.addEventListener('pointerup', () => { dragging = false; });
+
+      btnAnimateApproach.addEventListener('click', toggleAnimation);
+      topTopicSelect.addEventListener('change', (e) => selectTopic(e.target.value));
+      btnPrevTopic.addEventListener('click', () => {
+        const idx = topicOrder.indexOf(state.topic);
+        selectTopic(topicOrder[(idx - 1 + topicOrder.length) % topicOrder.length]);
+      });
+      btnNextTopic.addEventListener('click', () => {
+        const idx = topicOrder.indexOf(state.topic);
+        selectTopic(topicOrder[(idx + 1) % topicOrder.length]);
+      });
+
+      document.querySelectorAll('.topic-btn').forEach((btn) => {
+        btn.addEventListener('click', () => selectTopic(btn.dataset.topic));
+      });
+
+      document.querySelectorAll('.jump-delta-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAnimation();
+          const item = topicsDB[state.topic];
+          state.delta = Math.min(item.maxDelta, parseFloat(btn.dataset.delta));
+          renderAll();
+        });
+      });
+
+      deltaSlider.addEventListener('input', (e) => {
+        stopAnimation();
+        state.delta = parseFloat(e.target.value);
+        renderAll();
+      });
+
+      document.getElementById('chkShowLHL').addEventListener('change', (e) => {
+        state.showLHL = e.target.checked;
+        renderAll();
+      });
+      document.getElementById('chkShowRHL').addEventListener('change', (e) => {
+        state.showRHL = e.target.checked;
+        renderAll();
+      });
+      document.getElementById('chkShowTarget').addEventListener('change', (e) => {
+        state.showTarget = e.target.checked;
+        renderAll();
+      });
+
+      window.addEventListener('resize', renderAll);
+      window.onload = () => selectTopic('prob1');
+    })();
+  </script>
+</body>
+</html>

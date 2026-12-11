@@ -408,6 +408,7 @@ Since $\lim_{x \to \frac{\pi}{2}} f(x) = f\left(\frac{\pi}{2}\right)$, thus the 
   \end{aligned}$$
 
 
+![[math_115_limit_existence_visualizer.html]]
 
 
 ---
