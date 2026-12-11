@@ -71,6 +71,9 @@ $$T = 2\pi \sqrt{\frac{l}{g}}$$
 
 ### Mathematical Problems & Solutions (`Book => Phy-I`)
 
+
+
+![[shm_clean_interactive_visualizer_obsidian_ready.html]]
 #### Problem-1
 A $4\text{ kg}$ block extends a spring $16\text{ cm}$ from its unstretched position. The block is removed and a $0.50\text{ kg}$ body is hung from the same spring. If the spring is then stretched and released, what is the period of motion?
 
@@ -170,7 +173,7 @@ A particle executes linear harmonic motion about the point $x = 0$. At $t = 0$ i
 ---
 
 #### Example-1 `[355th Page]`
-*(Paraphrased problem statement)* A horizontal spring stretches by $10\text{ cm}$ from its equilibrium position when subjected to a $10\text{ N}$ force. Next, a $10\text{ gm}$ object is attached to the end of the spring, pulled $20\text{ cm}$ along a frictionless horizontal surface from equilibrium, and released so that it undergoes simple harmonic oscillation.
+ A horizontal spring stretches by $10\text{ cm}$ from its equilibrium position when subjected to a $10\text{ N}$ force. Next, a $10\text{ gm}$ object is attached to the end of the spring, pulled $20\text{ cm}$ along a frictionless horizontal surface from equilibrium, and released so that it undergoes simple harmonic oscillation.
 * **(i)** Determine the spring's force constant.
 * **(ii)** Determine the force exerted by the spring on the $10\text{ gm}$ object just prior to release.
 * **(iii)** Determine:
@@ -194,7 +197,7 @@ A particle executes linear harmonic motion about the point $x = 0$. At $t = 0$ i
 
 ### Free Vibration, Forced Vibration & Resonance
 
-*(Paraphrased class definitions)*
+
 * **Free Vibration:** When an object oscillates at its own natural frequency without any external driving force, the motion is termed free vibration.
 * **Force Vibration:** When an object is kept oscillating by an external periodic force whose frequency differs from the object's natural frequency, it is termed forced vibration.
 * **Resonance:** The phenomenon where an object vibrates under an external periodic force matching its own natural frequency is called resonance.
@@ -203,16 +206,16 @@ A particle executes linear harmonic motion about the point $x = 0$. At $t = 0$ i
 
 ### Damped Harmonic Oscillation
 
-*(Paraphrased note)* An oscillatory motion in which the amplitude gradually diminishes to zero because of friction is known as damped harmonic motion.
+ An oscillatory motion in which the amplitude gradually diminishes to zero because of friction is known as damped harmonic motion.
 
-*[Graph: Amplitude vs. time plot showing a sinusoidal oscillation decaying inside an exponential ($e$) envelope]*
-
+![[physics-1797008116711.webp|190]]
 * **Figure:** Damped harmonic oscillation plotted against time, illustrating oscillatory motion with continuously decreasing amplitude.
 
 #### Differential Equation of Damped Harmonic Oscillation
 * **Newton's 2nd law of motion:** $F = ma$
 * **For Simple Harmonic motion:** $F = -kx$
 * **Damping force:** $F_f = -b \frac{dx}{dt}$
+
 * **For Damped Harmonic Oscillation:**
   $$F = -kx - b \frac{dx}{dt}$$
 
