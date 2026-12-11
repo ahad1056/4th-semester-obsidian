@@ -69,12 +69,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Math 115 Differential Calculus.md",
-                "mode": "preview",
-                "source": true
+                "file": "Math.md",
+                "mode": "source",
+                "source": false
               },
               "icon": "lucide-file",
-              "title": "Math 115 Differential Calculus"
+              "title": "Math"
             }
           },
           {
@@ -99,7 +99,7 @@
               "state": {
                 "file": "Untitled 2.md",
                 "mode": "source",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
               "title": "Untitled 2"
@@ -287,9 +287,12 @@
   },
   "active": "b6e4bb263b9c5949",
   "lastOpenFiles": [
-    "kowshik's study material.md",
     "Untitled 2.md",
     "Untitled 1.md",
+    "kowshik's study material.md",
+    "Math.md",
+    "Kowshik.md",
+    "Dashboard.md",
     "Math 115 Differential Calculus.md",
     "ANIMATIONS AND HTML/math_115_limit_existence_visualizer.html",
     "ANIMATIONS AND HTML/math_115_complete_function_domain_range_visualizer.html",
@@ -307,7 +310,6 @@
     "ANIMATIONS AND HTML/plot of picewise _files/unnamed.png",
     "ANIMATIONS AND HTML/plot of picewise _files/seasonal-holidays-2026-b-6753651837111391.2-sdrk2x.png",
     "ANIMATIONS AND HTML/plot of picewise _files/seasonal-holidays-2026-b-6753651837111391.2-lsgd2x.png",
-    "Dashboard.md",
     "JPEG_20261209_234945_5136231172493895254.webp",
     "IMG_20261209_233056.webp",
     "Untitled.md",
@@ -331,8 +333,6 @@
     "Mechanical Engineering/Important Formulas, Material Constants & Thermodynamic Tables.md",
     "401 Solid state Electronics '3'/solid state electronics.md",
     "491 Professional Law and Ethics '3'/491 Professional Law and Ethics - Course Index.md",
-    "Solid State Daily Class Note.md",
-    "Solid State ANALYSED QUESTION.md",
     "Untitled.canvas"
   ]
 }
