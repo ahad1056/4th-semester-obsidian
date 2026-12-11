@@ -1824,7 +1824,7 @@ The number $l$ is said to be the limit of $f(x)$ at $x = a$ if for an arbitraril
 $$|f(x) - l| < \epsilon$$
 for all values of $x$ satisfying $0 < |x - a| < \delta$; i.e., whenever $a - \delta < x < a + \delta$ with $x \neq a$. In such a case, we say that $f(x)$ tends to $l$ as $x$ tends to $a$ and write:
 $$f(x) \to l \quad \text{as} \quad x \to a \quad \text{or} \quad \lim_{x \to a} f(x) = l$$
-
+ ![[ANIMATIONS AND HTML/shim(1).html|shim(1)]]
 ---
 
 #### Problem 1:
