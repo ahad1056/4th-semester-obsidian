@@ -53,10 +53,14 @@
             "id": "c9784b7060fb570c",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "Math.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Math"
             }
           },
           {
@@ -297,13 +301,13 @@
   },
   "active": "c9784b7060fb570c",
   "lastOpenFiles": [
-    "Math 115 Differential Calculus.md",
+    "Kowshik.md",
     "Dashboard.md",
+    "Math 115 Differential Calculus.md",
     "kowshik's study material.md",
     "Electrical Machines/Chapter 1 - Induction Motor.md",
     "physics pre.md",
     "physics.md",
-    "Kowshik.md",
     "Math.md",
     "Untitled 2.md",
     "Untitled 1.md",
