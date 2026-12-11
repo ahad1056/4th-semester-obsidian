@@ -527,3 +527,45 @@ $$1\text{ \AA} = 10^{-10}\text{ m}$$
 
 
 
+## Page 31
+
+### Diffraction
+
+The bending of light around the corners of an obstacle into the region of geometrical shadow constitute a phenomena called diffraction of light.
+
+**Type :**
+* $\rightarrow$ Fresnel diffraction
+* $\rightarrow$ Fraunhofer diffraction
+
+**Fresnel diffraction:** When the source or the screen or both are at finite distance from the inside obstacle, then that phenomena is Fresnel class of diffraction.
+
+**Fraunhofer diffraction:** When the source and screen are at infinite distance from the inside obstacle, that phenomena is Fraunhofer diffraction.
+
+---
+
+## Page 32
+
+**Problem - 01:** In Youg's Double-Slit experiment, the separation of the slits is $1.9\text{ mm}$ and the fringe spacing is $0.31\text{ mm}$ at a distance of $1\text{ meter}$ from the slits. Find the wavelength of the source.
+
+---
+
+## Page 33
+
+**(ii)** In case of thin hole, the diameter of the hole should be extremely small such that it is of the order of the wavelength of light.
+
+---
+
+## Page 34
+
+### Experimental Setup
+
+*[Diagram: Incident plane wavefronts passing through a single slit of width $a$, focused by a convex lens onto a `Screen` showing the diffraction intensity curve with `Central maxima`, `Central minima`, and `maxima` labeled]*
+
+* **for maxima ,** $a \sin\theta = \left(m + \frac{1}{2}\right)\lambda$
+* **for minima ,** $a \sin\theta = m\lambda$
+* **linear distance of minima,** $y_m = \frac{m\lambda f}{a}$
+* **linear distance of maxima,** $y_m = \frac{\left(m + \frac{1}{2}\right)\lambda f}{a}$
+* **Width of central maximum,** $x = \frac{2\lambda f}{a}$
+
+**Condition :**
+* **①** In case of straight edge, the edge should be very sharp and it's width is to be of the order of the wavelength of light.
