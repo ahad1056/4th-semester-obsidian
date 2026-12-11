@@ -120,7 +120,7 @@
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -299,8 +299,10 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "c9784b7060fb570c",
+  "active": "b6e4bb263b9c5949",
   "lastOpenFiles": [
+    "physics-1797006056494.webp",
+    "Math.md",
     "Kowshik.md",
     "Dashboard.md",
     "Math 115 Differential Calculus.md",
@@ -308,7 +310,6 @@
     "Electrical Machines/Chapter 1 - Induction Motor.md",
     "physics pre.md",
     "physics.md",
-    "Math.md",
     "Untitled 2.md",
     "Untitled 1.md",
     "ANIMATIONS AND HTML/math_115_limit_existence_visualizer.html",
@@ -346,7 +347,6 @@
     "403 Communication system '3+1'/Communication system.md",
     "Communication Daily Class Note.md",
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
-    "Mechanical Engineering/Important Formulas, Material Constants & Thermodynamic Tables.md",
     "Untitled.canvas"
   ]
 }

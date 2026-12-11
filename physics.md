@@ -5,6 +5,8 @@
 **Displacement,**
 $$x = A \sin(\omega t + \delta) \quad \text{when initially at } x = 0$$
 $$x = A \cos(\omega t + \delta) \quad \text{when initially at } x = A$$
+![[physics-1797006056494.webp|253]] *[Graph]: Sine ($\sin\theta$) and Cosine ($\cos\theta$) wave curves plotted along the horizontal axis with amplitude $A$ and phase angles marked at $(0,0)$, $0$, $90^\circ$ ($\pi/2$), $180^\circ$ ($\pi$), $270^\circ$ ($3\pi/2$), and $360^\circ$ ($2\pi$)* 
+
 
 **Velocity,**
 $$v = \frac{dx}{dt} = A \cos(\omega t + \delta)\omega = A\omega \cos(\omega t + \delta)$$
@@ -17,7 +19,7 @@ $$v = \omega \sqrt{A^2 - x^2}$$
 * **For $x_{\min}$; $x = 0$:**
   $$v = \omega \sqrt{A^2 - 0} = \omega A = v_{\max}$$
 
-*[Graph: Sine ($\sin\theta$) and Cosine ($\cos\theta$) wave curves plotted along the horizontal axis with amplitude $A$ and phase angles marked at $(0,0)$, $0$, $90^\circ$ ($\pi/2$), $180^\circ$ ($\pi$), $270^\circ$ ($3\pi/2$), and $360^\circ$ ($2\pi$)]*
+
 
 $$\sin(\theta + 90^\circ) = \cos\theta$$
 
