@@ -256,8 +256,10 @@ $$|f(x) - l| < \epsilon$$
 for all values of $x$ satisfying $0 < |x - a| < \delta$; i.e., whenever $a - \delta < x < a + \delta$ with $x \neq a$. In such a case, we say that $f(x)$ tends to $l$ as $x$ tends to $a$ and write:
 $$f(x) \to l \quad \text{as} \quad x \to a \quad \text{or} \quad \lim_{x \to a} f(x) = l$$
  ![[ANIMATIONS AND HTML/shim(1).html|shim(1)]]
+
 ---
 
+![[math_115_limit_existence_visualizer.html]]
 #### Problem 1:
 Distinction between $\lim_{x \to a} f(x)$ and $f(a)$.
 
@@ -406,7 +408,7 @@ Since $\lim_{x \to \frac{\pi}{2}} f(x) = f\left(\frac{\pi}{2}\right)$, thus the 
   \end{aligned}$$
 
 
-![[math_115_limit_existence_visualizer.html]]
+
 
 
 ---
