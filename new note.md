@@ -1585,8 +1585,6 @@ $$f: A \rightarrow B$$
 #### Domain, Co-domain & Range:
 Let $f: A \rightarrow B$ be a function. Then $A$ is called the **domain** of $f$, $B$ is called the **co-domain** of $f$, and the subset in $B$ of all $f$-related elements (or images) is called the **range** of the function.
 
----
-
 ### 2. Even Function & Odd Function
 
 * If $f(-x)$ is equal to $-f(x)$, then it is an **odd function**:
@@ -1608,8 +1606,6 @@ $$\therefore f(-x) = -f(x)$$
 
 *(Note: $\text{i.e.} \rightarrow$ that is)*
 
----
-
 ### 3. Problems on Domain & Range
 **Date:** 11 Aug 2026
 
@@ -1618,7 +1614,7 @@ $$\therefore f(-x) = -f(x)$$
 * $1 \le x \le 2 \rightarrow [1, 2]$
 * $1 < x \le 2 \rightarrow (1, 2]$
 * $1 \le x < 2 \rightarrow [1, 2)$
-
+---
 #### Problem 1:
 Find the Domain & Range of the following function:
 $$y = f(x) = \frac{1}{x - 2}$$
@@ -1636,9 +1632,7 @@ $$y = \frac{1}{x - 2} \Rightarrow x - 2 = \frac{1}{y} \Rightarrow x = \frac{1}{y
 $x$ is defined for all real values of $y$ except $y = 0$.
 Therefore, the Range of the function is:
 $$R_f = \mathbb{R} - \{0\} \quad \text{(Ans)}$$
-
----
-
+--- 
 #### Problem 2:
 Find the Domain & Range of the function:
 $$f(x) = \frac{1}{x + 3}$$
