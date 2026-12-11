@@ -70,7 +70,7 @@
               "type": "markdown",
               "state": {
                 "file": "Math 115 Differential Calculus.md",
-                "mode": "source",
+                "mode": "preview",
                 "source": true
               },
               "icon": "lucide-file",
@@ -106,7 +106,7 @@
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -168,7 +168,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 200,
+    "collapsed": true
   },
   "right": {
     "id": "6f01bfb913ba84a3",
@@ -284,8 +285,9 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "c9784b7060fb570c",
+  "active": "b6e4bb263b9c5949",
   "lastOpenFiles": [
+    "kowshik's study material.md",
     "Untitled 2.md",
     "Untitled 1.md",
     "Math 115 Differential Calculus.md",
@@ -308,7 +310,6 @@
     "Dashboard.md",
     "JPEG_20261209_234945_5136231172493895254.webp",
     "IMG_20261209_233056.webp",
-    "kowshik's study material.md",
     "Untitled.md",
     "Electrical Machines/Chapter 1 - Induction Motor.md",
     "Chapter 1 - Induction Motor-1796786190631.webp",
