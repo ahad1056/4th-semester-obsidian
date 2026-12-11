@@ -233,8 +233,8 @@ $$\text{where, } \omega = \sqrt{\frac{k}{m} - \left(\frac{b}{2m}\right)^2}$$
 ## Waves & Melde's Apparatus
 
 ### Melde's Apparatus
+![[melde_s_apparatus_interactive_visualizer_obsidian_ready.html]]
 
-*[Diagram: A tuning fork connected to a horizontal string forming standing wave loops, with labels pointing to **nodes** and an **antinode**]*
 
 * **Wavelength,** $\lambda = 2l = l = \frac{l}{2}$
 * **longitudinal (অনুদৈর্ঘ্য)**
@@ -252,7 +252,7 @@ $$\frac{t}{m} = \frac{\text{tension}}{\text{density}}$$
 
 ### Theory & Spectrum
 
-*(Paraphrased note)* An electromagnetic wave consists of synchronized electric and magnetic field oscillations traveling through a vacuum at the speed of light, where both fields oscillate perpendicular to each other as well as to the direction of wave and energy propagation.
+An electromagnetic wave consists of synchronized electric and magnetic field oscillations traveling through a vacuum at the speed of light, where both fields oscillate perpendicular to each other as well as to the direction of wave and energy propagation.
 
 $$c = 3 \times 10^8\text{ ms}^{-1}$$
 
