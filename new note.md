@@ -1800,19 +1800,14 @@ $$f(x) = \begin{cases} -1 ; & x < 0 \\ 0 ; & x = 0 \\ x + 2 ; & x > 0 \end{cases
 
 **Solution:**
 1. **For $x < 0$:** Let $y = f(x) = -1$.
-   | $x$ | $\dots$ | $-2$ | $-1$ | $0$ |
-   | :--- | :---: | :---: | :---: | :---: |
-   | $y$ | $\dots$ | $-1$ | $-1$ | $-1$ |
 
    For $x < 0$, i.e., domain of $x$ is $(-\infty, 0)$, $y = -1$ is an infinite straight line $AB$ (part is shown, excluding $(0, -1)$).
 
 2. **For $x = 0$:** $y = f(0) = 0$. The origin of the axis is $O(0, 0)$, a single point.
 
 3. **For $x > 0$:** $y = f(x) = x + 2$.
-   | $x$ | $0$ | $1$ | $2$ | $3$ | $\dots$ |
-   | :--- | :---: | :---: | :---: | :---: | :---: |
-   | $y$ | $2$ | $3$ | $4$ | $5$ | $\dots$ |
 
+![[shim.html]]
    The Domain for this branch is $(0, \infty)$ and the Range is $(2, \infty)$. Therefore, we get a straight line $CD$ where $C(0, 2)$ is excluded.
 
 
