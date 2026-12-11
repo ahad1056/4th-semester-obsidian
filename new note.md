@@ -1994,6 +1994,15 @@ If
 $$f(x) = \begin{cases} 1 ; & x < 0 \\ 1 + \sin x ; & 0 \le x < \frac{\pi}{2} \\ 2 + \left(x - \frac{\pi}{2}\right)^2 ; & x \ge \frac{\pi}{2} \end{cases}$$
 Discuss the differentiability of the function at $x = \frac{\pi}{2}$.
 
+
+---
+**ত্রিকোণমিতির সূত্র:**  $\sin\left(\frac{\pi}{2} - x\right) = \cos x$  
+
+ $$1 - \cos x = 2\sin^2\left(\frac{x}{2}\right)$$
+লিমিটের সূত্র:  $\lim_{\theta \to 0} \frac{\sin \theta}{\theta} = 1$
+
+
+---
 **Solution:**
 Given that,
 $$f(x) = \begin{cases} 1 ; & x < 0 \\ 1 + \sin x ; & 0 \le x < \frac{\pi}{2} \\ 2 + \left(x - \frac{\pi}{2}\right)^2 ; & x \ge \frac{\pi}{2} \end{cases}$$
