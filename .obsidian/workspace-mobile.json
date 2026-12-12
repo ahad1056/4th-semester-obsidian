@@ -11,10 +11,14 @@
             "id": "7049c109541acbd1",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "Dashboard.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Dashboard"
             }
           },
           {
@@ -193,8 +197,10 @@
   },
   "active": "7049c109541acbd1",
   "lastOpenFiles": [
-    "ANIMATIONS AND HTML/math_115_limit_existence_visualizer.html",
+    "ANIMATIONS AND HTML/domain_range_function_visualizer.html",
+    "Math 115 Differential Calculus.md",
     "Dashboard.md",
+    "ANIMATIONS AND HTML/math_115_limit_existence_visualizer.html",
     "ANIMATIONS AND HTML/plot of picewise _files/cu super enameld koto taka kg 26 number - Google Search_files/unnamed.png",
     "ANIMATIONS AND HTML/plot of picewise _files/cu super enameld koto taka kg 26 number - Google Search_files/stix.css",
     "ANIMATIONS AND HTML/plot of picewise _files/cu super enameld koto taka kg 26 number - Google Search_files/shim.html",
@@ -207,12 +213,10 @@
     "ANIMATIONS AND HTML/plot of picewise _files/cu super enameld koto taka kg 26 number - Google Search_files/m=zdjzzd,El6tte",
     "ANIMATIONS AND HTML/plot of picewise _files/cu super enameld koto taka kg 26 number - Google Search_files/m=wiLEJc,eHDDzf,oSLmPe,r3gopb,KdQfFc,zKfEA,W8lZxc,lT8wJc,cXTEid,ETNkje,bJ5zY,MAxPne,P9b4nb,H5LVWd,o58JZc",
     "ANIMATIONS AND HTML/plot of picewise _files/cu super enameld koto taka kg 26 number - Google Search_files/m=wiLEJc",
-    "ANIMATIONS AND HTML/plot of picewise _files/cu super enameld koto taka kg 26 number - Google Search_files/m=vDClec",
     "ANIMATIONS AND HTML/plot of picewise _files/unnamed.png",
     "ANIMATIONS AND HTML/plot of picewise _files/seasonal-holidays-2026-b-6753651837111391.2-sdrk2x.png",
     "ANIMATIONS AND HTML/plot of picewise _files/seasonal-holidays-2026-b-6753651837111391.2-lsgd2x.png",
     "Untitled 1.md",
-    "Math 115 Differential Calculus.md",
     "new note.md",
     "JPEG_20261209_234945_5136231172493895254.webp",
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
