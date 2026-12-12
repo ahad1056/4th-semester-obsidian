@@ -17,6 +17,10 @@
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
+<<<<<<< main
   "scale": 0.5816602831981191,
+=======
+  "scale": 0.45499973655819054,
+>>>>>>> origin/main
   "close": true
 }

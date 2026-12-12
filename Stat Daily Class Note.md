@@ -1559,9 +1559,237 @@ From the table with total $N = 100$:
 # 6 December class 11 
 ![[IMG_20261207_093242.webp|155]]![[IMG_20261207_093229.webp|161]]![[IMG_20261207_093222.webp|167]]
 
+## Class Notes: Statistics - Total Probability, Conditional Probability & Bayes' Theorem (Ch. 4 / p. 117)
+
+## 🌐 Law of Total Probability
+Suppose $B_1, B_2, \dots, B_n$ form a partition of the sample space $\Omega$ (mutually exclusive and exhaustive events with $P(B_i) > 0$). For any event $A$ in $\Omega$, $A$ can be decomposed across the partition[cite: 45]:
+$$A = A \cap \Omega = A \cap \left(\bigcup_{i=1}^{n} B_i\right) = \bigcup_{i=1}^{n} (A \cap B_i)$$
+*(Note: The handwritten derivation writes `A = A\Omega = A \cup \Omega` on the second line before substituting $\Omega = B_1 \cup B_2 \cup \dots \cup B_n$; in set theory, $A = A \cap \Omega$, and intersecting $A$ with the union $\bigcup_{i=1}^n B_i$ gives $\bigcup_{i=1}^n (A \cap B_i)$.)*[cite: 45]
+
+Since the events $A \cap B_i$ are mutually exclusive, taking probabilities gives:
+$$P(A) = \sum_{i=1}^{n} P(A \cap B_i) = \sum_{i=1}^{n} P(B_i)\,P(A \mid B_i)$$[cite: 45]
+
+---
+
+## 🔗 Conditional Probability, Multiplication Rule & Probability Space
+
+### Core Conditional & Multiplication Formulas
+For two events $A$ and $B$:
+- **Conditional Probability:**
+  $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} \quad (P(B) > 0), \qquad P(B \mid A) = \frac{P(A \cap B)}{P(A)} \quad (P(A) > 0)$$
+- **Multiplicative Law (Product Rule):**
+  $$P(A \cap B) = P(A \mid B)\,P(B) = P(B \mid A)\,P(A)$$[cite: 46]
+
+### Probability Space Notation
+- **Sample Space:** $\Omega$ (written as `= \omega` in the notes)[cite: 46]
+- **Event:** A subset of the sample space (written as `= A`)[cite: 46]
+- **Probability Space:** A triple $(\Omega, \mathcal{F}, P)$ (written in the notes as `\{\omega, A, P[\cdot]\}` where $\mathcal{F}$ is the event $\sigma$-algebra)[cite: 46]
+
+---
+
+## 🎯 Bayes' Theorem
+Let $B_1, B_2, \dots, B_n$ be a partition of a probability space into $n$ mutually exclusive and exhaustive events with $P(B_i) > 0$, and let $A$ be any event with $P(A) > 0$. The posterior probability of $B_k$ given $A$ is[cite: 46]:
+$$P(B_k \mid A) = \frac{P(B_k \cap A)}{P(A)} = \frac{P(B_k)\,P(A \mid B_k)}{\sum_{i=1}^{n} P(B_i)\,P(A \mid B_i)}$$[cite: 46]
+
+---
+
+## 📚 Solved Problem: Class of $120$ Students (English & French)
+
+**Problem Statement:** In a class of $120$ students, $60$ are studying English ($E$), $50$ are studying French ($F$), and $20$ are studying both English and French ($E \cap F$). If a student is selected at random, find the probability that the student is studying **English**, given that they are studying **French**—i.e., $P(E \mid F)$[cite: 47].
+
+### Counts & $2 \times 2$ Contingency Table
+Total students $N = 120$[cite: 47].
+- $n(E) = 60 \implies n(\bar{E}) = 120 - 60 = 60$[cite: 47]
+- $n(F) = 50 \implies n(\bar{F}) = 120 - 50 = 70$[cite: 47]
+- $n(E \cap F) = 20$[cite: 47]
+- Remaining cells from inclusion–exclusion:
+  - $n(E \cap \bar{F}) = n(E) - n(E \cap F) = 60 - 20 = 40$[cite: 47]
+  - $n(\bar{E} \cap F) = n(F) - n(E \cap F) = 50 - 20 = 30$[cite: 47]
+  - $n(\bar{E} \cap \bar{F}) = N - [n(E \cap F) + n(E \cap \bar{F}) + n(\bar{E} \cap F)] = 120 - (20 + 40 + 30) = 30$[cite: 47]
+
+| English \ French | $F$ (French) | $\bar{F}$ (No French) | Row Total |
+| :--- | :---: | :---: | :---: |
+| **$E$ (English)** | $20$ | $40$ | **$60$** |
+| **$\bar{E}$ (No English)** | $30$ | $30$ | **$60$** |
+| **Column Total** | **$50$** | **$70$** | **$120$** |[cite: 47]
+
+*(Correction note: In the handwritten summary list, `EF = 100` is written beside `\bar{F} = 70`; `100` is the number of students studying at least one language, $n(E \cup F) = 60 + 50 - 20 = 90$ or $120 - 30 = 90$, whereas $n(E \cap F) = 20$.)*[cite: 47]
+
+### Step-by-Step Calculation
+- **Marginal Probabilities:**
+  $$P(E) = \frac{60}{120} = \frac{1}{2}, \qquad P(F) = \frac{50}{120} = \frac{5}{12}, \qquad P(E \cap F) = \frac{20}{120} = \frac{1}{6}$$[cite: 47]
+- **Conditional Probability $P(E \mid F)$:**
+  $$P(E \mid F) = \frac{P(E \cap F)}{P(F)} = \frac{\frac{1}{6}}{\frac{5}{12}} = \frac{1}{6} \times \frac{12}{5} = \frac{2}{5} = 0.4 = 40\%$$
+  *(Equivalently, directly from the $F$ column: $\frac{n(E \cap F)}{n(F)} = \frac{20}{50} = \frac{2}{5} = 40\%$.)*[cite: 47]
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **High-Probability Exam Questions:** Be ready to derive the **Law of Total Probability** $P(A) = \sum_{i=1}^n P(B_i)P(A \mid B_i)$, state **Bayes' Theorem**, and solve conditional probability word problems using either probabilities or contingency table counts[cite: 45, 46, 47].
+- **Viva Question:** *What is the difference between $P(E \mid F)$ and $P(E \cap F)$?* $P(E \cap F)$ is the joint probability of both events occurring out of the entire sample space ($20/120 = 1/6$), whereas $P(E \mid F)$ restricts the sample space to event $F$ ($20/50 = 2/5$)[cite: 47].
+- **Actionable Study Tip:** Always draw a $2 \times 2$ table for two-event word problems—it makes spotting errors like `EF = 100` vs. `n(E \cap F) = 20` immediate and lets you cross-check $\frac{P(E \cap F)}{P(F)}$ against $\frac{n(E \cap F)}{n(F)}$[cite: 47].
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^63]: **Law of Total Probability:** A rule expressing the unconditional probability of an event $A$ as a weighted sum of conditional probabilities $P(A \mid B_i)$ over a mutually exclusive, exhaustive partition $\{B_i\}$ of the sample space: $P(A) = \sum_{i=1}^n P(B_i)\,P(A \mid B_i)$[cite: 45].
+[^64]: **Multiplication Rule of Probability:** A formula giving the probability of the intersection of two events as the product of one event's probability and the conditional probability of the other: $P(A \cap B) = P(A)\,P(B \mid A) = P(B)\,P(A \mid B)$[cite: 46].
+[^65]: **Bayes' Theorem:** A theorem giving the conditional probability of a partition event $B_k$ given an observed event $A$ via $P(B_k \mid A) = \frac{P(B_k)\,P(A \mid B_k)}{\sum_{i=1}^n P(B_i)\,P(A \mid B_i)}$, updating prior beliefs into posterior probabilities[cite: 46].
+
+---
+**Tags:** #statistics #probability #total-probability #conditional-probability #bayes-theorem #contingency-table #class-notes
 # 7 December class 12
-![[Screenshot_2026-12-07-11-02-10-107_com.android.chrome.webp|143]]![[Screenshot_2026-12-07-11-02-17-700_com.android.chrome.webp|141]]![[Screenshot_2026-12-07-15-38-26-402_com.flyersoft.moonreaderp.webp|163]]![[IMG_20261207_113606.webp|251]]![[IMG_20261207_113617.webp|162]]![[IMG_20261207_113623.webp|165]]
+![[Screenshot_2026-12-07-11-02-10-107_com.android.chrome.webp|143]]![[Screenshot_2026-12-07-11-02-17-700_com.android.chrome.webp|141]]![[Screenshot_2026-12-07-15-38-26-402_com.flyersoft.moonreaderp.webp|163]]![[IMG_20261207_113606.webp|251]]![[IMG_20261207_113617.webp|102]]![[IMG_20261207_113623.webp|105]]
+
+## Class Notes: Statistics - Bayes' Theorem Worked Examples, Probability Distributions & Binomial PMF
+
+## 🎯 Worked Examples on Bayes' Theorem
+
+### Example 5.5.6: Municipality Engineers from Countries A, B, and C
+**Problem:** Mr. Karim appoints $30\%$, $50\%$, and $20\%$ of engineers from countries $A$, $B$, and $C$, respectively. The proportions of inefficient engineers from countries $A$, $B$, and $C$ are $0.02\%$, $0.01\%$, and $0.05\%$, respectively. Given that an appointed engineer (Mr. Zack) is found to be inefficient, find:
+1. The probability that he is from country $C$, i.e., $P(B_3 \mid A)$.
+2. The probability that he is from country $A$ or $B$, i.e., $P[(B_1 \cup B_2) \mid A]$.
+
+**Event Definitions & Given Probabilities:**
+- $B_1$: engineer is from country $A \implies P(B_1) = 0.30$
+- $B_2$: engineer is from country $B \implies P(B_2) = 0.50$
+- $B_3$: engineer is from country $C \implies P(B_3) = 0.20$
+- $A$: engineer is inefficient
+  - $P(A \mid B_1) = 0.02\% = 0.0002$
+  - $P(A \mid B_2) = 0.01\% = 0.0001$
+  - $P(A \mid B_3) = 0.05\% = 0.0005$
+
+**Step-by-Step Solution:**
+1. **Total Probability of an Inefficient Engineer ($P(A)$):**
+   $$P(A) = \sum_{i=1}^{3} P(B_i)\,P(A \mid B_i) = (0.30)(0.0002) + (0.50)(0.0001) + (0.20)(0.0005) = 0.00006 + 0.00005 + 0.00010 = 0.00021$$
+2. **Posterior Probability from Country $C$ ($P(B_3 \mid A)$):**
+   $$P(B_3 \mid A) = \frac{P(B_3)\,P(A \mid B_3)}{P(A)} = \frac{(0.20)(0.0005)}{0.00021} = \frac{0.00010}{0.00021} = \frac{10}{21} \approx 0.4762$$
+3. **Posterior Probability from Country $A$ or $B$ ($P[(B_1 \cup B_2) \mid A]$):**
+   Since $B_1$ and $B_2$ are mutually exclusive:
+   $$P(B_1 \mid A) = \frac{(0.30)(0.0002)}{0.00021} = \frac{6}{21}, \qquad P(B_2 \mid A) = \frac{(0.50)(0.0001)}{0.00021} = \frac{5}{21}$$
+   $$P[(B_1 \cup B_2) \mid A] = P(B_1 \mid A) + P(B_2 \mid A) = \frac{6}{21} + \frac{5}{21} = \frac{11}{21} \approx 0.5238$$
+
+---
+
+### Example 5.5.12: Cancer Diagnosis by Dr. Salem
+**Problem:** Dr. Salem diagnoses cancer correctly in $80\%$ of cases. The probability of patient death under treatment after a correct diagnosis is $30\%$, whereas after a wrong diagnosis it is $90\%$. Given that a cancer patient died, find the probability that the diagnosis was wrong.
+
+**Event Definitions & Given Probabilities:**
+- $B_1$: cancer is diagnosed correctly $\implies P(B_1) = 0.80$, $P(A \mid B_1) = 0.30$
+- $B_2$: cancer is diagnosed wrongly $\implies P(B_2) = 0.20$, $P(A \mid B_2) = 0.90$
+- $A$: cancer patient died
+
+**Step-by-Step Solution:**
+$$P(B_2 \mid A) = \frac{P(B_2)\,P(A \mid B_2)}{P(B_1)\,P(A \mid B_1) + P(B_2)\,P(A \mid B_2)} = \frac{(0.20)(0.90)}{(0.80)(0.30) + (0.20)(0.90)} = \frac{0.18}{0.24 + 0.18} = \frac{18}{42} = \frac{3}{7} \approx 0.4286$$
+
+---
+
+## 📊 Classification of Probability Distributions & Functions
+- **Probability Function Branching:**
+  - **Discrete Random Variable ($X$):** Described by a **Probability Mass Function (PMF)**, $P(x)$, satisfying $P(x) \ge 0$ and $\sum_x P(x) = 1$.
+  - **Continuous Random Variable ($X$):** Described by a **Probability Density Function (PDF)**, $f(x)$, satisfying $f(x) \ge 0$ and $\int_{-\infty}^{\infty} f(x)\,dx = 1$.
+- **Major Probability Distributions Listed in Class:**
+  - **Discrete Distributions:**
+    1. **Binomial Distribution**
+    2. **Poisson Distribution** *(written as `"Prism"` in the handwritten tree; corrected to **Poisson**)*
+  - **Continuous Distribution:**
+    1. **Normal Distribution** *(written as `"Nominal"` in the handwritten tree; corrected to **Normal**)*
+
+*(Note on class checklist items: Review merits/demerits (`সুবিধা অসুবিধা`), basic probability rules, conditional & independent events, and discrete vs. continuous random variables.)*
+
+---
+
+## 🎲 Bernoulli & Binomial Probability Mass Functions
+
+### 1. Bernoulli Distribution ($n = 1$ trial)
+For a single trial with success probability $p$ and failure probability $q = 1 - p$ ($p + q = 1$):
+$$P(X = x) = p^x q^{1 - x}, \qquad x \in \{0, 1\}$$
+
+### 2. Binomial Distribution ($n$ independent trials)
+A discrete random variable $X$ follows a **Binomial distribution**[^66] with parameters $n$ (number of trials) and $p$ (probability of success) if its PMF is:
+$$P(X = x) = \binom{n}{x} p^x q^{n - x}, \qquad x = 0, 1, 2, \dots, n$$
+where $q = 1 - p$ ($p + q = 1$).
+
+### Worked Example: Tossing $3$ Fair Coins ($n = 3$, $p = q = \frac{1}{2}$)
+Sample space of $3$ coin tosses ($2^3 = 8$ equally likely outcomes):
+$$\Omega = \{HHH, HHT, HTH, THH, HTT, THT, TTH, TTT\}$$
+
+Let $X$ = number of Heads (or Tails; both have identical symmetric probabilities for a fair coin). Using $P(x) = \binom{3}{x}\left(\frac{1}{2}\right)^x \left(\frac{1}{2}\right)^{3-x} = \binom{3}{x}\left(\frac{1}{2}\right)^3$:
+- $P(X = 0) = \binom{3}{0}\left(\frac{1}{2}\right)^3 = 1 \times \frac{1}{8} = \frac{1}{8}$
+- $P(X = 1) = \binom{3}{1}\left(\frac{1}{2}\right)^3 = 3 \times \frac{1}{8} = \frac{3}{8}$
+- $P(X = 2) = \binom{3}{2}\left(\frac{1}{2}\right)^3 = 3 \times \frac{1}{8} = \frac{3}{8}$
+- $P(X = 3) = \binom{3}{3}\left(\frac{1}{2}\right)^3 = 1 \times \frac{1}{8} = \frac{1}{8}$
+
+*(Check: $\sum_{x=0}^3 P(X = x) = \frac{1}{8} + \frac{3}{8} + \frac{3}{8} + \frac{1}{8} = 1$.)*
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **High-Yield Exam Problems:** Bayes' theorem word problems (like Examples 5.5.6 and 5.5.12—always set up a clean denominator table $\sum P(B_i)P(A \mid B_i)$ first) and deriving/evaluating binomial probabilities for coin tosses.
+- **Viva Questions:**
+  - *What is the difference between Bernoulli and Binomial distributions?* Bernoulli is the special case of Binomial for a single trial ($n = 1$), whereas Binomial models the count of successes across $n$ independent identical Bernoulli trials.
+  - *Name two discrete distributions and one continuous distribution:* Binomial and Poisson (discrete); Normal (continuous).
+- **Actionable Study Tip:** Re-solve Examples 5.5.6 and 5.5.12 from scratch without looking at the solution, paying special attention to converting percentages like $0.02\%$ into decimals ($0.0002$) accurately.
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^66]: **Binomial Distribution:** A discrete probability distribution modeling the number of successes $x$ in $n$ independent Bernoulli trials, each having constant success probability $p$ and failure probability $q = 1 - p$, defined by $P(X = x) = \binom{n}{x}p^x q^{n-x}$ for $x = 0, 1, \dots, n$.
+
+---
+**Tags:** #statistics #bayes-theorem #conditional-probability #probability-distribution #binomial-distribution #bernoulli-distribution #class-notes
 
 # 8 December class 13
-![[IMG_20261209_233414.webp]]
-![[IMG_20261209_233424.webp]]
+![[IMG_20261209_233414.webp|180]]  ![[IMG_20261209_233424.webp|179]] 
+
+## Class Notes: Statistics - Properties of Binomial Distribution, MGF & CGF (Dec 8, 2026)
+
+## 📊 Core Parameters & Shape Characteristics
+For a Binomial distribution $B(n, p)$ with $n$ trials, probability of success $p$, and probability of failure $q = 1 - p$                   ;   ($p + q = 1$):
+- **Mean ($\mu$):** $\mu = np$
+- **Variance ($\sigma^2$):** $\sigma^2 = npq$
+- **Mean vs. Variance Inequality:** Since $0 < q < 1$, multiplying $np$ by $q$ makes the variance strictly smaller than the mean:
+  $$npq < np \implies \text{Mean} > \text{Variance}$$
+- **Shape Characteristics:** Evaluated using **Moments**, **Skewness** ($\gamma_1 = \frac{q - p}{\sqrt{npq}}$), and **Kurtosis** ($\gamma_2 = \frac{1 - 6pq}{npq}$).
+- **Uniqueness Property:** **Mean and variance specify a Binomial distribution uniquely** (since knowing $\mu = np$ and $\sigma^2 = npq$ uniquely determines $q = \frac{\sigma^2}{\mu}$, $p = 1 - q$, and $n = \frac{\mu}{p}$).
+
+---
+
+## 📋 Properties of the Binomial Distribution
+1. **Total Probability is Unity:**
+   For $P(x) = \binom{n}{x} p^x q^{n-x}$ ($x = 0, 1, 2, \dots, n$):
+   $$\sum_{x=0}^{n} P(x) = \sum_{x=0}^{n} \binom{n}{x} p^x q^{n-x} = (p + q)^n = 1^n = 1$$
+   *(Correction note: In the handwritten summation on page 2, the lower index is written as `n=0` instead of `x=0`; the summation runs over $x = 0$ to $n$.)*
+2. **Mean:** The mean of the distribution is $np$.
+3. **Variance:** The variance of the distribution is $npq$.
+4. **Mean vs. Variance:** For a Binomial distribution, $\text{Mean} > \text{Variance}$ ($np > npq$ for $0 < q < 1$).
+5. **Symmetry Condition:** If $p = q = \frac{1}{2}$, the distribution is **symmetrical** ($\text{Skewness} = 0$).
+6. **Skewness Conditions:**
+   - **Correction Note:** The handwritten note writes `p > q => positively skewed` and `p < q => negatively skewed`. In standard probability theory (since skewness is $\gamma_1 = \frac{q - p}{\sqrt{npq}}$):
+     - When **$p < q$** ($p < 0.5$), $\gamma_1 > 0 \implies$ **positively skewed** (tail extends to the right, toward higher success counts).
+     - When **$p > q$** ($p > 0.5$), $\gamma_1 < 0 \implies$ **negatively skewed** (tail extends to the left, toward lower success counts).
+7. **Poisson Limiting Approximation:** As $n \to \infty$ and $p \to 0$ such that $np = \lambda$ remains finite and constant, the Binomial distribution tends to the **Poisson distribution**.
+8. **Moment Generating Function (MGF)[^67]:**
+   $$M_X(t) = E(e^{tX}) = (q + p e^t)^n$$
+9. **Cumulant Generating Function (CGF)[^68]:** *(written as `Q.G.F or qumulative generative function` in the notes)*
+   $$K_X(t) = \ln\big(M_X(t)\big) = n \ln(q + p e^t)$$
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **High-Priority Exam Proofs:**
+  1. Prove that total probability $\sum_{x=0}^n \binom{n}{x} p^x q^{n-x} = 1$.
+  2. Derive the MGF $M_X(t) = (q + p e^t)^n$ and use it to obtain $\text{Mean} = np$ and $\text{Variance} = npq$.
+- **Viva Questions:**
+  - *Why is Mean always greater than Variance in a Binomial distribution?* Because $\text{Mean} = np$, $\text{Variance} = npq$, and $0 < q < 1$, so $npq < np$.
+  - *Under what conditions does a Binomial distribution approximate a Poisson distribution?* When the number of trials $n$ is very large ($n \to \infty$), success probability $p$ is very small ($p \to 0$), and their product $np = \lambda$ is finite.
+- **Actionable Study Tip:** Remember the skewness rule by plugging in a concrete example: if $p = 0.1$ ($p < q$), most values cluster near $0$ with a long tail to the right (**positively skewed**); if $p = 0.9$ ($p > q$), values cluster near $n$ with a tail to the left (**negatively skewed**).
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^67]: **Moment Generating Function (MGF):** A function $M_X(t) = E(e^{tX})$ whose $r$-th derivative evaluated at $t = 0$ yields the $r$-th raw moment $E(X^r)$ of the random variable $X$; for a Binomial variable, $M_X(t) = (q + p e^t)^n$.
+[^68]: **Cumulant Generating Function (CGF):** The natural logarithm of the moment generating function, $K_X(t) = \ln M_X(t)$, whose derivatives at $t = 0$ generate the cumulants (such as the mean $\kappa_1 = np$ and variance $\kappa_2 = npq$).
+
+---
+**Tags:** #statistics #binomial-distribution #mgf #cgf #skewness #mean-and-variance #poisson-approximation #class-notes

@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melde's Apparatus Visualizer — Obsidian Note Edition</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Hind Siliguri & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .math-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Minimal custom scrollbar for collapsible drawers */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    /* Smooth accordion chevron rotation */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden bg-[#090d16] text-slate-100 selection:bg-cyan-500 selection:text-slate-950 relative">
+
+  <!-- =====================================================================
+       1. PURE FULL-VIEWPORT VISUALIZATION CANVAS (UNOBSTRUCTED BY DEFAULT)
+       ===================================================================== -->
+  <main class="fixed inset-0 w-full h-full" id="canvasContainer">
+    <canvas id="simCanvas" class="cursor-pointer" title="Click canvas to Play / Pause"></canvas>
+  </main>
+
+  <!-- =====================================================================
+       2. ULTRA-MINIMAL FLOATING TOP BAR (MODE SWITCHER & COLLAPSE TRIGGERS)
+       ===================================================================== -->
+  <header class="fixed top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
+    <!-- Left: Transverse vs Longitudinal Mode Pills + Quick Play/Pause -->
+    <div class="pointer-events-auto flex items-center gap-1 bg-slate-900/65 hover:bg-slate-900/85 backdrop-blur-md border border-slate-800/80 p-1 rounded-full shadow-lg transition">
+      <button
+        id="modeTransverseBtn"
+        onclick="setArrangementMode('transverse')"
+        class="px-3 py-1 rounded-full text-xs font-semibold transition"
+      >
+        Transverse (অনুপ্রস্থ)
+      </button>
+      <button
+        id="modeLongitudinalBtn"
+        onclick="setArrangementMode('longitudinal')"
+        class="px-3 py-1 rounded-full text-xs font-semibold transition"
+      >
+        Longitudinal (অনুদৈর্ঘ্য)
+      </button>
+      <div class="w-px h-4 bg-slate-800 mx-0.5"></div>
+      <button
+        id="quickPlayBtn"
+        onclick="togglePlay()"
+        title="Play / Pause (Space)"
+        class="w-7 h-7 rounded-full bg-slate-800/90 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs flex items-center justify-center transition active:scale-95"
+      >
+        <span id="quickPlayIcon">⏸</span>
+      </button>
+    </div>
+
+    <!-- Right: Collapsible Triggers for Controls & Explanation -->
+    <div class="pointer-events-auto flex items-center gap-1.5 bg-slate-900/65 hover:bg-slate-900/85 backdrop-blur-md border border-slate-800/80 p-1 rounded-full shadow-lg transition">
+      <button
+        id="controlsToggleBtn"
+        onclick="togglePanel('controls')"
+        class="px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 hover:bg-slate-800/90 transition flex items-center gap-1.5"
+      >
+        <span class="text-sm leading-none">🎛️</span>
+        <span id="controlsBtnLabel">কন্ট্রোল</span>
+      </button>
+
+      <button
+        id="notesToggleBtn"
+        onclick="togglePanel('notes')"
+        class="px-3 py-1.5 rounded-full text-xs font-medium text-cyan-300 hover:bg-cyan-500/15 transition flex items-center gap-1.5"
+      >
+        <span class="text-sm leading-none">📖</span>
+        <span id="notesBtnLabel">ব্যাখ্যা</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       3. OPTIONAL COMPACT HUD PILL (ONLY VISIBLE WHEN ENABLED IN CONTROLS)
+       ===================================================================== -->
+  <div id="floatingHudPill" class="hidden fixed bottom-3 left-3 right-3 z-20 pointer-events-none flex justify-center">
+    <div id="hudContent" class="pointer-events-auto flex flex-wrap items-center gap-3 px-3.5 py-1.5 rounded-full bg-slate-900/75 backdrop-blur-md border border-slate-800/80 text-[11px] font-mono shadow-lg">
+      <!-- Populated when Live HUD is toggled ON -->
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. COLLAPSIBLE CONTROLS POPOVER (HIDDEN BY DEFAULT)
+       ===================================================================== -->
+  <section
+    id="controlsPanel"
+    aria-label="Melde Apparatus Controls"
+    class="fixed top-14 right-3 w-[calc(100vw-1.5rem)] sm:w-[355px] z-40 bg-slate-900/92 backdrop-blur-xl border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden transition-all duration-200 origin-top-right scale-95 opacity-0 pointer-events-none"
+  >
+    <!-- Panel Header -->
+    <div class="px-3.5 py-2.5 bg-slate-950/60 border-b border-slate-800/80 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" id="statusDot"></span>
+        <span class="text-xs font-semibold text-slate-200" id="controlsPanelTitle">Melde's Apparatus কন্ট্রোল</span>
+      </div>
+      <button onclick="closeAllPanels()" class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs flex items-center justify-center transition" title="Close">✕</button>
+    </div>
+
+    <div class="p-3.5 space-y-3 text-xs">
+      <!-- Playback & Overlay Toggles -->
+      <div class="flex items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5">
+          <button id="playPauseBtn" onclick="togglePlay()" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition flex items-center gap-1">
+            <span id="playPauseIcon">⏸</span>
+            <span id="playPauseText">Pause</span>
+          </button>
+          <button onclick="resetSimulation()" class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/70 transition" title="Reset">
+            ↺
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Diagram Labels Toggle -->
+          <label class="flex items-center gap-1 cursor-pointer select-none text-[11px] text-slate-300 bg-slate-950/60 px-2 py-1.5 rounded-xl border border-slate-800" title="Show Node/Antinode/λ Labels">
+            <input type="checkbox" id="labelsToggleCheckbox" checked onchange="toggleDiagramLabels(this.checked)" class="accent-cyan-400 rounded" />
+            <span>Labels</span>
+          </label>
+          <!-- Optional Bottom HUD Toggle -->
+          <label class="flex items-center gap-1 cursor-pointer select-none text-[11px] text-slate-300 bg-slate-950/60 px-2 py-1.5 rounded-xl border border-slate-800" title="Show Bottom Telemetry Bar">
+            <input type="checkbox" id="hudToggleCheckbox" onchange="toggleCanvasHud(this.checked)" class="accent-cyan-400 rounded" />
+            <span>HUD</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Slow-Motion Speed Selector -->
+      <div class="space-y-1">
+        <div class="flex justify-between text-[11px] text-slate-400">
+          <span id="speedLabel">গতি (Slow-Motion Speed)</span>
+          <span class="font-mono text-cyan-400" id="freqRatioBadge">f_string = f_fork</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+          <button onclick="setTimeScale(0.15)" data-speed="0.15" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">0.15x</button>
+          <button onclick="setTimeScale(0.3)" data-speed="0.3" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">0.3x</button>
+          <button onclick="setTimeScale(0.6)" data-speed="0.6" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">0.6x</button>
+          <button onclick="setTimeScale(1.0)" data-speed="1" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">1x</button>
+        </div>
+      </div>
+
+      <!-- Wavelength & Loop Presets (λ = 2L, L, 2L/3, L/2) -->
+      <div class="pt-2 border-t border-slate-800/80 space-y-1.5">
+        <div class="flex justify-between text-[11px]">
+          <span class="text-slate-400" id="loopPresetLabel">লুপ ও তরঙ্গদৈর্ঘ্য (Loops & λ)</span>
+          <span class="font-mono text-amber-400" id="resonanceStatusText">Resonance ✓</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button onclick="snapToLoops(1)" data-loop="1" class="loop-btn py-1.5 px-1 rounded-xl text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition text-center">
+            p=1<br><span class="text-[10px] opacity-80">λ=2L</span>
+          </button>
+          <button onclick="snapToLoops(2)" data-loop="2" class="loop-btn py-1.5 px-1 rounded-xl text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition text-center">
+            p=2<br><span class="text-[10px] opacity-80">λ=L</span>
+          </button>
+          <button onclick="snapToLoops(3)" data-loop="3" class="loop-btn py-1.5 px-1 rounded-xl text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition text-center">
+            p=3<br><span class="text-[10px] opacity-80">λ=⅔L</span>
+          </button>
+          <button onclick="snapToLoops(4)" data-loop="4" class="loop-btn py-1.5 px-1 rounded-xl text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition text-center">
+            p=4<br><span class="text-[10px] opacity-80">λ=L/2</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Continuous Tension (T) & Linear Density (m) Controls -->
+      <div class="pt-2 border-t border-slate-800/80 space-y-2">
+        <!-- Tension Slider -->
+        <div class="bg-slate-950/70 px-2.5 py-2 rounded-xl border border-slate-800 space-y-1">
+          <div class="flex justify-between text-[11px]">
+            <span class="text-slate-300" id="tensionSliderLabel">টান (Tension, T = Mg):</span>
+            <span class="font-mono text-amber-400 font-semibold"><span id="tensionValDisplay">3.60</span> N</span>
+          </div>
+          <input type="range" id="tensionSlider" min="0.5" max="16.0" step="0.05" value="3.60" oninput="setTension(this.value)" class="w-full accent-amber-400" />
+        </div>
+
+        <!-- Linear Density Selector (m = mass/length) -->
+        <div class="flex items-center justify-between gap-2 bg-slate-950/70 px-2.5 py-1.5 rounded-xl border border-slate-800">
+          <span class="text-[11px] text-slate-300" id="densityLabel">রৈখিক ভর ঘনত্ব (m):</span>
+          <div class="flex gap-1">
+            <button onclick="setLinearDensity(0.001)" id="densityThinBtn" class="px-2 py-0.5 rounded-lg text-[11px] font-mono transition">1 g/m</button>
+            <button onclick="setLinearDensity(0.004)" id="densityThickBtn" class="px-2 py-0.5 rounded-lg text-[11px] font-mono transition">4 g/m</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Live Telemetry Readout -->
+      <div class="pt-2 border-t border-slate-800/80">
+        <div id="telemetryGrid" class="grid grid-cols-2 gap-1.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. COLLAPSIBLE EXPLANATION & LAB NOTES DRAWER (HIDDEN BY DEFAULT)
+       ===================================================================== -->
+  <aside
+    id="notesDrawer"
+    aria-label="Melde's Apparatus Notes and Experiments"
+    class="fixed top-14 right-3 bottom-3 w-[calc(100vw-1.5rem)] sm:w-[410px] z-40 bg-slate-900/94 backdrop-blur-xl border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-250 translate-x-[110%] opacity-0 pointer-events-none"
+  >
+    <!-- Drawer Header -->
+    <div class="px-3.5 py-2.5 bg-slate-950/60 border-b border-slate-800/80 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold text-cyan-400">Book: Expt 35 (Page 196)</span>
+        <button id="langToggleBtn" onclick="toggleLanguage()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition">
+          🌐 <span id="langLabel">বাংলা + EN</span>
+        </button>
+      </div>
+      <button onclick="closeAllPanels()" class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold transition" title="Close">
+        ✕
+      </button>
+    </div>
+
+    <!-- Scrollable Collapsible Accordions Inside Drawer -->
+    <div class="flex-1 overflow-y-auto p-3.5 space-y-2.5" id="drawerBodyContent">
+      <!-- Populated dynamically according to language -->
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL SIMULATION STATE
+    // =========================================================================
+    const state = {
+      mode: 'transverse', // 'transverse' (অনুপ্রস্থ) or 'longitudinal' (অনুদৈর্ঘ্য)
+      lang: 'bn',         // 'bn' or 'en'
+      isPlaying: true,
+      timeScale: 0.3,
+      simTime: 0,
+      lastTimestamp: null,
+      activePanel: null,  // null | 'controls' | 'notes' (collapsed by default!)
+      showLabels: true,   // Diagram labels: Node, Antinode, Wavelength λ
+      showCanvasHud: false,
+      // Physical apparatus parameters:
+      L: 1.0,             // String vibrating length = 1.00 m
+      fFork: 60.0,        // Tuning fork frequency = 60 Hz
+      T: 3.60,            // Tension in Newtons (3.60 N gives p=2 loops in Transverse mode)
+      m: 0.001,           // Linear mass density in kg/m (1 g/m = 0.001 kg/m)
+      g: 9.8,
+    };
+
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+
+    // =========================================================================
+    // 2. PHYSICS CALCULATIONS (MELDE'S EQUATIONS)
+    // =========================================================================
+    function getPhysicsMetrics() {
+      // Wave velocity along taut string: v = sqrt(T / m)
+      const waveSpeed = Math.sqrt(state.T / state.m);
+
+      // String vibration frequency depends on arrangement:
+      // Transverse: f_string = f_fork
+      // Longitudinal: f_string = f_fork / 2
+      const fString = state.mode === 'transverse' ? state.fFork : state.fFork / 2;
+
+      // Exact theoretical loop number: p_exact = (2 * L * f_string) / v
+      const pExact = (2 * state.L * fString) / waveSpeed;
+      const pNearest = Math.max(1, Math.min(8, Math.round(pExact)));
+
+      // Sharp resonance factor (peaks at 1.0 when pExact is an integer)
+      const detuning = Math.abs(pExact - pNearest);
+      const resonanceFactor = 1 / (1 + 22 * detuning * detuning);
+      const isResonant = detuning < 0.07;
+
+      // Wavelength λ = 2l = 2L / p
+      const loopLength = state.L / pNearest; // l = L / p
+      const wavelength = 2 * loopLength;     // λ = 2l = 2L / p
+
+      // Hanging mass M = T / g
+      const hangingMassGrams = (state.T / state.g) * 1000;
+
+      // Constant T * p^2 (Law of Tension check)
+      const tpSquared = state.T * pNearest * pNearest;
+
+      return {
+        waveSpeed,
+        fString,
+        pExact,
+        pNearest,
+        resonanceFactor,
+        isResonant,
+        loopLength,
+        wavelength,
+        hangingMassGrams,
+        tpSquared,
+      };
+    }
+
+    // Calculate exact resonant tension for a desired loop count p
+    function getResonantTension(p) {
+      const fString = state.mode === 'transverse' ? state.fFork : state.fFork / 2;
+      // f_string = (p / 2L) * sqrt(T / m)  =>  T = (4 * L^2 * f_string^2 * m) / p^2
+      return (4 * state.L * state.L * fString * fString * state.m) / (p * p);
+    }
+
+    // =========================================================================
+    // 3. COLLAPSIBLE PANEL & UI CONTROLLERS
+    // =========================================================================
+    function togglePanel(panelName) {
+      state.activePanel = state.activePanel === panelName ? null : panelName;
+      syncPanelVisibility();
+    }
+
+    function closeAllPanels() {
+      state.activePanel = null;
+      syncPanelVisibility();
+    }
+
+    function syncPanelVisibility() {
+      const controlsPanel = document.getElementById('controlsPanel');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const controlsBtn = document.getElementById('controlsToggleBtn');
+      const notesBtn = document.getElementById('notesToggleBtn');
+
+      if (state.activePanel === 'controls') {
+        controlsPanel.classList.remove('scale-95', 'opacity-0', 'pointer-events-none');
+        controlsPanel.classList.add('scale-100', 'opacity-100', 'pointer-events-auto');
+        controlsBtn.classList.add('bg-indigo-600', 'text-white');
+        controlsBtn.classList.remove('text-slate-200', 'hover:bg-slate-800/90');
+      } else {
+        controlsPanel.classList.add('scale-95', 'opacity-0', 'pointer-events-none');
+        controlsPanel.classList.remove('scale-100', 'opacity-100', 'pointer-events-auto');
+        controlsBtn.classList.remove('bg-indigo-600', 'text-white');
+        controlsBtn.classList.add('text-slate-200', 'hover:bg-slate-800/90');
+      }
+
+      if (state.activePanel === 'notes') {
+        notesDrawer.classList.remove('translate-x-[110%]', 'opacity-0', 'pointer-events-none');
+        notesDrawer.classList.add('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        notesBtn.classList.add('bg-cyan-500', 'text-slate-950');
+        notesBtn.classList.remove('text-cyan-300', 'hover:bg-cyan-500/15');
+      } else {
+        notesDrawer.classList.add('translate-x-[110%]', 'opacity-0', 'pointer-events-none');
+        notesDrawer.classList.remove('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        notesBtn.classList.remove('bg-cyan-500', 'text-slate-950');
+        notesBtn.classList.add('text-cyan-300', 'hover:bg-cyan-500/15');
+      }
+    }
+
+    function setArrangementMode(mode) {
+      state.mode = mode;
+      updateControlStates();
+    }
+
+    function snapToLoops(p) {
+      const exactT = getResonantTension(p);
+      state.T = Math.min(16.0, Math.max(0.25, exactT));
+      document.getElementById('tensionSlider').value = state.T.toFixed(2);
+      updateControlStates();
+    }
+
+    function setTension(val) {
+      state.T = parseFloat(val);
+      updateControlStates();
+    }
+
+    function setLinearDensity(mVal) {
+      state.m = mVal;
+      // Snap to 2 loops so the student immediately sees that thicker string requires 4x tension!
+      snapToLoops(2);
+    }
+
+    function toggleDiagramLabels(checked) {
+      state.showLabels = checked;
+    }
+
+    function toggleCanvasHud(checked) {
+      state.showCanvasHud = checked;
+      const pill = document.getElementById('floatingHudPill');
+      if (checked) pill.classList.remove('hidden');
+      else pill.classList.add('hidden');
+    }
+
+    function togglePlay() {
+      state.isPlaying = !state.isPlaying;
+      updatePlayPauseUI();
+    }
+
+    function updatePlayPauseUI() {
+      const icon = document.getElementById('playPauseIcon');
+      const quickIcon = document.getElementById('quickPlayIcon');
+      const text = document.getElementById('playPauseText');
+      const dot = document.getElementById('statusDot');
+      if (state.isPlaying) {
+        icon.textContent = '⏸';
+        quickIcon.textContent = '⏸';
+        text.textContent = 'Pause';
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+      } else {
+        icon.textContent = '▶';
+        quickIcon.textContent = '▶';
+        text.textContent = 'Play';
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-amber-400';
+      }
+    }
+
+    function setTimeScale(speed) {
+      state.timeScale = speed;
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        const val = parseFloat(btn.getAttribute('data-speed'));
+        if (Math.abs(val - state.timeScale) < 0.001) {
+          btn.className = 'speed-btn py-1 rounded-lg text-[11px] font-mono bg-indigo-600 text-white font-bold shadow';
+        } else {
+          btn.className = 'speed-btn py-1 rounded-lg text-[11px] font-mono text-slate-400 hover:text-white';
+        }
+      });
+    }
+
+    function resetSimulation() {
+      state.mode = 'transverse';
+      state.m = 0.001;
+      state.simTime = 0;
+      state.isPlaying = true;
+      snapToLoops(2);
+      updatePlayPauseUI();
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'bn' ? 'en' : 'bn';
+      renderDrawerNotes();
+      updateControlStates();
+    }
+
+    function updateControlStates() {
+      const isBn = state.lang === 'bn';
+      const phys = getPhysicsMetrics();
+
+      // Top mode buttons
+      const tBtn = document.getElementById('modeTransverseBtn');
+      const lBtn = document.getElementById('modeLongitudinalBtn');
+      if (state.mode === 'transverse') {
+        tBtn.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-indigo-600 to-cyan-600 text-white shadow transition';
+        lBtn.className = 'px-3 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white transition';
+      } else {
+        lBtn.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-amber-500 to-rose-500 text-slate-950 shadow transition';
+        tBtn.className = 'px-3 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white transition';
+      }
+
+      document.getElementById('controlsBtnLabel').textContent = isBn ? 'কন্ট্রোল' : 'Controls';
+      document.getElementById('notesBtnLabel').textContent = isBn ? 'ব্যাখ্যা' : 'Notes';
+      document.getElementById('langLabel').textContent = isBn ? 'বাংলা + EN' : 'English';
+      document.getElementById('tensionValDisplay').textContent = state.T.toFixed(2);
+      document.getElementById('freqRatioBadge').textContent =
+        state.mode === 'transverse' ? 'f_string = f_fork (1:1)' : 'f_string = ½ f_fork (1:2)';
+
+      // Resonance indicator
+      const resText = document.getElementById('resonanceStatusText');
+      if (phys.isResonant) {
+        resText.textContent = isBn ? `অনুনাদ (p = ${phys.pNearest}) ✓` : `Resonance (p = ${phys.pNearest}) ✓`;
+        resText.className = 'font-mono text-emerald-400 font-semibold';
+      } else {
+        resText.textContent = isBn ? `অফ-রেজোন্যান্স (p ≈ ${phys.pExact.toFixed(2)})` : `Off-Resonance (p ≈ ${phys.pExact.toFixed(2)})`;
+        resText.className = 'font-mono text-amber-400';
+      }
+
+      // Highlight matching loop preset button
+      document.querySelectorAll('.loop-btn').forEach((btn) => {
+        const lp = parseInt(btn.getAttribute('data-loop'), 10);
+        if (phys.isResonant && phys.pNearest === lp) {
+          btn.className = 'loop-btn py-1.5 px-1 rounded-xl text-[11px] font-mono font-bold bg-cyan-500 text-slate-950 shadow transition text-center';
+        } else {
+          btn.className = 'loop-btn py-1.5 px-1 rounded-xl text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition text-center';
+        }
+      });
+
+      // Linear density buttons
+      const thinBtn = document.getElementById('densityThinBtn');
+      const thickBtn = document.getElementById('densityThickBtn');
+      if (state.m <= 0.0015) {
+        thinBtn.className = 'px-2 py-0.5 rounded-lg text-[11px] font-mono bg-emerald-500 text-slate-950 font-bold transition';
+        thickBtn.className = 'px-2 py-0.5 rounded-lg text-[11px] font-mono bg-slate-800 text-slate-300 transition';
+      } else {
+        thickBtn.className = 'px-2 py-0.5 rounded-lg text-[11px] font-mono bg-emerald-500 text-slate-950 font-bold transition';
+        thinBtn.className = 'px-2 py-0.5 rounded-lg text-[11px] font-mono bg-slate-800 text-slate-300 transition';
+      }
+
+      // Update Telemetry Grid & Optional Bottom HUD
+      const lambdaLabel = phys.pNearest === 1 ? '2L (2.00 m)' : phys.pNearest === 2 ? 'L (1.00 m)' : phys.pNearest === 4 ? 'L/2 (0.50 m)' : `${phys.wavelength.toFixed(2)} m`;
+      const items = [
+        { label: 'Loops (p) / λ', value: `p=${phys.pNearest} | ${lambdaLabel}`, color: 'text-cyan-400' },
+        { label: 'Tension / Mass (t/m)', value: `${(state.T / state.m).toFixed(0)} m²/s²`, color: 'text-amber-400' },
+        { label: 'Fork Freq (f)', value: `${state.fFork.toFixed(0)} Hz`, color: 'text-emerald-400' },
+        { label: 'Law Check (T·p²)', value: `${phys.tpSquared.toFixed(2)} N`, color: 'text-indigo-300' },
+      ];
+
+      document.getElementById('telemetryGrid').innerHTML = items
+        .map(
+          (item) => `
+        <div class="bg-slate-950/75 border border-slate-800/80 rounded-xl px-2.5 py-1.5 flex flex-col justify-center">
+          <span class="text-[10px] text-slate-400 leading-tight">${item.label}</span>
+          <span class="font-mono text-xs font-bold ${item.color} leading-tight mt-0.5">${item.value}</span>
+        </div>
+      `
+        )
+        .join('');
+
+      if (state.showCanvasHud) {
+        document.getElementById('hudContent').innerHTML = items
+          .map((item) => `<span><span class="text-slate-400">${item.label}:</span> <strong class="${item.color}">${item.value}</strong></span>`)
+          .join('<span class="text-slate-700">|</span>');
+      }
+    }
+
+    // =========================================================================
+    // 4. BILINGUAL COLLAPSIBLE EXPLANATION NOTES (EXPT 04, 05 & BOOK EXPT 35)
+    // =========================================================================
+    function renderDrawerNotes() {
+      const isBn = state.lang === 'bn';
+      const container = document.getElementById('drawerBodyContent');
+
+      if (isBn) {
+        container.innerHTML = `
+          <h2 class="text-sm font-bold text-white leading-snug px-0.5">
+            Melde's Apparatus (মেল্ডির যন্ত্র ও স্থির তরঙ্গ)
+          </h2>
+
+          <!-- Accordion 1: Core Formulas & Wavelength -->
+          <details class="group bg-slate-950/65 border border-slate-800/90 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-cyan-300 hover:bg-slate-800/40 transition select-none">
+              <span>📐 মূল সূত্র ও তরঙ্গদৈর্ঘ্য (Wavelength & Wave Speed)</span>
+              <span class="chevron-icon text-slate-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-300 space-y-2 border-t border-slate-800/70">
+              <p>একটি লুপের দৈর্ঘ্য <span class="math-font text-cyan-300">l</span> হলে তরঙ্গদৈর্ঘ্য <span class="math-font text-cyan-300">λ = 2l</span>। সম্পূর্ণ তারের দৈর্ঘ্য <span class="math-font text-cyan-300">L</span> এবং লুপ সংখ্যা <span class="math-font text-cyan-300">p</span> হলে:</p>
+              <pre class="math-font text-[11px] bg-slate-900/90 p-2 rounded-lg text-slate-100 leading-relaxed">• p = 1 লুপ হলে: λ = 2L
+• p = 2 লুপ হলে: λ = L
+• p = 4 লুপ হলে: λ = L/2
+• টানযুক্ত তারে বেগ: v = √(T / m)
+  [T বা t = টান (Tension), m = একক দৈর্ঘ্যের ভর (Linear Density)]</pre>
+            </div>
+          </details>
+
+          <!-- Accordion 2: Transverse vs Longitudinal -->
+          <details class="group bg-amber-950/20 border border-amber-500/30 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-amber-300 hover:bg-amber-500/10 transition select-none">
+              <span>💡 অনুপ্রস্থ (Transverse) বনাম অনুদৈর্ঘ্য (Longitudinal)</span>
+              <span class="chevron-icon text-amber-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-amber-100/90 space-y-2 border-t border-amber-500/20 leading-relaxed">
+              <div>
+                <strong class="text-cyan-300">১. অনুপ্রস্থ সজ্জা (Transverse):</strong> সুরশলাকার বাহু তারের দৈর্ঘ্যের সাথে <b>লম্বভাবে (⊥)</b> কাঁপে। সুরশলাকার ১টি পূর্ণ কম্পনে তারটিও ১টি পূর্ণ কম্পন সম্পন্ন করে:
+                <pre class="math-font text-[11px] bg-slate-950/80 p-2 rounded-lg text-emerald-300 mt-1">f_fork = f_string = (1 / 2l) √(T / m) = (p / 2L) √(T / m)</pre>
+              </div>
+              <div>
+                <strong class="text-amber-300">২. অনুদৈর্ঘ্য সজ্জা (Longitudinal):</strong> সুরশলাকার বাহু তারের দৈর্ঘ্য বরাবর <b>সমান্তরালে (∥)</b> কাঁপে। বাহুটি কপিকলের দিকে গেলে তার ঢিলা হয়ে নিচে নামে, ফিরে এলে সোজা হয়, পরের বার উপরে ওঠে—ফলে শলাকার ২ কম্পনে তারের ১ কম্পন হয়:
+                <pre class="math-font text-[11px] bg-slate-950/80 p-2 rounded-lg text-amber-300 mt-1">f_fork = 2 · f_string = (1 / l) √(T / m) = (p / L) √(T / m)</pre>
+              </div>
+            </div>
+          </details>
+
+          <!-- Accordion 3: Experiment 04 & 05 (Book Expt 35, Page 196) -->
+          <details class="group bg-emerald-950/20 border border-emerald-500/30 rounded-xl overflow-hidden">
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-emerald-300 hover:bg-emerald-500/10 transition select-none">
+              <span>🧪 Experiment 04 & 05 (Book: Expt 35, Page 196)</span>
+              <span class="chevron-icon text-emerald-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-200 space-y-2 border-t border-emerald-500/20 leading-relaxed">
+              <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
+                <strong class="text-emerald-300">Experiment 04 (আড় কম্পনের সূত্র যাচাই):</strong>
+                <p class="mt-1 text-slate-300">নির্দিষ্ট সুরশলাকা (<span class="math-font">f</span>) ও তারের দৈর্ঘ্য (<span class="math-font">L</span>) স্থির রেখে পাল্লায় ওজন পরিবর্তন করলে টান <span class="math-font">T</span> ও লুপ সংখ্যা <span class="math-font">p</span> এমনভাবে পরিবর্তিত হয় যে সর্বদা <span class="math-font text-cyan-300">T · p² = ধ্রুবক (Constant)</span> থাকে।</p>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
+                <strong class="text-cyan-300">Experiment 05 (সুরশলাকার কম্পাঙ্ক নির্ণয়):</strong>
+                <p class="mt-1 text-slate-300">লুপ সংখ্যা <span class="math-font">p</span>, তারের দৈর্ঘ্য <span class="math-font">L</span>, টান <span class="math-font">T = (M + m₀)g</span> এবং একক দৈর্ঘ্যের ভর <span class="math-font">m</span> মেপে <span class="math-font">f = (p/2L)√(T/m)</span> (অনুপ্রস্থ) বা <span class="math-font">f = (p/L)√(T/m)</span> (অনুদৈর্ঘ্য) সূত্র থেকে সুরশলাকার কম্পাঙ্ক নির্ণয় করা হয়।</p>
+              </div>
+            </div>
+          </details>
+        `;
+      } else {
+        container.innerHTML = `
+          <h2 class="text-sm font-bold text-white leading-snug px-0.5">
+            Melde's Apparatus & Standing Waves
+          </h2>
+
+          <details class="group bg-slate-950/65 border border-slate-800/90 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-cyan-300 hover:bg-slate-800/40 transition select-none">
+              <span>📐 Wavelength & Wave Speed Formulas</span>
+              <span class="chevron-icon text-slate-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-300 space-y-2 border-t border-slate-800/70">
+              <p>If one loop has length <span class="math-font text-cyan-300">l = L / p</span>, then wavelength <span class="math-font text-cyan-300">λ = 2l</span>:</p>
+              <pre class="math-font text-[11px] bg-slate-900/90 p-2 rounded-lg text-slate-100 leading-relaxed">• p = 1 loop:  λ = 2L
+• p = 2 loops: λ = L
+• p = 4 loops: λ = L/2
+• Wave speed:  v = √(T / m)  [Tension / Linear Density]</pre>
+            </div>
+          </details>
+
+          <details class="group bg-amber-950/20 border border-amber-500/30 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-amber-300 hover:bg-amber-500/10 transition select-none">
+              <span>💡 Transverse vs Longitudinal Modes</span>
+              <span class="chevron-icon text-amber-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-amber-100/90 space-y-2 border-t border-amber-500/20 leading-relaxed">
+              <div>
+                <strong class="text-cyan-300">1. Transverse Arrangement (⊥):</strong> Prongs vibrate perpendicular to the string (1:1 frequency ratio):
+                <pre class="math-font text-[11px] bg-slate-950/80 p-2 rounded-lg text-emerald-300 mt-1">f_fork = f_string = (1 / 2l) √(T / m) = (p / 2L) √(T / m)</pre>
+              </div>
+              <div>
+                <strong class="text-amber-300">2. Longitudinal Arrangement (∥):</strong> Prongs vibrate parallel to the string; string oscillates at half the fork's frequency:
+                <pre class="math-font text-[11px] bg-slate-950/80 p-2 rounded-lg text-amber-300 mt-1">f_fork = 2 · f_string = (1 / l) √(T / m) = (p / L) √(T / m)</pre>
+              </div>
+            </div>
+          </details>
+
+          <details class="group bg-emerald-950/20 border border-emerald-500/30 rounded-xl overflow-hidden">
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-emerald-300 hover:bg-emerald-500/10 transition select-none">
+              <span>🧪 Experiment 04 & 05 (Book: Expt 35, Page 196)</span>
+              <span class="chevron-icon text-emerald-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-200 space-y-2 border-t border-emerald-500/20 leading-relaxed">
+              <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
+                <strong class="text-emerald-300">Experiment 04 (Laws of Transverse Vibration):</strong>
+                <p class="mt-1 text-slate-300">Keeping fork frequency <span class="math-font">f</span> and length <span class="math-font">L</span> constant, varying pan load proves <span class="math-font text-cyan-300">T · p² = Constant</span>.</p>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
+                <strong class="text-cyan-300">Experiment 05 (Frequency of a Tuning Fork):</strong>
+                <p class="mt-1 text-slate-300">Measure loops <span class="math-font">p</span>, length <span class="math-font">L</span>, tension <span class="math-font">T</span>, and linear density <span class="math-font">m</span> to compute unknown fork frequency <span class="math-font">f</span>.</p>
+              </div>
+            </div>
+          </details>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 5. KEYBOARD & CANVAS INTERACTIONS
+    // =========================================================================
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllPanels();
+      else if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        togglePlay();
+      } else if (['1', '2', '3', '4'].includes(e.key) && document.activeElement.tagName !== 'INPUT') {
+        snapToLoops(parseInt(e.key, 10));
+      }
+    });
+
+    canvas.addEventListener('click', () => {
+      if (state.activePanel !== null) {
+        closeAllPanels();
+      } else {
+        togglePlay();
+      }
+    });
+
+    // =========================================================================
+    // 6. HIGH-DPI RESPONSIVE CANVAS SETUP
+    // =========================================================================
+    function resizeCanvas() {
+      const container = document.getElementById('canvasContainer');
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvasWidth = rect.width;
+      canvasHeight = rect.height;
+      canvas.width = Math.round(canvasWidth * dpr);
+      canvas.height = Math.round(canvasHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // =========================================================================
+    // 7. PURE MELDE'S APPARATUS CANVAS RENDERER
+    // =========================================================================
+    function drawLabelPointer(targetX, targetY, labelX, labelY, text, color) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 1.4;
+
+      // Pointer line
+      ctx.beginPath();
+      ctx.moveTo(labelX, labelY);
+      ctx.lineTo(targetX, targetY);
+      ctx.stroke();
+
+      // Target dot
+      ctx.beginPath();
+      ctx.arc(targetX, targetY, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Clean pill label
+      ctx.font = '600 11px "Inter", "Hind Siliguri", sans-serif';
+      const padX = 7;
+      const textW = ctx.measureText(text).width;
+      const boxW = textW + padX * 2;
+      const boxH = 20;
+      const bx = labelX - boxW / 2;
+      const by = labelY - boxH / 2;
+
+      ctx.fillStyle = 'rgba(9, 13, 22, 0.85)';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, boxW, boxH, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, labelX, labelY + 0.5);
+      ctx.restore();
+    }
+
+    function drawWavelengthBracket(x1, x2, y, text, color = '#22d3ee') {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 1.6;
+
+      // Vertical ticks
+      ctx.beginPath();
+      ctx.moveTo(x1, y - 8);
+      ctx.lineTo(x1, y + 8);
+      ctx.moveTo(x2, y - 8);
+      ctx.lineTo(x2, y + 8);
+      ctx.stroke();
+
+      // Horizontal dimension line
+      ctx.beginPath();
+      ctx.moveTo(x1, y);
+      ctx.lineTo(x2, y);
+      ctx.stroke();
+
+      // Arrowheads
+      const head = 6;
+      ctx.beginPath();
+      ctx.moveTo(x1, y);
+      ctx.lineTo(x1 + head, y - 3.5);
+      ctx.lineTo(x1 + head, y + 3.5);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y);
+      ctx.lineTo(x2 - head, y - 3.5);
+      ctx.lineTo(x2 - head, y + 3.5);
+      ctx.closePath();
+      ctx.fill();
+
+      // Label badge in center
+      const midX = (x1 + x2) / 2;
+      ctx.font = '600 11px "JetBrains Mono", sans-serif';
+      const tw = ctx.measureText(text).width + 12;
+      ctx.fillStyle = '#090d16';
+      ctx.fillRect(midX - tw / 2, y - 10, tw, 20);
+
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, midX, y);
+      ctx.restore();
+    }
+
+    function renderMeldeApparatus() {
+      const phys = getPhysicsMetrics();
+      const isBn = state.lang === 'bn';
+
+      // Visual angular frequency scaled so 60 Hz fork looks smooth & legible
+      const omegaFork = 18.0; // rad/s at 1.0x speed
+      const forkPhase = omegaFork * state.simTime;
+      const forkOsc = Math.sin(forkPhase);
+
+      // String oscillates at f_fork (Transverse) or f_fork / 2 (Longitudinal)
+      const stringPhase = state.mode === 'transverse' ? forkPhase : forkPhase * 0.5;
+      const stringOsc = Math.sin(stringPhase);
+
+      // Responsive layout coordinates
+      const baseLineY = canvasHeight * 0.44;
+      const leftPad = Math.max(54, canvasWidth * 0.09);
+      const rightPad = Math.max(66, canvasWidth * 0.11);
+
+      const forkBaseX = leftPad;
+      const stringStartX = leftPad + 92 + (state.mode === 'longitudinal' ? forkOsc * 6 : 0);
+      const pulleyX = canvasWidth - rightPad;
+      const pulleyR = Math.min(22, Math.max(15, canvasWidth * 0.022));
+      const stringEndX = pulleyX;
+      const spanPx = Math.max(160, stringEndX - stringStartX);
+
+      // Optical bench / table surface line
+      const benchY = baseLineY + 115;
+      ctx.save();
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.7)';
+      ctx.fillRect(forkBaseX - 35, benchY, pulleyX - forkBaseX + 35, 10);
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.6)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(forkBaseX - 35, benchY);
+      ctx.lineTo(pulleyX, benchY);
+      ctx.stroke();
+      ctx.restore();
+
+      // =====================================================================
+      // A. DRAW ELECTRICALLY DRIVEN TUNING FORK (TRANSVERSE VS LONGITUDINAL)
+      // =====================================================================
+      ctx.save();
+      // Wooden stand block
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(forkBaseX - 24, baseLineY + 42, 56, benchY - (baseLineY + 42), 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Stem
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(forkBaseX + 4, baseLineY + 42);
+      ctx.lineTo(forkBaseX + 4, baseLineY + 12);
+      ctx.stroke();
+
+      // Electromagnetic coil between prongs (subtle detail)
+      ctx.fillStyle = '#b45309';
+      ctx.beginPath();
+      ctx.roundRect(forkBaseX + 26, baseLineY - 7, 26, 14, 3);
+      ctx.fill();
+
+      if (state.mode === 'transverse') {
+        // Transverse Arrangement: Prongs vibrate UP & DOWN (perpendicular to string)
+        const prongTipDeflect = forkOsc * 7;
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        // U-shape tuning fork
+        ctx.moveTo(forkBaseX + 88, baseLineY - 18 + prongTipDeflect);
+        ctx.lineTo(forkBaseX + 24, baseLineY - 18);
+        ctx.quadraticCurveTo(forkBaseX + 4, baseLineY - 18, forkBaseX + 4, baseLineY);
+        ctx.quadraticCurveTo(forkBaseX + 4, baseLineY + 18, forkBaseX + 24, baseLineY + 18);
+        ctx.lineTo(forkBaseX + 88, baseLineY + 18 - prongTipDeflect);
+        ctx.stroke();
+
+        // String tie hook on upper prong tip
+        const hookY = baseLineY - 18 + prongTipDeflect;
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(forkBaseX + 88, hookY, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Motion arrow showing vertical prong vibration (⊥)
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(forkBaseX + 76, baseLineY - 34);
+        ctx.lineTo(forkBaseX + 76, baseLineY - 24);
+        ctx.stroke();
+      } else {
+        // Longitudinal Arrangement: Fork rotated 90 deg so prongs push/pull HORIZONTALLY (∥)
+        const prongShift = forkOsc * 6.5;
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(forkBaseX + 88 + prongShift, baseLineY - 14);
+        ctx.lineTo(forkBaseX + 24, baseLineY - 14);
+        ctx.quadraticCurveTo(forkBaseX + 4, baseLineY - 14, forkBaseX + 4, baseLineY);
+        ctx.quadraticCurveTo(forkBaseX + 4, baseLineY + 14, forkBaseX + 24, baseLineY + 14);
+        ctx.lineTo(forkBaseX + 88 + prongShift, baseLineY + 14);
+        ctx.stroke();
+
+        // String tie hook on prong tip
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(forkBaseX + 88 + prongShift, baseLineY, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // =====================================================================
+      // B. DRAW PULLEY & HANGING TENSION WEIGHTS (T = Mg)
+      // =====================================================================
+      const pulleyCenterY = baseLineY + pulleyR;
+      ctx.save();
+      // Pulley clamp bracket on bench edge
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(pulleyX - 10, pulleyCenterY, 20, benchY - pulleyCenterY + 10);
+
+      // Pulley wheel
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(pulleyX, pulleyCenterY, pulleyR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Axle
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.arc(pulleyX, pulleyCenterY, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Vertical string going down from right edge of pulley to scale pan
+      const panTopY = benchY + 34;
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pulleyX + pulleyR, pulleyCenterY);
+      ctx.lineTo(pulleyX + pulleyR, panTopY);
+      ctx.stroke();
+
+      // Scale Pan + Slotted Weights (size scales subtly with Tension T)
+      const weightH = Math.min(44, Math.max(16, 12 + state.T * 1.9));
+      const panX = pulleyX + pulleyR;
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.roundRect(panX - 18, panTopY, 36, weightH, 4);
+      ctx.fill();
+      ctx.strokeStyle = '#fef3c7';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Pan base plate
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(panX - 22, panTopY + weightH, 44, 4);
+
+      // Minimal Tension tag next to weight
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '600 11px "JetBrains Mono", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`T=${state.T.toFixed(1)}N`, panX, panTopY + weightH + 18);
+      ctx.restore();
+
+      // =====================================================================
+      // C. DRAW STANDING WAVE LOOPS ON STRING
+      // =====================================================================
+      const maxAmpPx = Math.min(54, canvasHeight * 0.15);
+      const effectiveAmp = maxAmpPx * (0.22 + 0.78 * phys.resonanceFactor);
+      const p = phys.pNearest;
+      const primaryColor = state.mode === 'transverse' ? '#22d3ee' : '#fbbf24';
+      const glowColor = state.mode === 'transverse' ? 'rgba(34, 211, 238, 0.22)' : 'rgba(251, 191, 36, 0.22)';
+
+      // Equilibrium center line
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.38)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(stringStartX, baseLineY);
+      ctx.lineTo(stringEndX, baseLineY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw persistence-of-vision standing wave envelope (upper & lower loop curves)
+      const steps = 180;
+      ctx.strokeStyle = glowColor;
+      ctx.lineWidth = 2;
+      for (const sign of [1, -1]) {
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps; // 0 to 1
+          const x = stringStartX + u * spanPx;
+          const envelope = sign * effectiveAmp * Math.sin(p * Math.PI * u);
+          const y = baseLineY + envelope;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // Draw actual instantaneous oscillating string
+      ctx.strokeStyle = primaryColor;
+      ctx.lineWidth = 3;
+      ctx.shadowColor = primaryColor;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const x = stringStartX + u * spanPx;
+        // Standing wave: y(x, t) = A * sin(p * pi * x / L) * sin(omega_string * t)
+        const standingY = effectiveAmp * Math.sin(p * Math.PI * u) * stringOsc;
+        // Small traveling ripple if off-resonance
+        const rippleY = (1 - phys.resonanceFactor) * 7 * Math.sin(phys.pExact * Math.PI * u - stringPhase);
+        const y = baseLineY + standingY + rippleY;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Highlight Nodes (N) along the string
+      for (let k = 0; k <= p; k++) {
+        const nx = stringStartX + (k / p) * spanPx;
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath();
+        ctx.arc(nx, baseLineY, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // =====================================================================
+      // D. CLEAN DIAGRAM LABELS (NODES, ANTINODE, WAVELENGTH λ)
+      // =====================================================================
+      if (state.showLabels) {
+        // 1. Point to a Node (N)
+        const nodeIdx = p >= 2 ? 1 : 0;
+        const nodeX = stringStartX + (nodeIdx / p) * spanPx;
+        drawLabelPointer(
+          nodeX,
+          baseLineY,
+          nodeX,
+          baseLineY - maxAmpPx - 36,
+          isBn ? 'Node (নিস্পন্দ বিন্দু)' : 'Node (N)',
+          '#f43f5e'
+        );
+
+        // 2. Point to an Antinode (A)
+        const antiIdx = p >= 2 ? 1.5 : 0.5;
+        const antiX = stringStartX + (antiIdx / p) * spanPx;
+        const antiSign = antiIdx > 1 ? -1 : 1;
+        const antiTipY = baseLineY - effectiveAmp;
+        drawLabelPointer(
+          antiX,
+          antiTipY,
+          Math.min(pulleyX - 55, antiX + 32),
+          baseLineY - maxAmpPx - 36,
+          isBn ? 'Antinode (সুস্পন্দ বিন্দু)' : 'Antinode (A)',
+          '#34d399'
+        );
+
+        // 3. Wavelength λ = 2l bracket below the standing wave
+        const bracketY = baseLineY + maxAmpPx + 28;
+        if (p >= 2) {
+          // Two loops = 1 full wavelength λ = 2l
+          const twoLoopsEndX = stringStartX + (2 / p) * spanPx;
+          const lambdaFormula = p === 2 ? 'λ = 2l = L' : p === 4 ? 'λ = 2l = L/2' : `λ = 2l = 2L/${p}`;
+          drawWavelengthBracket(stringStartX, twoLoopsEndX, bracketY, lambdaFormula, '#22d3ee');
+        } else {
+          // Single loop = l = λ/2, so λ = 2l = 2L
+          drawWavelengthBracket(stringStartX, stringEndX, bracketY, 'l = L  ⇒  λ = 2l = 2L', '#22d3ee');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. MAIN ANIMATION LOOP
+    // =========================================================================
+    function animate(timestamp) {
+      try {
+        if (!state.lastTimestamp) state.lastTimestamp = timestamp;
+        const dt = Math.min((timestamp - state.lastTimestamp) / 1000, 0.05);
+        state.lastTimestamp = timestamp;
+
+        if (state.isPlaying) {
+          state.simTime += dt * state.timeScale;
+        }
+
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        // Subtle engineering grid
+        ctx.save();
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.30)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < canvasWidth; gx += 36) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, canvasHeight);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < canvasHeight; gy += 36) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(canvasWidth, gy);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        renderMeldeApparatus();
+      } catch (err) {
+        console.error('Melde render error:', err);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Bootstrap cleanly on window load
+    window.onload = function () {
+      resizeCanvas();
+      renderDrawerNotes();
+      setTimeScale(0.3);
+      snapToLoops(2); // Starts cleanly with 2 distinct standing wave loops (λ = L)
+      syncPanelVisibility();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHM Clean Visualizer — Obsidian Note Edition</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Hind Siliguri & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .math-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Minimal custom scrollbar for collapsible drawers */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    /* Smooth accordion chevron rotation */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden bg-[#090d16] text-slate-100 selection:bg-cyan-500 selection:text-slate-950 relative">
+
+  <!-- =====================================================================
+       1. PURE FULL-VIEWPORT VISUALIZATION CANVAS (UNOBSTRUCTED BY DEFAULT)
+       ===================================================================== -->
+  <main class="fixed inset-0 w-full h-full" id="canvasContainer">
+    <canvas id="simCanvas" class="cursor-pointer" title="Click canvas to Play / Pause"></canvas>
+  </main>
+
+  <!-- =====================================================================
+       2. ULTRA-MINIMAL FLOATING TOP BAR (ONLY PROBLEM SWITCHER & COLLAPSE TRIGGERS)
+       ===================================================================== -->
+  <header class="fixed top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
+    <!-- Left: Compact 1–5 Problem Selector + Quick Play/Pause -->
+    <div class="pointer-events-auto flex items-center gap-1 bg-slate-900/65 hover:bg-slate-900/85 backdrop-blur-md border border-slate-800/80 p-1 rounded-full shadow-lg transition">
+      <nav class="flex items-center gap-1" id="problemTabs" aria-label="Problem Selector">
+        <!-- Populated dynamically: compact pills 1..5 -->
+      </nav>
+      <div class="w-px h-4 bg-slate-800 mx-0.5"></div>
+      <button
+        id="quickPlayBtn"
+        onclick="togglePlay()"
+        title="Play / Pause (Space)"
+        class="w-7 h-7 rounded-full bg-slate-800/90 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs flex items-center justify-center transition active:scale-95"
+      >
+        <span id="quickPlayIcon">⏸</span>
+      </button>
+    </div>
+
+    <!-- Right: Collapsible Triggers for Controls & Explanation -->
+    <div class="pointer-events-auto flex items-center gap-1.5 bg-slate-900/65 hover:bg-slate-900/85 backdrop-blur-md border border-slate-800/80 p-1 rounded-full shadow-lg transition">
+      <!-- Toggle Collapsible Controls Panel -->
+      <button
+        id="controlsToggleBtn"
+        onclick="togglePanel('controls')"
+        class="px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 hover:bg-slate-800/90 transition flex items-center gap-1.5"
+      >
+        <span class="text-sm leading-none">🎛️</span>
+        <span id="controlsBtnLabel">কন্ট্রোল</span>
+      </button>
+
+      <!-- Toggle Collapsible Explanation & Math Solution Drawer -->
+      <button
+        id="notesToggleBtn"
+        onclick="togglePanel('notes')"
+        class="px-3 py-1.5 rounded-full text-xs font-medium text-cyan-300 hover:bg-cyan-500/15 transition flex items-center gap-1.5"
+      >
+        <span class="text-sm leading-none">📖</span>
+        <span id="notesBtnLabel">ব্যাখ্যা</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       3. OPTIONAL COMPACT HUD PILL (ONLY VISIBLE WHEN ENABLED IN CONTROLS)
+       ===================================================================== -->
+  <div id="floatingHudPill" class="hidden fixed bottom-3 left-3 right-3 z-20 pointer-events-none flex justify-center">
+    <div id="hudContent" class="pointer-events-auto flex flex-wrap items-center gap-3 px-3.5 py-1.5 rounded-full bg-slate-900/75 backdrop-blur-md border border-slate-800/80 text-[11px] font-mono shadow-lg">
+      <!-- Populated when HUD is toggled ON -->
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. COLLAPSIBLE CONTROLS POPOVER (HIDDEN BY DEFAULT)
+       ===================================================================== -->
+  <section
+    id="controlsPanel"
+    aria-label="Simulation Controls"
+    class="fixed top-14 right-3 w-[calc(100vw-1.5rem)] sm:w-[340px] z-40 bg-slate-900/92 backdrop-blur-xl border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden transition-all duration-200 origin-top-right scale-95 opacity-0 pointer-events-none"
+  >
+    <!-- Panel Header -->
+    <div class="px-3.5 py-2.5 bg-slate-950/60 border-b border-slate-800/80 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" id="statusDot"></span>
+        <span class="text-xs font-semibold text-slate-200" id="controlsPanelTitle">সিমুলেশন কন্ট্রোল</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] font-mono text-cyan-400">t=<span id="liveTimeDisplay">0.000</span>s</span>
+        <button onclick="closeAllPanels()" class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs flex items-center justify-center transition" title="Close">✕</button>
+      </div>
+    </div>
+
+    <div class="p-3.5 space-y-3 text-xs">
+      <!-- Playback & Reset Row -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button id="playPauseBtn" onclick="togglePlay()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition flex items-center gap-1.5">
+            <span id="playPauseIcon">⏸</span>
+            <span id="playPauseText">Pause</span>
+          </button>
+          <button onclick="resetCurrentProblem()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/70 transition" title="Reset">
+            ↺ Reset
+          </button>
+        </div>
+
+        <!-- Toggle Optional On-Canvas Live Values -->
+        <label class="flex items-center gap-1.5 cursor-pointer select-none text-[11px] text-slate-300 bg-slate-950/60 px-2.5 py-1.5 rounded-xl border border-slate-800">
+          <input type="checkbox" id="hudToggleCheckbox" onchange="toggleCanvasHud(this.checked)" class="accent-cyan-400 rounded" />
+          <span id="hudToggleLabel">Live HUD</span>
+        </label>
+      </div>
+
+      <!-- Time Speed Selector -->
+      <div class="space-y-1">
+        <div class="flex justify-between text-[11px] text-slate-400">
+          <span id="speedLabel">গতি (Time Speed)</span>
+          <span class="font-mono text-amber-400"><span id="liveCyclesDisplay">0.00</span> Cycles</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+          <button onclick="setTimeScale(0.1)" data-speed="0.1" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">0.1x</button>
+          <button onclick="setTimeScale(0.25)" data-speed="0.25" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">0.25x</button>
+          <button onclick="setTimeScale(0.5)" data-speed="0.5" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">0.5x</button>
+          <button onclick="setTimeScale(1.0)" data-speed="1" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">1x</button>
+        </div>
+      </div>
+
+      <!-- Problem-Specific Interactive Controls -->
+      <div class="pt-2 border-t border-slate-800/80 space-y-1.5">
+        <div class="text-[11px] font-medium text-slate-400" id="scenarioLabel">সমস্যাভিত্তিক কন্ট্রোল (Parameters)</div>
+        <div id="scenarioControlsBar">
+          <!-- Populated dynamically per problem -->
+        </div>
+      </div>
+
+      <!-- Compact Live Telemetry Readout Inside Controls -->
+      <div class="pt-2 border-t border-slate-800/80">
+        <div id="telemetryGrid" class="grid grid-cols-2 gap-1.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. COLLAPSIBLE EXPLANATION & SOLUTION DRAWER (HIDDEN BY DEFAULT)
+       ===================================================================== -->
+  <aside
+    id="notesDrawer"
+    aria-label="Explanation and Solution"
+    class="fixed top-14 right-3 bottom-3 w-[calc(100vw-1.5rem)] sm:w-[400px] z-40 bg-slate-900/94 backdrop-blur-xl border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-250 translate-x-[110%] opacity-0 pointer-events-none"
+  >
+    <!-- Drawer Header -->
+    <div class="px-3.5 py-2.5 bg-slate-950/60 border-b border-slate-800/80 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold text-cyan-400" id="problemTag">Math 1 / 5</span>
+        <button id="langToggleBtn" onclick="toggleLanguage()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition">
+          🌐 <span id="langLabel">বাংলা + EN</span>
+        </button>
+      </div>
+      <button onclick="closeAllPanels()" class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold transition" title="Close">
+        ✕
+      </button>
+    </div>
+
+    <!-- Scrollable Collapsible Accordions Inside Drawer -->
+    <div class="flex-1 overflow-y-auto p-3.5 space-y-2.5">
+      <h2 class="text-sm font-bold text-white leading-snug px-0.5" id="problemTitle"></h2>
+
+      <!-- Accordion 1: Problem Statement -->
+      <details class="group bg-slate-950/65 border border-slate-800/90 rounded-xl overflow-hidden">
+        <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-slate-200 hover:bg-slate-800/40 transition select-none">
+          <span id="accQuestionTitle">❓ প্রশ্ন (Problem Statement)</span>
+          <span class="chevron-icon text-slate-400 transition-transform duration-200">▼</span>
+        </summary>
+        <div class="px-3.5 pb-3 pt-1.5 text-xs text-slate-300 leading-relaxed border-t border-slate-800/70" id="problemStatement"></div>
+      </details>
+
+      <!-- Accordion 2: Real-Life Intuition -->
+      <details class="group bg-amber-950/20 border border-amber-500/30 rounded-xl overflow-hidden" open>
+        <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-amber-300 hover:bg-amber-500/10 transition select-none">
+          <span id="storyBadge">💡 বাস্তব জীবনে কী ঘটছে?</span>
+          <span class="chevron-icon text-amber-400 transition-transform duration-200">▼</span>
+        </summary>
+        <div class="px-3.5 pb-3 pt-1.5 text-xs text-amber-100/90 leading-relaxed border-t border-amber-500/20" id="realLifeIntuition"></div>
+      </details>
+
+      <!-- Accordion 3: Step-by-Step Solution -->
+      <details class="group bg-emerald-950/20 border border-emerald-500/30 rounded-xl overflow-hidden" open>
+        <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-emerald-300 hover:bg-emerald-500/10 transition select-none">
+          <span id="solutionHeading">📐 ধাপে ধাপে সমাধান (Solution)</span>
+          <span class="chevron-icon text-emerald-400 transition-transform duration-200">▼</span>
+        </summary>
+        <div class="p-3 space-y-2 border-t border-emerald-500/20 text-xs" id="solutionStepsContainer">
+          <!-- Populated dynamically -->
+        </div>
+      </details>
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL APPLICATION STATE
+    // =========================================================================
+    const state = {
+      currentProblem: 1,
+      lang: 'bn', // 'bn' (Bengali + English) or 'en' (English only)
+      isPlaying: true,
+      timeScale: 0.25,
+      simTime: 0,
+      lastTimestamp: null,
+      activePanel: null, // null | 'controls' | 'notes' (both collapsed by default!)
+      showCanvasHud: false, // false by default so canvas remains 100% pure
+      p1: {
+        stage: 'oscillate', // 'calibrate' (4kg static) or 'oscillate' (0.50kg SHM)
+        m1: 4.0,
+        x1: 0.16,
+        g: 9.8,
+        m2: 0.50,
+        A2: 0.08,
+      },
+      p2: {
+        stage: 'oscillate', // 'base' (2kg), 'added' (2kg + 300g), 'oscillate' (300g removed -> SHM)
+        M: 2.0,
+        dm: 0.30,
+        dx: 0.02,
+        g: 9.8,
+      },
+      p3: {
+        m: 0.10,
+        A: 1.0,
+        T: 0.20,
+      },
+      p4: {
+        A: 6.0,
+        omega: 3 * Math.PI,
+        delta: Math.PI / 3,
+      },
+      p5: {
+        A: 0.37, // cm
+        f: 0.25, // Hz
+      }
+    };
+
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+
+    // =========================================================================
+    // 2. PROBLEM CONTENT & BILINGUAL METADATA
+    // =========================================================================
+    const problemsData = {
+      1: {
+        shortBn: '১',
+        shortEn: '1',
+        titleBn: 'সমস্যা ১: স্প্রিংয়ের প্রসারণ থেকে k নির্ণয় এবং নতুন ভরের দোলনকাল',
+        titleEn: 'Problem 1: Spring Constant from Stretch & Period of New Mass',
+        statementBn: 'একটি উল্লম্ব স্প্রিংয়ে m₁ = 4 kg ভর ঝোলালে স্প্রিংটি x = 16 cm (0.16 m) প্রসারিত হয়। এরপর 4 kg ভর সরিয়ে m₂ = 0.50 kg ভর ঝুলিয়ে দুলতে দিলে এর দোলনকাল (T) কত হবে? (g = 9.8 m/s²)',
+        statementEn: 'A mass m₁ = 4 kg hung from a vertical spring stretches it by x = 16 cm (0.16 m). If it is replaced by m₂ = 0.50 kg and set into oscillation, find the period T. (g = 9.8 m/s²)',
+        intuitionBn: 'প্রথমে 4 kg ভারী বাটখারা ঝুলিয়ে আমরা মেপে নিচ্ছি স্প্রিংটি কতটা শক্ত (k = 245 N/m)। এরপর ভারী বাটখারাটি খুলে হালকা 0.50 kg ভর ঝোলালে স্প্রিংটি খুব দ্রুত উপরে-নিচে দুলতে থাকে—প্রতি সেকেন্ডে প্রায় ৩.৫ বার (T = 0.284 s)। কন্ট্রোল প্যানেল থেকে ধাপ-১ ও ধাপ-২ পরিবর্তন করে দেখুন।',
+        intuitionEn: 'First, hanging a heavy 4 kg weight calibrates how stiff the spring is (k = 245 N/m). Replacing it with a light 0.50 kg mass makes it bounce rapidly up and down (~3.5 times per second, T = 0.284 s). Switch Step 1 and Step 2 inside Controls to inspect both stages.',
+        steps: [
+          {
+            labelBn: 'ধাপ ১: স্প্রিং ধ্রুবক (k) নির্ণয় (4 kg ভরের জন্য)',
+            labelEn: 'Step 1: Find Spring Constant (k) using 4 kg mass',
+            math: 'F = mg = kx  ⇒  k = (4 × 9.8) / 0.16 = 39.2 / 0.16 = 245 N/m',
+            highlight: false
+          },
+          {
+            labelBn: 'ধাপ ২: m₂ = 0.50 kg ভরের দোলনকাল (T)',
+            labelEn: 'Step 2: Period (T) with m₂ = 0.50 kg',
+            math: 'T = 2π √(m₂ / k) = 2π √(0.50 / 245) = 2π × 0.04518 = 0.284 s',
+            highlight: true
+          }
+        ]
+      },
+      2: {
+        shortBn: '২',
+        shortEn: '2',
+        titleBn: 'সমস্যা ২: 2 kg ভরের নিচে 300 g যোগ করে সরিয়ে নিলে দোলনকাল',
+        titleEn: 'Problem 2: 2.0 kg Mass + 300 g Extension & Release',
+        statementBn: 'একটি স্প্রিংয়ে 2.0 kg ভর ঝুলছে। এর নিচে আরও 300 gm ভর ঝোলালে স্প্রিংটি আরও 2.0 cm প্রসারিত হয়। এখন 300 gm ভরটি সরিয়ে নিলে 2.0 kg ভরটি যে দোলন শুরু করবে তার দোলনকাল (T) নির্ণয় করো।',
+        statementEn: 'A 2.0 kg mass hangs from a spring. A 300 gm body hung below the mass stretches the spring 2.0 cm farther. If the 300 gm body is removed and the mass set into oscillation, find the period of motion.',
+        intuitionBn: '2.0 kg ভর আগে থেকেই স্প্রিংটিকে সাম্যাবস্থায় টেনে রেখেছিল। নিচে 300 g (0.30 kg) ঝোলানোয় অতিরিক্ত Δx = 2.0 cm প্রসারণ হলো—এখান থেকেই k = 147 N/m পাওয়া যায়। যেই মুহূর্তে 300 g সরিয়ে নেওয়া হয়, 2.0 kg ভরটি সাম্যাবস্থা থেকে 2.0 cm নিচে থাকায় ঠিক 2.0 cm বিস্তারে দুলতে শুরু করে!',
+        intuitionEn: 'The 2.0 kg mass already holds the spring at equilibrium. Attaching 300 g stretches it Δx = 2.0 cm farther, giving k = 147 N/m. The instant the 300 g weight is detached, the 2.0 kg block is 2.0 cm below equilibrium and immediately oscillates with T = 0.733 s!',
+        steps: [
+          {
+            labelBn: 'ধাপ ১: অতিরিক্ত ভর Δm ও প্রসারণ Δx থেকে k নির্ণয়',
+            labelEn: 'Step 1: Find k from extra mass Δm & extra stretch Δx',
+            math: 'Δm = 300 g = 0.30 kg,  Δx = 2.0 cm = 0.02 m\nk = (Δm · g) / Δx = (0.30 × 9.8) / 0.02 = 147 N/m',
+            highlight: false
+          },
+          {
+            labelBn: 'ধাপ ২: 300 g সরানোর পর m = 2.0 kg ভরের দোলনকাল',
+            labelEn: 'Step 2: Oscillation Period of remaining m = 2.0 kg',
+            math: 'T = 2π √(m / k) = 2π √(2.0 / 147) = 2π × 0.11664 = 0.733 s',
+            highlight: true
+          }
+        ]
+      },
+      3: {
+        shortBn: '৩',
+        shortEn: '3',
+        titleBn: 'সমস্যা ৩: সর্বোচ্চ প্রত্যয়নী বল (F_max) ও স্প্রিং ধ্রুবক (k)',
+        titleEn: 'Problem 3: Maximum Force & Spring Force Constant',
+        statementBn: '0.10 kg ভরের একটি ক্ষুদ্র বস্তু 1 m বিস্তারে এবং 0.20 s দোলনকালে সরল ছন্দিত স্পন্দনে দুলছে। (i) বস্তুটির ওপর ক্রিয়াশীল সর্বোচ্চ বল কত? (ii) স্প্রিং দ্বারা দোলন সৃষ্টি হলে স্প্রিংয়ের বল ধ্রুবক (k) কত?',
+        statementEn: 'A small body of mass 0.10 kg is undergoing SHM of amplitude 1 m and period 0.20 s. (i) What is the maximum force acting on it? (ii) If produced by a spring, what is the force constant k?',
+        intuitionBn: 'বস্তুটি মাঝখান (x = 0) থেকে ডানে +1 m এবং বামে -1 m পর্যন্ত যায়, প্রতি চক্রে সময় নেয় মাত্র 0.20 s। যখন বস্তুটি দুই প্রান্তে (x = ±1 m) পৌঁছায়, তখন স্প্রিং সবচেয়ে বেশি টানটান থাকে—তাই সেখানেই ত্বরণ (987 m/s²) এবং বল (98.7 N) সর্বোচ্চ হয়, কিন্তু বেগ মুহূর্তের জন্য শূন্য হয়।',
+        intuitionEn: 'The 0.10 kg mass swings between x = -1 m and +1 m every 0.20 s. At the extreme turning points (x = ±1 m), the spring is stretched/compressed the most, creating maximum acceleration (987 m/s²) and maximum restoring force (98.7 N) while velocity momentarily hits zero.',
+        steps: [
+          {
+            labelBn: 'ধাপ ১: কৌণিক কম্পাঙ্ক (ω) ও সর্বোচ্চ ত্বরণ (a_max)',
+            labelEn: 'Step 1: Angular frequency (ω) & max acceleration (a_max)',
+            math: 'ω = 2π / T = 2π / 0.20 = 10π ≈ 31.416 rad/s\na_max = ω²A = (10π)² × 1 = 100π² ≈ 986.96 m/s²',
+            highlight: false
+          },
+          {
+            labelBn: '(i) সর্বোচ্চ বল (F_max)',
+            labelEn: '(i) Maximum Force (F_max)',
+            math: 'F_max = m · a_max = 0.10 × 986.96 = 98.7 N',
+            highlight: true
+          },
+          {
+            labelBn: '(ii) স্প্রিংয়ের বল ধ্রুবক (k)',
+            labelEn: '(ii) Spring Force Constant (k)',
+            math: 'k = 4π²m / T² = (4π² × 0.10) / (0.20)² = 10π² ≈ 98.7 N/m\n(অথবা / Or: k = F_max / A = 98.7 / 1 = 98.7 N/m)',
+            highlight: true
+          }
+        ]
+      },
+      4: {
+        shortBn: '৪',
+        shortEn: '4',
+        titleBn: 'সমস্যা ৪: গতির সমীকরণ থেকে t = 2 s সময়ে সরণ, বেগ, ত্বরণ ও দশা',
+        titleEn: 'Problem 4: Displacement, Velocity, Acceleration & Phase at t = 2 s',
+        statementBn: 'একটি বস্তুর সরল ছন্দিত গতির সমীকরণ: x = 6.0 cos(3πt + π/3) m। t = 2 s সময়ে সরণ (x), বেগ (v) এবং ত্বরণ (a) নির্ণয় করো। এছাড়া আদি দশা (δ), কম্পাঙ্ক (f) ও দোলনকাল (T) বের করো।',
+        statementEn: 'A body oscillates according to x = 6.0 cos(3πt + π/3) meters. At t = 2 sec find displacement, velocity, acceleration. Also find phase constant, frequency and period.',
+        intuitionBn: 'বামপাশের রেফারেন্স বৃত্তটি দেখুন! t = 0 সময়ে কণাটি δ = π/3 (60°) কোণে ছিল (তাই x = 6 cos 60° = +3 m)। কম্পাঙ্ক f = 1.5 Hz হওয়ায় ঠিক t = 2 সেকেন্ডে কণাটি বৃত্তপথে পুরো ৩টি পাক (6π) ঘুরে আবার সেই 60° অবস্থানেই ফিরে আসে—তাই সরণ আবার +3.0 m হয়, কিন্তু বেগ বামদিকে (-48.97 m/s)!',
+        intuitionEn: 'Watch the reference circle on the left! At t = 0, the phasor starts at δ = π/3 (60°), so x = +3.0 m. Since f = 1.5 Hz, in t = 2 s it completes exactly 3 full revolutions (6π) and returns to 60°—so x = +3.0 m again, moving leftward at v = -48.97 m/s!',
+        steps: [
+          {
+            labelBn: 'ধাপ ১: আদর্শ সমীকরণ x = A cos(ωt + δ) এর সাথে তুলনা',
+            labelEn: 'Step 1: Compare with x = A cos(ωt + δ)',
+            math: 'A = 6.0 m,   ω = 3π rad/s (≈ 9.425 rad/s)\nআদি দশা (Phase constant), δ = π/3 rad = 60°\nকম্পাঙ্ক (f) = ω / 2π = 3π / 2π = 1.5 Hz\nদোলনকাল (T) = 1 / f = 1 / 1.5 = 0.667 s',
+            highlight: false
+          },
+          {
+            labelBn: 'ধাপ ২: t = 2 s সময়ে সরণ (x)',
+            labelEn: 'Step 2: Displacement (x) at t = 2 s',
+            math: 'x = 6.0 cos(3π×2 + π/3) = 6.0 cos(6π + π/3)\n  = 6.0 cos(π/3) = 6.0 × 0.5 = +3.0 m',
+            highlight: true
+          },
+          {
+            labelBn: 'ধাপ ৩: t = 2 s সময়ে বেগ (v) ও ত্বরণ (a)',
+            labelEn: 'Step 3: Velocity (v) & Acceleration (a) at t = 2 s',
+            math: 'v = -Aω sin(ωt + δ) = -6.0 × 3π × sin(60°)\n  = -18π × (√3 / 2) = -9√3π ≈ -48.97 m/s\na = -ω²x = -(3π)² × 3.0 = -27π² ≈ -266.48 m/s²',
+            highlight: true
+          }
+        ]
+      },
+      5: {
+        shortBn: '৫',
+        shortEn: '5',
+        titleBn: 'সমস্যা ৫: t = 0 তে শূন্য বেগ থেকে যাত্রা ও t = 3 s সময়ে অবস্থা',
+        titleEn: 'Problem 5: Motion Starting with Zero Velocity & State at t = 3 s',
+        statementBn: 'একটি কণা x = 0 বিন্দুকে কেন্দ্র করে সরল ছন্দিত গতিতে চলছে। t = 0 সময়ে এর সরণ x = 0.37 cm এবং বেগ শূন্য (v = 0)। কম্পাঙ্ক f = 0.25 Hz হলে (i) T, (ii) ω, (iii) বিস্তার A, (iv) v_max, (v) a_max এবং t = 3 s সময়ে (vi) x, (vii) v, (viii) a নির্ণয় করো।',
+        statementEn: 'A particle executes linear SHM about x = 0. At t = 0 it has x = 0.37 cm and zero velocity. If f = 0.25/sec, find (i) T, (ii) ω, (iii) A, (iv) v_max, (v) a_max, and at t = 3 s find (vi) x, (vii) v, (viii) a.',
+        intuitionBn: 'সরল ছন্দিত গতিতে বেগ কেবল দুই প্রান্তবিন্দুতেই শূন্য হয়। যেহেতু t = 0 সময়ে x = 0.37 cm অবস্থানে বেগ শূন্য, তাই 0.37 cm নিজেই হলো বিস্তার (A)। আবার T = 4 s হওয়ায় t = 3 s মানে ঠিক ৩/৪ দোলন—তখন কণাটি ঠিক মাঝখানের সাম্যাবস্থা (x = 0) দিয়ে ডানদিকে সর্বোচ্চ বেগে অতিক্রম করে!',
+        intuitionEn: 'In SHM, velocity is zero ONLY at the extreme ends. Since v = 0 at t = 0 when x = 0.37 cm, that starting point itself is the amplitude (A = 0.37 cm). Since T = 4 s, t = 3 s is 3/4 of a cycle—the particle passes right through x = 0 at peak positive velocity!',
+        steps: [
+          {
+            labelBn: '(i) দোলনকাল T, (ii) কৌণিক কম্পাঙ্ক ω, (iii) বিস্তার A',
+            labelEn: '(i) Period T, (ii) Angular freq ω, (iii) Amplitude A',
+            math: '(i) T = 1 / f = 1 / 0.25 = 4.0 s\n(ii) ω = 2πf = 2π(0.25) = π/2 ≈ 1.571 rad/s\n(iii) যেহেতু t=0 তে v=0, তাই বিস্তার A = 0.37 cm (0.0037 m)',
+            highlight: false
+          },
+          {
+            labelBn: '(iv) সর্বোচ্চ বেগ v_max ও (v) সর্বোচ্চ ত্বরণ a_max',
+            labelEn: '(iv) Max speed v_max & (v) Max acceleration a_max',
+            math: '(iv) v_max = ωA = (π/2) × 0.37 ≈ 0.581 cm/s (0.00581 m/s)\n(v) a_max = ω²A = (π/2)² × 0.37 ≈ 0.913 cm/s² (0.00913 m/s²)',
+            highlight: false
+          },
+          {
+            labelBn: 't = 3 s সময়ে: (vi) সরণ x, (vii) বেগ v, (viii) ত্বরণ a',
+            labelEn: 'At t = 3 s: (vi) Displacement x, (vii) Velocity v, (viii) Accel a',
+            math: 'সমীকরণ: x(t) = 0.37 cos((π/2)t) cm\n(vi) x(3) = 0.37 cos(3π/2) = 0 cm\n(vii) v(3) = -ωA sin(3π/2) = -0.581 × (-1) = +0.581 cm/s\n(viii) a(3) = -ω²x(3) = 0 cm/s²',
+            highlight: true
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 3. COLLAPSIBLE PANEL & UI CONTROLLERS
+    // =========================================================================
+    function togglePanel(panelName) {
+      if (state.activePanel === panelName) {
+        state.activePanel = null;
+      } else {
+        state.activePanel = panelName;
+      }
+      syncPanelVisibility();
+    }
+
+    function closeAllPanels() {
+      state.activePanel = null;
+      syncPanelVisibility();
+    }
+
+    function syncPanelVisibility() {
+      const controlsPanel = document.getElementById('controlsPanel');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const controlsBtn = document.getElementById('controlsToggleBtn');
+      const notesBtn = document.getElementById('notesToggleBtn');
+
+      // Controls Popover State
+      if (state.activePanel === 'controls') {
+        controlsPanel.classList.remove('scale-95', 'opacity-0', 'pointer-events-none');
+        controlsPanel.classList.add('scale-100', 'opacity-100', 'pointer-events-auto');
+        controlsBtn.classList.add('bg-indigo-600', 'text-white');
+        controlsBtn.classList.remove('text-slate-200', 'hover:bg-slate-800/90');
+      } else {
+        controlsPanel.classList.add('scale-95', 'opacity-0', 'pointer-events-none');
+        controlsPanel.classList.remove('scale-100', 'opacity-100', 'pointer-events-auto');
+        controlsBtn.classList.remove('bg-indigo-600', 'text-white');
+        controlsBtn.classList.add('text-slate-200', 'hover:bg-slate-800/90');
+      }
+
+      // Explanation Drawer State
+      if (state.activePanel === 'notes') {
+        notesDrawer.classList.remove('translate-x-[110%]', 'opacity-0', 'pointer-events-none');
+        notesDrawer.classList.add('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        notesBtn.classList.add('bg-cyan-500', 'text-slate-950');
+        notesBtn.classList.remove('text-cyan-300', 'hover:bg-cyan-500/15');
+      } else {
+        notesDrawer.classList.add('translate-x-[110%]', 'opacity-0', 'pointer-events-none');
+        notesDrawer.classList.remove('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        notesBtn.classList.remove('bg-cyan-500', 'text-slate-950');
+        notesBtn.classList.add('text-cyan-300', 'hover:bg-cyan-500/15');
+      }
+    }
+
+    function toggleCanvasHud(enabled) {
+      state.showCanvasHud = enabled;
+      const pill = document.getElementById('floatingHudPill');
+      if (enabled) {
+        pill.classList.remove('hidden');
+      } else {
+        pill.classList.add('hidden');
+      }
+    }
+
+    // Keyboard shortcuts: Escape closes panels, Space toggles play/pause, 1-5 switches problems
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllPanels();
+      } else if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        togglePlay();
+      } else if (['1', '2', '3', '4', '5'].includes(e.key) && document.activeElement.tagName !== 'INPUT') {
+        selectProblem(parseInt(e.key, 10));
+      }
+    });
+
+    // Click directly on canvas to play/pause cleanly
+    canvas.addEventListener('click', () => {
+      if (state.activePanel !== null) {
+        closeAllPanels();
+      } else {
+        togglePlay();
+      }
+    });
+
+    function renderTabs() {
+      const container = document.getElementById('problemTabs');
+      container.innerHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        const p = problemsData[i];
+        const active = state.currentProblem === i;
+        const btn = document.createElement('button');
+        btn.onclick = () => selectProblem(i);
+        btn.title = state.lang === 'bn' ? p.titleBn : p.titleEn;
+        btn.className = active
+          ? 'w-7 h-7 rounded-full text-xs font-bold bg-gradient-to-tr from-indigo-500 to-cyan-500 text-white shadow transition'
+          : 'w-7 h-7 rounded-full text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition';
+        btn.textContent = state.lang === 'bn' ? p.shortBn : p.shortEn;
+        container.appendChild(btn);
+      }
+    }
+
+    function renderProblemContent() {
+      const i = state.currentProblem;
+      const p = problemsData[i];
+      const isBn = state.lang === 'bn';
+
+      // Top button labels
+      document.getElementById('controlsBtnLabel').textContent = isBn ? 'কন্ট্রোল' : 'Controls';
+      document.getElementById('notesBtnLabel').textContent = isBn ? 'ব্যাখ্যা' : 'Notes';
+
+      // Controls panel labels
+      document.getElementById('controlsPanelTitle').textContent = isBn ? `সিমুলেশন কন্ট্রোল (Math ${i})` : `Controls (Math ${i})`;
+      document.getElementById('speedLabel').textContent = isBn ? 'গতি (Speed)' : 'Time Speed';
+      document.getElementById('scenarioLabel').textContent = isBn ? 'সমস্যাভিত্তিক কন্ট্রোল' : 'Scenario Controls';
+
+      // Drawer labels
+      document.getElementById('langLabel').textContent = isBn ? 'বাংলা + EN' : 'English';
+      document.getElementById('accQuestionTitle').textContent = isBn ? '❓ প্রশ্ন (Problem Statement)' : '❓ Problem Statement';
+      document.getElementById('storyBadge').textContent = isBn ? '💡 বাস্তব জীবনে কী ঘটছে?' : '💡 Real-Life Intuition';
+      document.getElementById('problemTag').textContent = `Math ${i} / 5`;
+      document.getElementById('solutionHeading').textContent = isBn
+        ? '📐 ধাপে ধাপে সমাধান (Solution)'
+        : '📐 Step-by-Step Solution';
+
+      document.getElementById('problemTitle').textContent = isBn ? p.titleBn : p.titleEn;
+      document.getElementById('problemStatement').textContent = isBn ? p.statementBn : p.statementEn;
+      document.getElementById('realLifeIntuition').innerHTML = isBn ? p.intuitionBn : p.intuitionEn;
+
+      // Render Solution Steps inside Collapsible Accordion
+      const stepsContainer = document.getElementById('solutionStepsContainer');
+      stepsContainer.innerHTML = '';
+      p.steps.forEach((step) => {
+        const div = document.createElement('div');
+        div.className = step.highlight
+          ? 'p-2.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40'
+          : 'p-2.5 rounded-xl bg-slate-950/80 border border-slate-800';
+        div.innerHTML = `
+          <div class="font-semibold ${step.highlight ? 'text-emerald-300' : 'text-cyan-300'} mb-1">
+            ${isBn ? step.labelBn : step.labelEn}
+          </div>
+          <pre class="math-font text-[11px] sm:text-xs text-slate-100 whitespace-pre-wrap leading-relaxed">${step.math}</pre>
+        `;
+        stepsContainer.appendChild(div);
+      });
+
+      renderScenarioControls();
+      updateSpeedButtons();
+      updatePlayPauseUI();
+    }
+
+    function renderScenarioControls() {
+      const bar = document.getElementById('scenarioControlsBar');
+      const isBn = state.lang === 'bn';
+      const p = state.currentProblem;
+
+      if (p === 1) {
+        bar.innerHTML = `
+          <div class="space-y-2">
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="setP1Stage('calibrate')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition ${state.p1.stage === 'calibrate' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                ${isBn ? '১) 4 kg (x=16cm)' : '1) Hang 4 kg'}
+              </button>
+              <button onclick="setP1Stage('oscillate')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition ${state.p1.stage === 'oscillate' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                ${isBn ? '২) 0.50 kg দোলন' : '2) 0.50 kg SHM'}
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 bg-slate-950/70 px-2.5 py-1.5 rounded-xl border border-slate-800">
+              <span class="font-mono text-[11px] text-slate-400">m₂:</span>
+              <input type="range" min="0.2" max="2.0" step="0.1" value="${state.p1.m2}" oninput="updateP1Mass(this.value)" class="flex-1 accent-cyan-400">
+              <span class="font-mono text-[11px] text-cyan-300 font-semibold">${state.p1.m2.toFixed(2)} kg</span>
+            </div>
+          </div>
+        `;
+      } else if (p === 2) {
+        bar.innerHTML = `
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="setP2Stage('base')" class="px-2 py-1.5 rounded-xl text-[11px] font-semibold transition ${state.p2.stage === 'base' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              ${isBn ? '১) 2.0 kg' : '1) 2.0 kg'}
+            </button>
+            <button onclick="setP2Stage('added')" class="px-2 py-1.5 rounded-xl text-[11px] font-semibold transition ${state.p2.stage === 'added' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              ${isBn ? '২) +300 g' : '2) +300 g'}
+            </button>
+            <button onclick="setP2Stage('oscillate')" class="px-2 py-1.5 rounded-xl text-[11px] font-semibold transition ${state.p2.stage === 'oscillate' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              ${isBn ? '৩) দোলন' : '3) Release'}
+            </button>
+          </div>
+        `;
+      } else if (p === 3) {
+        bar.innerHTML = `
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="jumpP3State('extreme')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 transition">
+              ${isBn ? '⏸ প্রান্তে (F_max)' : '⏸ Extreme (F_max)'}
+            </button>
+            <button onclick="jumpP3State('center')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 transition">
+              ${isBn ? '⏸ মাঝে (v_max)' : '⏸ Center (v_max)'}
+            </button>
+          </div>
+        `;
+      } else if (p === 4) {
+        bar.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 bg-slate-950/70 px-2.5 py-1.5 rounded-xl border border-slate-800">
+              <span class="font-mono text-[11px] text-slate-400">t:</span>
+              <input type="range" id="p4TimeSlider" min="0" max="4" step="0.01" value="${(state.simTime % 4).toFixed(2)}" oninput="scrubTime(this.value)" class="flex-1 accent-indigo-400">
+              <span class="font-mono text-[11px] text-cyan-300">${(state.simTime % 4).toFixed(2)}s</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="jumpToExactTime(0)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                t = 0.0 s
+              </button>
+              <button onclick="jumpToExactTime(2.0)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition">
+                🎯 t = 2.0 s
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (p === 5) {
+        bar.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 bg-slate-950/70 px-2.5 py-1.5 rounded-xl border border-slate-800">
+              <span class="font-mono text-[11px] text-slate-400">t:</span>
+              <input type="range" id="p5TimeSlider" min="0" max="4" step="0.01" value="${(state.simTime % 4).toFixed(2)}" oninput="scrubTime(this.value)" class="flex-1 accent-cyan-400">
+              <span class="font-mono text-[11px] text-cyan-300">${(state.simTime % 4).toFixed(2)}s</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="jumpToExactTime(0)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                t = 0.0 s
+              </button>
+              <button onclick="jumpToExactTime(3.0)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition">
+                🎯 t = 3.0 s
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE ACTION HANDLERS
+    // =========================================================================
+    function selectProblem(num) {
+      state.currentProblem = num;
+      state.simTime = 0;
+      state.isPlaying = true;
+      if (num === 1 || num === 3) state.timeScale = 0.25;
+      else if (num === 2 || num === 4) state.timeScale = 0.5;
+      else state.timeScale = 1.0;
+
+      if (num === 1) {
+        state.p1.m2 = 0.50;
+        state.p1.stage = 'oscillate';
+      } else if (num === 2) {
+        state.p2.stage = 'oscillate';
+      }
+
+      renderTabs();
+      renderProblemContent();
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'bn' ? 'en' : 'bn';
+      renderTabs();
+      renderProblemContent();
+    }
+
+    function togglePlay() {
+      state.isPlaying = !state.isPlaying;
+      updatePlayPauseUI();
+    }
+
+    function updatePlayPauseUI() {
+      const icon = document.getElementById('playPauseIcon');
+      const quickIcon = document.getElementById('quickPlayIcon');
+      const text = document.getElementById('playPauseText');
+      const dot = document.getElementById('statusDot');
+      if (state.isPlaying) {
+        icon.textContent = '⏸';
+        quickIcon.textContent = '⏸';
+        text.textContent = 'Pause';
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+      } else {
+        icon.textContent = '▶';
+        quickIcon.textContent = '▶';
+        text.textContent = 'Play';
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-amber-400';
+      }
+    }
+
+    function setTimeScale(speed) {
+      state.timeScale = speed;
+      updateSpeedButtons();
+    }
+
+    function updateSpeedButtons() {
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        const val = parseFloat(btn.getAttribute('data-speed'));
+        if (Math.abs(val - state.timeScale) < 0.001) {
+          btn.className = 'speed-btn py-1 rounded-lg text-[11px] font-mono bg-indigo-600 text-white font-bold shadow';
+        } else {
+          btn.className = 'speed-btn py-1 rounded-lg text-[11px] font-mono text-slate-400 hover:text-white';
+        }
+      });
+    }
+
+    function resetCurrentProblem() {
+      selectProblem(state.currentProblem);
+    }
+
+    function setP1Stage(stage) {
+      state.p1.stage = stage;
+      state.simTime = 0;
+      state.isPlaying = true;
+      renderScenarioControls();
+      updatePlayPauseUI();
+    }
+
+    function updateP1Mass(val) {
+      state.p1.m2 = parseFloat(val);
+      state.p1.stage = 'oscillate';
+      renderScenarioControls();
+    }
+
+    function setP2Stage(stage) {
+      state.p2.stage = stage;
+      state.simTime = 0;
+      state.isPlaying = true;
+      renderScenarioControls();
+      updatePlayPauseUI();
+    }
+
+    function jumpP3State(where) {
+      state.isPlaying = false;
+      updatePlayPauseUI();
+      if (where === 'extreme') {
+        state.simTime = 0;
+      } else {
+        state.simTime = state.p3.T / 4;
+      }
+    }
+
+    function scrubTime(val) {
+      state.isPlaying = false;
+      state.simTime = parseFloat(val);
+      updatePlayPauseUI();
+    }
+
+    function jumpToExactTime(t) {
+      state.isPlaying = false;
+      state.simTime = t;
+      updatePlayPauseUI();
+      const s4 = document.getElementById('p4TimeSlider');
+      if (s4) s4.value = t;
+      const s5 = document.getElementById('p5TimeSlider');
+      if (s5) s5.value = t;
+    }
+
+    // =========================================================================
+    // 5. HIGH-DPI RESPONSIVE CANVAS SETUP
+    // =========================================================================
+    function resizeCanvas() {
+      const container = document.getElementById('canvasContainer');
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvasWidth = rect.width;
+      canvasHeight = rect.height;
+      canvas.width = Math.round(canvasWidth * dpr);
+      canvas.height = Math.round(canvasHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // =========================================================================
+    // 6. CLEAN VECTOR & WAVE DRAWING HELPERS
+    // =========================================================================
+    function drawVerticalSpring(x, yTop, yBottom, coils = 14, width = 26, color = '#94a3b8') {
+      const hookLen = 14;
+      const startY = yTop + hookLen;
+      const endY = yBottom - hookLen;
+      const span = Math.max(20, endY - startY);
+      const step = span / coils;
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.beginPath();
+      ctx.moveTo(x, yTop);
+      ctx.lineTo(x, startY);
+
+      for (let i = 0; i < coils; i++) {
+        const y1 = startY + step * (i + 0.25);
+        const y2 = startY + step * (i + 0.75);
+        const y3 = startY + step * (i + 1.0);
+        ctx.lineTo(x + width / 2, y1);
+        ctx.lineTo(x - width / 2, y2);
+        ctx.lineTo(x, y3);
+      }
+
+      ctx.lineTo(x, yBottom);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawHorizontalSpring(xLeft, xRight, y, coils = 16, height = 28, color = '#94a3b8') {
+      const hookLen = 16;
+      const startX = xLeft + hookLen;
+      const endX = xRight - hookLen;
+      const span = Math.max(24, endX - startX);
+      const step = span / coils;
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.beginPath();
+      ctx.moveTo(xLeft, y);
+      ctx.lineTo(startX, y);
+
+      for (let i = 0; i < coils; i++) {
+        const x1 = startX + step * (i + 0.25);
+        const x2 = startX + step * (i + 0.75);
+        const x3 = startX + step * (i + 1.0);
+        ctx.lineTo(x1, y - height / 2);
+        ctx.lineTo(x2, y + height / 2);
+        ctx.lineTo(x3, y);
+      }
+
+      ctx.lineTo(xRight, y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawArrow(x1, y1, x2, y2, color, label = '', labelOffset = { x: 0, y: -10 }) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 3) return;
+
+      const angle = Math.atan2(dy, dx);
+      const headLen = Math.min(11, len * 0.35);
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.8;
+
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = '600 11px "JetBrains Mono", sans-serif';
+        ctx.fillText(label, x2 + labelOffset.x, y2 + labelOffset.y);
+      }
+      ctx.restore();
+    }
+
+    function drawCeilingSupport(x, y, width = 120) {
+      ctx.save();
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(x - width / 2, y - 10, width, 10);
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.5;
+      for (let hx = x - width / 2 + 8; hx < x + width / 2; hx += 12) {
+        ctx.beginPath();
+        ctx.moveTo(hx, y - 10);
+        ctx.lineTo(hx - 6, y - 18);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawLiveWavePlot(x0, y0, w, h, history, color, title) {
+      ctx.save();
+      // Subtle translucent card
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.55)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(x0, y0, w, h, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      // Center equilibrium axis
+      const midY = y0 + h / 2;
+      ctx.strokeStyle = 'rgba(71, 85, 105, 0.5)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(x0 + 14, midY);
+      ctx.lineTo(x0 + w - 14, midY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Minimal label
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 11px "JetBrains Mono", sans-serif';
+      ctx.fillText(title, x0 + 14, y0 + 20);
+
+      // Wave curve
+      if (history.length > 1) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i < history.length; i++) {
+          const px = x0 + 14 + (i / (history.length - 1)) * (w - 28);
+          const py = midY - history[i] * (h * 0.34);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Glowing current point
+        const lastVal = history[history.length - 1];
+        const tipX = x0 + w - 14;
+        const tipY = midY - lastVal * (h * 0.34);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(tipX, tipY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 7. PURE VISUALIZATION RENDERERS (PROBLEMS 1 TO 5)
+    // =========================================================================
+
+    // --- PROBLEM 1 ---
+    function renderProblem1() {
+      const { m1, x1, g, m2, A2, stage } = state.p1;
+      const k = (m1 * g) / x1; // 245 N/m
+      const T = 2 * Math.PI * Math.sqrt(m2 / k);
+      const omega = (2 * Math.PI) / T;
+
+      const topMargin = 62;
+      const bottomMargin = 32;
+      const usableH = Math.max(240, canvasHeight - topMargin - bottomMargin);
+
+      const leftX = canvasWidth * 0.27;
+      const ceilingY = topMargin + 14;
+      const naturalY = ceilingY + usableH * 0.24;
+      const pxPerMeter = (usableH * 0.45) / 0.16;
+
+      let blockY, currentMass, dispFromEq = 0;
+
+      if (stage === 'calibrate') {
+        currentMass = m1;
+        blockY = naturalY + x1 * pxPerMeter;
+      } else {
+        currentMass = m2;
+        const eqStretch2 = (m2 * g) / k;
+        const eqY2 = naturalY + eqStretch2 * pxPerMeter;
+        dispFromEq = A2 * Math.cos(omega * state.simTime);
+        blockY = eqY2 + dispFromEq * pxPerMeter;
+      }
+
+      drawCeilingSupport(leftX, ceilingY, 120);
+      drawVerticalSpring(leftX, ceilingY, blockY, 15, 28, stage === 'calibrate' ? '#fbbf24' : '#38bdf8');
+
+      // Minimal reference lines
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.55)';
+      ctx.beginPath();
+      ctx.moveTo(leftX - 64, naturalY);
+      ctx.lineTo(leftX + 64, naturalY);
+      ctx.stroke();
+
+      if (stage === 'calibrate') {
+        const stretchY = naturalY + x1 * pxPerMeter;
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.7)';
+        ctx.beginPath();
+        ctx.moveTo(leftX - 64, stretchY);
+        ctx.lineTo(leftX + 64, stretchY);
+        ctx.stroke();
+        drawArrow(leftX + 56, naturalY, leftX + 56, stretchY, '#f59e0b', '16 cm', { x: 8, y: -30 });
+      } else {
+        const eqY2 = naturalY + ((m2 * g) / k) * pxPerMeter;
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.7)';
+        ctx.beginPath();
+        ctx.moveTo(leftX - 64, eqY2);
+        ctx.lineTo(leftX + 64, eqY2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Hanging Mass Block
+      const boxW = stage === 'calibrate' ? 74 : 56;
+      const boxH = stage === 'calibrate' ? 52 : 42;
+      const grad = ctx.createLinearGradient(leftX - boxW / 2, blockY, leftX + boxW / 2, blockY + boxH);
+      if (stage === 'calibrate') {
+        grad.addColorStop(0, '#f59e0b');
+        grad.addColorStop(1, '#b45309');
+      } else {
+        grad.addColorStop(0, '#0ea5e9');
+        grad.addColorStop(1, '#1d4ed8');
+      }
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(leftX - boxW / 2, blockY, boxW, boxH, 10);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.75)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 12px "JetBrains Mono", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${currentMass.toFixed(2)} kg`, leftX, blockY + boxH / 2 + 4);
+      ctx.textAlign = 'left';
+
+      // Right Side: Clean Live Oscillation Wave (or Force Equilibrium Vectors in Calibrate Mode)
+      const rightX = canvasWidth * 0.50;
+      const rightW = canvasWidth * 0.46;
+      if (stage === 'calibrate') {
+        // Clean visual force vector equilibrium diagram (no text clutter!)
+        const fCx = rightX + rightW * 0.5;
+        const fCy = topMargin + usableH * 0.48;
+        drawArrow(fCx, fCy, fCx, fCy - 85, '#34d399', 'kx = 39.2 N', { x: 10, y: 12 });
+        drawArrow(fCx, fCy, fCx, fCy + 85, '#f59e0b', 'mg = 39.2 N', { x: 10, y: -4 });
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(fCx, fCy, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 12px "JetBrains Mono", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('k = 245 N/m', fCx, fCy + 118);
+        ctx.textAlign = 'left';
+      } else {
+        const samples = 120;
+        const hist = [];
+        for (let i = 0; i < samples; i++) {
+          const tau = state.simTime - ((samples - 1 - i) / samples) * (2.5 * T);
+          hist.push(Math.cos(omega * tau));
+        }
+        drawLiveWavePlot(
+          rightX,
+          topMargin,
+          rightW,
+          usableH,
+          hist,
+          '#38bdf8',
+          `x(t) | T = ${T.toFixed(3)} s`
+        );
+      }
+
+      updateTelemetry([
+        { label: 'Spring k', value: `${k.toFixed(1)} N/m`, color: 'text-amber-400' },
+        { label: 'Period T', value: `${T.toFixed(3)} s`, color: 'text-emerald-400' },
+        { label: 'Mass (m)', value: `${currentMass.toFixed(2)} kg`, color: 'text-cyan-400' },
+        {
+          label: stage === 'calibrate' ? 'Stretch (x)' : 'Position x',
+          value: stage === 'calibrate' ? '16.0 cm' : `${(dispFromEq * 100).toFixed(2)} cm`,
+          color: 'text-indigo-300',
+        },
+      ], T);
+    }
+
+    // --- PROBLEM 2 ---
+    function renderProblem2() {
+      const { M, dm, dx, g, stage } = state.p2;
+      const k = (dm * g) / dx; // 147 N/m
+      const T = 2 * Math.PI * Math.sqrt(M / k); // 0.733 s
+      const omega = (2 * Math.PI) / T;
+
+      const topMargin = 62;
+      const bottomMargin = 32;
+      const usableH = Math.max(240, canvasHeight - topMargin - bottomMargin);
+
+      const leftX = canvasWidth * 0.27;
+      const ceilingY = topMargin + 14;
+      const eqY_2kg = ceilingY + usableH * 0.42;
+      const pxPerCm = Math.min(26, usableH * 0.08);
+
+      let blockY, dispCm = 0, show300g = false, droppedOffset = 0;
+
+      if (stage === 'base') {
+        blockY = eqY_2kg;
+        dispCm = 0;
+      } else if (stage === 'added') {
+        blockY = eqY_2kg + 2.0 * pxPerCm;
+        dispCm = 2.0;
+        show300g = true;
+      } else {
+        dispCm = 2.0 * Math.cos(omega * state.simTime);
+        blockY = eqY_2kg + dispCm * pxPerCm;
+        if (state.simTime < 0.6) {
+          show300g = true;
+          droppedOffset = 0.5 * 980 * state.simTime * state.simTime;
+        }
+      }
+
+      drawCeilingSupport(leftX, ceilingY, 120);
+      drawVerticalSpring(leftX, ceilingY, blockY, 15, 28, '#34d399');
+
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+      ctx.beginPath();
+      ctx.moveTo(leftX - 64, eqY_2kg);
+      ctx.lineTo(leftX + 64, eqY_2kg);
+      ctx.stroke();
+
+      const extY = eqY_2kg + 2.0 * pxPerCm;
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.65)';
+      ctx.beginPath();
+      ctx.moveTo(leftX - 64, extY);
+      ctx.lineTo(leftX + 64, extY);
+      ctx.stroke();
+
+      if (stage === 'added') {
+        drawArrow(leftX + 56, eqY_2kg, leftX + 56, extY, '#f59e0b', '2.0 cm', { x: 8, y: -14 });
+      }
+      ctx.restore();
+
+      // 2.0 kg Block
+      const boxW = 72;
+      const boxH = 48;
+      const grad = ctx.createLinearGradient(leftX - boxW / 2, blockY, leftX + boxW / 2, blockY + boxH);
+      grad.addColorStop(0, '#0ea5e9');
+      grad.addColorStop(1, '#1d4ed8');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(leftX - boxW / 2, blockY, boxW, boxH, 10);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.75)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 12px "JetBrains Mono", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('2.0 kg', leftX, blockY + 28);
+      ctx.textAlign = 'left';
+
+      // 300 g Detachable Weight
+      if (show300g) {
+        const subY = (stage === 'added' ? blockY : extY) + boxH + 14 + droppedOffset;
+        if (subY < canvasHeight) {
+          if (stage === 'added') {
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(leftX, blockY + boxH);
+            ctx.lineTo(leftX, subY);
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.roundRect(leftX - 24, subY, 48, 26, 7);
+          ctx.fill();
+          ctx.fillStyle = '#090d16';
+          ctx.font = 'bold 11px "JetBrains Mono", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('300 g', leftX, subY + 17);
+          ctx.textAlign = 'left';
+        }
+      }
+
+      // Right Wave Plot
+      const rightX = canvasWidth * 0.50;
+      const rightW = canvasWidth * 0.46;
+      const samples = 120;
+      const hist = [];
+      for (let i = 0; i < samples; i++) {
+        if (stage === 'base') hist.push(0);
+        else if (stage === 'added') hist.push(-1);
+        else {
+          const tau = state.simTime - ((samples - 1 - i) / samples) * (2.5 * T);
+          hist.push(-Math.cos(omega * tau));
+        }
+      }
+      drawLiveWavePlot(
+        rightX,
+        topMargin,
+        rightW,
+        usableH,
+        hist,
+        '#10b981',
+        `x(t) | T = ${T.toFixed(3)} s`
+      );
+
+      updateTelemetry([
+        { label: 'Spring k', value: `${k.toFixed(1)} N/m`, color: 'text-amber-400' },
+        { label: 'Period T', value: `${T.toFixed(3)} s`, color: 'text-emerald-400' },
+        { label: 'Amplitude A', value: '2.00 cm', color: 'text-cyan-400' },
+        { label: 'Position x', value: `${dispCm.toFixed(2)} cm`, color: 'text-indigo-300' },
+      ], T);
+    }
+
+    // --- PROBLEM 3 ---
+    function renderProblem3() {
+      const { m, A, T } = state.p3;
+      const omega = (2 * Math.PI) / T; // 10*pi = 31.416 rad/s
+      const k = (4 * Math.PI * Math.PI * m) / (T * T); // 98.7 N/m
+
+      const x = A * Math.cos(omega * state.simTime);
+      const v = -omega * A * Math.sin(omega * state.simTime);
+      const a = -omega * omega * x;
+      const F = m * a;
+
+      const topMargin = 62;
+      const trackY = topMargin + (canvasHeight - topMargin) * 0.34;
+      const wallX = Math.max(36, canvasWidth * 0.06);
+      const centerX = canvasWidth * 0.56;
+      const ampPx = Math.min(canvasWidth * 0.28, 185);
+      const blockX = centerX + (x / A) * ampPx;
+
+      // Wall & Track
+      ctx.save();
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(wallX - 10, trackY - 50, 10, 80);
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
+      ctx.fillRect(wallX, trackY + 25, canvasWidth - wallX - 24, 6);
+
+      // Clean Axis Ticks (-1 m, 0, +1 m)
+      const marks = [
+        { pos: -1, label: '-1m' },
+        { pos: 0, label: '0' },
+        { pos: 1, label: '+1m' },
+      ];
+      marks.forEach((mk) => {
+        const mx = centerX + mk.pos * ampPx;
+        ctx.strokeStyle = mk.pos === 0 ? 'rgba(56, 189, 248, 0.7)' : 'rgba(100, 116, 139, 0.5)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(mx, trackY - 58);
+        ctx.lineTo(mx, trackY + 38);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = mk.pos === 0 ? '#38bdf8' : '#94a3b8';
+        ctx.font = '11px "JetBrains Mono", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(mk.label, mx, trackY + 52);
+      });
+      ctx.textAlign = 'left';
+      ctx.restore();
+
+      const boxW = 62;
+      const boxH = 46;
+      drawHorizontalSpring(wallX, blockX - boxW / 2, trackY, 16, 26, '#94a3b8');
+
+      // 0.10 kg Block
+      const grad = ctx.createLinearGradient(blockX - boxW / 2, trackY - boxH / 2, blockX + boxW / 2, trackY + boxH / 2);
+      grad.addColorStop(0, '#6366f1');
+      grad.addColorStop(1, '#312e81');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(blockX - boxW / 2, trackY - boxH / 2, boxW, boxH, 10);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(199, 210, 254, 0.75)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 11px "JetBrains Mono", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('0.10 kg', blockX, trackY + 4);
+      ctx.textAlign = 'left';
+
+      // Restoring Force Vector (Red)
+      const forceScale = 90 / 98.7;
+      const fPx = F * forceScale;
+      if (Math.abs(fPx) > 3) {
+        drawArrow(
+          blockX,
+          trackY - 38,
+          blockX + fPx,
+          trackY - 38,
+          '#f43f5e',
+          `F=${F.toFixed(0)}N`,
+          { x: fPx > 0 ? 6 : -56, y: -5 }
+        );
+      }
+
+      // Velocity Vector (Green)
+      const velScale = 90 / (omega * A);
+      const vPx = v * velScale;
+      if (Math.abs(vPx) > 3) {
+        drawArrow(
+          blockX,
+          trackY + 72,
+          blockX + vPx,
+          trackY + 72,
+          '#10b981',
+          `v=${v.toFixed(1)}m/s`,
+          { x: vPx > 0 ? 6 : -72, y: 12 }
+        );
+      }
+
+      // Bottom Wave Plot
+      const samples = 120;
+      const hist = [];
+      for (let i = 0; i < samples; i++) {
+        const tau = state.simTime - ((samples - 1 - i) / samples) * (2.5 * T);
+        hist.push(Math.cos(omega * tau));
+      }
+      const plotTop = trackY + 102;
+      const plotH = Math.max(90, canvasHeight - plotTop - 24);
+      drawLiveWavePlot(
+        24,
+        plotTop,
+        canvasWidth - 48,
+        plotH,
+        hist,
+        '#f43f5e',
+        'x(t) & F(t)'
+      );
+
+      updateTelemetry([
+        { label: 'Position x', value: `${x.toFixed(2)} m`, color: 'text-cyan-400' },
+        { label: 'Force F', value: `${F.toFixed(1)} N`, color: 'text-rose-400' },
+        { label: 'Accel a', value: `${a.toFixed(0)} m/s²`, color: 'text-amber-400' },
+        { label: 'Spring k', value: `${k.toFixed(1)} N/m`, color: 'text-emerald-400' },
+      ], T);
+    }
+
+    // --- PROBLEM 4 (REFERENCE CIRCLE + PROJECTION) ---
+    function renderProblem4() {
+      const { A, omega, delta } = state.p4;
+      const T = (2 * Math.PI) / omega;
+      const t = state.simTime;
+      const phase = omega * t + delta;
+
+      const x = A * Math.cos(phase);
+      const v = -A * omega * Math.sin(phase);
+      const a = -omega * omega * x;
+
+      const topMargin = 62;
+      const usableH = Math.max(240, canvasHeight - topMargin - 28);
+
+      const cx = canvasWidth * 0.27;
+      const cy = topMargin + usableH * 0.42;
+      const R = Math.min(canvasWidth * 0.17, usableH * 0.32, 108);
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(71, 85, 105, 0.7)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx - R - 14, cy);
+      ctx.lineTo(cx + R + 14, cy);
+      ctx.moveTo(cx, cy - R - 14);
+      ctx.lineTo(cx, cy + R + 14);
+      ctx.stroke();
+
+      // Initial phase delta = 60°
+      const initX = cx + R * Math.cos(delta);
+      const initY = cy - R * Math.sin(delta);
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.8)';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(initX, initY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = '11px "JetBrains Mono", sans-serif';
+      ctx.fillText('60°', initX + 4, initY - 4);
+
+      // Rotating Phasor
+      const px = cx + R * Math.cos(phase);
+      const py = cy - R * Math.sin(phase);
+      drawArrow(cx, cy, px, py, '#818cf8');
+
+      // Projection onto linear SHM track
+      const projY = cy + R + 38;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.75)';
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px, projY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx - R, projY);
+      ctx.lineTo(cx + R, projY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#22d3ee';
+      ctx.beginPath();
+      ctx.arc(px, projY, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#f43f5e';
+      ctx.beginPath();
+      ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 11px "JetBrains Mono", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`x = ${x >= 0 ? '+' : ''}${x.toFixed(2)} m`, cx, projY + 20);
+      ctx.textAlign = 'left';
+      ctx.restore();
+
+      // Right Wave Plot
+      const rightX = canvasWidth * 0.50;
+      const rightW = canvasWidth * 0.46;
+      const samples = 120;
+      const hist = [];
+      for (let i = 0; i < samples; i++) {
+        const tau = t - ((samples - 1 - i) / samples) * 2.0;
+        hist.push(Math.cos(omega * tau + delta));
+      }
+      drawLiveWavePlot(
+        rightX,
+        topMargin,
+        rightW,
+        usableH,
+        hist,
+        '#22d3ee',
+        'x(t) = 6cos(3πt + π/3)'
+      );
+
+      updateTelemetry([
+        { label: 'x(t) [m]', value: `${x >= 0 ? '+' : ''}${x.toFixed(2)} m`, color: 'text-cyan-400' },
+        { label: 'v(t) [m/s]', value: `${v.toFixed(2)} m/s`, color: 'text-emerald-400' },
+        { label: 'a(t) [m/s²]', value: `${a.toFixed(1)} m/s²`, color: 'text-rose-400' },
+        { label: 'f / T', value: `1.5Hz / 0.67s`, color: 'text-amber-400' },
+      ], T);
+    }
+
+    // --- PROBLEM 5 ---
+    function renderProblem5() {
+      const { A, f } = state.p5;
+      const T = 1 / f; // 4.0 s
+      const omega = 2 * Math.PI * f; // pi/2 rad/s
+      const t = state.simTime;
+
+      const x = A * Math.cos(omega * t);
+      const v = -omega * A * Math.sin(omega * t);
+      const a = -omega * omega * x;
+
+      const topMargin = 62;
+      const trackY = topMargin + (canvasHeight - topMargin) * 0.24;
+      const centerX = canvasWidth * 0.5;
+      const ampPx = Math.min(canvasWidth * 0.36, 240);
+      const particleX = centerX + (x / A) * ampPx;
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(71, 85, 105, 0.8)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(centerX - ampPx - 18, trackY);
+      ctx.lineTo(centerX + ampPx + 18, trackY);
+      ctx.stroke();
+
+      const ticks = [
+        { val: -1, lbl: '-0.37 cm' },
+        { val: 0, lbl: '0' },
+        { val: 1, lbl: '+0.37 cm' },
+      ];
+      ticks.forEach((tk) => {
+        const tx = centerX + tk.val * ampPx;
+        ctx.strokeStyle = tk.val === 0 ? '#38bdf8' : '#64748b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(tx, trackY - 12);
+        ctx.lineTo(tx, trackY + 12);
+        ctx.stroke();
+
+        ctx.fillStyle = tk.val === 0 ? '#38bdf8' : '#94a3b8';
+        ctx.font = '11px "JetBrains Mono", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(tk.lbl, tx, trackY - 20);
+      });
+      ctx.textAlign = 'left';
+
+      // Velocity Vector
+      const vMax = omega * A;
+      const vPx = (v / vMax) * 85;
+      if (Math.abs(vPx) > 3) {
+        drawArrow(
+          particleX,
+          trackY + 26,
+          particleX + vPx,
+          trackY + 26,
+          '#10b981',
+          `v=${v >= 0 ? '+' : ''}${v.toFixed(3)}`,
+          { x: vPx > 0 ? 6 : -74, y: 12 }
+        );
+      }
+
+      // Particle Sphere
+      const pGrad = ctx.createRadialGradient(particleX - 3, trackY - 3, 2, particleX, trackY, 12);
+      pGrad.addColorStop(0, '#67e8f9');
+      pGrad.addColorStop(1, '#0284c7');
+      ctx.fillStyle = pGrad;
+      ctx.beginPath();
+      ctx.arc(particleX, trackY, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+
+      // Side-by-side x(t) and v(t) Wave Plots
+      const samples = 120;
+      const xHist = [];
+      const vHist = [];
+      for (let i = 0; i < samples; i++) {
+        const tau = t - ((samples - 1 - i) / samples) * T;
+        xHist.push(Math.cos(omega * tau));
+        vHist.push(-Math.sin(omega * tau));
+      }
+
+      const plotY = trackY + 62;
+      const plotH = Math.max(100, canvasHeight - plotY - 24);
+      const halfW = (canvasWidth - 56) / 2;
+
+      drawLiveWavePlot(22, plotY, halfW, plotH, xHist, '#38bdf8', 'x(t) [cm]');
+      drawLiveWavePlot(34 + halfW, plotY, halfW, plotH, vHist, '#10b981', 'v(t) [cm/s]');
+
+      updateTelemetry([
+        { label: 'x(t) [cm]', value: `${x.toFixed(3)} cm`, color: 'text-cyan-400' },
+        { label: 'v(t) [cm/s]', value: `${v >= 0 ? '+' : ''}${v.toFixed(3)}`, color: 'text-emerald-400' },
+        { label: 'a(t) [cm/s²]', value: `${a.toFixed(3)}`, color: 'text-rose-400' },
+        { label: 'Period T', value: `${T.toFixed(1)} s`, color: 'text-amber-400' },
+      ], T);
+    }
+
+    // =========================================================================
+    // 8. TELEMETRY & ANIMATION LOOP
+    // =========================================================================
+    function updateTelemetry(items, periodT) {
+      document.getElementById('liveTimeDisplay').textContent = state.simTime.toFixed(3);
+      const cycles = periodT > 0 ? state.simTime / periodT : 0;
+      document.getElementById('liveCyclesDisplay').textContent = cycles.toFixed(2);
+
+      // Sync time sliders if open
+      const s4 = document.getElementById('p4TimeSlider');
+      if (s4 && state.isPlaying) s4.value = (state.simTime % 4).toFixed(2);
+      const s5 = document.getElementById('p5TimeSlider');
+      if (s5 && state.isPlaying) s5.value = (state.simTime % 4).toFixed(2);
+
+      // Update compact 2x2 grid inside Controls panel
+      const grid = document.getElementById('telemetryGrid');
+      grid.innerHTML = items
+        .map(
+          (item) => `
+        <div class="bg-slate-950/75 border border-slate-800/80 rounded-xl px-2.5 py-1.5 flex flex-col justify-center">
+          <span class="text-[10px] text-slate-400 leading-tight">${item.label}</span>
+          <span class="font-mono text-xs font-bold ${item.color} leading-tight mt-0.5">${item.value}</span>
+        </div>
+      `
+        )
+        .join('');
+
+      // Update optional bottom HUD pill if user explicitly enabled it
+      if (state.showCanvasHud) {
+        const hud = document.getElementById('hudContent');
+        hud.innerHTML = items
+          .map(
+            (item) => `<span><span class="text-slate-400">${item.label}:</span> <strong class="${item.color}">${item.value}</strong></span>`
+          )
+          .join('<span class="text-slate-700">|</span>');
+      }
+    }
+
+    function animate(timestamp) {
+      try {
+        if (!state.lastTimestamp) state.lastTimestamp = timestamp;
+        const dt = Math.min((timestamp - state.lastTimestamp) / 1000, 0.05);
+        state.lastTimestamp = timestamp;
+
+        if (state.isPlaying) {
+          state.simTime += dt * state.timeScale;
+        }
+
+        // Clear canvas
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        // Subtle engineering grid
+        ctx.save();
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.32)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < canvasWidth; gx += 36) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, canvasHeight);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < canvasHeight; gy += 36) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(canvasWidth, gy);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Render active simulation
+        switch (state.currentProblem) {
+          case 1:
+            renderProblem1();
+            break;
+          case 2:
+            renderProblem2();
+            break;
+          case 3:
+            renderProblem3();
+            break;
+          case 4:
+            renderProblem4();
+            break;
+          case 5:
+            renderProblem5();
+            break;
+        }
+      } catch (err) {
+        console.error('Animation render error:', err);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Bootstrap cleanly on page load
+    window.onload = function () {
+      resizeCanvas();
+      selectProblem(1);
+      syncPanelVisibility();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
