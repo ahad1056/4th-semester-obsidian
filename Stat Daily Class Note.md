@@ -1164,6 +1164,9 @@ Three types of probability[^39] are listed in the notes:
 
 
 
+
+
+
 # 24 November class 7
 ![[JPEG_20261124_205253_5401005581551023649.webp|146]]![[JPEG_20261124_205326_6290289306506491772.webp|142]]![[JPEG_20261124_205342_337986836068993449.webp|144]]![[JPEG_20261124_205359_5671629252352652905.webp|132]]
 ## Class Notes: Statistics - Curve Shape, Dispersion Formulas & Probability Fundamentals (Nov 24, 2026)
