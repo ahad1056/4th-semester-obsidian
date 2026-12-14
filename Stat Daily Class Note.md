@@ -1304,7 +1304,7 @@ The notes tabulate outcomes for coin throws (written as $2^0$, $2^1$, $2^2$ in t
 - **3 Coins ($2^3 = 8$ outcomes):** $\{HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\}$
 
 ### Exhaustive Events & Classical Definition of Probability
-- **Exhaustive Event (`Exasting` / `exestive event`):** The totality of all possible outcomes/events in a sample space.
+- **Exhaustive Event :** The totality of all possible outcomes/events in a sample space.
 - **Classical Probability Formula:** Let $A$ be an event, $m$ be the number of favorable cases, and $n$ be the total number of equally likely, mutually exclusive cases:
   $$P(A) = \frac{m}{n}$$
 - **Validity Conditions for a Probability Function:**
@@ -1318,7 +1318,6 @@ The notes tabulate outcomes for coin throws (written as $2^0$, $2^1$, $2^2$ in t
 ### Types of Random Variables ($X$)
 - **Discrete Random Variable:** Takes countable values; described by a **Probability Mass Function (PMF)**, $P(x)$.
 - **Continuous Random Variable:** Takes values over a continuous interval; described by a **Probability Density Function (PDF)**, $f(x)$.
-
 ### Bernoulli Trials & Binomial Probability Formula
 For $n$ independent **Bernoulli trials** (`Barnuli trail` in the notes), each with probability of success $p$ and probability of failure $q = 1 - p$:
 - **Binomial Expansion Identity:**
