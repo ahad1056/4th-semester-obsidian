@@ -1,3 +1,7 @@
+
+
+[[Lab preparation]]
+
 ## Oscillation (Simple Harmonic Motion)
 
 ### Displacement, Velocity & Acceleration
@@ -56,16 +60,115 @@ $$a = -A\omega^2 \cos(\omega t + \delta)$$
 
 ---
 
-### Simple Pendulum
+---
+tags:
+  - physics
+  - mechanics
+  - simple-harmonic-motion
+topic: Simple Pendulum
+---
 
-*(definition + diagram + formula)*
+# Simple Pendulum
 
-$$T = 2\pi \sqrt{\frac{l}{g}}$$
+## 1. Definition
+A **simple pendulum** consists of a small, heavy point mass (called a **bob**) suspended by a weightless, inextensible, and flexible string from a rigid support, allowing it to swing freely without friction.
 
-* $T \propto \sqrt{l}$
-* $T \propto \frac{1}{\sqrt{g}}$
+> [!info] Effective Length ($l$)
+> The distance from the point of suspension to the center of gravity of the bob is called the **effective length ($l$)**.
+> $$l = L + r$$
+> *(where $L$ = length of the string, $r$ = radius of the bob)*
 
-**Problem (23, 24, 26)**
+---
+
+## 2. Diagram
+
+![[physics-1797072234453.webp|365]] 
+---
+
+## 3. Formula & Laws
+
+> [!important] Time Period Formula
+> $$T = 2\pi \sqrt{\frac{l}{g}}$$
+
+**Where:**
+- $T$ = Time period ($\text{s}$)
+- $l$ = Effective length ($\text{m}$)
+- $g$ = Acceleration due to gravity ($9.8\text{ m/s}^2$ on Earth)
+- $\pi \approx 3.1416$
+
+### Key Proportional Relationships
+
+1. **Law of Length ($T \propto \sqrt{l}$):**
+   When $g$ is constant, the time period is directly proportional to the square root of the effective length.
+   $$\frac{T_1}{T_2} = \sqrt{\frac{l_1}{l_2}}$$
+
+2. **Law of Acceleration ($T \propto \frac{1}{\sqrt{g}}$):**
+   When $l$ is constant, the time period is inversely proportional to the square root of gravitational acceleration.
+   $$\frac{T_1}{T_2} = \sqrt{\frac{g_2}{g_1}}$$
+
+---
+
+## 4. Practice Math Problems
+
+### Problem 1: Finding Time Period ($T = 2\pi \sqrt{\frac{l}{g}}$)
+**Question:** A simple pendulum has an effective length of $2.45\text{ m}$ at a place where $g = 9.8\text{ m/s}^2$. Find its time period ($T$).
+
+> [!example]- Click to View Solution
+> **Given:**
+> - Effective length, $l = 2.45\text{ m}$
+> - Gravity, $g = 9.8\text{ m/s}^2$
+>
+> **Formula:**
+> $$T = 2\pi \sqrt{\frac{l}{g}}$$
+>
+> **Calculation:**
+> $$T = 2 \times 3.1416 \times \sqrt{\frac{2.45}{9.8}}$$
+> $$T = 6.2832 \times \sqrt{0.25}$$
+> $$T = 6.2832 \times 0.5 = 3.1416\text{ s}$$
+>
+> **Answer:** The time period is **$3.1416\text{ s}$**.
+
+---
+
+### Problem 2: Effect of Length ($T \propto \sqrt{l}$)
+**Question:** The time period of a simple pendulum is $2\text{ s}$. What will be its new time period if its effective length is increased by $4$ times?
+
+> [!example]- Click to View Solution
+> **Given:**
+> - Initial time period, $T_1 = 2\text{ s}$
+> - Initial length, $l_1 = l$
+> - New length, $l_2 = 4l$
+>
+> **Formula:**
+> $$\frac{T_2}{T_1} = \sqrt{\frac{l_2}{l_1}}$$
+>
+> **Calculation:**
+> $$\frac{T_2}{2} = \sqrt{\frac{4l}{l}}$$
+> $$\frac{T_2}{2} = \sqrt{4} = 2$$
+> $$T_2 = 2 \times 2 = 4\text{ s}$$
+>
+> **Answer:** The new time period will be **$4\text{ s}$**.
+
+---
+
+### Problem 3: Effect of Gravity ($T \propto \frac{1}{\sqrt{g}}$)
+**Question:** A simple pendulum has a time period of $2\text{ s}$ on Earth. What will be its time period on the Moon, where gravity is $\frac{1}{6}$ of Earth's gravity?
+
+> [!example]- Click to View Solution
+> **Given:**
+> - Time period on Earth, $T_e = 2\text{ s}$
+> - Gravity on Earth, $g_e = g$
+> - Gravity on Moon, $g_m = \frac{g}{6}$
+>
+> **Formula:**
+> $$\frac{T_m}{T_e} = \sqrt{\frac{g_e}{g_m}}$$
+>
+> **Calculation:**
+> $$\frac{T_m}{2} = \sqrt{\frac{g}{\frac{g}{6}}}$$
+> $$\frac{T_m}{2} = \sqrt{6} \approx 2.45$$
+> $$T_m = 2 \times 2.45 = 4.9\text{ s}$$
+>
+> **Answer:** The time period on the Moon will be **$4.9\text{ s}$**.
 
 ---
 
@@ -208,7 +311,7 @@ A particle executes linear harmonic motion about the point $x = 0$. At $t = 0$ i
 
  An oscillatory motion in which the amplitude gradually diminishes to zero because of friction is known as damped harmonic motion.
 
-![[physics-1797008116711.webp|190]]
+![[physics-1797008116711.webp|310]]
 * **Figure:** Damped harmonic oscillation plotted against time, illustrating oscillatory motion with continuously decreasing amplitude.
 
 #### Differential Equation of Damped Harmonic Oscillation
@@ -255,9 +358,7 @@ $$\frac{t}{m} = \frac{\text{tension}}{\text{density}}$$
 An electromagnetic wave consists of synchronized electric and magnetic field oscillations traveling through a vacuum at the speed of light, where both fields oscillate perpendicular to each other as well as to the direction of wave and energy propagation.
 
 $$c = 3 \times 10^8\text{ ms}^{-1}$$
-
-*[Diagram: 3D wave propagation along a horizontal axis showing perpendicular electric field ($\vec{E}$) and magnetic field ($\vec{B}$) oscillations]*
-
+![[electromagnetic_wave_spectrum_visualizer_obsidian_ready.html]]
 $$v = f\lambda$$
 $$\text{Speed} = \text{frequency} \times \text{wavelength}$$
 
@@ -293,7 +394,7 @@ So, $7.5 \times 10^{14}\text{ Hz}$ for Violet light and $4.29 \times 10^{14}\tex
 
 ## Wave Theory of Light (`Physical Optics`)
 *(নতুন শুরু / তরঙ্গ মুখ)*
-
+![[wavefront_huygens_principle_ydse_interference_visualizer.html]]
 ### Wavefront & Huygens' Principle
 
 * **Wavefront:** *(Paraphrased note)* The surface or locus of all wave particles in an isotropic medium oscillating in the same phase is called the wavefront.
@@ -331,20 +432,11 @@ If two waves cross through a particle of a medium simultaneously, then each wave
 * **(v)** From alternative **bright** points, the path difference between the waves should be **even** multiples of half-wavelength of light.
 * **(vi)** From alternative dark points, the path difference between the waves should be **odd** multiples of half-wavelength of light.
 
-*[Diagram: Wavefronts from a `Source` passing through double slits $S_1$ and $S_2$, creating overlapping circular wavefronts and horizontal interference fringes on a screen to the right — Interference Pattern]*
-
----
-
+![[physics-1797071212485.webp|351]]
 ### Young's Double-Slit Experiment (`02/12/2026`)
 
-*[Diagram 1: Plane wavefront grid incident on slits $S_1$ and $S_2$ separated by $d$, located at distance $D$ from the `Screen` with points $P, Q, O, R$, vertical distance $y$, and angle $\theta$]*
-
-*[Diagram 2: Double slit $S_1, S_2$ at distance $D$ from a screen with central point $O$, fringe point $P$ at distance $y_m$, and angle $\theta$]*
 
 $$S_1P \sim S_2P \approx m\lambda$$
-
-**Right-angled triangle:**
-$$\text{অতিভুজ}^2 = \text{লম্ব}^2 + \text{ভূমি}^2$$
 
 #### Formulas & Variables
 * **Constructive / maxima / bright fringe:** $d \sin\theta = m\lambda$
@@ -380,7 +472,7 @@ Where:
 
 #### Experimental Setup & Formulas
 
-*[Diagram: Incident plane wavefronts passing through a single slit of width $a$, focused by a convex lens onto a `Screen` showing the diffraction intensity curve with `Central maxima`, `Central minima`, and `maxima` labeled]*
+![[physics-1797072336731.webp|326]]
 
 * **for maxima,** $a \sin\theta = \left(m + \frac{1}{2}\right)\lambda$
 * **for minima,** $a \sin\theta = m\lambda$

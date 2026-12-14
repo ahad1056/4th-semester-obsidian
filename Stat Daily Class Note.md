@@ -1484,7 +1484,7 @@ $$S = \{(i, j) : i, j \in \{1, 2, 3, 4, 5, 6\}\}$$
 Let $X$ = uppermost face of the red die ($R$) and $Y$ = uppermost face of the white die ($W$).
 
 1. **Same Face ($X = Y$):**
-   - Outcomes: $\{(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)\}$ — **$6$** outcomes *(corrected from `(3,2)` and `(6,8)` typos in the handwritten list)*.
+   - Outcomes: $\{(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)\}$ — **$6$** outcomes
    - Probability:
      $$P(X = Y) = \frac{6}{36} = \frac{1}{6}$$
 
@@ -1564,7 +1564,7 @@ From the table with total $N = 100$:
 ## 🌐 Law of Total Probability
 Suppose $B_1, B_2, \dots, B_n$ form a partition of the sample space $\Omega$ (mutually exclusive and exhaustive events with $P(B_i) > 0$). For any event $A$ in $\Omega$, $A$ can be decomposed across the partition[cite: 45]:
 $$A = A \cap \Omega = A \cap \left(\bigcup_{i=1}^{n} B_i\right) = \bigcup_{i=1}^{n} (A \cap B_i)$$
-*(Note: The handwritten derivation writes `A = A\Omega = A \cup \Omega` on the second line before substituting $\Omega = B_1 \cup B_2 \cup \dots \cup B_n$; in set theory, $A = A \cap \Omega$, and intersecting $A$ with the union $\bigcup_{i=1}^n B_i$ gives $\bigcup_{i=1}^n (A \cap B_i)$.)*[cite: 45]
+*(Note: The handwritten derivation writes $A=A\Omega = A \cup \Omega$ on the second line before substituting $\Omega = B_1 \cup B_2 \cup \dots \cup B_n$; in set theory, $A = A \cap \Omega$, and intersecting $A$ with the union $\bigcup_{i=1}^n B_i$ gives $\bigcup_{i=1}^n (A \cap B_i)$.)*[cite: 45]
 
 Since the events $A \cap B_i$ are mutually exclusive, taking probabilities gives:
 $$P(A) = \sum_{i=1}^{n} P(A \cap B_i) = \sum_{i=1}^{n} P(B_i)\,P(A \mid B_i)$$[cite: 45]

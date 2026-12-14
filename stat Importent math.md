@@ -625,3 +625,4 @@
 > * Probability of drawing $1$ Black ball:
 >   $$P(1B) = \frac{{}^3C_1}{{}^ {10}C_1} = \frac{3}{10} = \mathbf{0.3}$$
 
+![[stat Importent math-1797094048703.webp]]

@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electromagnetic Wave & Spectrum Visualizer — Obsidian Edition</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Hind Siliguri & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background-color: #070b14;
+      color: #f8fafc;
+    }
+    .math-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Minimal custom scrollbar for collapsible drawers */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.75);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    /* Smooth accordion chevron rotation */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden bg-[#070b14] text-slate-100 selection:bg-cyan-500 selection:text-slate-950 relative">
+
+  <!-- =====================================================================
+       1. PURE FULL-VIEWPORT VISUALIZATION CANVAS (UNOBSTRUCTED BY DEFAULT)
+       ===================================================================== -->
+  <main class="fixed inset-0 w-full h-full" id="canvasContainer">
+    <canvas id="simCanvas" class="cursor-grab active:cursor-grabbing" title="Drag to rotate 3D wave | Click spectrum bands to inspect"></canvas>
+  </main>
+
+  <!-- =====================================================================
+       2. ULTRA-MINIMAL FLOATING TOP BAR (VIEW PILLS & COLLAPSE TRIGGERS)
+       ===================================================================== -->
+  <header class="fixed top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
+    <!-- Left: 3 Focused Views + Quick Play/Pause -->
+    <div class="pointer-events-auto flex items-center gap-1 bg-slate-900/65 hover:bg-slate-900/85 backdrop-blur-md border border-slate-800/80 p-1 rounded-full shadow-lg transition overflow-x-auto max-w-[calc(100vw-11.5rem)] sm:max-w-none">
+      <nav class="flex items-center gap-1" id="topicTabs" aria-label="EM Wave View Selector">
+        <!-- Populated dynamically -->
+      </nav>
+      <div class="w-px h-4 bg-slate-800 mx-0.5 shrink-0"></div>
+      <button
+        id="quickPlayBtn"
+        onclick="togglePlay()"
+        title="Play / Pause (Space)"
+        class="w-7 h-7 shrink-0 rounded-full bg-slate-800/90 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs flex items-center justify-center transition active:scale-95"
+      >
+        <span id="quickPlayIcon">⏸</span>
+      </button>
+    </div>
+
+    <!-- Right: Collapsible Triggers for Controls & Explanation -->
+    <div class="pointer-events-auto flex items-center gap-1.5 bg-slate-900/65 hover:bg-slate-900/85 backdrop-blur-md border border-slate-800/80 p-1 rounded-full shadow-lg transition shrink-0">
+      <button
+        id="controlsToggleBtn"
+        onclick="togglePanel('controls')"
+        class="px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 hover:bg-slate-800/90 transition flex items-center gap-1.5"
+      >
+        <span class="text-sm leading-none">🎛️</span>
+        <span id="controlsBtnLabel" class="hidden sm:inline">কন্ট্রোল</span>
+      </button>
+
+      <button
+        id="notesToggleBtn"
+        onclick="togglePanel('notes')"
+        class="px-3 py-1.5 rounded-full text-xs font-medium text-cyan-300 hover:bg-cyan-500/15 transition flex items-center gap-1.5"
+      >
+        <span class="text-sm leading-none">📖</span>
+        <span id="notesBtnLabel" class="hidden sm:inline">ব্যাখ্যা</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       3. OPTIONAL COMPACT HUD PILL (ONLY VISIBLE WHEN ENABLED IN CONTROLS)
+       ===================================================================== -->
+  <div id="floatingHudPill" class="hidden fixed bottom-3 left-3 right-3 z-20 pointer-events-none flex justify-center">
+    <div id="hudContent" class="pointer-events-auto flex flex-wrap items-center gap-3 px-3.5 py-1.5 rounded-full bg-slate-900/75 backdrop-blur-md border border-slate-800/80 text-[11px] font-mono shadow-lg">
+      <!-- Populated when Live HUD is toggled ON -->
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. COLLAPSIBLE CONTROLS POPOVER (HIDDEN BY DEFAULT)
+       ===================================================================== -->
+  <section
+    id="controlsPanel"
+    aria-label="EM Wave Simulation Controls"
+    class="fixed top-14 right-3 w-[calc(100vw-1.5rem)] sm:w-[365px] z-40 bg-slate-900/92 backdrop-blur-xl border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden transition-all duration-200 origin-top-right scale-95 opacity-0 pointer-events-none"
+  >
+    <!-- Panel Header -->
+    <div class="px-3.5 py-2.5 bg-slate-950/60 border-b border-slate-800/80 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" id="statusDot"></span>
+        <span class="text-xs font-semibold text-slate-200" id="controlsPanelTitle">EM Wave কন্ট্রোল (Controls)</span>
+      </div>
+      <button onclick="closeAllPanels()" class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs flex items-center justify-center transition" title="Close">✕</button>
+    </div>
+
+    <div class="p-3.5 space-y-3 text-xs">
+      <!-- Playback & Overlay Toggles -->
+      <div class="flex items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5">
+          <button id="playPauseBtn" onclick="togglePlay()" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition flex items-center gap-1">
+            <span id="playPauseIcon">⏸</span>
+            <span id="playPauseText">Pause</span>
+          </button>
+          <button onclick="resetCurrentScene()" class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/70 transition" title="Reset">
+            ↺
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label class="flex items-center gap-1 cursor-pointer select-none text-[11px] text-slate-300 bg-slate-950/60 px-2 py-1.5 rounded-xl border border-slate-800">
+            <input type="checkbox" id="labelsToggleCheckbox" checked onchange="toggleDiagramLabels(this.checked)" class="accent-cyan-400 rounded" />
+            <span>Labels</span>
+          </label>
+          <label class="flex items-center gap-1 cursor-pointer select-none text-[11px] text-slate-300 bg-slate-950/60 px-2 py-1.5 rounded-xl border border-slate-800">
+            <input type="checkbox" id="hudToggleCheckbox" onchange="toggleCanvasHud(this.checked)" class="accent-cyan-400 rounded" />
+            <span>HUD</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Animation Speed Selector -->
+      <div class="space-y-1">
+        <div class="flex justify-between text-[11px] text-slate-400">
+          <span id="speedLabel">গতি (Animation Speed)</span>
+          <span class="font-mono text-cyan-400" id="sceneTagBadge">1 / 3</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+          <button onclick="setTimeScale(0.25)" data-speed="0.25" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">0.25x</button>
+          <button onclick="setTimeScale(0.5)" data-speed="0.5" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">0.5x</button>
+          <button onclick="setTimeScale(1.0)" data-speed="1" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">1x</button>
+          <button onclick="setTimeScale(1.5)" data-speed="1.5" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">1.5x</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Topic-Specific Controls -->
+      <div class="pt-2 border-t border-slate-800/80 space-y-2" id="dynamicControlsArea">
+        <!-- Populated per active scene -->
+      </div>
+
+      <!-- Compact Live Readout -->
+      <div class="pt-2 border-t border-slate-800/80">
+        <div id="telemetryGrid" class="grid grid-cols-2 gap-1.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. COLLAPSIBLE THEORY & SPECTRUM DRAWER (HIDDEN BY DEFAULT)
+       ===================================================================== -->
+  <aside
+    id="notesDrawer"
+    aria-label="EM Wave Theory and Spectrum Notes"
+    class="fixed top-14 right-3 bottom-3 w-[calc(100vw-1.5rem)] sm:w-[420px] z-40 bg-slate-900/94 backdrop-blur-xl border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-250 translate-x-[110%] opacity-0 pointer-events-none"
+  >
+    <!-- Drawer Header -->
+    <div class="px-3.5 py-2.5 bg-slate-950/60 border-b border-slate-800/80 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold text-cyan-400" id="drawerTopicBadge">Theory & Spectrum</span>
+        <button id="langToggleBtn" onclick="toggleLanguage()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition">
+          🌐 <span id="langLabel">বাংলা + EN</span>
+        </button>
+      </div>
+      <button onclick="closeAllPanels()" class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold transition" title="Close">
+        ✕
+      </button>
+    </div>
+
+    <!-- Scrollable Collapsible Accordions Inside Drawer -->
+    <div class="flex-1 overflow-y-auto p-3.5 space-y-2.5" id="drawerBodyContent">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL SIMULATION STATE
+    // =========================================================================
+    const SPEED_OF_LIGHT = 3e8; // c = 3 × 10^8 m/s
+
+    const state = {
+      scene: 1, // 1: 3D EM Wave (E ⊥ B ⊥ c), 2: EM Spectrum Flow & VIBGYOR, 3: Wave Speed Relation (c = fλ)
+      lang: 'bn', // 'bn' | 'en'
+      isPlaying: true,
+      timeScale: 1.0,
+      simTime: 0,
+      lastTimestamp: null,
+      activePanel: null, // null | 'controls' | 'notes' (both collapsed by default!)
+      showLabels: true,
+      showCanvasHud: false,
+
+      // Scene 1: 3D EM Wave Oscillation along horizontal propagation axis
+      s1: {
+        yaw: -0.34,         // 3D rotation angle around Y
+        pitch: 0.28,        // 3D tilt angle around X
+        freqScale: 1.0,     // visual frequency multiplier (0.5x to 2.2x)
+        showE: true,
+        showB: true,
+        showVectors: true,
+      },
+
+      // Scene 2: Electromagnetic Spectrum Flow (Left: High f / Short λ  <--->  Right: Low f / Long λ)
+      s2: {
+        // Normalized cursor position along spectrum: 0.0 (Gamma ray) -> 0.5 (Visible VIBGYOR) -> 1.0 (Radio wave)
+        cursorPos: 0.50,
+      },
+
+      // Scene 3: Side-by-Side c = f * λ Comparison (High f vs Low f at identical speed c)
+      s3: {
+        freqRatio: 2.0, // Wave A has 2x frequency and 0.5x wavelength of Wave B, both moving at c
+      }
+    };
+
+    // Interactive pointer drag state for 3D rotation (Scene 1) & Spectrum scrubbing (Scene 2)
+    const pointer = {
+      isDown: false,
+      moved: false,
+      startX: 0,
+      startY: 0,
+      startYaw: 0,
+      startPitch: 0,
+    };
+
+    // Hit-test rectangles for spectrum bands in Scene 2
+    let spectrumBandHitboxes = [];
+    let spectrumTrackBounds = null;
+
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+
+    // =========================================================================
+    // 2. SPECTRUM DATA (ORDERED LEFT-TO-RIGHT: GAMMA -> X-RAY -> UV -> VIBGYOR -> IR -> MICRO -> RADIO)
+    // =========================================================================
+    const spectrumBands = [
+      {
+        id: 'gamma',
+        nameEn: 'Gamma ray',
+        nameBn: 'গামা রশ্মি (Gamma)',
+        shortEn: 'Gamma',
+        posMin: 0.00,
+        posMax: 0.13,
+        centerPos: 0.065,
+        logFreqMin: 19.5,
+        logFreqMax: 21.0,
+        color: '#c084fc',
+        descBn: 'সর্বোচ্চ কম্পাঙ্ক ও ক্ষুদ্রতম তরঙ্গদৈর্ঘ্য (< 10⁻¹² m); নিউক্লীয় বিক্রিয়া থেকে উৎপন্ন।',
+        descEn: 'Highest frequency & shortest wavelength (< 10⁻¹² m); emitted by nuclear transitions.'
+      },
+      {
+        id: 'xray',
+        nameEn: 'X-ray',
+        nameBn: 'এক্স-রে (X-ray)',
+        shortEn: 'X-ray',
+        posMin: 0.13,
+        posMax: 0.26,
+        centerPos: 0.195,
+        logFreqMin: 17.0,
+        logFreqMax: 19.5,
+        color: '#818cf8',
+        descBn: 'অত্যন্ত উচ্চ ভেদনক্ষমতা সম্পন্ন তরঙ্গ; চিকিৎসা ও ক্রিস্টাল গঠনে ব্যবহৃত।',
+        descEn: 'High-energy radiation used in medical imaging and crystallography.'
+      },
+      {
+        id: 'uv',
+        nameEn: 'Ultra violet',
+        nameBn: 'অতিবেগুনি (UV)',
+        shortEn: 'UV',
+        posMin: 0.26,
+        posMax: 0.39,
+        centerPos: 0.325,
+        logFreqMin: 14.88,
+        logFreqMax: 17.0,
+        color: '#a855f7',
+        descBn: 'দৃশ্যমান বেগুনি আলোর বামে অবস্থিত; তরঙ্গদৈর্ঘ্য 10 nm থেকে 400 nm পর্যন্ত।',
+        descEn: 'Just shorter than Violet light (10 nm – 400 nm); causes fluorescence.'
+      },
+      {
+        id: 'visible',
+        nameEn: 'Visible Light (VIBGYOR)',
+        nameBn: 'দৃশ্যমান আলো (VIBGYOR)',
+        shortEn: 'VIBGYOR',
+        posMin: 0.39,
+        posMax: 0.61,
+        centerPos: 0.50,
+        logFreqMin: 14.63, // ~4.28e14 Hz (700 nm Red)
+        logFreqMax: 14.88, // ~7.50e14 Hz (400 nm Violet)
+        color: '#34d399',
+        descBn: 'মানুষের চোখে দৃশ্যমান একমাত্র অংশ (400 nm – 700 nm): বে-নী-আ-স-হ-ক-লা (VIBGYOR)।',
+        descEn: 'Only portion visible to human eyes (400 nm – 700 nm): Violet to Red.'
+      },
+      {
+        id: 'ir',
+        nameEn: 'Infra Red',
+        nameBn: 'অবলোহিত (Infra Red)',
+        shortEn: 'IR',
+        posMin: 0.61,
+        posMax: 0.74,
+        centerPos: 0.675,
+        logFreqMin: 11.5,
+        logFreqMax: 14.63,
+        color: '#fb7185',
+        descBn: 'দৃশ্যমান লাল আলোর ডানে অবস্থিত; তাপীয় বিকিরণ ও রিমোট কন্ট্রোলে ব্যবহৃত।',
+        descEn: 'Just longer than Red light; associated with thermal radiation and night vision.'
+      },
+      {
+        id: 'microwave',
+        nameEn: 'Micro wave',
+        nameBn: 'মাইক্রোওয়েভ (Microwave)',
+        shortEn: 'Micro',
+        posMin: 0.74,
+        posMax: 0.87,
+        centerPos: 0.805,
+        logFreqMin: 9.0,
+        logFreqMax: 11.5,
+        color: '#fb923c',
+        descBn: 'রাডার, স্যাটেলাইট যোগাযোগ ও মাইক্রোওয়েভ ওভেনে ব্যবহৃত হয়।',
+        descEn: 'Used in radar, satellite communication, and microwave ovens.'
+      },
+      {
+        id: 'radio',
+        nameEn: 'Radio wave',
+        nameBn: 'রেডিও তরঙ্গ (Radio wave)',
+        shortEn: 'Radio',
+        posMin: 0.87,
+        posMax: 1.00,
+        centerPos: 0.935,
+        logFreqMin: 5.0,
+        logFreqMax: 9.0,
+        color: '#facc15',
+        descBn: 'দীর্ঘতম তরঙ্গদৈর্ঘ্য ও সর্বনিম্ন কম্পাঙ্ক; বেতার ও টেলিভিশন সম্প্রচারে ব্যবহৃত।',
+        descEn: 'Longest wavelength & lowest frequency; used in radio/TV broadcasting.'
+      }
+    ];
+
+    const vibgyorColors = [
+      { letter: 'V', name: 'Violet', nm: 410, hex: '#8b5cf6', pos: 0.405 },
+      { letter: 'I', name: 'Indigo', nm: 445, hex: '#6366f1', pos: 0.435 },
+      { letter: 'B', name: 'Blue',   nm: 475, hex: '#3b82f6', pos: 0.468 },
+      { letter: 'G', name: 'Green',  nm: 530, hex: '#22c55e', pos: 0.500 },
+      { letter: 'Y', name: 'Yellow', nm: 580, hex: '#eab308', pos: 0.532 },
+      { letter: 'O', name: 'Orange', nm: 610, hex: '#f97316', pos: 0.565 },
+      { letter: 'R', name: 'Red',    nm: 670, hex: '#ef4444', pos: 0.595 },
+    ];
+
+    function getSpectrumMetrics(pos) {
+      const clamped = Math.max(0.01, Math.min(0.99, pos));
+      const band = spectrumBands.find((b) => clamped >= b.posMin && clamped <= b.posMax) || spectrumBands[3];
+
+      // Interpolate log10(frequency) smoothly across the band (left = higher f, right = lower f)
+      const localT = (clamped - band.posMin) / Math.max(0.001, band.posMax - band.posMin);
+      const logFreq = band.logFreqMax - localT * (band.logFreqMax - band.logFreqMin);
+      const freqHz = Math.pow(10, logFreq);
+      const wavelengthM = SPEED_OF_LIGHT / freqHz;
+
+      // Determine exact color (true spectral color if inside VIBGYOR, otherwise band accent color)
+      let activeColor = band.color;
+      let subLabel = '';
+      if (band.id === 'visible') {
+        const nm = wavelengthM * 1e9;
+        activeColor = wavelengthToColor(nm, 1);
+        // Find closest VIBGYOR letter
+        let closest = vibgyorColors[0];
+        let minDiff = Infinity;
+        vibgyorColors.forEach((vc) => {
+          const d = Math.abs(vc.nm - nm);
+          if (d < minDiff) {
+            minDiff = d;
+            closest = vc;
+          }
+        });
+        subLabel = `${closest.letter} — ${closest.name} (${Math.round(nm)} nm)`;
+      }
+
+      return {
+        band,
+        freqHz,
+        wavelengthM,
+        activeColor,
+        subLabel,
+      };
+    }
+
+    function formatScientific(val, unit) {
+      if (val >= 1e-3 && val < 1e3) {
+        return `${val.toPrecision(3)} ${unit}`;
+      }
+      const exp = Math.floor(Math.log10(val));
+      const mantissa = val / Math.pow(10, exp);
+      return `${mantissa.toFixed(2)} × 10^${exp} ${unit}`;
+    }
+
+    function wavelengthToColor(nm, alpha = 1) {
+      let r = 0, g = 0, b = 0;
+      if (nm < 400) { r = 0.58; g = 0.25; b = 0.98; }
+      else if (nm >= 400 && nm < 440) {
+        r = -(nm - 440) / (440 - 400);
+        g = 0;
+        b = 1;
+      } else if (nm >= 440 && nm < 490) {
+        r = 0;
+        g = (nm - 440) / (490 - 440);
+        b = 1;
+      } else if (nm >= 490 && nm < 510) {
+        r = 0;
+        g = 1;
+        b = -(nm - 510) / (510 - 490);
+      } else if (nm >= 510 && nm < 580) {
+        r = (nm - 510) / (580 - 510);
+        g = 1;
+        b = 0;
+      } else if (nm >= 580 && nm < 645) {
+        r = 1;
+        g = -(nm - 645) / (645 - 580);
+        b = 0;
+      } else if (nm >= 645 && nm <= 750) {
+        r = 1;
+        g = 0;
+        b = 0;
+      } else {
+        r = 0.95; g = 0.25; b = 0.35;
+      }
+      return `rgba(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}, ${alpha})`;
+    }
+
+    // =========================================================================
+    // 3. UI & COLLAPSIBLE DRAWER CONTROLLERS
+    // =========================================================================
+    const topicsMeta = {
+      1: { tabBn: '1. 3D EM Wave (E ⊥ B)', tabEn: '1. 3D EM Wave' },
+      2: { tabBn: '2. EM Spectrum (VIBGYOR)', tabEn: '2. EM Spectrum' },
+      3: { tabBn: '3. Speed Relation (c = fλ)', tabEn: '3. c = fλ Relation' },
+    };
+
+    function togglePanel(panelName) {
+      state.activePanel = state.activePanel === panelName ? null : panelName;
+      syncPanelVisibility();
+    }
+
+    function closeAllPanels() {
+      state.activePanel = null;
+      syncPanelVisibility();
+    }
+
+    function syncPanelVisibility() {
+      const controlsPanel = document.getElementById('controlsPanel');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const controlsBtn = document.getElementById('controlsToggleBtn');
+      const notesBtn = document.getElementById('notesToggleBtn');
+
+      if (state.activePanel === 'controls') {
+        controlsPanel.classList.remove('scale-95', 'opacity-0', 'pointer-events-none');
+        controlsPanel.classList.add('scale-100', 'opacity-100', 'pointer-events-auto');
+        controlsBtn.classList.add('bg-indigo-600', 'text-white');
+        controlsBtn.classList.remove('text-slate-200', 'hover:bg-slate-800/90');
+      } else {
+        controlsPanel.classList.add('scale-95', 'opacity-0', 'pointer-events-none');
+        controlsPanel.classList.remove('scale-100', 'opacity-100', 'pointer-events-auto');
+        controlsBtn.classList.remove('bg-indigo-600', 'text-white');
+        controlsBtn.classList.add('text-slate-200', 'hover:bg-slate-800/90');
+      }
+
+      if (state.activePanel === 'notes') {
+        notesDrawer.classList.remove('translate-x-[110%]', 'opacity-0', 'pointer-events-none');
+        notesDrawer.classList.add('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        notesBtn.classList.add('bg-cyan-500', 'text-slate-950');
+        notesBtn.classList.remove('text-cyan-300', 'hover:bg-cyan-500/15');
+      } else {
+        notesDrawer.classList.add('translate-x-[110%]', 'opacity-0', 'pointer-events-none');
+        notesDrawer.classList.remove('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        notesBtn.classList.remove('bg-cyan-500', 'text-slate-950');
+        notesBtn.classList.add('text-cyan-300', 'hover:bg-cyan-500/15');
+      }
+    }
+
+    function selectScene(num) {
+      state.scene = num;
+      state.simTime = 0;
+      state.isPlaying = true;
+      canvas.style.cursor = num === 1 ? 'grab' : 'pointer';
+      renderTabs();
+      renderDynamicControls();
+      renderDrawerNotes();
+      updatePlayPauseUI();
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'bn' ? 'en' : 'bn';
+      renderTabs();
+      renderDynamicControls();
+      renderDrawerNotes();
+    }
+
+    function togglePlay() {
+      state.isPlaying = !state.isPlaying;
+      updatePlayPauseUI();
+    }
+
+    function updatePlayPauseUI() {
+      const icon = document.getElementById('playPauseIcon');
+      const quickIcon = document.getElementById('quickPlayIcon');
+      const text = document.getElementById('playPauseText');
+      const dot = document.getElementById('statusDot');
+      if (state.isPlaying) {
+        icon.textContent = '⏸';
+        quickIcon.textContent = '⏸';
+        text.textContent = 'Pause';
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+      } else {
+        icon.textContent = '▶';
+        quickIcon.textContent = '▶';
+        text.textContent = 'Play';
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-amber-400';
+      }
+    }
+
+    function setTimeScale(speed) {
+      state.timeScale = speed;
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        const val = parseFloat(btn.getAttribute('data-speed'));
+        if (Math.abs(val - state.timeScale) < 0.001) {
+          btn.className = 'speed-btn py-1 rounded-lg text-[11px] font-mono bg-indigo-600 text-white font-bold shadow';
+        } else {
+          btn.className = 'speed-btn py-1 rounded-lg text-[11px] font-mono text-slate-400 hover:text-white';
+        }
+      });
+    }
+
+    function toggleDiagramLabels(checked) {
+      state.showLabels = checked;
+    }
+
+    function toggleCanvasHud(checked) {
+      state.showCanvasHud = checked;
+      const pill = document.getElementById('floatingHudPill');
+      if (checked) pill.classList.remove('hidden');
+      else pill.classList.add('hidden');
+    }
+
+    function resetCurrentScene() {
+      state.simTime = 0;
+      state.isPlaying = true;
+      if (state.scene === 1) {
+        state.s1.yaw = -0.34;
+        state.s1.pitch = 0.28;
+        state.s1.freqScale = 1.0;
+        state.s1.showE = true;
+        state.s1.showB = true;
+        state.s1.showVectors = true;
+      } else if (state.scene === 2) {
+        state.s2.cursorPos = 0.50;
+      } else if (state.scene === 3) {
+        state.s3.freqRatio = 2.0;
+      }
+      renderDynamicControls();
+      updatePlayPauseUI();
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('topicTabs');
+      const isBn = state.lang === 'bn';
+      container.innerHTML = '';
+      for (let i = 1; i <= 3; i++) {
+        const active = state.scene === i;
+        const btn = document.createElement('button');
+        btn.onclick = () => selectScene(i);
+        btn.className = active
+          ? 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-indigo-600 to-cyan-600 text-white shadow whitespace-nowrap transition'
+          : 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 whitespace-nowrap transition';
+        btn.textContent = isBn ? topicsMeta[i].tabBn : topicsMeta[i].tabEn;
+        container.appendChild(btn);
+      }
+      document.getElementById('controlsBtnLabel').textContent = isBn ? 'কন্ট্রোল' : 'Controls';
+      document.getElementById('notesBtnLabel').textContent = isBn ? 'ব্যাখ্যা' : 'Notes';
+      document.getElementById('langLabel').textContent = isBn ? 'বাংলা + EN' : 'English';
+      document.getElementById('sceneTagBadge').textContent = `${state.scene} / 3`;
+    }
+
+    function renderDynamicControls() {
+      const area = document.getElementById('dynamicControlsArea');
+      const isBn = state.lang === 'bn';
+      const s = state.scene;
+
+      if (s === 1) {
+        area.innerHTML = `
+          <div class="bg-slate-950/70 px-2.5 py-2 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-300">Frequency (f) / Wavelength (λ):</span>
+              <span class="font-mono text-cyan-400 font-semibold">${state.s1.freqScale.toFixed(1)}× f₀</span>
+            </div>
+            <input type="range" min="0.5" max="2.2" step="0.1" value="${state.s1.freqScale}" oninput="setS1Freq(this.value)" class="w-full accent-cyan-400" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="toggleS1Field('E')" class="py-1.5 px-1.5 rounded-xl text-[11px] font-semibold transition ${state.s1.showE ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-400'}">
+              E⃗ Field (y)
+            </button>
+            <button onclick="toggleS1Field('B')" class="py-1.5 px-1.5 rounded-xl text-[11px] font-semibold transition ${state.s1.showB ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400'}">
+              B⃗ Field (z)
+            </button>
+            <button onclick="toggleS1Field('V')" class="py-1.5 px-1.5 rounded-xl text-[11px] font-semibold transition ${state.s1.showVectors ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400'}">
+              Vectors
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+            <button onclick="setS1Camera(-0.34, 0.28)" class="py-1 px-1.5 rounded-lg text-[10px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+              3D Iso View
+            </button>
+            <button onclick="setS1Camera(0, 0)" class="py-1 px-1.5 rounded-lg text-[10px] font-mono bg-slate-800 hover:bg-slate-700 text-cyan-300 transition">
+              Side (E⃗ only)
+            </button>
+            <button onclick="setS1Camera(0, 1.35)" class="py-1 px-1.5 rounded-lg text-[10px] font-mono bg-slate-800 hover:bg-slate-700 text-amber-300 transition">
+              Top (B⃗ only)
+            </button>
+          </div>
+        `;
+      } else if (s === 2) {
+        const metrics = getSpectrumMetrics(state.s2.cursorPos);
+        area.innerHTML = `
+          <div class="bg-slate-950/70 px-2.5 py-2 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-300">${isBn ? '← উচ্চ f / ক্ষুদ্র λ' : '← High f / Short λ'}</span>
+              <span class="font-mono font-semibold" style="color:${metrics.activeColor}">${metrics.band.shortEn}</span>
+              <span class="text-slate-300">${isBn ? 'নিম্ন f / দীর্ঘ λ →' : 'Low f / Long λ →'}</span>
+            </div>
+            <input type="range" min="0.02" max="0.98" step="0.005" value="${state.s2.cursorPos}" oninput="setS2Cursor(this.value)" class="w-full accent-cyan-400" />
+          </div>
+
+          <div class="grid grid-cols-4 gap-1">
+            ${spectrumBands
+              .map(
+                (b) => `<button onclick="setS2Cursor(${b.centerPos})" class="py-1 px-1 rounded-lg text-[10px] font-semibold transition ${
+                  metrics.band.id === b.id ? 'bg-cyan-500 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                }">${b.shortEn}</button>`
+              )
+              .join('')}
+          </div>
+        `;
+      } else if (s === 3) {
+        area.innerHTML = `
+          <div class="bg-slate-950/70 px-2.5 py-2 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-300">Frequency Ratio (f₁ / f₂):</span>
+              <span class="font-mono text-amber-400 font-semibold">${state.s3.freqRatio.toFixed(1)}× (λ₁ = ${(1 / state.s3.freqRatio).toFixed(2)} λ₂)</span>
+            </div>
+            <input type="range" min="1.5" max="4.0" step="0.5" value="${state.s3.freqRatio}" oninput="setS3Ratio(this.value)" class="w-full accent-amber-400" />
+          </div>
+        `;
+      }
+    }
+
+    function setS1Freq(v) { state.s1.freqScale = parseFloat(v); renderDynamicControls(); }
+    function toggleS1Field(which) {
+      if (which === 'E') state.s1.showE = !state.s1.showE;
+      if (which === 'B') state.s1.showB = !state.s1.showB;
+      if (which === 'V') state.s1.showVectors = !state.s1.showVectors;
+      renderDynamicControls();
+    }
+    function setS1Camera(yaw, pitch) {
+      state.s1.yaw = yaw;
+      state.s1.pitch = pitch;
+    }
+    function setS2Cursor(pos) {
+      state.s2.cursorPos = parseFloat(pos);
+      renderDynamicControls();
+    }
+    function setS3Ratio(r) {
+      state.s3.freqRatio = parseFloat(r);
+      renderDynamicControls();
+    }
+
+    // =========================================================================
+    // 4. BILINGUAL COLLAPSIBLE EXPLANATION NOTES (EXACT USER THEORY & SPECTRUM FLOW)
+    // =========================================================================
+    function renderDrawerNotes() {
+      const isBn = state.lang === 'bn';
+      const container = document.getElementById('drawerBodyContent');
+      document.getElementById('drawerTopicBadge').textContent = isBn ? 'তত্ত্ব ও বর্ণালী (Theory & Spectrum)' : 'Theory & Spectrum';
+
+      if (isBn) {
+        container.innerHTML = `
+          <h2 class="text-sm font-bold text-white leading-snug px-0.5">
+            📡 তড়িৎচুম্বকীয় তরঙ্গ ও বর্ণালী (Theory & Spectrum)
+          </h2>
+
+          <!-- Accordion 1: Theory & Speed of Light -->
+          <details class="group bg-slate-950/65 border border-slate-800/90 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-cyan-300 hover:bg-slate-800/40 transition select-none">
+              <span>⚡ তড়িৎচুম্বকীয় তরঙ্গের তত্ত্ব (EM Wave Theory)</span>
+              <span class="chevron-icon text-slate-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-300 space-y-2 border-t border-slate-800/70 leading-relaxed">
+              <p><b>তত্ত্ব:</b> তড়িৎচুম্বকীয় তরঙ্গ (Electromagnetic Wave) হলো পরস্পর সমদশায় স্পন্দিত তড়িৎ ক্ষেত্র (<span class="math-font text-cyan-300">E⃗</span>) এবং চৌম্বক ক্ষেত্র (<span class="math-font text-amber-300">B⃗</span>)-এর সমন্বয়ে গঠিত তরঙ্গ, যা শূন্য মাধ্যমে আলোর বেগে (<span class="math-font text-emerald-300">c</span>) অগ্রসর হয়। এখানে তড়িৎ ক্ষেত্র এবং চৌম্বক ক্ষেত্র উভয়েই পরস্পরের সাথে লম্বভাবে (<span class="math-font">E⃗ ⊥ B⃗</span>) এবং তরঙ্গ ও শক্তি সঞ্চালনের অভিমুখের সাথেও লম্বভাবে (<span class="math-font">90°</span>) কম্পিত হয়।</p>
+              <div class="p-2 rounded-lg bg-slate-900 border border-slate-800 font-mono text-[11px] space-y-1">
+                <div class="text-emerald-300">• শূন্য মাধ্যমে আলোর বেগ: c = 3 × 10⁸ ms⁻¹</div>
+                <div class="text-cyan-300">• তরঙ্গ সমীকরণ: v = fλ  (বেগ = কম্পাঙ্ক × তরঙ্গদৈর্ঘ্য)</div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Accordion 2: Electromagnetic Spectrum Flow -->
+          <details class="group bg-indigo-950/25 border border-indigo-500/30 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-indigo-300 hover:bg-indigo-500/10 transition select-none">
+              <span>🌈 তড়িৎচুম্বকীয় বর্ণালী প্রবাহ (EM Spectrum Flow)</span>
+              <span class="chevron-icon text-indigo-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-200 space-y-2 border-t border-indigo-500/20 leading-relaxed">
+              <div class="p-2.5 rounded-lg bg-slate-950/85 border border-slate-800 font-mono text-[11px] leading-relaxed">
+                <div class="text-emerald-300 font-semibold">• দৃশ্যমান আলো (Visible light) → VIBGYOR</div>
+                <div class="text-purple-300 mt-1">• ক্ষুদ্রতর তরঙ্গদৈর্ঘ্য / উচ্চতর কম্পাঙ্ক (VIBGYOR-এর বামে):<br>
+                  <span class="pl-2 text-slate-200">← Ultra violet ← X-ray ↓ Gamma ray</span>
+                </div>
+                <div class="text-amber-300 mt-1">• দীর্ঘতর তরঙ্গদৈর্ঘ্য / নিম্নতর কম্পাঙ্ক (VIBGYOR-এর ডানে):<br>
+                  <span class="pl-2 text-slate-200">→ Infra Red → Micro wave ↓ Radio wave</span>
+                </div>
+                <div class="text-cyan-300 mt-1.5 pt-1.5 border-t border-slate-800 text-center">
+                  ← Frequency  ⟷  Wave length →
+                </div>
+              </div>
+            </div>
+          </details>
+        `;
+      } else {
+        container.innerHTML = `
+          <h2 class="text-sm font-bold text-white leading-snug px-0.5">
+            📡 Theory & Spectrum
+          </h2>
+
+          <details class="group bg-slate-950/65 border border-slate-800/90 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-cyan-300 hover:bg-slate-800/40 transition select-none">
+              <span>⚡ Electromagnetic Wave Theory</span>
+              <span class="chevron-icon text-slate-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-300 space-y-2 border-t border-slate-800/70 leading-relaxed">
+              <p>An electromagnetic wave consists of synchronized electric (<span class="math-font text-cyan-300">E⃗</span>) and magnetic (<span class="math-font text-amber-300">B⃗</span>) field oscillations traveling through a vacuum at the speed of light, where both fields oscillate perpendicular to each other as well as to the direction of wave and energy propagation.</p>
+              <div class="p-2 rounded-lg bg-slate-900 border border-slate-800 font-mono text-[11px] space-y-1">
+                <div class="text-emerald-300">• c = 3 × 10⁸ ms⁻¹</div>
+                <div class="text-cyan-300">• v = fλ  (Speed = frequency × wavelength)</div>
+              </div>
+            </div>
+          </details>
+
+          <details class="group bg-indigo-950/25 border border-indigo-500/30 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-indigo-300 hover:bg-indigo-500/10 transition select-none">
+              <span>🌈 Electromagnetic Spectrum Flow</span>
+              <span class="chevron-icon text-indigo-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-200 space-y-2 border-t border-indigo-500/20 leading-relaxed">
+              <div class="p-2.5 rounded-lg bg-slate-950/85 border border-slate-800 font-mono text-[11px] leading-relaxed">
+                <div class="text-emerald-300 font-semibold">• Visible light → VIBGYOR</div>
+                <div class="text-purple-300 mt-1">• Towards shorter wavelength / higher frequency (left of VIBGYOR):<br>
+                  <span class="pl-2 text-slate-200">← Ultra violet ← X-ray ↓ Gamma ray</span>
+                </div>
+                <div class="text-amber-300 mt-1">• Towards longer wavelength / lower frequency (right of VIBGYOR):<br>
+                  <span class="pl-2 text-slate-200">→ Infra Red → Micro wave ↓ Radio wave</span>
+                </div>
+                <div class="text-cyan-300 mt-1.5 pt-1.5 border-t border-slate-800 text-center">
+                  ← Frequency  ⟷  Wave length →
+                </div>
+              </div>
+            </div>
+          </details>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 5. POINTER (3D ORBIT & SPECTRUM CLICK/DRAG) + KEYBOARD INTERACTIONS
+    // =========================================================================
+    function getCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top,
+      };
+    }
+
+    function handlePointerDown(e) {
+      const pt = getCanvasCoords(e);
+      pointer.isDown = true;
+      pointer.moved = false;
+      pointer.startX = pt.x;
+      pointer.startY = pt.y;
+      pointer.startYaw = state.s1.yaw;
+      pointer.startPitch = state.s1.pitch;
+
+      if (state.scene === 2) {
+        updateSpectrumFromPoint(pt.x, pt.y);
+      }
+    }
+
+    function handlePointerMove(e) {
+      if (!pointer.isDown) return;
+      const pt = getCanvasCoords(e);
+      const dx = pt.x - pointer.startX;
+      const dy = pt.y - pointer.startY;
+      if (Math.hypot(dx, dy) > 4) pointer.moved = true;
+
+      if (state.scene === 1) {
+        state.s1.yaw = Math.max(-1.25, Math.min(1.25, pointer.startYaw + dx * 0.0065));
+        state.s1.pitch = Math.max(-1.35, Math.min(1.45, pointer.startPitch + dy * 0.0065));
+      } else if (state.scene === 2) {
+        updateSpectrumFromPoint(pt.x, pt.y);
+      }
+    }
+
+    function handlePointerUp() {
+      if (pointer.isDown && !pointer.moved) {
+        if (state.activePanel !== null) {
+          closeAllPanels();
+        } else if (state.scene !== 2) {
+          togglePlay();
+        }
+      }
+      pointer.isDown = false;
+    }
+
+    function updateSpectrumFromPoint(px, py) {
+      // Check if user clicked any band card directly
+      for (const box of spectrumBandHitboxes) {
+        if (px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h) {
+          const rel = (px - box.x) / Math.max(1, box.w);
+          state.s2.cursorPos = Math.max(0.01, Math.min(0.99, box.posMin + rel * (box.posMax - box.posMin)));
+          if (state.activePanel === 'controls') renderDynamicControls();
+          return;
+        }
+      }
+      // Or scrubbed along the horizontal spectrum track
+      if (spectrumTrackBounds && px >= spectrumTrackBounds.x - 16 && px <= spectrumTrackBounds.x + spectrumTrackBounds.w + 16) {
+        const rel = (px - spectrumTrackBounds.x) / Math.max(1, spectrumTrackBounds.w);
+        state.s2.cursorPos = Math.max(0.01, Math.min(0.99, rel));
+        if (state.activePanel === 'controls') renderDynamicControls();
+      }
+    }
+
+    canvas.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('mousemove', handlePointerMove);
+    window.addEventListener('mouseup', handlePointerUp);
+    canvas.addEventListener('touchstart', handlePointerDown, { passive: true });
+    window.addEventListener('touchmove', handlePointerMove, { passive: true });
+    window.addEventListener('touchend', handlePointerUp);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllPanels();
+      else if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        togglePlay();
+      } else if (['1', '2', '3'].includes(e.key) && document.activeElement.tagName !== 'INPUT') {
+        selectScene(parseInt(e.key, 10));
+      }
+    });
+
+    // =========================================================================
+    // 6. HIGH-DPI CANVAS SETUP & DRAWING HELPERS
+    // =========================================================================
+    function resizeCanvas() {
+      const container = document.getElementById('canvasContainer');
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvasWidth = rect.width;
+      canvasHeight = rect.height;
+      canvas.width = Math.round(canvasWidth * dpr);
+      canvas.height = Math.round(canvasHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    function drawPillBadge(x, y, text, color) {
+      if (!state.showLabels) return;
+      ctx.save();
+      ctx.font = '600 10.5px "Inter", "Hind Siliguri", sans-serif';
+      const tw = ctx.measureText(text).width;
+      const boxW = tw + 12;
+      const boxH = 19;
+      ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(x - boxW / 2, y - boxH / 2, boxW, boxH, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x, y + 0.5);
+      ctx.restore();
+    }
+
+    function drawArrow(x1, y1, x2, y2, color, lineWidth = 2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 3) return;
+      const angle = Math.atan2(dy, dx);
+      const head = Math.min(9, len * 0.38);
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = lineWidth;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function updateTelemetry(items) {
+      document.getElementById('telemetryGrid').innerHTML = items
+        .map(
+          (item) => `
+        <div class="bg-slate-950/75 border border-slate-800/80 rounded-xl px-2.5 py-1.5 flex flex-col justify-center">
+          <span class="text-[10px] text-slate-400 leading-tight">${item.label}</span>
+          <span class="font-mono text-xs font-bold ${item.color} leading-tight mt-0.5">${item.value}</span>
+        </div>
+      `
+        )
+        .join('');
+
+      if (state.showCanvasHud) {
+        document.getElementById('hudContent').innerHTML = items
+          .map((item) => `<span><span class="text-slate-400">${item.label}:</span> <strong class="${item.color}">${item.value}</strong></span>`)
+          .join('<span class="text-slate-700">|</span>');
+      }
+    }
+
+    // =========================================================================
+    // 7. SCENE 1: 3D ELECTROMAGNETIC WAVE (E ⊥ B ⊥ c)
+    // =========================================================================
+    function renderScene1Wave3D() {
+      const { yaw, pitch, freqScale, showE, showB, showVectors } = state.s1;
+      const isBn = state.lang === 'bn';
+
+      const cx = canvasWidth * 0.50;
+      const cy = canvasHeight * 0.53;
+      const halfSpan = Math.min(canvasWidth * 0.40, 340);
+      const amp = Math.min(canvasHeight * 0.24, 118);
+
+      // 3D Orthogonal Projection (X = propagation along horizontal axis, Y = vertical E-field, Z = depth B-field)
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      const cosP = Math.cos(pitch);
+      const sinP = Math.sin(pitch);
+
+      function project3D(x, y, z) {
+        // Rotate around Y axis (yaw)
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        // Rotate around X axis (pitch)
+        const y2 = y * cosP - z1 * sinP;
+        return {
+          sx: cx + x1,
+          sy: cy - y2, // positive Y goes UP on screen
+        };
+      }
+
+      // 1. Draw 3D Coordinate Axes at Left Origin (-halfSpan)
+      const originX = -halfSpan - 16;
+      const pOrigin = project3D(originX, 0, 0);
+      const pEndX = project3D(halfSpan + 36, 0, 0);
+      const pTopY = project3D(originX, amp + 26, 0);
+      const pFrontZ = project3D(originX, 0, amp + 26);
+      const pBackZ = project3D(originX, 0, -amp - 16);
+
+      // Main Propagation Axis (X-axis)
+      drawArrow(pOrigin.sx, pOrigin.sy, pEndX.sx, pEndX.sy, '#34d399', 2.2);
+
+      // Electric Field Axis (Y-axis)
+      drawArrow(pOrigin.sx, pOrigin.sy, pTopY.sx, pTopY.sy, '#22d3ee', 2.0);
+
+      // Magnetic Field Axis (Z-axis)
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+      ctx.beginPath();
+      ctx.moveTo(pOrigin.sx, pOrigin.sy);
+      ctx.lineTo(pBackZ.sx, pBackZ.sy);
+      ctx.stroke();
+      ctx.restore();
+      drawArrow(pOrigin.sx, pOrigin.sy, pFrontZ.sx, pFrontZ.sy, '#fbbf24', 2.0);
+
+      // Right-angle 90° orthogonality indicator box between E and B axes
+      const sq = 16;
+      const q0 = project3D(originX, 0, 0);
+      const qE = project3D(originX, sq, 0);
+      const qEB = project3D(originX, sq, sq);
+      const qB = project3D(originX, 0, sq);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.6)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(qE.sx, qE.sy);
+      ctx.lineTo(qEB.sx, qEB.sy);
+      ctx.lineTo(qB.sx, qB.sy);
+      ctx.stroke();
+      ctx.restore();
+
+      // Wave parameters: c = f * λ
+      const baseLambdaPx = 220;
+      const lambdaPx = baseLambdaPx / freqScale;
+      const k = (2 * Math.PI) / lambdaPx;
+      const omega = 4.2 * freqScale;
+
+      // 2. Draw Synchronized Field Vector Arrows along Propagation Axis
+      if (showVectors) {
+        const vecSpacing = 18;
+        for (let x = -halfSpan; x <= halfSpan; x += vecSpacing) {
+          const phase = k * (x + halfSpan) - omega * state.simTime;
+          const osc = Math.sin(phase);
+          const pAxis = project3D(x, 0, 0);
+
+          // B-field vector (z-axis, amber)
+          if (showB && Math.abs(osc) > 0.08) {
+            const pB = project3D(x, 0, osc * amp);
+            drawArrow(pAxis.sx, pAxis.sy, pB.sx, pB.sy, 'rgba(251, 191, 36, 0.65)', 1.5);
+          }
+
+          // E-field vector (y-axis, cyan)
+          if (showE && Math.abs(osc) > 0.08) {
+            const pE = project3D(x, osc * amp, 0);
+            drawArrow(pAxis.sx, pAxis.sy, pE.sx, pE.sy, 'rgba(34, 211, 238, 0.72)', 1.6);
+          }
+        }
+      }
+
+      // 3. Draw Smooth Sinusoidal Envelopes for B⃗ (Z-plane) and E⃗ (Y-plane)
+      const step = 3;
+      if (showB) {
+        ctx.save();
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 3;
+        ctx.shadowColor = 'rgba(251, 191, 36, 0.45)';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        for (let x = -halfSpan; x <= halfSpan; x += step) {
+          const phase = k * (x + halfSpan) - omega * state.simTime;
+          const p = project3D(x, 0, Math.sin(phase) * amp);
+          if (x === -halfSpan) ctx.moveTo(p.sx, p.sy);
+          else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (showE) {
+        ctx.save();
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 3.2;
+        ctx.shadowColor = 'rgba(34, 211, 238, 0.5)';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        for (let x = -halfSpan; x <= halfSpan; x += step) {
+          const phase = k * (x + halfSpan) - omega * state.simTime;
+          const p = project3D(x, Math.sin(phase) * amp, 0);
+          if (x === -halfSpan) ctx.moveTo(p.sx, p.sy);
+          else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 4. Wavelength (λ) Bracket between two consecutive E-field crests
+      const crestPhaseOffset = ((omega * state.simTime) % (2 * Math.PI)) / k;
+      let firstCrestX = -halfSpan + (Math.PI / 2) / k + crestPhaseOffset;
+      if (firstCrestX > -halfSpan + lambdaPx) firstCrestX -= lambdaPx;
+      const secondCrestX = firstCrestX + lambdaPx;
+
+      if (secondCrestX <= halfSpan && showE) {
+        const c1 = project3D(firstCrestX, amp, 0);
+        const c2 = project3D(secondCrestX, amp, 0);
+        const bY = Math.min(c1.sy, c2.sy) - 18;
+        ctx.save();
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(c1.sx, c1.sy - 4);
+        ctx.lineTo(c1.sx, bY);
+        ctx.lineTo(c2.sx, bY);
+        ctx.lineTo(c2.sx, c2.sy - 4);
+        ctx.stroke();
+        ctx.restore();
+        drawPillBadge((c1.sx + c2.sx) * 0.5, bY - 11, 'Wavelength (λ)', '#34d399');
+      }
+
+      // 5. Clean Axis & Formula Badges
+      drawPillBadge(pTopY.sx, pTopY.sy - 14, isBn ? 'Electric Field (E⃗)' : 'Electric Field (E⃗)', '#22d3ee');
+      drawPillBadge(pFrontZ.sx, pFrontZ.sy + 16, isBn ? 'Magnetic Field (B⃗)' : 'Magnetic Field (B⃗)', '#fbbf24');
+      drawPillBadge(
+        pEndX.sx - 24,
+        pEndX.sy + 20,
+        isBn ? 'Propagation: c = 3 × 10⁸ ms⁻¹' : 'Propagation: c = 3 × 10⁸ ms⁻¹',
+        '#34d399'
+      );
+      drawPillBadge(
+        cx,
+        canvasHeight - 36,
+        isBn ? 'E⃗ ⊥ B⃗ ⊥ c  |  v = fλ (Drag to rotate 3D)' : 'E⃗ ⊥ B⃗ ⊥ c  |  v = fλ (Drag to rotate 3D)',
+        '#94a3b8'
+      );
+
+      const demoFreqTHz = (500 * freqScale).toFixed(0);
+      const demoLambdaNm = (600 / freqScale).toFixed(0);
+      updateTelemetry([
+        { label: 'Speed in Vacuum (c)', value: '3 × 10⁸ ms⁻¹', color: 'text-emerald-400' },
+        { label: 'Field Angles', value: 'E⃗ ⊥ B⃗ ⊥ c (90°)', color: 'text-cyan-400' },
+        { label: 'Frequency (f)', value: `${demoFreqTHz} THz`, color: 'text-amber-400' },
+        { label: 'Wavelength (λ = c/f)', value: `${demoLambdaNm} nm`, color: 'text-indigo-300' },
+      ]);
+    }
+
+    // =========================================================================
+    // 8. SCENE 2: ELECTROMAGNETIC SPECTRUM FLOW & VIBGYOR EXPLORER
+    // =========================================================================
+    function renderScene2Spectrum() {
+      const { cursorPos } = state.s2;
+      const isBn = state.lang === 'bn';
+      const metrics = getSpectrumMetrics(cursorPos);
+
+      const padX = Math.max(24, canvasWidth * 0.05);
+      const trackW = canvasWidth - padX * 2;
+      const topFlowY = Math.max(66, canvasHeight * 0.14);
+
+      // 1. TOP DIRECTIONAL FLOW ARROWS: ← Frequency  <--->  Wave length →
+      ctx.save();
+      const midX = canvasWidth * 0.5;
+      // Left arrow: ← Frequency (Higher frequency / Shorter wavelength)
+      drawArrow(midX - 18, topFlowY, padX + 10, topFlowY, '#c084fc', 2.2);
+      // Right arrow: Wave length → (Longer wavelength / Lower frequency)
+      drawArrow(midX + 18, topFlowY, padX + trackW - 10, topFlowY, '#fbbf24', 2.2);
+      ctx.restore();
+
+      drawPillBadge(
+        padX + trackW * 0.23,
+        topFlowY - 16,
+        isBn ? '← উচ্চ কম্পাঙ্ক (Frequency) / ক্ষুদ্র তরঙ্গদৈর্ঘ্য' : '← Higher Frequency / Shorter Wavelength',
+        '#c084fc'
+      );
+      drawPillBadge(
+        padX + trackW * 0.77,
+        topFlowY - 16,
+        isBn ? 'দীর্ঘ তরঙ্গদৈর্ঘ্য (Wave length) / নিম্ন কম্পাঙ্ক →' : 'Longer Wavelength / Lower Frequency →',
+        '#fbbf24'
+      );
+
+      // 2. MAIN SPECTRUM BANDS BAR (Gamma <- X-ray <- UV <- [VIBGYOR] -> IR -> Micro -> Radio)
+      const barY = topFlowY + 26;
+      const barH = Math.min(64, canvasHeight * 0.12);
+      spectrumTrackBounds = { x: padX, y: barY, w: trackW, h: barH };
+      spectrumBandHitboxes = [];
+
+      spectrumBands.forEach((band) => {
+        const bx = padX + band.posMin * trackW;
+        const bw = (band.posMax - band.posMin) * trackW;
+        const isSelected = metrics.band.id === band.id;
+
+        spectrumBandHitboxes.push({
+          x: bx,
+          y: barY,
+          w: bw,
+          h: barH,
+          posMin: band.posMin,
+          posMax: band.posMax,
+        });
+
+        ctx.save();
+        if (band.id === 'visible') {
+          // True VIBGYOR rainbow gradient!
+          const grad = ctx.createLinearGradient(bx, barY, bx + bw, barY);
+          grad.addColorStop(0.00, '#7c3aed'); // V
+          grad.addColorStop(0.17, '#4f46e5'); // I
+          grad.addColorStop(0.33, '#2563eb'); // B
+          grad.addColorStop(0.50, '#16a34a'); // G
+          grad.addColorStop(0.67, '#eab308'); // Y
+          grad.addColorStop(0.84, '#f97316'); // O
+          grad.addColorStop(1.00, '#dc2626'); // R
+          ctx.fillStyle = grad;
+        } else {
+          ctx.fillStyle = isSelected ? band.color : `${band.color}33`;
+        }
+
+        ctx.beginPath();
+        ctx.roundRect(bx + 1.5, barY, bw - 3, barH, 8);
+        ctx.fill();
+
+        ctx.strokeStyle = isSelected ? '#ffffff' : 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = isSelected ? 2.2 : 1;
+        ctx.stroke();
+
+        // Band Title Inside Bar
+        ctx.fillStyle = band.id === 'visible' || isSelected ? '#070b14' : '#f8fafc';
+        if (band.id === 'visible') ctx.fillStyle = '#ffffff';
+        ctx.font = '700 11px "Inter", "Hind Siliguri", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const labelTxt = bw < 68 ? band.shortEn : band.nameEn;
+        ctx.fillText(labelTxt, bx + bw * 0.5, barY + barH * 0.5);
+        ctx.restore();
+      });
+
+      // Directional Flow Indicators right below the bar matching user's exact arrows:
+      // ← Ultra violet ← X-ray ↓ Gamma ray  |  VIBGYOR  |  → Infra Red → Micro wave ↓ Radio wave
+      const flowLineY = barY + barH + 17;
+      ctx.save();
+      ctx.font = '600 11px "JetBrains Mono", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#c084fc';
+      ctx.fillText('↓ Gamma  ←  X-ray  ←  UV', padX + trackW * 0.195, flowLineY);
+
+      ctx.fillStyle = '#34d399';
+      ctx.fillText('Visible → V I B G Y O R', padX + trackW * 0.50, flowLineY);
+
+      ctx.fillStyle = '#fb923c';
+      ctx.fillText('IR  →  Micro wave  →  ↓ Radio', padX + trackW * 0.805, flowLineY);
+      ctx.restore();
+
+      // 3. VIBGYOR EXPANDED RAINBOW CALLOUT STRIP (Center)
+      const vibY = flowLineY + 22;
+      const vibW = Math.min(trackW * 0.62, 420);
+      const vibX = midX - vibW * 0.5;
+      const vibH = 26;
+      const cellW = vibW / 7;
+
+      // Subtle dashed connector lines from Visible band down to VIBGYOR strip
+      const visStart = padX + 0.39 * trackW;
+      const visEnd = padX + 0.61 * trackW;
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+      ctx.beginPath();
+      ctx.moveTo(visStart, barY + barH);
+      ctx.lineTo(vibX, vibY);
+      ctx.moveTo(visEnd, barY + barH);
+      ctx.lineTo(vibX + vibW, vibY);
+      ctx.stroke();
+      ctx.restore();
+
+      vibgyorColors.forEach((vc, idx) => {
+        const cxCell = vibX + idx * cellW;
+        ctx.save();
+        ctx.fillStyle = vc.hex;
+        ctx.beginPath();
+        ctx.roundRect(cxCell + 1, vibY, cellW - 2, vibH, 5);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 11px "JetBrains Mono", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${vc.letter}`, cxCell + cellW * 0.5, vibY + vibH * 0.5);
+        ctx.restore();
+      });
+
+      // 4. INTERACTIVE CURSOR NEEDLE ON SPECTRUM BAR
+      const cursorX = padX + cursorPos * trackW;
+      ctx.save();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(cursorX, barY - 6);
+      ctx.lineTo(cursorX, barY + barH + 6);
+      ctx.stroke();
+
+      ctx.fillStyle = metrics.activeColor;
+      ctx.beginPath();
+      ctx.arc(cursorX, barY - 7, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // 5. LIVE CONTINUOUS WAVE VISUALIZATION AT BOTTOM (Stretches from tight Gamma to wide Radio!)
+      const waveTop = vibY + vibH + 34;
+      const waveBot = canvasHeight - 28;
+      const waveMidY = (waveTop + waveBot) * 0.52;
+      const waveAmp = Math.min(46, (waveBot - waveTop) * 0.34);
+
+      // Map cursorPos (0..1) smoothly to visual wavelength (14 px for Gamma -> 185 px for Radio)
+      const visualLambda = 14 * Math.pow(13.5, cursorPos);
+      const k = (2 * Math.PI) / visualLambda;
+      const omega = 5.0;
+
+      // Equilibrium line
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)';
+      ctx.beginPath();
+      ctx.moveTo(padX, waveMidY);
+      ctx.lineTo(padX + trackW, waveMidY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Live oscillating EM wave with active band color
+      ctx.strokeStyle = metrics.activeColor;
+      ctx.lineWidth = 3.2;
+      ctx.shadowColor = metrics.activeColor;
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      for (let x = padX; x <= padX + trackW; x += 2) {
+        const y = waveMidY - Math.sin(k * (x - padX) - omega * state.simTime) * waveAmp;
+        if (x === padX) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Active Band Title & Live c = fλ Readout Pill
+      const bannerText = metrics.subLabel
+        ? `${metrics.subLabel}  |  c = fλ = 3 × 10⁸ ms⁻¹`
+        : `${isBn ? metrics.band.nameBn : metrics.band.nameEn}  |  f = ${formatScientific(metrics.freqHz, 'Hz')}  |  λ = ${formatScientific(metrics.wavelengthM, 'm')}`;
+      drawPillBadge(midX, waveTop - 10, bannerText, metrics.activeColor);
+
+      updateTelemetry([
+        { label: 'Active Band', value: metrics.band.shortEn, color: 'text-cyan-400' },
+        { label: 'Speed (c = fλ)', value: '3 × 10⁸ ms⁻¹', color: 'text-emerald-400' },
+        { label: 'Frequency (f)', value: formatScientific(metrics.freqHz, 'Hz'), color: 'text-purple-300' },
+        { label: 'Wavelength (λ)', value: formatScientific(metrics.wavelengthM, 'm'), color: 'text-amber-400' },
+      ]);
+    }
+
+    // =========================================================================
+    // 9. SCENE 3: WAVE SPEED RELATION (c = fλ — HIGH f VS LOW f AT SAME SPEED c)
+    // =========================================================================
+    function renderScene3WaveRelation() {
+      const { freqRatio } = state.s3;
+      const isBn = state.lang === 'bn';
+
+      const padX = Math.max(44, canvasWidth * 0.08);
+      const spanW = canvasWidth - padX * 2;
+      const lane1Y = canvasHeight * 0.34;
+      const lane2Y = canvasHeight * 0.68;
+      const amp = Math.min(48, canvasHeight * 0.11);
+
+      // Wave 2 (Reference Lower Frequency, Longer Wavelength λ2)
+      const lambda2 = 180;
+      const k2 = (2 * Math.PI) / lambda2;
+
+      // Wave 1 (Higher Frequency f1 = ratio * f2, Shorter Wavelength λ1 = λ2 / ratio)
+      const lambda1 = lambda2 / freqRatio;
+      const k1 = (2 * Math.PI) / lambda1;
+
+      // IDENTICAL HORIZONTAL PHASE VELOCITY c = ω / k for BOTH WAVES!
+      const speedPxPerSec = 95;
+      const travelDx = state.simTime * speedPxPerSec;
+
+      // Center Equation Banner
+      drawPillBadge(
+        canvasWidth * 0.5,
+        canvasHeight * 0.51,
+        isBn
+          ? `একই বেগ c = fλ = 3 × 10⁸ ms⁻¹  ⇒  f বাড়লে λ কমে (f₁/f₂ = ${freqRatio.toFixed(1)}, λ₁/λ₂ = ${(1 / freqRatio).toFixed(2)})`
+          : `Constant Speed c = fλ = 3 × 10⁸ ms⁻¹  ⇒  Higher f = Shorter λ`,
+        '#34d399'
+      );
+
+      function drawWaveTrack(yBase, k, lambdaPx, color, label, waveMarkerColor) {
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)';
+        ctx.beginPath();
+        ctx.moveTo(padX, yBase);
+        ctx.lineTo(padX + spanW, yBase);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Wave curve moving right at constant speed c
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let x = padX; x <= padX + spanW; x += 2) {
+          const y = yBase - Math.sin(k * (x - padX - travelDx)) * amp;
+          if (x === padX) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Co-moving Wavefront Crest Dot proving both waves travel at exact same speed c!
+        const markerRelX = (travelDx + lambdaPx * 0.25) % spanW;
+        const markerX = padX + markerRelX;
+        const markerY = yBase - amp;
+        ctx.fillStyle = waveMarkerColor;
+        ctx.beginPath();
+        ctx.arc(markerX, markerY, 6, 0, Math.PI * 2);
+        ctx.fill();
+        drawArrow(markerX + 8, markerY, markerX + 34, markerY, waveMarkerColor, 1.8);
+
+        // Wavelength λ bracket
+        const bStart = padX + 24;
+        const bEnd = bStart + lambdaPx;
+        if (bEnd < padX + spanW - 20) {
+          const bY = yBase + amp + 16;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(bStart, bY - 6);
+          ctx.lineTo(bStart, bY + 6);
+          ctx.moveTo(bStart, bY);
+          ctx.lineTo(bEnd, bY);
+          ctx.moveTo(bEnd, bY - 6);
+          ctx.lineTo(bEnd, bY + 6);
+          ctx.stroke();
+          drawPillBadge((bStart + bEnd) * 0.5, bY + 13, label.includes('f₁') ? 'λ₁' : 'λ₂', color);
+        }
+
+        drawPillBadge(padX + 125, yBase - amp - 18, label, color);
+        ctx.restore();
+      }
+
+      drawWaveTrack(
+        lane1Y,
+        k1,
+        lambda1,
+        '#22d3ee',
+        `Wave 1: High Frequency (f₁ = ${freqRatio.toFixed(1)}f₀) | Short λ₁`,
+        '#22d3ee'
+      );
+
+      drawWaveTrack(
+        lane2Y,
+        k2,
+        lambda2,
+        '#fbbf24',
+        `Wave 2: Low Frequency (f₂ = 1.0f₀) | Long λ₂`,
+        '#fbbf24'
+      );
+
+      updateTelemetry([
+        { label: 'Wave 1 Speed', value: 'c = 3 × 10⁸ ms⁻¹', color: 'text-cyan-400' },
+        { label: 'Wave 2 Speed', value: 'c = 3 × 10⁸ ms⁻¹', color: 'text-amber-400' },
+        { label: 'Frequency Ratio', value: `f₁ = ${freqRatio.toFixed(1)} f₂`, color: 'text-purple-300' },
+        { label: 'Wavelength Ratio', value: `λ₁ = ${(1 / freqRatio).toFixed(2)} λ₂`, color: 'text-emerald-400' },
+      ]);
+    }
+
+    // =========================================================================
+    // 10. MAIN ANIMATION LOOP
+    // =========================================================================
+    function animate(timestamp) {
+      try {
+        if (!state.lastTimestamp) state.lastTimestamp = timestamp;
+        const dt = Math.min((timestamp - state.lastTimestamp) / 1000, 0.05);
+        state.lastTimestamp = timestamp;
+
+        if (state.isPlaying) {
+          state.simTime += dt * state.timeScale;
+        }
+
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        // Subtle dark physics grid
+        ctx.save();
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.28)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < canvasWidth; gx += 36) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, canvasHeight);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < canvasHeight; gy += 36) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(canvasWidth, gy);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        switch (state.scene) {
+          case 1:
+            renderScene1Wave3D();
+            break;
+          case 2:
+            renderScene2Spectrum();
+            break;
+          case 3:
+            renderScene3WaveRelation();
+            break;
+        }
+      } catch (err) {
+        console.error('EM Wave visualizer error:', err);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Bootstrap cleanly on window load
+    window.onload = function () {
+      resizeCanvas();
+      setTimeScale(1.0);
+      selectScene(1);
+      syncPanelVisibility();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
