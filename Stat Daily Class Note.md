@@ -1322,10 +1322,11 @@ The notes tabulate outcomes for coin throws (written as $2^0$, $2^1$, $2^2$ in t
 For $n$ independent **Bernoulli trials** (`Barnuli trail` in the notes), each with probability of success $p$ and probability of failure $q = 1 - p$:
 - **Binomial Expansion Identity:**
   $$(p + q)^n = q^n + \binom{n}{1}q^{n-1}p + \binom{n}{2}q^{n-2}p^2 + \dots + p^n$$
-  *(Correction note: In the handwritten expansion, the second term is written with $p^1$ but superscript $n-1$ on $q$, and the third term is written as $^nC_2 q^{n-1} p^2$; in standard binomial expansion $(q+p)^n = \sum_{x=0}^n \binom{n}{x} p^x q^{n-x}$, the exponents of $p$ and $q$ sum to $n$ in every term.)*
+ 
 - **Binomial PMF (Probability of $x$ successes in $n$ trials):**
   $$P(x) = \binom{n}{x} p^x q^{n-x} \quad (\text{written as } {}^nC_x p^x q^{n-x})$$
-- **Note on Handwritten Lines (`P(1) = ...`, `P(2) = ...` with `"কি লেখা হয়? ঠিকঠাক করে দিও।"`):** For a binomial distribution, $P(1) = \binom{n}{1}p^1 q^{n-1} = n p q^{n-1}$ (probability of $1$ success) and $P(2) = \binom{n}{2}p^2 q^{n-2}$ (probability of $2$ successes).
+- **Note on Handwritten Lines:** For a binomial distribution, $P(1) = \binom{n}{1}p^1 q^{n-1} = n p q^{n-1}$ (probability of $1$ success) and $P(2) = \binom{n}{2}p^2 q^{n-2}$ (probability of $2$ successes).
+
 - **Drawback Noted (`Drawback: only for fabourable cases`):** Classical probability (`m/n`) requires identifying favorable and total equally likely outcomes explicitly, which becomes impractical or inapplicable when outcomes are not equally likely or cannot be enumerated cleanly.
 
 ---
