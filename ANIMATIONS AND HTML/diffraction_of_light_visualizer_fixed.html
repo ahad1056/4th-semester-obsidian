@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diffraction of Light: Definition & Categories — Obsidian Edition</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Hind Siliguri & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background-color: #070b14;
+      color: #f8fafc;
+    }
+    .math-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Minimal custom scrollbar for collapsible drawers */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.75);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    /* Smooth accordion chevron rotation */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden bg-[#070b14] text-slate-100 selection:bg-cyan-500 selection:text-slate-950 relative">
+
+  <!-- =====================================================================
+       1. PURE FULL-VIEWPORT VISUALIZATION CANVAS (UNOBSTRUCTED BY DEFAULT)
+       ===================================================================== -->
+  <main class="fixed inset-0 w-full h-full" id="canvasContainer">
+    <canvas id="simCanvas" class="cursor-pointer" title="Click canvas to Play / Pause"></canvas>
+  </main>
+
+  <!-- =====================================================================
+       2. ULTRA-MINIMAL FLOATING TOP BAR (VIEW PILLS & COLLAPSE TRIGGERS)
+       ===================================================================== -->
+  <header class="fixed top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
+    <!-- Left: 4 Focused Views + Quick Play/Pause -->
+    <div class="pointer-events-auto flex items-center gap-1 bg-slate-900/75 hover:bg-slate-900/90 backdrop-blur-md border border-slate-800/80 p-1 rounded-full shadow-lg transition overflow-x-auto max-w-[calc(100vw-6.75rem)] sm:max-w-none">
+      <nav class="flex items-center gap-1" id="topicTabs" aria-label="Diffraction View Selector">
+        <!-- Populated dynamically -->
+      </nav>
+      <div class="w-px h-4 bg-slate-800 mx-0.5 shrink-0"></div>
+      <button
+        id="quickPlayBtn"
+        onclick="togglePlay()"
+        title="Play / Pause (Space)"
+        class="w-7 h-7 shrink-0 rounded-full bg-slate-800/90 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs flex items-center justify-center transition active:scale-95"
+      >
+        <span id="quickPlayIcon">⏸</span>
+      </button>
+    </div>
+
+    <!-- Right: Collapsible Triggers for Controls & Explanation -->
+    <div class="pointer-events-auto flex items-center gap-1.5 bg-slate-900/75 hover:bg-slate-900/90 backdrop-blur-md border border-slate-800/80 p-1 rounded-full shadow-lg transition shrink-0">
+      <button
+        id="controlsToggleBtn"
+        onclick="togglePanel('controls')"
+        class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 hover:bg-slate-800/90 transition flex items-center gap-1.5"
+      >
+        <span class="text-sm leading-none">🎛️</span>
+        <span id="controlsBtnLabel" class="hidden sm:inline">কন্ট্রোল</span>
+      </button>
+
+      <button
+        id="notesToggleBtn"
+        onclick="togglePanel('notes')"
+        class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium text-cyan-300 hover:bg-cyan-500/15 transition flex items-center gap-1.5"
+      >
+        <span class="text-sm leading-none">📖</span>
+        <span id="notesBtnLabel" class="hidden sm:inline">ব্যাখ্যা</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       3. OPTIONAL COMPACT HUD PILL (ONLY VISIBLE WHEN ENABLED IN CONTROLS)
+       ===================================================================== -->
+  <div id="floatingHudPill" class="hidden fixed bottom-3 left-3 right-3 z-20 pointer-events-none flex justify-center">
+    <div id="hudContent" class="pointer-events-auto flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-3.5 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-800/80 text-[11px] font-mono shadow-lg">
+      <!-- Populated when Live HUD is toggled ON -->
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. COLLAPSIBLE CONTROLS POPOVER (HIDDEN BY DEFAULT)
+       ===================================================================== -->
+  <section
+    id="controlsPanel"
+    aria-label="Diffraction Simulation Controls"
+    class="fixed top-14 right-3 w-[calc(100vw-1.5rem)] sm:w-[355px] z-40 bg-slate-900/95 backdrop-blur-xl border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden transition-all duration-200 origin-top-right scale-95 opacity-0 pointer-events-none"
+  >
+    <!-- Panel Header -->
+    <div class="px-3.5 py-2.5 bg-slate-950/60 border-b border-slate-800/80 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" id="statusDot"></span>
+        <span class="text-xs font-semibold text-slate-200" id="controlsPanelTitle">অপবর্তন কন্ট্রোল (Controls)</span>
+      </div>
+      <button onclick="closeAllPanels()" class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs flex items-center justify-center transition" title="Close">✕</button>
+    </div>
+
+    <div class="p-3.5 space-y-3 text-xs">
+      <!-- Playback & Overlay Toggles -->
+      <div class="flex items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5">
+          <button id="playPauseBtn" onclick="togglePlay()" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition flex items-center gap-1">
+            <span id="playPauseIcon">⏸</span>
+            <span id="playPauseText">Pause</span>
+          </button>
+          <button onclick="resetCurrentScene()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/70 transition" title="Reset Scene">
+            ↺
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label class="flex items-center gap-1 cursor-pointer select-none text-[11px] text-slate-300 bg-slate-950/60 px-2 py-1.5 rounded-xl border border-slate-800">
+            <input type="checkbox" id="labelsToggleCheckbox" checked onchange="toggleDiagramLabels(this.checked)" class="accent-cyan-400 rounded" />
+            <span>Labels</span>
+          </label>
+          <label class="flex items-center gap-1 cursor-pointer select-none text-[11px] text-slate-300 bg-slate-950/60 px-2 py-1.5 rounded-xl border border-slate-800">
+            <input type="checkbox" id="hudToggleCheckbox" onchange="toggleCanvasHud(this.checked)" class="accent-cyan-400 rounded" />
+            <span>HUD</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Animation Speed Selector -->
+      <div class="space-y-1">
+        <div class="flex justify-between text-[11px] text-slate-400">
+          <span id="speedLabel">গতি (Animation Speed)</span>
+          <span class="font-mono text-cyan-400" id="sceneTagBadge">1 / 4</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+          <button onclick="setTimeScale(0.25)" data-speed="0.25" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">0.25x</button>
+          <button onclick="setTimeScale(0.5)" data-speed="0.5" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">0.5x</button>
+          <button onclick="setTimeScale(1.0)" data-speed="1" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">1x</button>
+          <button onclick="setTimeScale(1.5)" data-speed="1.5" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">1.5x</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Topic-Specific Controls -->
+      <div class="pt-2 border-t border-slate-800/80 space-y-2" id="dynamicControlsArea">
+        <!-- Populated per active scene -->
+      </div>
+
+      <!-- Compact Live Readout -->
+      <div class="pt-2 border-t border-slate-800/80">
+        <div id="telemetryGrid" class="grid grid-cols-2 gap-1.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. COLLAPSIBLE EXPLANATION & DEFINITIONS DRAWER (HIDDEN BY DEFAULT)
+       ===================================================================== -->
+  <aside
+    id="notesDrawer"
+    aria-label="Diffraction Definition and Categories"
+    class="fixed top-14 right-3 bottom-3 w-[calc(100vw-1.5rem)] sm:w-[410px] z-40 bg-slate-900/95 backdrop-blur-xl border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-200 translate-x-[110%] opacity-0 pointer-events-none"
+  >
+    <!-- Drawer Header -->
+    <div class="px-3.5 py-2.5 bg-slate-950/60 border-b border-slate-800/80 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold text-cyan-400" id="drawerTopicBadge">৩. আলোর অপবর্তন</span>
+        <button id="langToggleBtn" onclick="toggleLanguage()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition">
+          🌐 <span id="langLabel">বাংলা</span>
+        </button>
+      </div>
+      <button onclick="closeAllPanels()" class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold transition" title="Close">
+        ✕
+      </button>
+    </div>
+
+    <!-- Scrollable Collapsible Accordions Inside Drawer -->
+    <div class="flex-1 overflow-y-auto p-3.5 space-y-2.5" id="drawerBodyContent">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL SIMULATION STATE
+    // =========================================================================
+    const state = {
+      scene: 1, // 1: Definition (Bending into Shadow), 2: Fresnel Diffraction, 3: Fraunhofer Diffraction, 4: Side-by-Side Comparison
+      lang: 'bn', // 'bn' | 'en'
+      isPlaying: true,
+      timeScale: 1.0,
+      simTime: 0,
+      lastTimestamp: null,
+      activePanel: null, // null | 'controls' | 'notes' (both collapsed by default)
+      showLabels: true,
+      showCanvasHud: false,
+      lastTelemetryHash: '',
+
+      // Scene 1: Diffraction Phenomenon (Bending around Sharp Corner vs Narrow Slit)
+      s1: {
+        geometry: 'slit', // 'slit' (narrow aperture) | 'edge' (sharp corner obstacle)
+        wavelengthNm: 520, // nm (420..680)
+        comparable: true,  // true => a ≈ λ (strong bending), false => a ≫ λ (sharp geometrical shadow)
+      },
+
+      // Scene 2: Fresnel Diffraction (Finite distance, Curved Wavefront, No lenses)
+      s2: {
+        wavefrontType: 'spherical', // 'spherical' (point source) | 'cylindrical' (linear slit source)
+        wavelengthNm: 580,
+      },
+
+      // Scene 3: Fraunhofer Diffraction (Infinite distance, Plane Wavefront, 2 Convex Lenses)
+      s3: {
+        wavelengthNm: 520,
+        showRays: true,
+      },
+
+      // Scene 4: Side-by-Side Comparison (Fresnel vs Fraunhofer)
+      s4: {
+        wavelengthNm: 540,
+      }
+    };
+
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+
+    // =========================================================================
+    // 2. TOPIC METADATA & OPTICAL COLOR HELPERS
+    // =========================================================================
+    const topicsMeta = {
+      1: { tabBn: '1. অপবর্তন (সংজ্ঞা)', tabEn: '1. Diffraction' },
+      2: { tabBn: '2. ফ্রেনেল (Fresnel)', tabEn: '2. Fresnel' },
+      3: { tabBn: '3. ফ্রনহফার (Fraunhofer)', tabEn: '3. Fraunhofer' },
+      4: { tabBn: '4. তুলনা (Compare)', tabEn: '4. Compare' },
+    };
+
+    function wavelengthToColor(nm, alpha = 1) {
+      let r = 0, g = 0, b = 0;
+      if (nm >= 380 && nm < 440) {
+        r = -(nm - 440) / (440 - 380);
+        g = 0;
+        b = 1;
+      } else if (nm >= 440 && nm < 490) {
+        r = 0;
+        g = (nm - 440) / (490 - 440);
+        b = 1;
+      } else if (nm >= 490 && nm < 510) {
+        r = 0;
+        g = 1;
+        b = -(nm - 510) / (510 - 490);
+      } else if (nm >= 510 && nm < 580) {
+        r = (nm - 510) / (580 - 510);
+        g = 1;
+        b = 0;
+      } else if (nm >= 580 && nm < 645) {
+        r = 1;
+        g = -(nm - 645) / (645 - 580);
+        b = 0;
+      } else if (nm >= 645 && nm <= 780) {
+        r = 1;
+        g = 0;
+        b = 0;
+      }
+      return `rgba(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}, ${alpha})`;
+    }
+
+    // =========================================================================
+    // 3. UI & COLLAPSIBLE DRAWER CONTROLLERS
+    // =========================================================================
+    function togglePanel(panelName) {
+      state.activePanel = state.activePanel === panelName ? null : panelName;
+      syncPanelVisibility();
+    }
+
+    function closeAllPanels() {
+      state.activePanel = null;
+      syncPanelVisibility();
+    }
+
+    function syncPanelVisibility() {
+      const controlsPanel = document.getElementById('controlsPanel');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const controlsBtn = document.getElementById('controlsToggleBtn');
+      const notesBtn = document.getElementById('notesToggleBtn');
+
+      if (state.activePanel === 'controls') {
+        controlsPanel.classList.remove('scale-95', 'opacity-0', 'pointer-events-none');
+        controlsPanel.classList.add('scale-100', 'opacity-100', 'pointer-events-auto');
+        controlsBtn.classList.add('bg-indigo-600', 'text-white');
+        controlsBtn.classList.remove('text-slate-200', 'hover:bg-slate-800/90');
+      } else {
+        controlsPanel.classList.add('scale-95', 'opacity-0', 'pointer-events-none');
+        controlsPanel.classList.remove('scale-100', 'opacity-100', 'pointer-events-auto');
+        controlsBtn.classList.remove('bg-indigo-600', 'text-white');
+        controlsBtn.classList.add('text-slate-200', 'hover:bg-slate-800/90');
+      }
+
+      if (state.activePanel === 'notes') {
+        notesDrawer.classList.remove('translate-x-[110%]', 'opacity-0', 'pointer-events-none');
+        notesDrawer.classList.add('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        notesBtn.classList.add('bg-cyan-500', 'text-slate-950');
+        notesBtn.classList.remove('text-cyan-300', 'hover:bg-cyan-500/15');
+      } else {
+        notesDrawer.classList.add('translate-x-[110%]', 'opacity-0', 'pointer-events-none');
+        notesDrawer.classList.remove('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        notesBtn.classList.remove('bg-cyan-500', 'text-slate-950');
+        notesBtn.classList.add('text-cyan-300', 'hover:bg-cyan-500/15');
+      }
+    }
+
+    function selectScene(num) {
+      state.scene = num;
+      state.simTime = 0;
+      state.isPlaying = true;
+      state.lastTelemetryHash = '';
+      renderTabs();
+      renderDynamicControls();
+      renderDrawerNotes();
+      updatePlayPauseUI();
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'bn' ? 'en' : 'bn';
+      state.lastTelemetryHash = '';
+      renderTabs();
+      renderDynamicControls();
+      renderDrawerNotes();
+    }
+
+    function togglePlay() {
+      state.isPlaying = !state.isPlaying;
+      updatePlayPauseUI();
+    }
+
+    function updatePlayPauseUI() {
+      const icon = document.getElementById('playPauseIcon');
+      const quickIcon = document.getElementById('quickPlayIcon');
+      const text = document.getElementById('playPauseText');
+      const dot = document.getElementById('statusDot');
+      if (state.isPlaying) {
+        icon.textContent = '⏸';
+        quickIcon.textContent = '⏸';
+        text.textContent = 'Pause';
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+      } else {
+        icon.textContent = '▶';
+        quickIcon.textContent = '▶';
+        text.textContent = 'Play';
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-amber-400';
+      }
+    }
+
+    function setTimeScale(speed) {
+      state.timeScale = speed;
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        const val = parseFloat(btn.getAttribute('data-speed'));
+        if (Math.abs(val - state.timeScale) < 0.001) {
+          btn.className = 'speed-btn py-1 rounded-lg text-[11px] font-mono bg-indigo-600 text-white font-bold shadow';
+        } else {
+          btn.className = 'speed-btn py-1 rounded-lg text-[11px] font-mono text-slate-400 hover:text-white';
+        }
+      });
+    }
+
+    function toggleDiagramLabels(checked) {
+      state.showLabels = checked;
+    }
+
+    function toggleCanvasHud(checked) {
+      state.showCanvasHud = checked;
+      state.lastTelemetryHash = '';
+      const pill = document.getElementById('floatingHudPill');
+      if (checked) pill.classList.remove('hidden');
+      else pill.classList.add('hidden');
+    }
+
+    function resetCurrentScene() {
+      state.simTime = 0;
+      state.isPlaying = true;
+      state.lastTelemetryHash = '';
+      if (state.scene === 1) {
+        state.s1.geometry = 'slit';
+        state.s1.comparable = true;
+        state.s1.wavelengthNm = 520;
+      } else if (state.scene === 2) {
+        state.s2.wavefrontType = 'spherical';
+        state.s2.wavelengthNm = 580;
+      } else if (state.scene === 3) {
+        state.s3.wavelengthNm = 520;
+        state.s3.showRays = true;
+      } else if (state.scene === 4) {
+        state.s4.wavelengthNm = 540;
+      }
+      renderDynamicControls();
+      updatePlayPauseUI();
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('topicTabs');
+      const isBn = state.lang === 'bn';
+      container.innerHTML = '';
+      for (let i = 1; i <= 4; i++) {
+        const active = state.scene === i;
+        const btn = document.createElement('button');
+        btn.onclick = () => selectScene(i);
+        btn.className = active
+          ? 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-indigo-600 to-cyan-600 text-white shadow whitespace-nowrap transition'
+          : 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 whitespace-nowrap transition';
+        btn.textContent = isBn ? topicsMeta[i].tabBn : topicsMeta[i].tabEn;
+        container.appendChild(btn);
+      }
+      document.getElementById('controlsBtnLabel').textContent = isBn ? 'কন্ট্রোল' : 'Controls';
+      document.getElementById('notesBtnLabel').textContent = isBn ? 'ব্যাখ্যা' : 'Notes';
+      document.getElementById('controlsPanelTitle').textContent = isBn ? 'অপবর্তন কন্ট্রোল (Controls)' : 'Diffraction Controls';
+      document.getElementById('speedLabel').textContent = isBn ? 'গতি (Animation Speed)' : 'Animation Speed';
+      document.getElementById('langLabel').textContent = isBn ? 'বাংলা' : 'English';
+      document.getElementById('sceneTagBadge').textContent = `${state.scene} / 4`;
+    }
+
+    function renderDynamicControls() {
+      const area = document.getElementById('dynamicControlsArea');
+      const isBn = state.lang === 'bn';
+      const s = state.scene;
+      state.lastTelemetryHash = '';
+
+      if (s === 1) {
+        area.innerHTML = `
+          <div class="text-[11px] text-slate-400">${isBn ? 'প্রতিবন্ধক বা চিরের ধরন (Obstacle / Slit):' : 'Obstacle / Aperture Type:'}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="setS1Geometry('slit')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition ${state.s1.geometry === 'slit' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              ${isBn ? 'সরু চির (Slit)' : 'Narrow Slit'}
+            </button>
+            <button onclick="setS1Geometry('edge')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition ${state.s1.geometry === 'edge' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              ${isBn ? 'তীক্ষ্ণ ধার (Edge)' : 'Sharp Corner'}
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="setS1Comparable(true)" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition ${state.s1.comparable ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              a ≈ λ (${isBn ? 'বেঁকে যায়' : 'Bends In'})
+            </button>
+            <button onclick="setS1Comparable(false)" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition ${!state.s1.comparable ? 'bg-rose-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              a ≫ λ (${isBn ? 'তীক্ষ্ণ ছায়া' : 'Sharp Shadow'})
+            </button>
+          </div>
+
+          <div class="bg-slate-950/70 px-2.5 py-2 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-300">${isBn ? 'তরঙ্গদৈর্ঘ্য (λ):' : 'Wavelength (λ):'}</span>
+              <span class="font-mono font-semibold" style="color:${wavelengthToColor(state.s1.wavelengthNm)}">${state.s1.wavelengthNm} nm</span>
+            </div>
+            <input type="range" min="420" max="680" step="5" value="${state.s1.wavelengthNm}" oninput="setS1Wavelength(this.value)" class="w-full accent-cyan-400 cursor-pointer" />
+          </div>
+        `;
+      } else if (s === 2) {
+        area.innerHTML = `
+          <div class="text-[11px] text-slate-400">${isBn ? 'আপতিত তরঙ্গমুখ (Incident Wavefront):' : 'Incident Wavefront (Finite Distance):'}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="setS2Wavefront('spherical')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition ${state.s2.wavefrontType === 'spherical' ? 'bg-purple-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              ${isBn ? 'গোলকীয় (Spherical)' : 'Spherical'}
+            </button>
+            <button onclick="setS2Wavefront('cylindrical')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition ${state.s2.wavefrontType === 'cylindrical' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              ${isBn ? 'চোঙাকৃতি (Cylindrical)' : 'Cylindrical'}
+            </button>
+          </div>
+
+          <div class="bg-slate-950/70 px-2.5 py-2 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-300">${isBn ? 'তরঙ্গদৈর্ঘ্য (λ):' : 'Wavelength (λ):'}</span>
+              <span class="font-mono font-semibold" style="color:${wavelengthToColor(state.s2.wavelengthNm)}">${state.s2.wavelengthNm} nm</span>
+            </div>
+            <input type="range" min="420" max="680" step="5" value="${state.s2.wavelengthNm}" oninput="setS2Wavelength(this.value)" class="w-full accent-purple-400 cursor-pointer" />
+          </div>
+        `;
+      } else if (s === 3) {
+        area.innerHTML = `
+          <div class="bg-slate-950/70 px-2.5 py-2 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-300">${isBn ? 'তরঙ্গদৈর্ঘ্য (λ):' : 'Wavelength (λ):'}</span>
+              <span class="font-mono font-semibold" style="color:${wavelengthToColor(state.s3.wavelengthNm)}">${state.s3.wavelengthNm} nm</span>
+            </div>
+            <input type="range" min="420" max="680" step="5" value="${state.s3.wavelengthNm}" oninput="setS3Wavelength(this.value)" class="w-full accent-cyan-400 cursor-pointer" />
+          </div>
+
+          <label class="flex items-center justify-between bg-slate-950/70 px-2.5 py-1.5 rounded-xl border border-slate-800 cursor-pointer">
+            <span class="text-[11px] text-slate-300">${isBn ? 'লেন্স L₁ ও L₂ এর আলোক রশ্মি দেখান' : 'Show Lens L₁ & L₂ Ray Paths'}</span>
+            <input type="checkbox" ${state.s3.showRays ? 'checked' : ''} onchange="state.s3.showRays = this.checked" class="accent-cyan-400" />
+          </label>
+        `;
+      } else if (s === 4) {
+        area.innerHTML = `
+          <div class="bg-slate-950/70 px-2.5 py-2 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-300">${isBn ? 'তরঙ্গদৈর্ঘ্য (λ):' : 'Wavelength (λ):'}</span>
+              <span class="font-mono font-semibold" style="color:${wavelengthToColor(state.s4.wavelengthNm)}">${state.s4.wavelengthNm} nm</span>
+            </div>
+            <input type="range" min="420" max="680" step="5" value="${state.s4.wavelengthNm}" oninput="setS4Wavelength(this.value)" class="w-full accent-emerald-400 cursor-pointer" />
+          </div>
+        `;
+      }
+    }
+
+    function setS1Geometry(g) { state.s1.geometry = g; renderDynamicControls(); }
+    function setS1Comparable(c) { state.s1.comparable = c; renderDynamicControls(); }
+    function setS1Wavelength(v) { state.s1.wavelengthNm = parseInt(v, 10); renderDynamicControls(); }
+    function setS2Wavefront(w) { state.s2.wavefrontType = w; renderDynamicControls(); }
+    function setS2Wavelength(v) { state.s2.wavelengthNm = parseInt(v, 10); renderDynamicControls(); }
+    function setS3Wavelength(v) { state.s3.wavelengthNm = parseInt(v, 10); renderDynamicControls(); }
+    function setS4Wavelength(v) { state.s4.wavelengthNm = parseInt(v, 10); renderDynamicControls(); }
+
+    // =========================================================================
+    // 4. BILINGUAL COLLAPSIBLE EXPLANATION NOTES
+    // =========================================================================
+    function renderDrawerNotes() {
+      const isBn = state.lang === 'bn';
+      const container = document.getElementById('drawerBodyContent');
+      document.getElementById('drawerTopicBadge').textContent = isBn ? '৩. আলোর অপবর্তন (Diffraction)' : '3. Diffraction of Light';
+
+      if (isBn) {
+        container.innerHTML = `
+          <h2 class="text-sm font-bold text-white leading-snug px-0.5">
+            🌈 ৩. আলোর অপবর্তন (Diffraction of Light)
+          </h2>
+
+          <!-- Accordion 1: Definition -->
+          <details class="group bg-slate-950/65 border border-slate-800/90 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-cyan-300 hover:bg-slate-800/40 transition select-none">
+              <span>🌈 সংজ্ঞা (Definition of Diffraction)</span>
+              <span class="chevron-icon text-slate-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-300 space-y-2 border-t border-slate-800/70 leading-relaxed">
+              <p><b>সংজ্ঞা:</b> কোনো প্রতিবন্ধকের তীক্ষ্ণ ধার (sharp corners) ঘেঁষে বা সরু চিরের (narrow aperture/slit) মধ্য দিয়ে যাওয়ার সময় আলোর তরঙ্গের <b>জ্যামিতিক ছায়া অঞ্চলে (region of geometrical shadow)</b> বেঁকে যাওয়া বা ছড়িয়ে পড়ার ঘটনাকে <b>আলোর অপবর্তন (Diffraction)</b> বলে—যখন প্রতিবন্ধক বা ছিদ্রের আকার আলোর তরঙ্গদৈর্ঘ্যের সমতুল্য (<span class="math-font text-cyan-300">a ≈ λ</span>) হয়।</p>
+            </div>
+          </details>
+
+          <!-- Accordion 2: Fresnel Diffraction -->
+          <details class="group bg-purple-950/20 border border-purple-500/30 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-purple-300 hover:bg-purple-500/10 transition select-none">
+              <span>🔮 ১. ফ্রেনেল অপবর্তন (Fresnel Diffraction)</span>
+              <span class="chevron-icon text-purple-400 transition-transform duration-200">▼</span>
+            </summary>
+            <ul class="px-3.5 pb-3 pt-2 text-xs text-purple-100/90 space-y-1.5 border-t border-purple-500/20 list-disc pl-7 leading-relaxed">
+              <li>আলোক উৎস এবং পর্দা (অথবা যেকোনো একটি) অপবর্তন সৃষ্টিকারী প্রতিবন্ধক বা চির থেকে <b>সসীম দূরত্বে (finite distance)</b> অবস্থান করে।</li>
+              <li>আপতিত তরঙ্গমুখ <b>গোলকীয় (Spherical)</b> বা <b>চোঙাকৃতি (Cylindrical)</b> হয়।</li>
+              <li>অপবর্তন সজ্জা পর্যবেক্ষণের জন্য <b>কোনো লেন্সের প্রয়োজন হয় না</b>।</li>
+            </ul>
+          </details>
+
+          <!-- Accordion 3: Fraunhofer Diffraction -->
+          <details class="group bg-indigo-950/25 border border-indigo-500/30 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-indigo-300 hover:bg-indigo-500/10 transition select-none">
+              <span>🔭 ২. ফ্রনহফার অপবর্তন (Fraunhofer Diffraction)</span>
+              <span class="chevron-icon text-indigo-400 transition-transform duration-200">▼</span>
+            </summary>
+            <ul class="px-3.5 pb-3 pt-2 text-xs text-indigo-100/90 space-y-1.5 border-t border-indigo-500/20 list-disc pl-7 leading-relaxed">
+              <li>আলোক উৎস এবং পর্দা উভয়ই অপবর্তন সৃষ্টিকারী চির থেকে কার্যকরভাবে <b>অসীম দূরত্বে (infinite distance)</b> থাকে।</li>
+              <li>আপতিত তরঙ্গমুখ <b>সমতল (Plane wavefront)</b> হয়।</li>
+              <li><b>দুটি উত্তল লেন্স (two convex lenses)</b> ব্যবহৃত হয়: প্রথমটি (<span class="math-font text-cyan-300">L₁</span>) চিরের আগে আলোকে সমান্তরাল (collimate) করতে এবং দ্বিতীয়টি (<span class="math-font text-cyan-300">L₂</span>) অপবর্তিত রশ্মিগুলোকে পর্দায় ফোকাস করতে।</li>
+            </ul>
+          </details>
+        `;
+      } else {
+        container.innerHTML = `
+          <h2 class="text-sm font-bold text-white leading-snug px-0.5">
+            🌈 3. Diffraction of Light
+          </h2>
+
+          <details class="group bg-slate-950/65 border border-slate-800/90 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-cyan-300 hover:bg-slate-800/40 transition select-none">
+              <span>🌈 Definition of Diffraction</span>
+              <span class="chevron-icon text-slate-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-300 space-y-2 border-t border-slate-800/70 leading-relaxed">
+              <p><b>Definition:</b> Diffraction is the phenomenon of bending or spreading of light waves around the sharp corners of an obstacle or through a narrow aperture (slit) into the <b>region of geometrical shadow</b>, when the size of the obstacle or aperture is comparable to the wavelength of light (<span class="math-font text-cyan-300">a ≈ λ</span>).</p>
+            </div>
+          </details>
+
+          <details class="group bg-purple-950/20 border border-purple-500/30 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-purple-300 hover:bg-purple-500/10 transition select-none">
+              <span>🔮 Fresnel Diffraction</span>
+              <span class="chevron-icon text-purple-400 transition-transform duration-200">▼</span>
+            </summary>
+            <ul class="px-3.5 pb-3 pt-2 text-xs text-purple-100/90 space-y-1.5 border-t border-purple-500/20 list-disc pl-7 leading-relaxed">
+              <li>The light source and the screen (or either of them) are at a <b>finite distance</b> from the diffracting obstacle/slit.</li>
+              <li>The incident wavefront is <b>spherical or cylindrical</b>.</li>
+              <li><b>No lenses</b> are required to observe the pattern.</li>
+            </ul>
+          </details>
+
+          <details class="group bg-indigo-950/25 border border-indigo-500/30 rounded-xl overflow-hidden" open>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-indigo-300 hover:bg-indigo-500/10 transition select-none">
+              <span>🔭 Fraunhofer Diffraction</span>
+              <span class="chevron-icon text-indigo-400 transition-transform duration-200">▼</span>
+            </summary>
+            <ul class="px-3.5 pb-3 pt-2 text-xs text-indigo-100/90 space-y-1.5 border-t border-indigo-500/20 list-disc pl-7 leading-relaxed">
+              <li>Both the light source and the screen are effectively at an <b>infinite distance</b> from the diffracting slit.</li>
+              <li>The incident wavefront is <b>plane</b>.</li>
+              <li><b>Two convex lenses</b> are used: one (<span class="math-font text-cyan-300">L₁</span>) to collimate the light (make it parallel) before the slit, and another (<span class="math-font text-cyan-300">L₂</span>) to focus the diffracted rays onto the screen.</li>
+            </ul>
+          </details>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 5. KEYBOARD & CANVAS INTERACTIONS
+    // =========================================================================
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllPanels();
+      else if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        togglePlay();
+      } else if (['1', '2', '3', '4'].includes(e.key) && document.activeElement.tagName !== 'INPUT') {
+        selectScene(parseInt(e.key, 10));
+      }
+    });
+
+    canvas.addEventListener('click', () => {
+      if (state.activePanel !== null) {
+        closeAllPanels();
+      } else {
+        togglePlay();
+      }
+    });
+
+    // =========================================================================
+    // 6. HIGH-DPI CANVAS SETUP & DRAWING HELPERS
+    // =========================================================================
+    function resizeCanvas() {
+      const container = document.getElementById('canvasContainer');
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvasWidth = rect.width;
+      canvasHeight = rect.height;
+      canvas.width = Math.round(canvasWidth * dpr);
+      canvas.height = Math.round(canvasHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // Safe rounded rectangle path helper (compatible with all browsers)
+    function roundedRectPath(x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.lineTo(x + w, y + h - radius);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+      ctx.lineTo(x + radius, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    // Viewport-clamped pill badge so labels never overflow edges or hide under the top bar
+    function drawPillBadge(x, y, text, color) {
+      if (!state.showLabels) return;
+      ctx.save();
+      const fontSize = canvasWidth < 460 ? 9.5 : 10.5;
+      ctx.font = `600 ${fontSize}px "Inter", "Hind Siliguri", sans-serif`;
+      const tw = ctx.measureText(text).width;
+      const boxW = tw + 12;
+      const boxH = 19;
+
+      // Clamp horizontally and vertically inside safe viewport bounds
+      const minX = boxW / 2 + 8;
+      const maxX = Math.max(minX, canvasWidth - boxW / 2 - 8);
+      const safeX = Math.max(minX, Math.min(maxX, x));
+
+      const minY = 58 + boxH / 2; // Stay clear of floating top bar
+      const maxY = Math.max(minY, canvasHeight - boxH / 2 - 12);
+      const safeY = Math.max(minY, Math.min(maxY, y));
+
+      ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      roundedRectPath(safeX - boxW / 2, safeY - boxH / 2, boxW, boxH, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, safeX, safeY + 0.5);
+      ctx.restore();
+    }
+
+    function drawOpticalAxis(x1, x2, y) {
+      ctx.save();
+      ctx.setLineDash([4, 6]);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x1, y);
+      ctx.lineTo(x2, y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawBiconvexLens(x, cy, halfH, halfW = 13) {
+      ctx.save();
+      const grad = ctx.createLinearGradient(x - halfW, cy, x + halfW, cy);
+      grad.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
+      grad.addColorStop(0.5, 'rgba(186, 230, 253, 0.38)');
+      grad.addColorStop(1, 'rgba(56, 189, 248, 0.16)');
+
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.8;
+
+      ctx.beginPath();
+      ctx.moveTo(x, cy - halfH);
+      ctx.quadraticCurveTo(x + halfW * 1.8, cy, x, cy + halfH);
+      ctx.quadraticCurveTo(x - halfW * 1.8, cy, x, cy - halfH);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function updateTelemetry(items) {
+      const hash = JSON.stringify(items) + '|' + state.showCanvasHud;
+      if (hash === state.lastTelemetryHash) return;
+      state.lastTelemetryHash = hash;
+
+      document.getElementById('telemetryGrid').innerHTML = items
+        .map(
+          (item) => `
+        <div class="bg-slate-950/75 border border-slate-800/80 rounded-xl px-2.5 py-1.5 flex flex-col justify-center">
+          <span class="text-[10px] text-slate-400 leading-tight">${item.label}</span>
+          <span class="font-mono text-xs font-bold ${item.color} leading-tight mt-0.5">${item.value}</span>
+        </div>
+      `
+        )
+        .join('');
+
+      if (state.showCanvasHud) {
+        document.getElementById('hudContent').innerHTML = items
+          .map((item) => `<span><span class="text-slate-400">${item.label}:</span> <strong class="${item.color}">${item.value}</strong></span>`)
+          .join('<span class="text-slate-700">|</span>');
+      }
+    }
+
+    // =========================================================================
+    // 7. SCENE 1: DIFFRACTION PHENOMENON (BENDING INTO GEOMETRICAL SHADOW)
+    // =========================================================================
+    function renderScene1Definition() {
+      const { geometry, wavelengthNm, comparable } = state.s1;
+      const isBn = state.lang === 'bn';
+
+      const waveTop = 74;
+      const waveBot = canvasHeight - 44;
+      const midY = (waveTop + waveBot) * 0.5;
+      const barrierX = canvasWidth * 0.36;
+      const screenX = canvasWidth - Math.max(44, canvasWidth * 0.11);
+
+      const normLambda = (wavelengthNm - 420) / 260; // 0..1
+      const lambdaPx = 18 + normLambda * 14;
+      const phase = (state.simTime * 44) % lambdaPx;
+
+      drawOpticalAxis(24, screenX, midY);
+
+      // 1. Incoming Plane Wavefronts
+      for (let wx = 34 + phase; wx < barrierX; wx += lambdaPx) {
+        ctx.save();
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.68);
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(wx, waveTop);
+        ctx.lineTo(wx, waveBot);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (geometry === 'slit') {
+        // NARROW APERTURE / SLIT
+        const slitHalfGap = comparable ? 18 : Math.min(115, (waveBot - waveTop) * 0.26);
+
+        // Geometrical Shadow Regions (Shaded red-tinted zones behind upper and lower walls)
+        ctx.save();
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.08)';
+        ctx.fillRect(barrierX, waveTop, screenX - barrierX, midY - slitHalfGap - waveTop);
+        ctx.fillRect(barrierX, midY + slitHalfGap, screenX - barrierX, waveBot - (midY + slitHalfGap));
+
+        // Geometrical shadow boundary dashed lines
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.6)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(barrierX, midY - slitHalfGap);
+        ctx.lineTo(screenX, midY - slitHalfGap);
+        ctx.moveTo(barrierX, midY + slitHalfGap);
+        ctx.lineTo(screenX, midY + slitHalfGap);
+        ctx.stroke();
+        ctx.restore();
+
+        // Barrier Wall
+        ctx.save();
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(barrierX - 5, waveTop, 10, midY - slitHalfGap - waveTop);
+        ctx.fillRect(barrierX - 5, midY + slitHalfGap, 10, waveBot - (midY + slitHalfGap));
+        ctx.restore();
+
+        // Emerging Wavefronts
+        const postSpan = screenX - barrierX;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(barrierX, waveTop, postSpan, waveBot - waveTop);
+        ctx.clip();
+
+        if (comparable) {
+          // Strong Huygens bending into geometrical shadow (wider angular spread for larger λ)
+          const spreadAngle = (Math.PI / 2.35) + normLambda * 0.18;
+          for (let r = phase + 4; r < postSpan + 70; r += lambdaPx) {
+            ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.72);
+            ctx.lineWidth = 2.3;
+            ctx.beginPath();
+            ctx.arc(barrierX, midY, r, -spreadAngle, spreadAngle);
+            ctx.stroke();
+          }
+        } else {
+          // a >> λ: travels straight with minimal edge curl
+          for (let dx = phase; dx < postSpan; dx += lambdaPx) {
+            ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.72);
+            ctx.lineWidth = 2.3;
+            ctx.beginPath();
+            ctx.moveTo(barrierX + dx, midY - slitHalfGap);
+            ctx.lineTo(barrierX + dx, midY + slitHalfGap);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        // Observation Screen at screenX showing light spilling into shadow vs sharp shadow
+        ctx.save();
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(screenX, waveTop, 12, waveBot - waveTop);
+        const spreadScale = 34 + normLambda * 28; // Longer λ spreads wider into shadow!
+        for (let y = waveTop; y <= waveBot; y += 2) {
+          const dy = Math.abs(y - midY);
+          let intensity = 0;
+          if (comparable) {
+            const u = dy / spreadScale;
+            intensity = u < 1e-4 ? 1 : Math.pow(Math.sin(Math.PI * u) / (Math.PI * u), 2);
+            intensity = Math.pow(intensity, 0.55);
+          } else {
+            intensity = dy <= slitHalfGap ? 0.92 : Math.max(0, 1 - (dy - slitHalfGap) / 4);
+          }
+          if (intensity > 0.01) {
+            ctx.fillStyle = wavelengthToColor(wavelengthNm, Math.min(1, intensity));
+            ctx.fillRect(screenX + 1, y, 10, 2.5);
+          }
+        }
+        ctx.restore();
+
+        drawPillBadge(barrierX, waveTop - 12, isBn ? 'সরু চির (Narrow Slit)' : 'Narrow Slit', '#cbd5e1');
+        drawPillBadge(
+          barrierX + postSpan * 0.5,
+          waveTop + (midY - slitHalfGap - waveTop) * 0.45,
+          isBn ? 'জ্যামিতিক ছায়া (Shadow)' : 'Geometrical Shadow',
+          '#f43f5e'
+        );
+        drawPillBadge(
+          barrierX + postSpan * 0.5,
+          midY,
+          comparable
+            ? (isBn ? 'ছায়া অঞ্চলে বেঁকে যাচ্ছে (a ≈ λ)' : 'Bends into Shadow (a ≈ λ)')
+            : (isBn ? 'সোজা পথে চলছে (a ≫ λ)' : 'Straight Path (a ≫ λ)'),
+          comparable ? '#34d399' : '#fbbf24'
+        );
+        drawPillBadge(screenX, waveBot + 15, isBn ? 'পর্দা' : 'Screen', '#94a3b8');
+      } else {
+        // SHARP CORNER OBSTACLE
+        const edgeY = midY;
+        const postSpan = screenX - barrierX;
+
+        // Geometrical Shadow Region below edgeY
+        ctx.save();
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.08)';
+        ctx.fillRect(barrierX, edgeY, postSpan, waveBot - edgeY);
+
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(barrierX, edgeY);
+        ctx.lineTo(screenX, edgeY);
+        ctx.stroke();
+        ctx.restore();
+
+        // Obstacle Wall (Bottom half up to sharp corner at edgeY)
+        ctx.save();
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(barrierX - 6, edgeY, 12, waveBot - edgeY);
+        // Highlight sharp corner tip
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(barrierX, edgeY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Wavefronts passing above sharp corner and curling around corner into shadow!
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(barrierX, waveTop, postSpan, waveBot - waveTop);
+        ctx.clip();
+
+        const curlAngle = (Math.PI / 2.2) + normLambda * 0.14;
+        for (let dx = phase; dx < postSpan + 70; dx += lambdaPx) {
+          ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.72);
+          ctx.lineWidth = 2.3;
+          ctx.beginPath();
+          // Straight plane segment above edgeY
+          ctx.moveTo(barrierX + dx, waveTop);
+          ctx.lineTo(barrierX + dx, edgeY);
+          // Cylindrical curl around the sharp corner into the geometrical shadow!
+          if (comparable) {
+            ctx.arc(barrierX, edgeY, dx, 0, curlAngle);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Observation Screen at screenX showing gradual light spill into shadow below edgeY
+        ctx.save();
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(screenX, waveTop, 12, waveBot - waveTop);
+        const shadowPenetration = 42 + normLambda * 32;
+        for (let y = waveTop; y <= waveBot; y += 2) {
+          let intensity = 0;
+          if (comparable) {
+            if (y <= edgeY) {
+              // Illuminated zone with slight Fresnel edge oscillation near edgeY
+              const d = edgeY - y;
+              intensity = Math.min(1, 0.82 + 0.18 * Math.cos(d * 0.16) * Math.exp(-d * 0.015));
+            } else {
+              // Light bending smoothly into geometrical shadow
+              const d = y - edgeY;
+              intensity = 0.75 * Math.exp(-d / (shadowPenetration * 0.45));
+            }
+          } else {
+            intensity = y <= edgeY ? 0.9 : 0;
+          }
+          if (intensity > 0.01) {
+            ctx.fillStyle = wavelengthToColor(wavelengthNm, intensity);
+            ctx.fillRect(screenX + 1, y, 10, 2.5);
+          }
+        }
+        ctx.restore();
+
+        drawPillBadge(barrierX - 44, edgeY + 20, isBn ? 'তীক্ষ্ণ ধার (Edge)' : 'Sharp Corner', '#fbbf24');
+        drawPillBadge(
+          barrierX + postSpan * 0.52,
+          edgeY + (waveBot - edgeY) * 0.62,
+          isBn ? 'জ্যামিতিক ছায়া (Shadow)' : 'Geometrical Shadow',
+          '#f43f5e'
+        );
+        if (comparable) {
+          drawPillBadge(
+            barrierX + postSpan * 0.46,
+            edgeY + 24,
+            isBn ? 'ধার ঘেঁষে বেঁকে যাচ্ছে (অপবর্তন)' : 'Wave Bends Around Corner',
+            '#34d399'
+          );
+        }
+        drawPillBadge(screenX, waveBot + 15, isBn ? 'পর্দা' : 'Screen', '#94a3b8');
+      }
+
+      updateTelemetry([
+        {
+          label: isBn ? 'গঠন (Geometry)' : 'Geometry',
+          value: geometry === 'slit' ? (isBn ? 'সরু চির (Slit)' : 'Narrow Aperture') : (isBn ? 'তীক্ষ্ণ ধার (Edge)' : 'Sharp Corner'),
+          color: 'text-cyan-400'
+        },
+        {
+          label: isBn ? 'শর্ত (Condition)' : 'Condition',
+          value: comparable ? 'a ≈ λ (Diffraction)' : 'a ≫ λ (No Bending)',
+          color: comparable ? 'text-emerald-400' : 'text-amber-400'
+        },
+        {
+          label: isBn ? 'তরঙ্গদৈর্ঘ্য (λ)' : 'Wavelength (λ)',
+          value: `${wavelengthNm} nm`,
+          color: 'text-indigo-300'
+        },
+        {
+          label: isBn ? 'ছায়া অঞ্চল' : 'Shadow Zone',
+          value: comparable ? (isBn ? 'আলো বেঁকে ঢুকছে ✓' : 'Light Bends In ✓') : (isBn ? 'তীক্ষ্ণ ছায়া' : 'Sharp Shadow'),
+          color: comparable ? 'text-emerald-300' : 'text-rose-400'
+        },
+      ]);
+    }
+
+    // =========================================================================
+    // 8. SCENE 2: FRESNEL DIFFRACTION (FINITE DISTANCE, CURVED WAVEFRONT, NO LENSES)
+    // =========================================================================
+    function renderScene2Fresnel() {
+      const { wavefrontType, wavelengthNm } = state.s2;
+      const isBn = state.lang === 'bn';
+      const color = wavelengthToColor(wavelengthNm, 1);
+
+      const topY = 74;
+      const botY = canvasHeight - 44;
+      const midY = (topY + botY) * 0.5;
+      const srcX = Math.max(46, canvasWidth * 0.13);
+      const slitX = canvasWidth * 0.48;
+      const screenX = canvasWidth - Math.max(52, canvasWidth * 0.13);
+
+      const normLambda = (wavelengthNm - 420) / 260;
+      const lambdaPx = 18 + normLambda * 10;
+      const phase = (state.simTime * 42) % lambdaPx;
+
+      drawOpticalAxis(srcX, screenX, midY);
+
+      // 1. Finite Distance Source S
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.arc(srcX, midY, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 2. Curved Incident Wavefront (Spherical or Cylindrical) — NO LENSES!
+      const span1 = slitX - srcX;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(srcX, topY, span1, botY - topY);
+      ctx.clip();
+
+      for (let r = phase + 10; r < span1 + 35; r += lambdaPx) {
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.66);
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        if (wavefrontType === 'spherical') {
+          ctx.arc(srcX, midY, r, -0.85, 0.85);
+        } else {
+          ctx.ellipse(srcX, midY, r, r * 1.38, 0, -0.72, 0.72);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 3. Narrow Slit at Finite Distance
+      const slitHalfGap = 20;
+      ctx.save();
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(slitX - 5, topY, 10, midY - slitHalfGap - topY);
+      ctx.fillRect(slitX - 5, midY + slitHalfGap, 10, botY - (midY + slitHalfGap));
+      ctx.restore();
+
+      // 4. Diffracted Wavefronts directly reaching Screen at Finite Distance (No Lens L2!)
+      const span2 = screenX - slitX;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(slitX, topY, span2, botY - topY);
+      ctx.clip();
+
+      for (let r = phase + 6; r < span2 + 55; r += lambdaPx) {
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.62);
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.arc(slitX, midY, r, -Math.PI / 2.25, Math.PI / 2.25);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 5. Screen at Finite Distance with Fresnel Fringes
+      ctx.save();
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(screenX, topY, 12, botY - topY);
+      const fringeFreq = 0.055 - normLambda * 0.015;
+      for (let y = topY; y <= botY; y += 2) {
+        const dy = Math.abs(y - midY);
+        const intensity = Math.pow(Math.cos(dy * fringeFreq), 2) * Math.exp(-dy * 0.0085);
+        ctx.fillStyle = wavelengthToColor(wavelengthNm, Math.min(1, intensity * 1.15));
+        ctx.fillRect(screenX + 1, y, 10, 2.5);
+      }
+      ctx.restore();
+
+      // 6. Clean Labels highlighting the 3 Fresnel traits
+      drawPillBadge(srcX, midY + 24, isBn ? 'উৎস S (সসীম দূরত্ব)' : 'Source S (Finite)', '#ffffff');
+      drawPillBadge(
+        srcX + span1 * 0.5,
+        midY - Math.min(82, (botY - topY) * 0.28),
+        wavefrontType === 'spherical'
+          ? (isBn ? 'গোলকীয় তরঙ্গমুখ (Spherical)' : 'Spherical Wavefront')
+          : (isBn ? 'চোঙাকৃতি তরঙ্গমুখ (Cylindrical)' : 'Cylindrical Wavefront'),
+        '#c084fc'
+      );
+      drawPillBadge(slitX + span2 * 0.5, topY - 12, isBn ? 'কোনো লেন্স নেই (No Lenses)' : 'No Lenses Required', '#fbbf24');
+      drawPillBadge(screenX - 10, botY + 15, isBn ? 'পর্দা (সসীম দূরত্ব)' : 'Screen (Finite)', '#cbd5e1');
+
+      updateTelemetry([
+        { label: isBn ? 'শ্রেণি (Category)' : 'Category', value: 'FRESNEL', color: 'text-purple-400' },
+        { label: isBn ? 'উৎস ও পর্দা' : 'Source & Screen', value: isBn ? 'সসীম দূরত্ব (Finite)' : 'Finite Distance', color: 'text-amber-400' },
+        { label: isBn ? 'আপতিত তরঙ্গমুখ' : 'Wavefront', value: wavefrontType === 'spherical' ? (isBn ? 'গোলকীয়' : 'Spherical') : (isBn ? 'চোঙাকৃতি' : 'Cylindrical'), color: 'text-cyan-400' },
+        { label: isBn ? 'ব্যবহৃত লেন্স' : 'Lenses Used', value: isBn ? '০টি (প্রয়োজন নেই)' : '0 (None Required)', color: 'text-emerald-400' },
+      ]);
+    }
+
+    // =========================================================================
+    // 9. SCENE 3: FRAUNHOFER DIFFRACTION (INFINITE DISTANCE, PLANE WAVE, 2 LENSES)
+    // =========================================================================
+    function renderScene3Fraunhofer() {
+      const { wavelengthNm, showRays } = state.s3;
+      const isBn = state.lang === 'bn';
+      const color = wavelengthToColor(wavelengthNm, 1);
+
+      const topY = 74;
+      const botY = canvasHeight - 44;
+      const midY = (topY + botY) * 0.5;
+      const lensHalfH = Math.min(115, (botY - topY) * 0.36);
+      const beamHalfH = lensHalfH * 0.72;
+
+      const srcX = Math.max(32, canvasWidth * 0.065);
+      const lens1X = canvasWidth * 0.22;
+      const slitX = canvasWidth * 0.44;
+      const lens2X = canvasWidth * 0.65;
+      const screenX = canvasWidth - Math.max(48, canvasWidth * 0.1);
+
+      const normLambda = (wavelengthNm - 420) / 260;
+      const lambdaPx = 18 + normLambda * 10;
+      const phase = (state.simTime * 42) % lambdaPx;
+
+      drawOpticalAxis(srcX, screenX, midY);
+
+      // 1. Spherical waves from S -> Collimating Convex Lens L1
+      const span1 = lens1X - srcX;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(srcX, midY - lensHalfH, span1, lensHalfH * 2);
+      ctx.clip();
+      for (let r = phase + 8; r < span1 + 25; r += lambdaPx) {
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.55);
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        ctx.arc(srcX, midY, r, -0.78, 0.78);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      if (showRays) {
+        ctx.save();
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.5);
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(srcX, midY);
+        ctx.lineTo(lens1X, midY - beamHalfH);
+        ctx.moveTo(srcX, midY);
+        ctx.lineTo(lens1X, midY + beamHalfH);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Source S
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.arc(srcX, midY, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Convex Lens L1 (Collimating Lens)
+      drawBiconvexLens(lens1X, midY, lensHalfH, 13);
+
+      // 2. Plane Wavefront between L1 and Slit (Effectively Infinite Distance!)
+      const span2 = slitX - lens1X;
+      for (let dx = phase; dx < span2; dx += lambdaPx) {
+        ctx.save();
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.74);
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(lens1X + dx, midY - beamHalfH);
+        ctx.lineTo(lens1X + dx, midY + beamHalfH);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (showRays) {
+        ctx.save();
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.5);
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(lens1X, midY - beamHalfH);
+        ctx.lineTo(slitX, midY - beamHalfH);
+        ctx.moveTo(lens1X, midY + beamHalfH);
+        ctx.lineTo(slitX, midY + beamHalfH);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3. Single Narrow Slit
+      const slitHalfGap = 15;
+      ctx.save();
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(slitX - 5, midY - lensHalfH - 12, 10, lensHalfH + 12 - slitHalfGap);
+      ctx.fillRect(slitX - 5, midY + slitHalfGap, 10, lensHalfH + 12 - slitHalfGap);
+      ctx.restore();
+
+      // 4. Diffracted Wavelets from Slit -> Lens L2
+      const span3 = lens2X - slitX;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(slitX, midY - lensHalfH, span3, lensHalfH * 2);
+      ctx.clip();
+      for (let r = phase + 5; r < span3 + 25; r += lambdaPx) {
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.52);
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        ctx.arc(slitX, midY, r, -0.68, 0.68);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 5. Converging Wavefronts from Lens L2 -> Focal Plane Screen!
+      const span4 = screenX - lens2X;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(lens2X, midY - lensHalfH, span4, lensHalfH * 2);
+      ctx.clip();
+      for (let dx = phase; dx < span4; dx += lambdaPx) {
+        const progress = dx / span4; // 0 at L2 -> 1 at Screen
+        const halfSpan = beamHalfH * (1 - progress * 0.88);
+        const bulge = (1 - progress) * 14;
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.62);
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(lens2X + dx, midY - halfSpan);
+        ctx.quadraticCurveTo(lens2X + dx + bulge, midY, lens2X + dx, midY + halfSpan);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Ray paths from Slit -> L2 -> Screen (Central Max + 1st Secondary Max)
+      const fringeScale = 30 + normLambda * 16;
+      const firstSecY = fringeScale * 1.43;
+      if (showRays) {
+        ctx.save();
+        // Central Maximum Rays (θ = 0)
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.65);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(slitX, midY - slitHalfGap + 2);
+        ctx.lineTo(lens2X, midY - slitHalfGap + 2);
+        ctx.lineTo(screenX, midY);
+        ctx.moveTo(slitX, midY + slitHalfGap - 2);
+        ctx.lineTo(lens2X, midY + slitHalfGap - 2);
+        ctx.lineTo(screenX, midY);
+        ctx.stroke();
+
+        // Diffracted Rays focusing off-axis onto secondary maximum
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.42);
+        ctx.lineWidth = 1.2;
+        const l2UpperHit = midY - beamHalfH * 0.72;
+        const l2LowerHit = midY - beamHalfH * 0.35;
+        ctx.beginPath();
+        ctx.moveTo(slitX, midY - slitHalfGap + 2);
+        ctx.lineTo(lens2X, l2UpperHit);
+        ctx.lineTo(screenX, midY - firstSecY);
+        ctx.moveTo(slitX, midY + slitHalfGap - 2);
+        ctx.lineTo(lens2X, l2LowerHit);
+        ctx.lineTo(screenX, midY - firstSecY);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Convex Lens L2 (Focusing Lens)
+      drawBiconvexLens(lens2X, midY, lensHalfH, 13);
+
+      // 6. Screen at Focal Plane of L2
+      const sHalfH = Math.min(145, (botY - topY) * 0.44);
+      ctx.save();
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(screenX, midY - sHalfH, 12, sHalfH * 2);
+      for (let y = midY - sHalfH; y <= midY + sHalfH; y += 2) {
+        const u = (y - midY) / fringeScale;
+        const intensity = Math.abs(u) < 1e-4 ? 1 : Math.pow(Math.sin(Math.PI * u) / (Math.PI * u), 2);
+        ctx.fillStyle = wavelengthToColor(wavelengthNm, Math.pow(intensity, 0.55));
+        ctx.fillRect(screenX + 1, y, 10, 2.5);
+      }
+      ctx.restore();
+
+      // 7. Clean Labels highlighting the 3 Fraunhofer traits
+      drawPillBadge(srcX, midY + 22, 'S', '#ffffff');
+      drawPillBadge(lens1X, midY - lensHalfH - 12, isBn ? 'উত্তল লেন্স L₁' : 'Convex Lens L₁', '#38bdf8');
+      drawPillBadge(lens1X + span2 * 0.5, midY - beamHalfH - 15, isBn ? 'সমতল তরঙ্গমুখ (Plane)' : 'Plane Wavefront (∞)', '#34d399');
+      drawPillBadge(slitX, midY + lensHalfH + 20, isBn ? 'সরু চির (Slit)' : 'Narrow Slit', '#cbd5e1');
+      drawPillBadge(lens2X, midY - lensHalfH - 12, isBn ? 'উত্তল লেন্স L₂' : 'Convex Lens L₂', '#38bdf8');
+      drawPillBadge(screenX, midY + sHalfH + 15, isBn ? 'পর্দা (অসীম দূরত্ব)' : 'Screen (∞)', '#cbd5e1');
+
+      updateTelemetry([
+        { label: isBn ? 'শ্রেণি (Category)' : 'Category', value: 'FRAUNHOFER', color: 'text-indigo-400' },
+        { label: isBn ? 'উৎস ও পর্দা' : 'Source & Screen', value: isBn ? 'অসীম দূরত্ব (∞)' : 'Effectively at ∞', color: 'text-amber-400' },
+        { label: isBn ? 'আপতিত তরঙ্গমুখ' : 'Wavefront', value: isBn ? 'সমতল (Plane)' : 'Plane Wavefront', color: 'text-emerald-400' },
+        { label: isBn ? 'ব্যবহৃত লেন্স' : 'Lenses Used', value: isBn ? '২টি উত্তল (L₁, L₂)' : '2 Convex (L₁ & L₂)', color: 'text-cyan-400' },
+      ]);
+    }
+
+    // =========================================================================
+    // 10. SCENE 4: SIDE-BY-SIDE COMPARISON (FRESNEL VS FRAUNHOFER)
+    // =========================================================================
+    function renderScene4Comparison() {
+      const { wavelengthNm } = state.s4;
+      const isBn = state.lang === 'bn';
+
+      const topMargin = 66;
+      const botMargin = 20;
+      const usableH = canvasHeight - topMargin - botMargin;
+      const splitY = topMargin + usableH * 0.5;
+      const laneH = usableH * 0.48;
+
+      const normLambda = (wavelengthNm - 420) / 260;
+      const lambdaPx = 16 + normLambda * 8;
+      const phase = (state.simTime * 38) % lambdaPx;
+
+      // Divider
+      ctx.save();
+      ctx.setLineDash([6, 6]);
+      ctx.strokeStyle = 'rgba(71, 85, 105, 0.6)';
+      ctx.beginPath();
+      ctx.moveTo(20, splitY);
+      ctx.lineTo(canvasWidth - 20, splitY);
+      ctx.stroke();
+      ctx.restore();
+
+      // -----------------------------------------------------------------------
+      // TOP LANE: FRESNEL (Finite distance, Spherical wavefront, 0 lenses)
+      // -----------------------------------------------------------------------
+      const y1 = topMargin + laneH * 0.56;
+      const s1X = Math.max(42, canvasWidth * 0.13);
+      const slit1X = canvasWidth * 0.48;
+      const scr1X = canvasWidth - Math.max(48, canvasWidth * 0.12);
+      const half1 = laneH * 0.36;
+
+      drawOpticalAxis(s1X, scr1X, y1);
+
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = wavelengthToColor(wavelengthNm, 1);
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(s1X, y1, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(s1X, y1 - half1, slit1X - s1X, half1 * 2);
+      ctx.clip();
+      for (let r = phase + 8; r < slit1X - s1X + 25; r += lambdaPx) {
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.66);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(s1X, y1, r, -0.75, 0.75);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(slit1X - 4, y1 - half1, 8, half1 - 14);
+      ctx.fillRect(slit1X - 4, y1 + 14, 8, half1 - 14);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(slit1X, y1 - half1, scr1X - slit1X, half1 * 2);
+      ctx.clip();
+      for (let r = phase + 5; r < scr1X - slit1X + 35; r += lambdaPx) {
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.58);
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        ctx.arc(slit1X, y1, r, -1.1, 1.1);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Fresnel Screen Fringes
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(scr1X, y1 - half1, 10, half1 * 2);
+      for (let y = y1 - half1; y <= y1 + half1; y += 2) {
+        const dy = Math.abs(y - y1);
+        const intensity = Math.pow(Math.cos(dy * 0.08), 2) * Math.exp(-dy * 0.015);
+        ctx.fillStyle = wavelengthToColor(wavelengthNm, Math.min(1, intensity * 1.15));
+        ctx.fillRect(scr1X + 1, y, 8, 2.5);
+      }
+
+      drawPillBadge(
+        canvasWidth * 0.5,
+        topMargin + 10,
+        isBn ? '১. Fresnel: সসীম দূরত্ব | গোলকীয় তরঙ্গমুখ | কোনো লেন্স নেই' : '1. Fresnel: Finite Distance | Curved Wavefront | 0 Lenses',
+        '#c084fc'
+      );
+
+      // -----------------------------------------------------------------------
+      // BOTTOM LANE: FRAUNHOFER (Infinite distance, Plane wavefront, 2 convex lenses)
+      // -----------------------------------------------------------------------
+      const y2 = splitY + laneH * 0.58;
+      const s2X = Math.max(32, canvasWidth * 0.07);
+      const l1X = canvasWidth * 0.23;
+      const slit2X = canvasWidth * 0.48;
+      const l2X = canvasWidth * 0.69;
+      const scr2X = canvasWidth - Math.max(48, canvasWidth * 0.11);
+      const half2 = laneH * 0.36;
+
+      drawOpticalAxis(s2X, scr2X, y2);
+
+      // Source S2
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = wavelengthToColor(wavelengthNm, 1);
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(s2X, y2, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Spherical waves from S2 -> L1
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(s2X, y2 - half2, l1X - s2X, half2 * 2);
+      ctx.clip();
+      for (let r = phase + 6; r < l1X - s2X + 20; r += lambdaPx) {
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.55);
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(s2X, y2, r, -0.75, 0.75);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      drawBiconvexLens(l1X, y2, half2 * 0.88, 10);
+
+      // Plane waves from L1 -> Slit2
+      for (let dx = phase; dx < slit2X - l1X; dx += lambdaPx) {
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.72);
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.moveTo(l1X + dx, y2 - half2 * 0.62);
+        ctx.lineTo(l1X + dx, y2 + half2 * 0.62);
+        ctx.stroke();
+      }
+
+      // Slit2
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(slit2X - 4, y2 - half2, 8, half2 - 12);
+      ctx.fillRect(slit2X - 4, y2 + 12, 8, half2 - 12);
+
+      // Diffracted waves from Slit2 -> L2
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(slit2X, y2 - half2, l2X - slit2X, half2 * 2);
+      ctx.clip();
+      for (let r = phase + 4; r < l2X - slit2X + 20; r += lambdaPx) {
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.52);
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(slit2X, y2, r, -0.7, 0.7);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      drawBiconvexLens(l2X, y2, half2 * 0.88, 10);
+
+      // Converging waves from L2 -> Screen2
+      const span4 = scr2X - l2X;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(l2X, y2 - half2, span4, half2 * 2);
+      ctx.clip();
+      for (let dx = phase; dx < span4; dx += lambdaPx) {
+        const prog = dx / span4;
+        const hSpan = half2 * 0.62 * (1 - prog * 0.85);
+        const bulge = (1 - prog) * 10;
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.62);
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        ctx.moveTo(l2X + dx, y2 - hSpan);
+        ctx.quadraticCurveTo(l2X + dx + bulge, y2, l2X + dx, y2 + hSpan);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Fraunhofer Screen Fringes
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(scr2X, y2 - half2, 10, half2 * 2);
+      for (let y = y2 - half2; y <= y2 + half2; y += 2) {
+        const u = (y - y2) / 18;
+        const intensity = Math.abs(u) < 1e-4 ? 1 : Math.pow(Math.sin(Math.PI * u) / (Math.PI * u), 2);
+        ctx.fillStyle = wavelengthToColor(wavelengthNm, Math.pow(intensity, 0.55));
+        ctx.fillRect(scr2X + 1, y, 8, 2.5);
+      }
+
+      drawPillBadge(
+        canvasWidth * 0.5,
+        splitY + 14,
+        isBn ? '২. Fraunhofer: অসীম দূরত্ব | সমতল তরঙ্গমুখ | ২টি উত্তল লেন্স (L₁, L₂)' : '2. Fraunhofer: Infinite Distance | Plane Wavefront | 2 Convex Lenses',
+        '#38bdf8'
+      );
+
+      updateTelemetry([
+        { label: isBn ? 'ফ্রেনেল দূরত্ব' : 'Fresnel Distance', value: isBn ? 'সসীম (Finite)' : 'Finite', color: 'text-purple-400' },
+        { label: isBn ? 'ফ্রনহফার দূরত্ব' : 'Fraunhofer Dist.', value: isBn ? 'অসীম (∞)' : 'Infinite (∞)', color: 'text-cyan-400' },
+        { label: isBn ? 'ফ্রেনেল তরঙ্গমুখ' : 'Fresnel Wavefront', value: isBn ? 'গোলকীয় / চোঙাকৃতি' : 'Spherical / Cyl.', color: 'text-amber-400' },
+        { label: isBn ? 'ফ্রনহফার তরঙ্গমুখ' : 'Fraunhofer Wave', value: isBn ? 'সমতল (+২টি লেন্স)' : 'Plane (+2 Lenses)', color: 'text-emerald-400' },
+      ]);
+    }
+
+    // =========================================================================
+    // 11. MAIN ANIMATION LOOP
+    // =========================================================================
+    function animate(timestamp) {
+      try {
+        if (!state.lastTimestamp) state.lastTimestamp = timestamp;
+        const dt = Math.min((timestamp - state.lastTimestamp) / 1000, 0.05);
+        state.lastTimestamp = timestamp;
+
+        if (state.isPlaying) {
+          state.simTime += dt * state.timeScale;
+        }
+
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        // Subtle dark optical grid
+        ctx.save();
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.28)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < canvasWidth; gx += 36) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, canvasHeight);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < canvasHeight; gy += 36) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(canvasWidth, gy);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        switch (state.scene) {
+          case 1:
+            renderScene1Definition();
+            break;
+          case 2:
+            renderScene2Fresnel();
+            break;
+          case 3:
+            renderScene3Fraunhofer();
+            break;
+          case 4:
+            renderScene4Comparison();
+            break;
+        }
+      } catch (err) {
+        console.error('Diffraction visualizer error:', err);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Bootstrap cleanly on window load
+    window.onload = function () {
+      resizeCanvas();
+      setTimeScale(1.0);
+      selectScene(1);
+      syncPanelVisibility();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wavefront, Huygens' Principle & Interference Visualizer — Obsidian Edition</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Hind Siliguri & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background-color: #070b14;
+      color: #f8fafc;
+    }
+    .math-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Minimal custom scrollbar for collapsible drawers */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.75);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    /* Smooth accordion chevron rotation */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden bg-[#070b14] text-slate-100 selection:bg-cyan-500 selection:text-slate-950 relative">
+
+  <!-- =====================================================================
+       1. PURE FULL-VIEWPORT VISUALIZATION CANVAS (UNOBSTRUCTED BY DEFAULT)
+       ===================================================================== -->
+  <main class="fixed inset-0 w-full h-full" id="canvasContainer">
+    <canvas id="simCanvas" class="cursor-pointer" title="Click canvas to Play / Pause"></canvas>
+  </main>
+
+  <!-- =====================================================================
+       2. ULTRA-MINIMAL FLOATING TOP BAR (TOPIC PILLS & COLLAPSE TRIGGERS)
+       ===================================================================== -->
+  <header class="fixed top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
+    <!-- Left: 4 Topic Pills + Quick Play/Pause -->
+    <div class="pointer-events-auto flex items-center gap-1 bg-slate-900/65 hover:bg-slate-900/85 backdrop-blur-md border border-slate-800/80 p-1 rounded-full shadow-lg transition overflow-x-auto max-w-[calc(100vw-11.5rem)] sm:max-w-none">
+      <nav class="flex items-center gap-1" id="topicTabs" aria-label="Optics Topic Selector">
+        <!-- Populated dynamically -->
+      </nav>
+      <div class="w-px h-4 bg-slate-800 mx-0.5 shrink-0"></div>
+      <button
+        id="quickPlayBtn"
+        onclick="togglePlay()"
+        title="Play / Pause (Space)"
+        class="w-7 h-7 shrink-0 rounded-full bg-slate-800/90 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs flex items-center justify-center transition active:scale-95"
+      >
+        <span id="quickPlayIcon">⏸</span>
+      </button>
+    </div>
+
+    <!-- Right: Collapsible Triggers for Controls & Explanation -->
+    <div class="pointer-events-auto flex items-center gap-1.5 bg-slate-900/65 hover:bg-slate-900/85 backdrop-blur-md border border-slate-800/80 p-1 rounded-full shadow-lg transition shrink-0">
+      <button
+        id="controlsToggleBtn"
+        onclick="togglePanel('controls')"
+        class="px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 hover:bg-slate-800/90 transition flex items-center gap-1.5"
+      >
+        <span class="text-sm leading-none">🎛️</span>
+        <span id="controlsBtnLabel" class="hidden sm:inline">কন্ট্রোল</span>
+      </button>
+
+      <button
+        id="notesToggleBtn"
+        onclick="togglePanel('notes')"
+        class="px-3 py-1.5 rounded-full text-xs font-medium text-cyan-300 hover:bg-cyan-500/15 transition flex items-center gap-1.5"
+      >
+        <span class="text-sm leading-none">📖</span>
+        <span id="notesBtnLabel" class="hidden sm:inline">ব্যাখ্যা</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       3. OPTIONAL COMPACT HUD PILL (ONLY VISIBLE WHEN ENABLED IN CONTROLS)
+       ===================================================================== -->
+  <div id="floatingHudPill" class="hidden fixed bottom-3 left-3 right-3 z-20 pointer-events-none flex justify-center">
+    <div id="hudContent" class="pointer-events-auto flex flex-wrap items-center gap-3 px-3.5 py-1.5 rounded-full bg-slate-900/75 backdrop-blur-md border border-slate-800/80 text-[11px] font-mono shadow-lg">
+      <!-- Populated when Live HUD is toggled ON -->
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. COLLAPSIBLE CONTROLS POPOVER (HIDDEN BY DEFAULT)
+       ===================================================================== -->
+  <section
+    id="controlsPanel"
+    aria-label="Wave Optics Simulation Controls"
+    class="fixed top-14 right-3 w-[calc(100vw-1.5rem)] sm:w-[355px] z-40 bg-slate-900/92 backdrop-blur-xl border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden transition-all duration-200 origin-top-right scale-95 opacity-0 pointer-events-none"
+  >
+    <!-- Panel Header -->
+    <div class="px-3.5 py-2.5 bg-slate-950/60 border-b border-slate-800/80 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" id="statusDot"></span>
+        <span class="text-xs font-semibold text-slate-200" id="controlsPanelTitle">সিমুলেশন কন্ট্রোল</span>
+      </div>
+      <button onclick="closeAllPanels()" class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs flex items-center justify-center transition" title="Close">✕</button>
+    </div>
+
+    <div class="p-3.5 space-y-3 text-xs">
+      <!-- Playback & Overlay Toggles -->
+      <div class="flex items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5">
+          <button id="playPauseBtn" onclick="togglePlay()" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition flex items-center gap-1">
+            <span id="playPauseIcon">⏸</span>
+            <span id="playPauseText">Pause</span>
+          </button>
+          <button onclick="resetCurrentScene()" class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/70 transition" title="Reset">
+            ↺
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label class="flex items-center gap-1 cursor-pointer select-none text-[11px] text-slate-300 bg-slate-950/60 px-2 py-1.5 rounded-xl border border-slate-800">
+            <input type="checkbox" id="labelsToggleCheckbox" checked onchange="toggleDiagramLabels(this.checked)" class="accent-cyan-400 rounded" />
+            <span>Labels</span>
+          </label>
+          <label class="flex items-center gap-1 cursor-pointer select-none text-[11px] text-slate-300 bg-slate-950/60 px-2 py-1.5 rounded-xl border border-slate-800">
+            <input type="checkbox" id="hudToggleCheckbox" onchange="toggleCanvasHud(this.checked)" class="accent-cyan-400 rounded" />
+            <span>HUD</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Animation Speed Selector -->
+      <div class="space-y-1">
+        <div class="flex justify-between text-[11px] text-slate-400">
+          <span id="speedLabel">গতি (Animation Speed)</span>
+          <span class="font-mono text-cyan-400" id="sceneTagBadge">1 / 4</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+          <button onclick="setTimeScale(0.25)" data-speed="0.25" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">0.25x</button>
+          <button onclick="setTimeScale(0.5)" data-speed="0.5" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">0.5x</button>
+          <button onclick="setTimeScale(1.0)" data-speed="1" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">1x</button>
+          <button onclick="setTimeScale(1.5)" data-speed="1.5" class="speed-btn py-1 rounded-lg text-[11px] font-mono transition">1.5x</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Topic-Specific Controls -->
+      <div class="pt-2 border-t border-slate-800/80 space-y-2" id="dynamicControlsArea">
+        <!-- Populated per active scene -->
+      </div>
+
+      <!-- Compact Live Readout -->
+      <div class="pt-2 border-t border-slate-800/80">
+        <div id="telemetryGrid" class="grid grid-cols-2 gap-1.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. COLLAPSIBLE EXPLANATION & NOTES DRAWER (HIDDEN BY DEFAULT)
+       ===================================================================== -->
+  <aside
+    id="notesDrawer"
+    aria-label="Wave Optics Notes and Definitions"
+    class="fixed top-14 right-3 bottom-3 w-[calc(100vw-1.5rem)] sm:w-[420px] z-40 bg-slate-900/94 backdrop-blur-xl border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-250 translate-x-[110%] opacity-0 pointer-events-none"
+  >
+    <!-- Drawer Header -->
+    <div class="px-3.5 py-2.5 bg-slate-950/60 border-b border-slate-800/80 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold text-cyan-400" id="drawerTopicBadge">Wave Optics Notes</span>
+        <button id="langToggleBtn" onclick="toggleLanguage()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition">
+          🌐 <span id="langLabel">বাংলা + EN</span>
+        </button>
+      </div>
+      <button onclick="closeAllPanels()" class="w-6 h-6 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold transition" title="Close">
+        ✕
+      </button>
+    </div>
+
+    <!-- Scrollable Collapsible Accordions Inside Drawer -->
+    <div class="flex-1 overflow-y-auto p-3.5 space-y-2.5" id="drawerBodyContent">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL SIMULATION STATE
+    // =========================================================================
+    const state = {
+      scene: 1, // 1: Wavefront, 2: Superposition, 3: Huygens, 4: Interference (YDSE)
+      lang: 'bn', // 'bn' | 'en'
+      isPlaying: true,
+      timeScale: 1.0,
+      simTime: 0,
+      lastTimestamp: null,
+      activePanel: null, // null | 'controls' | 'notes' (both collapsed by default!)
+      showLabels: true,
+      showCanvasHud: false,
+
+      // Scene 1: Wavefront Categories
+      s1: {
+        type: 'spherical', // 'spherical' | 'cylindrical' | 'plane'
+        showRays: true,
+      },
+
+      // Scene 2: Principle of Superposition (y = y1 + y2)
+      s2: {
+        A1: 1.0,
+        A2: 1.0,
+        phaseDeg: 0, // 0° = Constructive (Δx = nλ), 180° = Destructive (Δx = (2n+1)λ/2)
+      },
+
+      // Scene 3: Huygens' Principle
+      s3: {
+        shape: 'plane', // 'plane' | 'spherical'
+        waveletCount: 7,
+      },
+
+      // Scene 4: Interference of Light (Young's Double Slit)
+      s4: {
+        slitSep: 44,      // visual slit separation d (px)
+        wavelengthNm: 532, // nm (420..680)
+        coherent: true,    // Condition #1: Coherence toggle
+        ampRatio: 1.0,     // Condition #3: Equal amplitudes (0.3..1.0)
+      }
+    };
+
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+
+    // =========================================================================
+    // 2. TOPIC METADATA & BILINGUAL NOTES
+    // =========================================================================
+    const topicsMeta = {
+      1: { tabBn: '1. Wavefront', tabEn: '1. Wavefront' },
+      2: { tabBn: '2. Superposition', tabEn: '2. Superposition' },
+      3: { tabBn: "3. Huygens'", tabEn: "3. Huygens'" },
+      4: { tabBn: '4. Interference', tabEn: '4. Interference' },
+    };
+
+    function wavelengthToColor(nm, alpha = 1) {
+      let r = 0, g = 0, b = 0;
+      if (nm >= 380 && nm < 440) {
+        r = -(nm - 440) / (440 - 380);
+        g = 0;
+        b = 1;
+      } else if (nm >= 440 && nm < 490) {
+        r = 0;
+        g = (nm - 440) / (490 - 440);
+        b = 1;
+      } else if (nm >= 490 && nm < 510) {
+        r = 0;
+        g = 1;
+        b = -(nm - 510) / (510 - 490);
+      } else if (nm >= 510 && nm < 580) {
+        r = (nm - 510) / (580 - 510);
+        g = 1;
+        b = 0;
+      } else if (nm >= 580 && nm < 645) {
+        r = 1;
+        g = -(nm - 645) / (645 - 580);
+        b = 0;
+      } else if (nm >= 645 && nm <= 780) {
+        r = 1;
+        g = 0;
+        b = 0;
+      }
+      return `rgba(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}, ${alpha})`;
+    }
+
+    // =========================================================================
+    // 3. UI & COLLAPSIBLE DRAWER CONTROLLERS
+    // =========================================================================
+    function togglePanel(panelName) {
+      state.activePanel = state.activePanel === panelName ? null : panelName;
+      syncPanelVisibility();
+    }
+
+    function closeAllPanels() {
+      state.activePanel = null;
+      syncPanelVisibility();
+    }
+
+    function syncPanelVisibility() {
+      const controlsPanel = document.getElementById('controlsPanel');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const controlsBtn = document.getElementById('controlsToggleBtn');
+      const notesBtn = document.getElementById('notesToggleBtn');
+
+      if (state.activePanel === 'controls') {
+        controlsPanel.classList.remove('scale-95', 'opacity-0', 'pointer-events-none');
+        controlsPanel.classList.add('scale-100', 'opacity-100', 'pointer-events-auto');
+        controlsBtn.classList.add('bg-indigo-600', 'text-white');
+        controlsBtn.classList.remove('text-slate-200', 'hover:bg-slate-800/90');
+      } else {
+        controlsPanel.classList.add('scale-95', 'opacity-0', 'pointer-events-none');
+        controlsPanel.classList.remove('scale-100', 'opacity-100', 'pointer-events-auto');
+        controlsBtn.classList.remove('bg-indigo-600', 'text-white');
+        controlsBtn.classList.add('text-slate-200', 'hover:bg-slate-800/90');
+      }
+
+      if (state.activePanel === 'notes') {
+        notesDrawer.classList.remove('translate-x-[110%]', 'opacity-0', 'pointer-events-none');
+        notesDrawer.classList.add('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        notesBtn.classList.add('bg-cyan-500', 'text-slate-950');
+        notesBtn.classList.remove('text-cyan-300', 'hover:bg-cyan-500/15');
+      } else {
+        notesDrawer.classList.add('translate-x-[110%]', 'opacity-0', 'pointer-events-none');
+        notesDrawer.classList.remove('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        notesBtn.classList.remove('bg-cyan-500', 'text-slate-950');
+        notesBtn.classList.add('text-cyan-300', 'hover:bg-cyan-500/15');
+      }
+    }
+
+    function selectScene(num) {
+      state.scene = num;
+      state.simTime = 0;
+      state.isPlaying = true;
+      renderTabs();
+      renderDynamicControls();
+      renderDrawerNotes();
+      updatePlayPauseUI();
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'bn' ? 'en' : 'bn';
+      renderTabs();
+      renderDynamicControls();
+      renderDrawerNotes();
+    }
+
+    function togglePlay() {
+      state.isPlaying = !state.isPlaying;
+      updatePlayPauseUI();
+    }
+
+    function updatePlayPauseUI() {
+      const icon = document.getElementById('playPauseIcon');
+      const quickIcon = document.getElementById('quickPlayIcon');
+      const text = document.getElementById('playPauseText');
+      const dot = document.getElementById('statusDot');
+      if (state.isPlaying) {
+        icon.textContent = '⏸';
+        quickIcon.textContent = '⏸';
+        text.textContent = 'Pause';
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+      } else {
+        icon.textContent = '▶';
+        quickIcon.textContent = '▶';
+        text.textContent = 'Play';
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-amber-400';
+      }
+    }
+
+    function setTimeScale(speed) {
+      state.timeScale = speed;
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        const val = parseFloat(btn.getAttribute('data-speed'));
+        if (Math.abs(val - state.timeScale) < 0.001) {
+          btn.className = 'speed-btn py-1 rounded-lg text-[11px] font-mono bg-indigo-600 text-white font-bold shadow';
+        } else {
+          btn.className = 'speed-btn py-1 rounded-lg text-[11px] font-mono text-slate-400 hover:text-white';
+        }
+      });
+    }
+
+    function toggleDiagramLabels(checked) {
+      state.showLabels = checked;
+    }
+
+    function toggleCanvasHud(checked) {
+      state.showCanvasHud = checked;
+      const pill = document.getElementById('floatingHudPill');
+      if (checked) pill.classList.remove('hidden');
+      else pill.classList.add('hidden');
+    }
+
+    function resetCurrentScene() {
+      state.simTime = 0;
+      state.isPlaying = true;
+      if (state.scene === 2) {
+        state.s2.phaseDeg = 0;
+        state.s2.A1 = 1.0;
+        state.s2.A2 = 1.0;
+      } else if (state.scene === 4) {
+        state.s4.slitSep = 44;
+        state.s4.wavelengthNm = 532;
+        state.s4.coherent = true;
+        state.s4.ampRatio = 1.0;
+      }
+      renderDynamicControls();
+      updatePlayPauseUI();
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('topicTabs');
+      const isBn = state.lang === 'bn';
+      container.innerHTML = '';
+      for (let i = 1; i <= 4; i++) {
+        const active = state.scene === i;
+        const btn = document.createElement('button');
+        btn.onclick = () => selectScene(i);
+        btn.className = active
+          ? 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-indigo-600 to-cyan-600 text-white shadow whitespace-nowrap transition'
+          : 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 whitespace-nowrap transition';
+        btn.textContent = isBn ? topicsMeta[i].tabBn : topicsMeta[i].tabEn;
+        container.appendChild(btn);
+      }
+      document.getElementById('controlsBtnLabel').textContent = isBn ? 'কন্ট্রোল' : 'Controls';
+      document.getElementById('notesBtnLabel').textContent = isBn ? 'ব্যাখ্যা' : 'Notes';
+      document.getElementById('langLabel').textContent = isBn ? 'বাংলা + EN' : 'English';
+      document.getElementById('sceneTagBadge').textContent = `${state.scene} / 4`;
+    }
+
+    function renderDynamicControls() {
+      const area = document.getElementById('dynamicControlsArea');
+      const isBn = state.lang === 'bn';
+      const s = state.scene;
+
+      if (s === 1) {
+        area.innerHTML = `
+          <div class="text-[11px] text-slate-400">${isBn ? 'তরঙ্গমুখের ধরন (Wavefront Category):' : 'Wavefront Category:'}</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="setS1Type('spherical')" class="py-1.5 px-1 rounded-xl text-[11px] font-semibold transition ${state.s1.type === 'spherical' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              Spherical<br><span class="text-[9px] opacity-80">গোলকীয়</span>
+            </button>
+            <button onclick="setS1Type('cylindrical')" class="py-1.5 px-1 rounded-xl text-[11px] font-semibold transition ${state.s1.type === 'cylindrical' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              Cylindrical<br><span class="text-[9px] opacity-80">চোঙাকৃতি</span>
+            </button>
+            <button onclick="setS1Type('plane')" class="py-1.5 px-1 rounded-xl text-[11px] font-semibold transition ${state.s1.type === 'plane' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              Plane<br><span class="text-[9px] opacity-80">সমতল</span>
+            </button>
+          </div>
+          <label class="flex items-center justify-between bg-slate-950/70 px-2.5 py-1.5 rounded-xl border border-slate-800 cursor-pointer">
+            <span class="text-[11px] text-slate-300">${isBn ? 'আলোক রশ্মি (Rays ⊥ Wavefront)' : 'Light Rays (⊥ Wavefront)'}</span>
+            <input type="checkbox" ${state.s1.showRays ? 'checked' : ''} onchange="state.s1.showRays = this.checked" class="accent-cyan-400" />
+          </label>
+        `;
+      } else if (s === 2) {
+        area.innerHTML = `
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="setS2Phase(0)" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition ${state.s2.phaseDeg === 0 || state.s2.phaseDeg === 360 ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              Constructive<br><span class="font-mono text-[10px]">Δφ = 2nπ (Δx = nλ)</span>
+            </button>
+            <button onclick="setS2Phase(180)" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition ${state.s2.phaseDeg === 180 ? 'bg-rose-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              Destructive<br><span class="font-mono text-[10px]">Δφ = (2n+1)π</span>
+            </button>
+          </div>
+          <div class="bg-slate-950/70 px-2.5 py-2 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-300">Phase Diff (Δφ):</span>
+              <span class="font-mono text-cyan-400 font-semibold">${state.s2.phaseDeg}° (${(state.s2.phaseDeg / 180).toFixed(2)}π)</span>
+            </div>
+            <input type="range" min="0" max="360" step="15" value="${state.s2.phaseDeg}" oninput="setS2Phase(this.value)" class="w-full accent-cyan-400" />
+          </div>
+        `;
+      } else if (s === 3) {
+        area.innerHTML = `
+          <div class="text-[11px] text-slate-400">${isBn ? 'প্রাথমিক তরঙ্গমুখ (Primary Wavefront):' : 'Primary Wavefront Shape:'}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="setS3Shape('plane')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition ${state.s3.shape === 'plane' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              Plane Wavefront
+            </button>
+            <button onclick="setS3Shape('spherical')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition ${state.s3.shape === 'spherical' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+              Spherical Wavefront
+            </button>
+          </div>
+          <div class="bg-slate-950/70 px-2.5 py-2 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-300">Secondary Sources:</span>
+              <span class="font-mono text-emerald-400 font-semibold">${state.s3.waveletCount} points</span>
+            </div>
+            <input type="range" min="3" max="11" step="2" value="${state.s3.waveletCount}" oninput="setS3Count(this.value)" class="w-full accent-emerald-400" />
+          </div>
+        `;
+      } else if (s === 4) {
+        area.innerHTML = `
+          <div class="bg-slate-950/70 px-2.5 py-2 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-300">Slit Separation (d):</span>
+              <span class="font-mono text-cyan-400 font-semibold">${(state.s4.slitSep / 22).toFixed(2)} mm</span>
+            </div>
+            <input type="range" min="24" max="76" step="2" value="${state.s4.slitSep}" oninput="setS4SlitSep(this.value)" class="w-full accent-cyan-400" />
+          </div>
+
+          <div class="bg-slate-950/70 px-2.5 py-2 rounded-xl border border-slate-800 space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-300">Wavelength (λ):</span>
+              <span class="font-mono font-semibold" style="color:${wavelengthToColor(state.s4.wavelengthNm)}">${state.s4.wavelengthNm} nm</span>
+            </div>
+            <input type="range" min="420" max="680" step="4" value="${state.s4.wavelengthNm}" oninput="setS4Wavelength(this.value)" class="w-full accent-emerald-400" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="setS4Coherent(true)" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition ${state.s4.coherent ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'}">
+              ✓ Coherent Sources
+            </button>
+            <button onclick="setS4Coherent(false)" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition ${!state.s4.coherent ? 'bg-rose-500 text-white' : 'bg-slate-800 text-slate-300'}">
+              ✕ Incoherent
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // Parameter handlers
+    function setS1Type(t) { state.s1.type = t; renderDynamicControls(); }
+    function setS2Phase(deg) { state.s2.phaseDeg = parseInt(deg, 10); renderDynamicControls(); }
+    function setS3Shape(sh) { state.s3.shape = sh; state.simTime = 0; renderDynamicControls(); }
+    function setS3Count(c) { state.s3.waveletCount = parseInt(c, 10); renderDynamicControls(); }
+    function setS4SlitSep(d) { state.s4.slitSep = parseInt(d, 10); renderDynamicControls(); }
+    function setS4Wavelength(nm) { state.s4.wavelengthNm = parseInt(nm, 10); renderDynamicControls(); }
+    function setS4Coherent(coh) { state.s4.coherent = coh; renderDynamicControls(); }
+
+    // =========================================================================
+    // 4. BILINGUAL COLLAPSIBLE EXPLANATION NOTES (ALL USER DEFINITIONS)
+    // =========================================================================
+    function renderDrawerNotes() {
+      const isBn = state.lang === 'bn';
+      const container = document.getElementById('drawerBodyContent');
+      document.getElementById('drawerTopicBadge').textContent = isBn ? 'ভৌত আলোকবিজ্ঞান নোট' : 'Wave Optics Notes';
+
+      if (isBn) {
+        container.innerHTML = `
+          <h2 class="text-sm font-bold text-white leading-snug px-0.5">
+            ১. মৌলিক নীতি ও তরঙ্গমুখ (Wavefront & Principles)
+          </h2>
+
+          <!-- Accordion 1: Wavefront -->
+          <details class="group bg-slate-950/65 border border-slate-800/90 rounded-xl overflow-hidden" ${state.scene === 1 ? 'open' : ''}>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-cyan-300 hover:bg-slate-800/40 transition select-none">
+              <span>🌊 তরঙ্গমুখ ও এর প্রকারভেদ (Wavefront)</span>
+              <span class="chevron-icon text-slate-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-300 space-y-2 border-t border-slate-800/70 leading-relaxed">
+              <p><b>সংজ্ঞা:</b> কোনো মুহূর্তে মাধ্যমের যে সকল কণা সমদশায় (in the same phase) কম্পিত হয়, তাদের সঞ্চারপথকে (continuous locus) <b>তরঙ্গমুখ (Wavefront)</b> বলে। আলোক রশ্মি সর্বদা তরঙ্গমুখের সাথে <b>লম্বভাবে (⊥)</b> অগ্রসর হয়।</p>
+              <ul class="space-y-1.5 pl-3 list-disc text-slate-200">
+                <li><b class="text-cyan-300">১. গোলকীয় তরঙ্গমুখ (Spherical Wavefront):</b> সমসত্ত্ব মাধ্যমে বিন্দু উৎস (point source) থেকে সসীম দূরত্বে উৎপন্ন সমকেন্দ্রিক গোলক।</li>
+                <li><b class="text-amber-300">২. চোঙাকৃতি তরঙ্গমুখ (Cylindrical Wavefront):</b> সরু চির বা রৈখিক উৎস (linear source) থেকে সসীম দূরত্বে উৎপন্ন চোঙাকৃতি তল।</li>
+                <li><b class="text-emerald-300">৩. সমতল তরঙ্গমুখ (Plane Wavefront):</b> উৎস অসীম দূরত্বে থাকলে গোলকীয় বা চোঙাকৃতি তরঙ্গমুখের ক্ষুদ্র অংশ সমতল দেখায়।</li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Accordion 2: Principle of Superposition -->
+          <details class="group bg-slate-950/65 border border-slate-800/90 rounded-xl overflow-hidden" ${state.scene === 2 ? 'open' : ''}>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-amber-300 hover:bg-slate-800/40 transition select-none">
+              <span>➕ উপরিপাতন নীতি (Principle of Superposition)</span>
+              <span class="chevron-icon text-slate-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-300 space-y-2 border-t border-slate-800/70 leading-relaxed">
+              <p>দুই বা ততোধিক তরঙ্গ একই সাথে মাধ্যমের কোনো কণার ওপর আপতিত হলে, কণাটির লব্ধি সরণ প্রতিটি তরঙ্গের স্বতন্ত্র সরণের ভেক্টর সমষ্টির সমান:</p>
+              <pre class="math-font text-[11px] bg-slate-900 p-2 rounded-lg text-cyan-300">y⃗ = y⃗₁ + y⃗₂ + y⃗₃ + ... + y⃗ₙ</pre>
+            </div>
+          </details>
+
+          <!-- Accordion 3: Huygens' Principle -->
+          <details class="group bg-slate-950/65 border border-slate-800/90 rounded-xl overflow-hidden" ${state.scene === 3 ? 'open' : ''}>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-emerald-300 hover:bg-slate-800/40 transition select-none">
+              <span>🌐 হাইগেনসের নীতি (Huygens’ Principle)</span>
+              <span class="chevron-icon text-slate-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-300 space-y-1.5 border-t border-slate-800/70 leading-relaxed">
+              <p><b>১.</b> প্রাথমিক তরঙ্গমুখের প্রতিটি বিন্দু এক একটি নতুন গৌণ তরঙ্গের (secondary wavelets) উৎস হিসেবে কাজ করে, যা আলোর বেগে চারদিকে ছড়িয়ে পড়ে।</p>
+              <p><b>২.</b> যেকোনো মুহূর্তে সামনের দিকে এই গৌণ তরঙ্গগুলোকে স্পর্শ করে যে সাধারণ স্পর্শকতল (tangential envelope) আঁকা হয়, সেটিই ঐ মুহূর্তের <b>নতুন গৌণ তরঙ্গমুখ</b> নির্দেশ করে।</p>
+            </div>
+          </details>
+
+          <h2 class="text-sm font-bold text-white leading-snug px-0.5 pt-1">
+            ২. আলোর ব্যতিচার (Interference of Light)
+          </h2>
+
+          <!-- Accordion 4: Constructive & Destructive Interference -->
+          <details class="group bg-indigo-950/25 border border-indigo-500/30 rounded-xl overflow-hidden" ${state.scene === 4 ? 'open' : ''}>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-indigo-300 hover:bg-indigo-500/10 transition select-none">
+              <span>✨ গঠনমূলক ও ধ্বংসাত্মক ব্যতিচার (Interference)</span>
+              <span class="chevron-icon text-indigo-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-200 space-y-2 border-t border-indigo-500/20 leading-relaxed">
+              <p>দুটি সুসংগত উৎস থেকে নির্গত সমান কম্পাঙ্কের দুটি আলোক তরঙ্গের উপরিপাতনের ফলে মাধ্যমে আলোর তীব্রতার পুনর্বণ্টনকে <b>ব্যতিচার</b> বলে।</p>
+              <div class="p-2 rounded-lg bg-slate-950/80 border border-emerald-500/30">
+                <strong class="text-emerald-300">১. গঠনমূলক ব্যতিচার (Constructive / উজ্জ্বল ডোরা):</strong>
+                <pre class="math-font text-[11px] text-slate-100 mt-1">• দশা পার্থক্য (Δφ) = 2nπ
+• পথ পার্থক্য (Δx) = nλ   [n = 0, 1, 2, 3...]</pre>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-950/80 border border-rose-500/30">
+                <strong class="text-rose-300">২. ধ্বংসাত্মক ব্যতিচার (Destructive / অন্ধকার ডোরা):</strong>
+                <pre class="math-font text-[11px] text-slate-100 mt-1">• দশা পার্থক্য (Δφ) = (2n + 1)π বা (2n - 1)π
+• পথ পার্থক্য (Δx) = (2n + 1)λ/2 বা (2n - 1)λ/2</pre>
+              </div>
+            </div>
+          </details>
+
+          <!-- Accordion 5: 7 Conditions for Sustained Interference -->
+          <details class="group bg-amber-950/20 border border-amber-500/30 rounded-xl overflow-hidden">
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-amber-300 hover:bg-amber-500/10 transition select-none">
+              <span>📋 স্থায়ী ব্যতিচারের ৭টি শর্ত (Sustained Interference)</span>
+              <span class="chevron-icon text-amber-400 transition-transform duration-200">▼</span>
+            </summary>
+            <ol class="px-3.5 pb-3 pt-2 text-xs text-amber-100/90 space-y-1 border-t border-amber-500/20 list-decimal pl-7 leading-relaxed">
+              <li><b>সুসংগত উৎস (Coherence):</b> উৎস দুটিকে সুসংগত হতে হবে (ধ্রুব দশা পার্থক্য)।</li>
+              <li><b>সমান কম্পাঙ্ক/তরঙ্গদৈর্ঘ্য:</b> উভয় তরঙ্গের কম্পাঙ্ক ও তরঙ্গদৈর্ঘ্য সমান হতে হবে (একবর্ণী আলো)।</li>
+              <li><b>সমান বা প্রায় সমান বিস্তার:</b> অন্ধকার ডোরা সম্পূর্ণ কালো করার জন্য বিস্তার সমান হতে হবে।</li>
+              <li><b>সরু চির (Narrow Sources):</b> উৎস দুটি অত্যন্ত সরু হতে হবে।</li>
+              <li><b>ক্ষুদ্র ব্যবধান (Small d):</b> দুটি চিরের মধ্যবর্তী দূরত্ব <span class="math-font">d</span> খুব কম হতে হবে যাতে ডোরার প্রস্থ বড় হয়।</li>
+              <li><b>পর্দার দূরত্ব (Large D):</b> উৎস থেকে পর্দার দূরত্ব <span class="math-font">D</span> যথেষ্ট বড় হতে হবে।</li>
+              <li><b>একই সমবর্তন অবস্থা:</b> তরঙ্গ দুটি সমবর্তিত হলে একই সমবর্তন তলে থাকতে হবে।</li>
+            </ol>
+          </details>
+        `;
+      } else {
+        container.innerHTML = `
+          <h2 class="text-sm font-bold text-white leading-snug px-0.5">
+            1. Fundamental Principles & Wavefront
+          </h2>
+
+          <details class="group bg-slate-950/65 border border-slate-800/90 rounded-xl overflow-hidden" ${state.scene === 1 ? 'open' : ''}>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-cyan-300 hover:bg-slate-800/40 transition select-none">
+              <span>🌊 Wavefront & Categories</span>
+              <span class="chevron-icon text-slate-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-300 space-y-2 border-t border-slate-800/70 leading-relaxed">
+              <p><b>Definition:</b> Continuous locus of all particles of a medium vibrating in the same phase at any instant. Light rays are always <b>perpendicular (⊥)</b> to the wavefront.</p>
+              <ul class="space-y-1.5 pl-3 list-disc text-slate-200">
+                <li><b class="text-cyan-300">1. Spherical:</b> Produced by a point source at finite distance.</li>
+                <li><b class="text-amber-300">2. Cylindrical:</b> Produced by a linear source (narrow slit) at finite distance.</li>
+                <li><b class="text-emerald-300">3. Plane:</b> Small portion of spherical/cylindrical wavefront when source is at infinity.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="group bg-slate-950/65 border border-slate-800/90 rounded-xl overflow-hidden" ${state.scene === 2 ? 'open' : ''}>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-amber-300 hover:bg-slate-800/40 transition select-none">
+              <span>➕ Principle of Superposition</span>
+              <span class="chevron-icon text-slate-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-300 space-y-2 border-t border-slate-800/70 leading-relaxed">
+              <p>Resultant displacement at any instant equals the vector sum of individual displacements:</p>
+              <pre class="math-font text-[11px] bg-slate-900 p-2 rounded-lg text-cyan-300">y⃗ = y⃗₁ + y⃗₂ + y⃗₃ + ... + y⃗ₙ</pre>
+            </div>
+          </details>
+
+          <details class="group bg-slate-950/65 border border-slate-800/90 rounded-xl overflow-hidden" ${state.scene === 3 ? 'open' : ''}>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-emerald-300 hover:bg-slate-800/40 transition select-none">
+              <span>🌐 Huygens’ Principle</span>
+              <span class="chevron-icon text-slate-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-300 space-y-1.5 border-t border-slate-800/70 leading-relaxed">
+              <p><b>1.</b> Every point on a primary wavefront acts as a source of secondary wavelets traveling at light speed.</p>
+              <p><b>2.</b> A surface touching these secondary wavelets tangentially in the forward direction gives the new secondary wavefront.</p>
+            </div>
+          </details>
+
+          <h2 class="text-sm font-bold text-white leading-snug px-0.5 pt-1">
+            2. Interference of Light
+          </h2>
+
+          <details class="group bg-indigo-950/25 border border-indigo-500/30 rounded-xl overflow-hidden" ${state.scene === 4 ? 'open' : ''}>
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-indigo-300 hover:bg-indigo-500/10 transition select-none">
+              <span>✨ Constructive & Destructive Interference</span>
+              <span class="chevron-icon text-indigo-400 transition-transform duration-200">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 text-xs text-slate-200 space-y-2 border-t border-indigo-500/20 leading-relaxed">
+              <div class="p-2 rounded-lg bg-slate-950/80 border border-emerald-500/30">
+                <strong class="text-emerald-300">1. Constructive (Bright Fringe):</strong>
+                <pre class="math-font text-[11px] text-slate-100 mt-1">• Phase Diff (Δφ) = 2nπ
+• Path Diff (Δx)  = nλ   (n = 0, 1, 2...)</pre>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-950/80 border border-rose-500/30">
+                <strong class="text-rose-300">2. Destructive (Dark Fringe):</strong>
+                <pre class="math-font text-[11px] text-slate-100 mt-1">• Phase Diff (Δφ) = (2n + 1)π or (2n - 1)π
+• Path Diff (Δx)  = (2n + 1)λ/2 or (2n - 1)λ/2</pre>
+              </div>
+            </div>
+          </details>
+
+          <details class="group bg-amber-950/20 border border-amber-500/30 rounded-xl overflow-hidden">
+            <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-semibold text-amber-300 hover:bg-amber-500/10 transition select-none">
+              <span>📋 7 Conditions for Sustained Interference</span>
+              <span class="chevron-icon text-amber-400 transition-transform duration-200">▼</span>
+            </summary>
+            <ol class="px-3.5 pb-3 pt-2 text-xs text-amber-100/90 space-y-1 border-t border-amber-500/20 list-decimal pl-7 leading-relaxed">
+              <li><b>Coherence:</b> Constant phase difference over time.</li>
+              <li><b>Same Frequency / Wavelength:</b> Monochromatic light preferred.</li>
+              <li><b>Equal / Nearly Equal Amplitudes:</b> Ensures completely dark minima.</li>
+              <li><b>Narrow Sources:</b> Slits must be very narrow.</li>
+              <li><b>Small Separation (d):</b> Makes fringe width large enough to observe.</li>
+              <li><b>Large Screen Distance (D):</b> Reasonably large distance to screen.</li>
+              <li><b>Same State of Polarization:</b> If polarized, must share polarization state.</li>
+            </ol>
+          </details>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 5. KEYBOARD & CANVAS INTERACTIONS
+    // =========================================================================
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllPanels();
+      else if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        togglePlay();
+      } else if (['1', '2', '3', '4'].includes(e.key) && document.activeElement.tagName !== 'INPUT') {
+        selectScene(parseInt(e.key, 10));
+      }
+    });
+
+    canvas.addEventListener('click', () => {
+      if (state.activePanel !== null) {
+        closeAllPanels();
+      } else {
+        togglePlay();
+      }
+    });
+
+    // =========================================================================
+    // 6. HIGH-DPI CANVAS SETUP & DRAWING HELPERS
+    // =========================================================================
+    function resizeCanvas() {
+      const container = document.getElementById('canvasContainer');
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvasWidth = rect.width;
+      canvasHeight = rect.height;
+      canvas.width = Math.round(canvasWidth * dpr);
+      canvas.height = Math.round(canvasHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    function drawPillBadge(x, y, text, color) {
+      if (!state.showLabels) return;
+      ctx.save();
+      ctx.font = '600 11px "Inter", "Hind Siliguri", sans-serif';
+      const tw = ctx.measureText(text).width;
+      const boxW = tw + 14;
+      const boxH = 20;
+      ctx.fillStyle = 'rgba(7, 11, 20, 0.84)';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(x - boxW / 2, y - boxH / 2, boxW, boxH, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x, y + 0.5);
+      ctx.restore();
+    }
+
+    function drawArrow(x1, y1, x2, y2, color) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 4) return;
+      const angle = Math.atan2(dy, dx);
+      const head = Math.min(9, len * 0.35);
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function updateTelemetry(items) {
+      document.getElementById('telemetryGrid').innerHTML = items
+        .map(
+          (item) => `
+        <div class="bg-slate-950/75 border border-slate-800/80 rounded-xl px-2.5 py-1.5 flex flex-col justify-center">
+          <span class="text-[10px] text-slate-400 leading-tight">${item.label}</span>
+          <span class="font-mono text-xs font-bold ${item.color} leading-tight mt-0.5">${item.value}</span>
+        </div>
+      `
+        )
+        .join('');
+
+      if (state.showCanvasHud) {
+        document.getElementById('hudContent').innerHTML = items
+          .map((item) => `<span><span class="text-slate-400">${item.label}:</span> <strong class="${item.color}">${item.value}</strong></span>`)
+          .join('<span class="text-slate-700">|</span>');
+      }
+    }
+
+    // =========================================================================
+    // 7. SCENE 1: WAVEFRONT & CATEGORIES (SPHERICAL, CYLINDRICAL, PLANE)
+    // =========================================================================
+    function renderScene1Wavefront() {
+      const { type, showRays } = state.s1;
+      const isBn = state.lang === 'bn';
+      const cx = canvasWidth * 0.5;
+      const cy = canvasHeight * 0.52;
+      const speed = 55;
+      const spacing = 44;
+      const phaseOffset = (state.simTime * speed) % spacing;
+
+      if (type === 'spherical') {
+        const maxR = Math.min(canvasWidth, canvasHeight) * 0.43;
+
+        // Expanding concentric spherical wavefronts
+        for (let r = phaseOffset + 18; r < maxR; r += spacing) {
+          const alpha = Math.max(0.12, 1 - r / maxR);
+          ctx.save();
+          ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(2)})`;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Subtle 3D equator ellipse hint
+          ctx.strokeStyle = `rgba(34, 211, 238, ${(alpha * 0.35).toFixed(2)})`;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, r, r * 0.28, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Perpendicular Light Rays (8 radial directions)
+        if (showRays) {
+          for (let i = 0; i < 8; i++) {
+            const ang = (i * Math.PI) / 4;
+            const x2 = cx + Math.cos(ang) * (maxR + 10);
+            const y2 = cy + Math.sin(ang) * (maxR + 10);
+            ctx.save();
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(ang) * 16, cy + Math.sin(ang) * 16);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+            ctx.restore();
+            drawArrow(cx + Math.cos(ang) * (maxR - 18), cy + Math.sin(ang) * (maxR - 18), x2, y2, '#fbbf24');
+          }
+        }
+
+        // Point Source glow at center
+        const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 22);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.4, '#22d3ee');
+        grad.addColorStop(1, 'rgba(34, 211, 238, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawPillBadge(cx, cy + 28, isBn ? 'Point Source (বিন্দু উৎস)' : 'Point Source', '#ffffff');
+        drawPillBadge(cx + maxR * 0.62, cy - maxR * 0.62, isBn ? 'Spherical Wavefront (সমদশা তল)' : 'Spherical Wavefront', '#22d3ee');
+        if (showRays) {
+          drawPillBadge(cx + maxR + 10, cy - 18, 'Ray ⊥ Wavefront', '#fbbf24');
+        }
+      } else if (type === 'cylindrical') {
+        // 3D Isometric Perspective of a Linear Slit Source emitting Coaxial Cylinders
+        const slitHalfH = Math.min(130, canvasHeight * 0.28);
+        const maxRx = Math.min(canvasWidth * 0.38, 280);
+
+        for (let rx = phaseOffset + 22; rx < maxRx; rx += spacing) {
+          const ry = rx * 0.26; // Isometric foreshortening
+          const alpha = Math.max(0.15, 1 - rx / maxRx);
+
+          ctx.save();
+          ctx.strokeStyle = `rgba(251, 191, 36, ${alpha.toFixed(2)})`;
+          ctx.lineWidth = 2.2;
+
+          // Top ellipse
+          ctx.beginPath();
+          ctx.ellipse(cx, cy - slitHalfH, rx, ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Bottom ellipse (front half solid, back half dashed)
+          ctx.beginPath();
+          ctx.ellipse(cx, cy + slitHalfH, rx, ry, 0, 0, Math.PI);
+          ctx.stroke();
+
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.ellipse(cx, cy + slitHalfH, rx, ry, 0, Math.PI, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Left & Right cylinder side generators
+          ctx.beginPath();
+          ctx.moveTo(cx - rx, cy - slitHalfH);
+          ctx.lineTo(cx - rx, cy + slitHalfH);
+          ctx.moveTo(cx + rx, cy - slitHalfH);
+          ctx.lineTo(cx + rx, cy + slitHalfH);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Radial perpendicular rays
+        if (showRays) {
+          [-0.55, 0, 0.55].forEach((f) => {
+            const ryPos = cy + f * slitHalfH;
+            drawArrow(cx + 16, ryPos, cx + maxRx + 16, ryPos, '#38bdf8');
+            drawArrow(cx - 16, ryPos, cx - maxRx - 16, ryPos, '#38bdf8');
+          });
+        }
+
+        // Glowing Linear Slit (Vertical axis)
+        ctx.save();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 5;
+        ctx.shadowColor = '#fbbf24';
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - slitHalfH);
+        ctx.lineTo(cx, cy + slitHalfH);
+        ctx.stroke();
+        ctx.restore();
+
+        drawPillBadge(cx, cy + slitHalfH + 34, isBn ? 'Linear Source / Narrow Slit (রৈখিক উৎস)' : 'Linear Source (Slit)', '#ffffff');
+        drawPillBadge(cx + maxRx * 0.65, cy - slitHalfH - 26, isBn ? 'Cylindrical Wavefront (চোঙাকৃতি)' : 'Cylindrical Wavefront', '#fbbf24');
+      } else {
+        // Plane Wavefront (parallel vertical planes advancing rightward)
+        const startX = canvasWidth * 0.16;
+        const endX = canvasWidth * 0.84;
+        const span = endX - startX;
+        const halfH = Math.min(155, canvasHeight * 0.32);
+
+        for (let dx = phaseOffset; dx < span; dx += spacing) {
+          const wx = startX + dx;
+          ctx.save();
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 2.8;
+          ctx.shadowColor = 'rgba(52, 211, 153, 0.35)';
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.moveTo(wx, cy - halfH);
+          ctx.lineTo(wx, cy + halfH);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Parallel horizontal light rays (perpendicular to plane wavefronts)
+        if (showRays) {
+          [-0.7, -0.35, 0, 0.35, 0.7].forEach((f) => {
+            const ry = cy + f * halfH;
+            ctx.save();
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(startX - 20, ry);
+            ctx.lineTo(endX + 24, ry);
+            ctx.stroke();
+            ctx.restore();
+            drawArrow(endX - 10, ry, endX + 26, ry, '#fbbf24');
+          });
+        }
+
+        drawPillBadge(cx, cy - halfH - 26, isBn ? 'Plane Wavefront (অসীম দূরের উৎস)' : 'Plane Wavefront (Source at ∞)', '#34d399');
+        if (showRays) {
+          drawPillBadge(endX - 40, cy + halfH + 24, 'Parallel Rays ⊥ Wavefront', '#fbbf24');
+        }
+      }
+
+      updateTelemetry([
+        { label: 'Category', value: type.toUpperCase(), color: 'text-cyan-400' },
+        { label: 'Particle Phase', value: 'Identical (Δφ = 0)', color: 'text-emerald-400' },
+        { label: 'Ray Angle', value: '90° (⊥ Surface)', color: 'text-amber-400' },
+        { label: 'Source Geometry', value: type === 'spherical' ? 'Point' : type === 'cylindrical' ? 'Line / Slit' : 'At Infinity', color: 'text-indigo-300' },
+      ]);
+    }
+
+    // =========================================================================
+    // 8. SCENE 2: PRINCIPLE OF SUPERPOSITION (y = y1 + y2)
+    // =========================================================================
+    function renderScene2Superposition() {
+      const { A1, A2, phaseDeg } = state.s2;
+      const isBn = state.lang === 'bn';
+      const dPhi = (phaseDeg * Math.PI) / 180;
+      const k = (2 * Math.PI) / 160;
+      const omega = 3.2;
+
+      const xStart = Math.max(44, canvasWidth * 0.08);
+      const xEnd = canvasWidth - Math.max(44, canvasWidth * 0.08);
+      const y1Base = canvasHeight * 0.24;
+      const y2Base = canvasHeight * 0.48;
+      const yResBase = canvasHeight * 0.77;
+      const ampPx = Math.min(38, canvasHeight * 0.075);
+
+      // Probe X position showing exact vector sum y = y1 + y2 at one particle
+      const probeX = xStart + (xEnd - xStart) * 0.52;
+
+      function drawWaveLane(baseY, ampScale, phaseShift, color, label) {
+        // Equilibrium axis
+        ctx.save();
+        ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(xStart, baseY);
+        ctx.lineTo(xEnd, baseY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Wave curve
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let x = xStart; x <= xEnd; x += 2) {
+          const val = ampScale * Math.sin(k * (x - xStart) - omega * state.simTime + phaseShift);
+          const py = baseY - val * ampPx;
+          if (x === xStart) ctx.moveTo(x, py);
+          else ctx.lineTo(x, py);
+        }
+        ctx.stroke();
+
+        // Displacement vector arrow at probeX
+        const probeVal = ampScale * Math.sin(k * (probeX - xStart) - omega * state.simTime + phaseShift);
+        const probeY = baseY - probeVal * ampPx;
+        drawArrow(probeX, baseY, probeX, probeY, color);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(probeX, probeY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawPillBadge(xStart + 58, baseY - ampPx - 16, label, color);
+        ctx.restore();
+      }
+
+      // Draw Wave 1 (y1) & Wave 2 (y2)
+      drawWaveLane(y1Base, A1, 0, '#22d3ee', 'Wave 1: y⃗₁');
+      drawWaveLane(y2Base, A2, dPhi, '#fbbf24', `Wave 2: y⃗₂ (Δφ=${phaseDeg}°)`);
+
+      // Vertical dashed guide line at probeX
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
+      ctx.beginPath();
+      ctx.moveTo(probeX, y1Base - ampPx - 10);
+      ctx.lineTo(probeX, yResBase + ampPx * 2 + 10);
+      ctx.stroke();
+      ctx.restore();
+
+      // Draw Resultant Wave: y = y1 + y2
+      ctx.save();
+      ctx.strokeStyle = 'rgba(71, 85, 105, 0.55)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xStart, yResBase);
+      ctx.lineTo(xEnd, yResBase);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const isConstructive = Math.cos(dPhi) > 0.85;
+      const isDestructive = Math.cos(dPhi) < -0.85;
+      const resColor = isDestructive ? '#f43f5e' : '#34d399';
+
+      ctx.strokeStyle = resColor;
+      ctx.lineWidth = 3.2;
+      ctx.shadowColor = resColor;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      for (let x = xStart; x <= xEnd; x += 2) {
+        const v1 = A1 * Math.sin(k * (x - xStart) - omega * state.simTime);
+        const v2 = A2 * Math.sin(k * (x - xStart) - omega * state.simTime + dPhi);
+        const py = yResBase - (v1 + v2) * ampPx;
+        if (x === xStart) ctx.moveTo(x, py);
+        else ctx.lineTo(x, py);
+      }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      const pv1 = A1 * Math.sin(k * (probeX - xStart) - omega * state.simTime);
+      const pv2 = A2 * Math.sin(k * (probeX - xStart) - omega * state.simTime + dPhi);
+      const pResY = yResBase - (pv1 + pv2) * ampPx;
+      drawArrow(probeX, yResBase, probeX, pResY, resColor);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(probeX, pResY, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      const resTag = isConstructive
+        ? (isBn ? 'Resultant: y⃗ = y⃗₁ + y⃗₂ (Constructive Max)' : 'Resultant: y⃗ = y⃗₁ + y⃗₂ (Constructive)')
+        : isDestructive
+          ? (isBn ? 'Resultant: y⃗ = y⃗₁ + y⃗₂ = 0 (Destructive Min)' : 'Resultant: y⃗ = 0 (Destructive)')
+          : 'Resultant: y⃗ = y⃗₁ + y⃗₂';
+      drawPillBadge(xStart + 135, yResBase - ampPx * 1.8 - 10, resTag, resColor);
+      ctx.restore();
+
+      const resAmp = Math.sqrt(A1 * A1 + A2 * A2 + 2 * A1 * A2 * Math.cos(dPhi));
+      updateTelemetry([
+        { label: 'Phase Diff (Δφ)', value: `${phaseDeg}° (${(phaseDeg / 180).toFixed(2)}π)`, color: 'text-cyan-400' },
+        { label: 'Path Diff (Δx)', value: `${(phaseDeg / 360).toFixed(2)} λ`, color: 'text-amber-400' },
+        { label: 'Resultant Amp', value: `${resAmp.toFixed(2)} A₀`, color: 'text-emerald-400' },
+        { label: 'State', value: isConstructive ? 'Constructive' : isDestructive ? 'Destructive' : 'Intermediate', color: isDestructive ? 'text-rose-400' : 'text-emerald-300' },
+      ]);
+    }
+
+    // =========================================================================
+    // 9. SCENE 3: HUYGENS' PRINCIPLE (SECONDARY WAVELETS & TANGENTIAL ENVELOPE)
+    // =========================================================================
+    function renderScene3Huygens() {
+      const { shape, waveletCount } = state.s3;
+      const isBn = state.lang === 'bn';
+
+      // Periodic expansion cycle (0 -> 1)
+      const cyclePeriod = 3.2;
+      const progress = (state.simTime % cyclePeriod) / cyclePeriod;
+      const maxWaveletR = Math.min(canvasWidth * 0.28, 155);
+      const r = 10 + progress * maxWaveletR;
+
+      if (shape === 'plane') {
+        const primaryX = canvasWidth * 0.30;
+        const halfH = Math.min(165, canvasHeight * 0.34);
+        const yTop = canvasHeight * 0.52 - halfH;
+        const yBot = canvasHeight * 0.52 + halfH;
+
+        // 1. Primary Wavefront AB
+        ctx.save();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(primaryX, yTop);
+        ctx.lineTo(primaryX, yBot);
+        ctx.stroke();
+        ctx.restore();
+
+        // 2. Secondary Wavelet Sources along AB & Expanding Semicircles
+        for (let i = 0; i < waveletCount; i++) {
+          const frac = waveletCount === 1 ? 0.5 : i / (waveletCount - 1);
+          const sy = yTop + frac * (yBot - yTop);
+
+          // Forward secondary wavelet semicircle
+          ctx.save();
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(primaryX, sy, r, -Math.PI / 2, Math.PI / 2);
+          ctx.stroke();
+
+          // Radius vector v*t on middle wavelet
+          if (i === Math.floor(waveletCount / 2)) {
+            drawArrow(primaryX, sy, primaryX + r, sy, '#fbbf24');
+          }
+
+          // Secondary wavelet point source dot
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath();
+          ctx.arc(primaryX, sy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 3. Forward Tangential Envelope -> New Secondary Wavefront A'B'
+        const newX = primaryX + r;
+        ctx.save();
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 3.8;
+        ctx.shadowColor = '#34d399';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.moveTo(newX, yTop);
+        ctx.lineTo(newX, yBot);
+        ctx.stroke();
+        ctx.restore();
+
+        drawPillBadge(primaryX, yTop - 22, isBn ? 'Primary Wavefront (AB)' : 'Primary Wavefront (AB)', '#38bdf8');
+        drawPillBadge(newX, yBot + 24, isBn ? "New Secondary Wavefront (A'B')" : "New Wavefront (A'B')", '#34d399');
+        drawPillBadge(primaryX + r * 0.5, canvasHeight * 0.52 - 14, 'r = c·t', '#fbbf24');
+      } else {
+        // Spherical Primary Wavefront expanding to New Spherical Wavefront
+        const srcX = canvasWidth * 0.22;
+        const srcY = canvasHeight * 0.52;
+        const R0 = Math.min(canvasWidth * 0.18, 105);
+        const Rnew = R0 + r;
+        const spreadAng = Math.PI * 0.42;
+
+        // Primary arc AB
+        ctx.save();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(srcX, srcY, R0, -spreadAng, spreadAng);
+        ctx.stroke();
+        ctx.restore();
+
+        // Secondary wavelet sources along arc AB
+        for (let i = 0; i < waveletCount; i++) {
+          const frac = waveletCount === 1 ? 0.5 : i / (waveletCount - 1);
+          const ang = -spreadAng + frac * (2 * spreadAng);
+          const sx = srcX + R0 * Math.cos(ang);
+          const sy = srcY + R0 * Math.sin(ang);
+
+          ctx.save();
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.52)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(sx, sy, r, ang - Math.PI / 2, ang + Math.PI / 2);
+          ctx.stroke();
+
+          if (i === Math.floor(waveletCount / 2)) {
+            drawArrow(sx, sy, sx + r, sy, '#fbbf24');
+          }
+
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath();
+          ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Tangential forward envelope A'B'
+        ctx.save();
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 3.8;
+        ctx.shadowColor = '#34d399';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(srcX, srcY, Rnew, -spreadAng, spreadAng);
+        ctx.stroke();
+        ctx.restore();
+
+        drawPillBadge(srcX + R0 * 0.7, srcY - R0 * 0.85, 'Primary AB', '#38bdf8');
+        drawPillBadge(srcX + Rnew * 0.85, srcY + Rnew * 0.78, "New Wavefront A'B'", '#34d399');
+      }
+
+      updateTelemetry([
+        { label: 'Wavefront Shape', value: shape.toUpperCase(), color: 'text-cyan-400' },
+        { label: 'Secondary Sources', value: `${waveletCount} Points`, color: 'text-amber-400' },
+        { label: 'Wavelet Radius', value: 'r = c · Δt', color: 'text-emerald-400' },
+        { label: 'Envelope', value: 'Forward Tangent', color: 'text-indigo-300' },
+      ]);
+    }
+
+    // =========================================================================
+    // 10. SCENE 4: INTERFERENCE OF LIGHT (YOUNG'S DOUBLE SLIT ILLUSTRATION)
+    // =========================================================================
+    function renderScene4Interference() {
+      const { slitSep, wavelengthNm, coherent, ampRatio } = state.s4;
+      const isBn = state.lang === 'bn';
+
+      const lightColor = wavelengthToColor(wavelengthNm, 1);
+      const lightGlow = wavelengthToColor(wavelengthNm, 0.35);
+
+      // Map wavelength (420..680 nm) to visual wave spacing (18..30 px)
+      const lambdaPx = 14 + ((wavelengthNm - 420) / 260) * 16;
+      const k = (2 * Math.PI) / lambdaPx;
+      const omega = 5.5;
+
+      // Layout positions
+      const sourceX = Math.max(40, canvasWidth * 0.08);
+      const slitBarrierX = Math.max(125, canvasWidth * 0.22);
+      const screenX = canvasWidth - Math.max(95, canvasWidth * 0.16);
+      const midY = canvasHeight * 0.52;
+
+      const s1Y = midY - slitSep;
+      const s2Y = midY + slitSep;
+
+      // Random phase jitter when Incoherent mode is selected (Condition #1 demo!)
+      const jitter = coherent ? 0 : Math.sin(state.simTime * 37.3) * Math.PI * 1.4 + Math.cos(state.simTime * 53.1) * Math.PI;
+
+      // 1. Single Source S -> Cylindrical Wavefronts hitting Slits S1 & S2
+      const preSpan = slitBarrierX - sourceX;
+      const prePhase = (state.simTime * 42) % lambdaPx;
+      for (let r = prePhase + 8; r < preSpan; r += lambdaPx) {
+        ctx.save();
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, 0.45);
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(sourceX, midY, r, -Math.PI / 2.4, Math.PI / 2.4);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Source S glow
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = lightColor;
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.arc(sourceX, midY, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 2. Overlapping Secondary Wavelets from S1 & S2 (Crests = Solid, Troughs = Dashed)
+      const regionMaxR = screenX - slitBarrierX;
+      const wavePhase = (state.simTime * 42) % lambdaPx;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(slitBarrierX, 24, regionMaxR, canvasHeight - 48);
+      ctx.clip();
+
+      for (let r = wavePhase + 6; r < regionMaxR + 60; r += lambdaPx) {
+        const alpha = Math.max(0.08, 0.52 * (1 - r / (regionMaxR + 80)));
+
+        // Crest from S1
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, alpha);
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(slitBarrierX, s1Y, r, -Math.PI / 2.1, Math.PI / 2.1);
+        ctx.stroke();
+
+        // Trough from S1 (half-wavelength behind)
+        if (r - lambdaPx * 0.5 > 4) {
+          ctx.strokeStyle = wavelengthToColor(wavelengthNm, alpha * 0.45);
+          ctx.setLineDash([4, 5]);
+          ctx.beginPath();
+          ctx.arc(slitBarrierX, s1Y, r - lambdaPx * 0.5, -Math.PI / 2.1, Math.PI / 2.1);
+          ctx.stroke();
+        }
+
+        // Crest from S2 (shifted if incoherent)
+        const r2 = coherent ? r : ((r + jitter * 4 + lambdaPx * 10) % (regionMaxR + 60));
+        ctx.strokeStyle = wavelengthToColor(wavelengthNm, alpha);
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(slitBarrierX, s2Y, r2, -Math.PI / 2.1, Math.PI / 2.1);
+        ctx.stroke();
+
+        // Trough from S2
+        if (r2 - lambdaPx * 0.5 > 4) {
+          ctx.strokeStyle = wavelengthToColor(wavelengthNm, alpha * 0.45);
+          ctx.setLineDash([4, 5]);
+          ctx.beginPath();
+          ctx.arc(slitBarrierX, s2Y, r2 - lambdaPx * 0.5, -Math.PI / 2.1, Math.PI / 2.1);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      // 3. Draw Double-Slit Barrier Wall with narrow openings S1 & S2
+      const slitGap = 5;
+      ctx.save();
+      ctx.fillStyle = '#334155';
+      // Top wall segment
+      ctx.fillRect(slitBarrierX - 4, 34, 8, s1Y - slitGap - 34);
+      // Middle wall segment between S1 and S2
+      ctx.fillRect(slitBarrierX - 4, s1Y + slitGap, 8, s2Y - slitGap - (s1Y + slitGap));
+      // Bottom wall segment
+      ctx.fillRect(slitBarrierX - 4, s2Y + slitGap, 8, canvasHeight - 34 - (s2Y + slitGap));
+
+      // Glowing slit apertures
+      ctx.fillStyle = lightColor;
+      ctx.fillRect(slitBarrierX - 3, s1Y - slitGap, 6, slitGap * 2);
+      ctx.fillRect(slitBarrierX - 3, s2Y - slitGap, 6, slitGap * 2);
+      ctx.restore();
+
+      // 4. Observation Screen: Alternate Bright & Dark Fringes + Intensity Profile I(y)
+      const screenTop = 44;
+      const screenBot = canvasHeight - 44;
+      const D = screenX - slitBarrierX;
+      const d = slitSep * 2;
+
+      // Screen backing bar
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(screenX, screenTop, 16, screenBot - screenTop);
+
+      // Render continuous interference fringe intensity along screen
+      ctx.save();
+      ctx.beginPath();
+      ctx.strokeStyle = lightColor;
+      ctx.lineWidth = 2.2;
+
+      for (let y = screenTop; y <= screenBot; y += 2) {
+        const r1 = Math.hypot(D, y - s1Y);
+        const r2 = Math.hypot(D, y - s2Y);
+        const pathDiff = r2 - r1;
+        const phaseDiff = k * pathDiff + jitter;
+
+        // Resultant intensity: I = I1 + I2 + 2*sqrt(I1*I2)*cos(delta_phi)
+        // With equal amplitudes (ampRatio = 1): I = 4 * I0 * cos^2(delta_phi / 2)
+        const normIntensity = coherent
+          ? Math.pow(Math.cos(phaseDiff / 2), 2)
+          : 0.5; // Incoherent sources wash out fringes into uniform average illumination!
+
+        // Draw fringe brightness strip on screen
+        ctx.fillStyle = wavelengthToColor(wavelengthNm, normIntensity * 0.95);
+        ctx.fillRect(screenX + 1, y, 14, 2.5);
+
+        // Plot Intensity Curve I(y) to the right of screen
+        const curveX = screenX + 20 + normIntensity * 44;
+        if (y === screenTop) ctx.moveTo(curveX, y);
+        else ctx.lineTo(curveX, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // 5. Clean Diagram Annotations
+      drawPillBadge(sourceX, midY + 22, 'S', '#ffffff');
+      drawPillBadge(slitBarrierX - 20, s1Y, 'S₁', lightColor);
+      drawPillBadge(slitBarrierX - 20, s2Y, 'S₂', lightColor);
+      drawPillBadge(screenX + 24, screenTop - 14, isBn ? 'Screen (ডোরা)' : 'Screen', '#cbd5e1');
+
+      if (coherent) {
+        drawPillBadge(screenX - 65, midY, isBn ? 'Central Bright (n=0)' : 'Central Max (Δx=0)', '#34d399');
+      } else {
+        drawPillBadge(screenX - 75, midY, isBn ? 'Incoherent: No Fringes!' : 'Incoherent: Washed Out', '#f43f5e');
+      }
+
+      // Fringe width β ∝ λD / d indicator
+      const fringeWidthPx = (lambdaPx * D) / d;
+      updateTelemetry([
+        { label: 'Wavelength (λ)', value: `${wavelengthNm} nm`, color: 'text-cyan-400' },
+        { label: 'Slit Sep (d)', value: `${(slitSep / 22).toFixed(2)} mm`, color: 'text-amber-400' },
+        { label: 'Fringe Width (β)', value: `${(fringeWidthPx * 0.05).toFixed(2)} mm`, color: 'text-emerald-400' },
+        { label: 'Coherence', value: coherent ? 'Sustained ✓' : 'Incoherent ✕', color: coherent ? 'text-emerald-300' : 'text-rose-400' },
+      ]);
+    }
+
+    // =========================================================================
+    // 11. MAIN ANIMATION LOOP
+    // =========================================================================
+    function animate(timestamp) {
+      try {
+        if (!state.lastTimestamp) state.lastTimestamp = timestamp;
+        const dt = Math.min((timestamp - state.lastTimestamp) / 1000, 0.05);
+        state.lastTimestamp = timestamp;
+
+        if (state.isPlaying) {
+          state.simTime += dt * state.timeScale;
+        }
+
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        // Subtle dark optical grid
+        ctx.save();
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.28)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < canvasWidth; gx += 36) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, canvasHeight);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < canvasHeight; gy += 36) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(canvasWidth, gy);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        switch (state.scene) {
+          case 1:
+            renderScene1Wavefront();
+            break;
+          case 2:
+            renderScene2Superposition();
+            break;
+          case 3:
+            renderScene3Huygens();
+            break;
+          case 4:
+            renderScene4Interference();
+            break;
+        }
+      } catch (err) {
+        console.error('Optics visualizer render error:', err);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Bootstrap cleanly on window load
+    window.onload = function () {
+      resizeCanvas();
+      setTimeScale(1.0);
+      selectScene(1);
+      syncPanelVisibility();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
