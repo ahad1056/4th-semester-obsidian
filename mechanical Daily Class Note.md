@@ -274,6 +274,13 @@ The second page introduces **Entropy**[^16] and marks key topics/derivations to 
 ![[IMG_20261207_093309.webp]]
 
 
+# 13 December class 7
+![[IMG_20261213_121617.webp]]
+![[IMG_20261213_121626.webp]]
+![[IMG_20261213_121636.webp]]
+![[IMG_20261213_121642.webp]]
+
+
 
 
 

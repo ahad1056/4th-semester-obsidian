@@ -584,7 +584,13 @@ The block diagram shows two balanced modulators (`BM_1` and `BM_2`) with $90^\ci
 
 
 
-# n November class m
+# 13 December class 8
+![[IMG_20261213_102926.webp]]
+![[IMG_20261213_102935.webp]]
+![[IMG_20261213_102943.webp]]
+
+
+
 # n November class m
 
 
