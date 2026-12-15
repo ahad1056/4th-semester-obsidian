@@ -1,3 +1,6 @@
+---
+aliases:
+---
 
 # 11 NOVEMBER CLASS 1 
 
