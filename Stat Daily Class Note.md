@@ -1164,6 +1164,9 @@ Three types of probability[^39] are listed in the notes:
 
 
 
+
+
+
 # 24 November class 7
 ![[JPEG_20261124_205253_5401005581551023649.webp|146]]![[JPEG_20261124_205326_6290289306506491772.webp|142]]![[JPEG_20261124_205342_337986836068993449.webp|144]]![[JPEG_20261124_205359_5671629252352652905.webp|132]]
 ## Class Notes: Statistics - Curve Shape, Dispersion Formulas & Probability Fundamentals (Nov 24, 2026)
@@ -1301,7 +1304,7 @@ The notes tabulate outcomes for coin throws (written as $2^0$, $2^1$, $2^2$ in t
 - **3 Coins ($2^3 = 8$ outcomes):** $\{HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\}$
 
 ### Exhaustive Events & Classical Definition of Probability
-- **Exhaustive Event (`Exasting` / `exestive event`):** The totality of all possible outcomes/events in a sample space.
+- **Exhaustive Event :** The totality of all possible outcomes/events in a sample space.
 - **Classical Probability Formula:** Let $A$ be an event, $m$ be the number of favorable cases, and $n$ be the total number of equally likely, mutually exclusive cases:
   $$P(A) = \frac{m}{n}$$
 - **Validity Conditions for a Probability Function:**
@@ -1315,15 +1318,15 @@ The notes tabulate outcomes for coin throws (written as $2^0$, $2^1$, $2^2$ in t
 ### Types of Random Variables ($X$)
 - **Discrete Random Variable:** Takes countable values; described by a **Probability Mass Function (PMF)**, $P(x)$.
 - **Continuous Random Variable:** Takes values over a continuous interval; described by a **Probability Density Function (PDF)**, $f(x)$.
-
 ### Bernoulli Trials & Binomial Probability Formula
 For $n$ independent **Bernoulli trials** (`Barnuli trail` in the notes), each with probability of success $p$ and probability of failure $q = 1 - p$:
 - **Binomial Expansion Identity:**
   $$(p + q)^n = q^n + \binom{n}{1}q^{n-1}p + \binom{n}{2}q^{n-2}p^2 + \dots + p^n$$
-  *(Correction note: In the handwritten expansion, the second term is written with $p^1$ but superscript $n-1$ on $q$, and the third term is written as $^nC_2 q^{n-1} p^2$; in standard binomial expansion $(q+p)^n = \sum_{x=0}^n \binom{n}{x} p^x q^{n-x}$, the exponents of $p$ and $q$ sum to $n$ in every term.)*
+ 
 - **Binomial PMF (Probability of $x$ successes in $n$ trials):**
   $$P(x) = \binom{n}{x} p^x q^{n-x} \quad (\text{written as } {}^nC_x p^x q^{n-x})$$
-- **Note on Handwritten Lines (`P(1) = ...`, `P(2) = ...` with `"কি লেখা হয়? ঠিকঠাক করে দিও।"`):** For a binomial distribution, $P(1) = \binom{n}{1}p^1 q^{n-1} = n p q^{n-1}$ (probability of $1$ success) and $P(2) = \binom{n}{2}p^2 q^{n-2}$ (probability of $2$ successes).
+- **Note on Handwritten Lines:** For a binomial distribution, $P(1) = \binom{n}{1}p^1 q^{n-1} = n p q^{n-1}$ (probability of $1$ success) and $P(2) = \binom{n}{2}p^2 q^{n-2}$ (probability of $2$ successes).
+
 - **Drawback Noted (`Drawback: only for fabourable cases`):** Classical probability (`m/n`) requires identifying favorable and total equally likely outcomes explicitly, which becomes impractical or inapplicable when outcomes are not equally likely or cannot be enumerated cleanly.
 
 ---
@@ -1361,7 +1364,7 @@ A probability function $f(x)$ (PMF for discrete $X$, PDF for continuous $X$)[^57
   $$E(X) = \sum_{i=1}^{n} x_i P(x_i)$$
   For a function $g(X)$:
   $$E[g(X)] = \sum g(x) P(x)$$
-  *(Note: The handwritten formula `E(g(x)) = \sum g(x) P(x)` is a function of a random variable, written as $E[g(X)]$.)*
+  *(Note: The handwritten formula $E(g(x)) = \sum g(x) P(x)$ is a function of a random variable, written as $E[g(X)]$.)*
 
 - **Continuous Random Variable $X$** with PDF $f(x)$ on $[a, b]$:
   $$E(X) = \int_{a}^{b} x\,f(x)\,dx \quad \left(\text{or } \int_{-\infty}^{\infty} x\,f(x)\,dx \text{ over the full support}\right)$$

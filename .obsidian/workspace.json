@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard.md",
+                "file": "Stat Daily Class Note.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Dashboard"
+              "title": "Stat Daily Class Note"
             }
           }
         ]
@@ -201,15 +201,24 @@
   },
   "active": "49d66f88a13a3456",
   "lastOpenFiles": [
+    "481 Statistics and Probability '3'/statistics and probability.md",
+    "Dashboard.md",
+    "Kowshik.md",
+    "401 Solid state Electronics '3'/solid state electronics.md",
+    "Solid State Daily Class Note.md",
+    "IMG_20261213_121642.webp",
+    "IMG_20261213_121636.webp",
+    "IMG_20261213_121626.webp",
+    "IMG_20261213_121617.webp",
+    "IMG_20261213_102943.webp",
+    "IMG_20261213_102935.webp",
+    "IMG_20261213_102926.webp",
     "Sujoy.md",
     "Chemestry.md",
-    "Dashboard.md",
     "CSE.md",
     "raw file.md",
-    "Kowshik.md",
     "physics.md",
     "Lab preparation.md",
-    "481 Statistics and Probability '3'/statistics and probability.md",
     "4th_Semester_Master_Roadmap.md",
     "Electrical Machines/Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed).md",
     "Electrical Machines/Chapter 1 - Induction Motor.md",
@@ -219,34 +228,25 @@
     "Math.md",
     "physics-1797072336731.webp",
     "physics-1797072234453.webp",
-    "physics-1797071212485.webp",
     "ANIMATIONS AND HTML/electromagnetic_wave_spectrum_visualizer_obsidian_ready.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_interference_visualizer.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
-    "Lab preparation-1797067893162.webp",
     "ANIMATIONS AND HTML/diffraction_of_light_visualizer_fixed.html",
     "ANIMATIONS AND HTML/diffraction_of_light_interference_comparison_visualizer.html",
-    "Lab preparation-1797066207697.webp",
     "Untitled 1.md",
     "Untitled.canvas",
     "physics pre.md",
     "Untitled 2.md",
     "ANIMATIONS AND HTML/melde_s_apparatus_interactive_visualizer_obsidian_ready.html",
-    "physics-1797008116711.webp",
     "ANIMATIONS AND HTML/shm_clean_interactive_visualizer_obsidian_ready.html",
-    "physics-1797006056494.webp",
     "Math 115 Differential Calculus.md",
     "kowshik's study material.md",
     "ANIMATIONS AND HTML/math_115_limit_existence_visualizer.html",
     "ANIMATIONS AND HTML/math_115_complete_function_domain_range_visualizer.html",
     "ANIMATIONS AND HTML/domain_range_function_visualizer.html",
-    "ANIMATIONS AND HTML/plot of picewise _files/cu super enameld koto taka kg 26 number - Google Search_files/unnamed.png",
-    "ANIMATIONS AND HTML/plot of picewise _files/cu super enameld koto taka kg 26 number - Google Search_files/seasonal-holidays-2026-b-6753651837111391.2-sdrk2x.png",
     "Untitled.md",
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "Machine Daily Class Notes.md",
-    "Course Syllabus Electrical Machine II (0713-405).md",
-    "305 Statistics/PREVIOUS YEAR original question.md",
-    "Communication Systems/Important Maths.md"
+    "Course Syllabus Electrical Machine II (0713-405).md"
   ]
 }
