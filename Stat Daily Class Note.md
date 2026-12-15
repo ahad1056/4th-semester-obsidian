@@ -1364,7 +1364,7 @@ A probability function $f(x)$ (PMF for discrete $X$, PDF for continuous $X$)[^57
   $$E(X) = \sum_{i=1}^{n} x_i P(x_i)$$
   For a function $g(X)$:
   $$E[g(X)] = \sum g(x) P(x)$$
-  *(Note: The handwritten formula `E(g(x)) = \sum g(x) P(x)` is a function of a random variable, written as $E[g(X)]$.)*
+  *(Note: The handwritten formula $E(g(x)) = \sum g(x) P(x)$ is a function of a random variable, written as $E[g(X)]$.)*
 
 - **Continuous Random Variable $X$** with PDF $f(x)$ on $[a, b]$:
   $$E(X) = \int_{a}^{b} x\,f(x)\,dx \quad \left(\text{or } \int_{-\infty}^{\infty} x\,f(x)\,dx \text{ over the full support}\right)$$
