@@ -84,7 +84,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 200,
+    "collapsed": true
   },
   "right": {
     "id": "6f01bfb913ba84a3",
@@ -184,7 +185,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 200,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -201,6 +203,16 @@
   },
   "active": "49d66f88a13a3456",
   "lastOpenFiles": [
+    "IMG_20261215_123346.webp",
+    "IMG_20261215_123341.webp",
+    "IMG_20261215_123332.webp",
+    "IMG_20261215_123326.webp",
+    "IMG_20261215_123318.webp",
+    "IMG_20261215_123312.webp",
+    "IMG_20261215_123306.webp",
+    "IMG_20261215_123259.webp",
+    "IMG_20261215_123249.webp",
+    "Diffraction 6 problems.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "Dashboard.md",
     "Kowshik.md",
@@ -208,11 +220,6 @@
     "Solid State Daily Class Note.md",
     "IMG_20261213_121642.webp",
     "IMG_20261213_121636.webp",
-    "IMG_20261213_121626.webp",
-    "IMG_20261213_121617.webp",
-    "IMG_20261213_102943.webp",
-    "IMG_20261213_102935.webp",
-    "IMG_20261213_102926.webp",
     "Sujoy.md",
     "Chemestry.md",
     "CSE.md",
@@ -223,11 +230,8 @@
     "Electrical Machines/Electrical Machine II (0713-405) - Previous Year Question Bank (Analyzed).md",
     "Electrical Machines/Chapter 1 - Induction Motor.md",
     "stat Importent math.md",
-    "stat Importent math-1797094048703.webp",
     "Stat Daily Class Note.md",
     "Math.md",
-    "physics-1797072336731.webp",
-    "physics-1797072234453.webp",
     "ANIMATIONS AND HTML/electromagnetic_wave_spectrum_visualizer_obsidian_ready.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_interference_visualizer.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
@@ -245,8 +249,6 @@
     "ANIMATIONS AND HTML/math_115_complete_function_domain_range_visualizer.html",
     "ANIMATIONS AND HTML/domain_range_function_visualizer.html",
     "Untitled.md",
-    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
-    "Machine Daily Class Notes.md",
-    "Course Syllabus Electrical Machine II (0713-405).md"
+    "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md"
   ]
 }
