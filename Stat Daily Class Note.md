@@ -1798,4 +1798,102 @@ For a Binomial distribution $B(n, p)$ with $n$ trials, probability of success $p
 **Tags:** #statistics #binomial-distribution #mgf #cgf #skewness #mean-and-variance #poisson-approximation #class-notes
 
 # 15 December class 4
-![[IMG_20261215_123306.webp|139]]![[IMG_20261215_123312.webp|123]]![[IMG_20261215_123318.webp|136]]![[IMG_20261215_123326.webp|130]]![[IMG_20261215_123332.webp|140]]![[IMG_20261215_123341.webp|132]]![[IMG_20261215_123346.webp|140]]
+![[IMG_20261215_123306.webp|139]]![[IMG_20261215_123312.webp|123]]![[IMG_20261215_123318.webp|136]]![[IMG_20261215_123326.webp|130]]![[IMG_20261215_123332.webp|140]]![[IMG_20261215_123341.webp|132]]![[IMG_20261215_123346.webp|140]] 
+
+# Class Notes: Statistics - Binomial Variance, Recurrence & Poisson Distribution (Dec 15, 2026)
+
+## 📊 Binomial Distribution: Derivation of PMF, Variance & Recurrence
+
+### 1. Derivation of the Binomial PMF
+Consider $n$ independent Bernoulli trials, where $x$ is the number of successes, $n - x$ is the number of failures, $P(S) = p$, and $P(F) = q = 1 - p$ *(note: in the handwritten derivation, $n$ is written as `"number of sucess"`, which should be **total number of trials**)*.
+- The probability of one specific sequence containing $x$ successes and $n - x$ failures is:
+  $$\underbrace{p \cdot p \cdots p}_{x\text{ times}} \cdot \underbrace{q \cdot q \cdots q}_{(n-x)\text{ times}} = p^x q^{n-x}$$
+- Since $x$ successes can occur among $n$ trials in $\binom{n}{x}$ distinct ways (`^nC_x উপায়ে সাজানো যায়`), the Binomial PMF[^69] is:
+  $$P(X = x) = \binom{n}{x} p^x q^{n-x}, \qquad x = 0, 1, 2, \dots, n \quad (p + q = 1)$$
+
+### 2. Four Defining Conditions (Properties) of a Binomial Experiment
+1. Each trial has **2** mutually exclusive outcomes (success and failure).
+2. The number of trials ($n$) is fixed in advance.
+3. The probability of success ($p$) remains constant from trial to trial.
+4. All trials are statistically independent.
+
+### 3. Derivation of Binomial Variance ($V(X) = npq$)
+Given $E(X) = np$ and using $X^2 = X(X - 1) + X$:
+1. **Factorial Moment $E[X(X - 1)]$:**
+   $$E[X(X - 1)] = \sum_{x=0}^{n} x(x - 1)\binom{n}{x} p^x q^{n-x} = \sum_{x=2}^{n} x(x - 1)\frac{n(n - 1)(n - 2)!}{x(x - 1)(x - 2)!(n - x)!} p^x q^{n-x}$$
+   $$= n(n - 1)p^2 \sum_{x=2}^{n} \binom{n - 2}{x - 2} p^{x - 2} q^{(n - 2) - (x - 2)} = n(n - 1)p^2 (q + p)^{n - 2} = n(n - 1)p^2$$
+   *(Correction note: In the final expanded bracket on page 1, the binomial coefficients are written as $^nC_0, ^nC_1, \dots$ instead of $^{n-2}C_0, ^{n-2}C_1, \dots, ^{n-2}C_{n-2}$; with $q + p = 1$, that sum equals $(q + p)^{n-2} = 1$.)*
+2. **Second Raw Moment $E(X^2)$:**
+   $$E(X^2) = E[X(X - 1)] + E(X) = n(n - 1)p^2 + np$$
+3. **Variance $V(X)$:**
+   $$V(X) = E(X^2) - [E(X)]^2 = n(n - 1)p^2 + np - (np)^2 = n^2 p^2 - np^2 + np - n^2 p^2 = np(1 - p) = npq$$
+- **Mean vs. Variance Comparison:** Because $p + q = 1$ with $0 < p < 1$ and $0 < q < 1$, multiplying $np$ by $q$ yields $npq < np$, so **$\text{Mean } (np) > \text{Variance } (npq)$**.
+
+### 4. Recurrence Formula for Binomial Distribution
+Given $P(x) = \binom{n}{x} p^x q^{n-x}$ and $P(x + 1) = \binom{n}{x + 1} p^{x + 1} q^{n - x - 1}$:
+$$\frac{P(x + 1)}{P(x)} = \frac{\binom{n}{x + 1} p^{x + 1} q^{n - x - 1}}{\binom{n}{x} p^x q^{n - x}} = \frac{\frac{n!}{(x + 1)!(n - x - 1)!}}{\frac{n!}{x!(n - x)!}} \cdot \frac{p}{q} = \frac{n - x}{x + 1}\cdot\frac{p}{q}$$
+$$P(x + 1) = \left(\frac{n - x}{x + 1}\right)\frac{p}{q}\,P(x)$$
+
+### 5. Solved Problem: Finding Binomial PMF from Mean and Variance
+**Problem:** For a Binomial distribution, $\text{Mean} = 4$ and $\text{Variance} = 3$. Find the probability function $P(x)$.
+- **Solution:**
+  - Given $np = 4$ and $npq = 3$:
+    $$q = \frac{npq}{np} = \frac{3}{4} \implies p = 1 - q = 1 - \frac{3}{4} = \frac{1}{4}$$
+  - Substituting $p = \frac{1}{4}$ into $np = 4$:
+    $$n = \frac{4}{1/4} = 16$$
+  - Therefore, the probability mass function is:
+    $$P(x) = \binom{16}{x}\left(\frac{1}{4}\right)^x \left(\frac{3}{4}\right)^{16 - x}, \qquad x = 0, 1, 2, \dots, 16$$
+
+---
+
+## 📈 Poisson Distribution: Limiting Derivation, Mean, Variance & Recurrence
+
+### 1. Poisson Distribution as a Limiting Case of Binomial Distribution
+When $n \to \infty$ and $p \to 0$ such that $\lambda = np$ remains finite and positive ($\lambda > 0$, representing the mean rate of occurrence—*corrected from `"np = \lambda (failure)"` in the notes*), $B(n, p) \to \text{Poisson}(\lambda)$.
+
+**Step-by-Step Limit Proof:**
+$$P(x) = \binom{n}{x} p^x (1 - p)^{n - x} = \frac{n(n - 1)(n - 2)\cdots(n - x + 1)}{x!} \left(\frac{p}{1 - p}\right)^x (1 - p)^n$$
+Substitute $p = \frac{\lambda}{n}$:
+$$\lim_{n \to \infty} P(x) = \lim_{n \to \infty} \frac{n^x\left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right)\cdots\left(1 - \frac{x - 1}{n}\right)}{x!} \cdot \frac{\lambda^x}{n^x\left(1 - \frac{\lambda}{n}\right)^x} \left(1 - \frac{\lambda}{n}\right)^n$$
+Cancel $n^x$ and apply the limits as $n \to \infty$ (where $\left(1 - \frac{k}{n}\right) \to 1$, $\left(1 - \frac{\lambda}{n}\right)^{-x} \to 1$, and $\left(1 - \frac{\lambda}{n}\right)^n \to e^{-\lambda}$):
+$$P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}, \qquad x = 0, 1, 2, \dots, \infty \quad (\lambda > 0)$$
+
+### 2. Mean of Poisson Distribution (`প্রমাণ করতে হবে` — Completed)
+A discrete random variable $X$ following a Poisson distribution[^70] has PMF $P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}$ ($x = 0, 1, 2, \dots$).
+$$\text{Mean} = E(X) = \sum_{x=0}^{\infty} x\,P(x) = \sum_{x=0}^{\infty} x \frac{e^{-\lambda}\lambda^x}{x!} = \sum_{x=1}^{\infty} x \frac{e^{-\lambda}\lambda^x}{x(x - 1)!}$$
+$$= \lambda e^{-\lambda} \sum_{x=1}^{\infty} \frac{\lambda^{x - 1}}{(x - 1)!} = \lambda e^{-\lambda}\left(1 + \frac{\lambda}{1!} + \frac{\lambda^2}{2!} + \dots\right) = \lambda e^{-\lambda} \cdot e^{\lambda} = \lambda$$
+
+### 3. Variance of Poisson Distribution (Completed)
+Using $V(X) = E(X^2) - [E(X)]^2 = E[X(X - 1)] + E(X) - [E(X)]^2$:
+1. **Factorial Moment $E[X(X - 1)]$:**
+   $$E[X(X - 1)] = \sum_{x=0}^{\infty} x(x - 1)\frac{e^{-\lambda}\lambda^x}{x!} = \sum_{x=2}^{\infty} x(x - 1)\frac{e^{-\lambda}\lambda^x}{x(x - 1)(x - 2)!} = e^{-\lambda}\lambda^2 \sum_{x=2}^{\infty} \frac{\lambda^{x - 2}}{(x - 2)!} = e^{-\lambda}\lambda^2 e^{\lambda} = \lambda^2$$
+2. **Final Variance Step:**
+   $$V(X) = \lambda^2 + \lambda - \lambda^2 = \lambda$$
+   Hence, for a Poisson distribution, **$\text{Mean} = \text{Variance} = \lambda$**.
+
+### 4. Recurrence Formula for Poisson Distribution (`Derive করতে হবে` — Completed)
+Given $P(x) = \frac{e^{-\lambda}\lambda^x}{x!}$ and $P(x + 1) = \frac{e^{-\lambda}\lambda^{x + 1}}{(x + 1)!}$:
+$$\frac{P(x + 1)}{P(x)} = \frac{e^{-\lambda}\lambda^{x + 1}}{(x + 1)!} \cdot \frac{x!}{e^{-\lambda}\lambda^x} = \frac{\lambda \cdot x!}{(x + 1)\,x!} = \frac{\lambda}{x + 1}$$
+$$P(x + 1) = \frac{\lambda}{x + 1}\,P(x)$$
+*(Correction note: On the final handwritten page, the ratio is written as `\frac{P(x+1)}{P(x)} = \frac{\lambda}{x}`; because $(x+1)! = (x+1)x!$, the exact denominator is **$x + 1$**, not $x$.)*
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **High-Priority Exam Derivations (`প্রমাণ করতে হবে` / `Derive করতে হবে`):**
+  1. Derive $V(X) = npq$ for the Binomial distribution using $E[X(X-1)]$.
+  2. Derive the Poisson PMF $P(x) = \frac{e^{-\lambda}\lambda^x}{x!}$ as the limit of the Binomial PMF as $n \to \infty, p \to 0, np = \lambda$.
+  3. Prove $\text{Mean} = \lambda$, $\text{Variance} = \lambda$, and the recurrence relation $P(x + 1) = \frac{\lambda}{x + 1} P(x)$ for the Poisson distribution.
+- **Viva Questions:**
+  - *Compare Mean and Variance for Binomial vs. Poisson distributions:* For Binomial, $\text{Mean} = np > \text{Variance} = npq$; for Poisson, $\text{Mean} = \text{Variance} = \lambda$.
+  - *Why are recurrence relations useful?* Recurrence relations ($P(x+1) = \frac{n-x}{x+1}\frac{p}{q}P(x)$ for Binomial and $P(x+1) = \frac{\lambda}{x+1}P(x)$ for Poisson) let you compute consecutive probabilities iteratively from $P(0)$ without evaluating large factorials repeatedly.
+- **Actionable Study Tip:** Write out the factorial cancellation trick ($x(x-1)/x! = 1/(x-2)!$) side by side for both Binomial and Poisson variance proofs—they use the exact same technique!
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^69]: **Recurrence Relation (Probability Distribution):** An equation expressing the probability at $x + 1$, $P(x + 1)$, as a direct multiple of the preceding probability $P(x)$, allowing sequential calculation of PMF values starting from $P(0)$.
+[^70]: **Poisson Distribution:** A discrete probability distribution expressing the probability of $x$ events occurring in a fixed interval of time or space when events occur independently at a constant average rate $\lambda > 0$, given by $P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}$ for $x = 0, 1, 2, \dots$.
+
+---
+**Tags:** #statistics #binomial-distribution #poisson-distribution #variance-derivation #recurrence-formula #limiting-distribution #class-notes
