@@ -626,3 +626,32 @@
 >   $$P(1B) = \frac{{}^3C_1}{{}^ {10}C_1} = \frac{3}{10} = \mathbf{0.3}$$
 
 ![[stat Importent math-1797094048703.webp]]
+
+> [!example] Example 13 (Example 5.2.1): Conditional Probability from Contingency Table
+> **Problem:** In a class of $120$ students, $60$ are studying English, $50$ are studying French, and $20$ are studying both English and French. If a student is selected at random from this class, what is the probability that he is studying English if it is given that he is studying French?
+> 
+> **Given Data:**
+> * Total number of students, $N(S) = 120$
+> * Number of students studying English, $N(E) = 60$
+> * Number of students studying French, $N(F) = 50$
+> * Number of students studying both English and French, $N(E \cap F) = N(EF) = 20$
+> 
+> **Solution:**
+> Let $E$ and $F$ be the events that a student is studying English and French, respectively, and $\bar{E}$ and $\bar{F}$ be their complements. Presenting the available information in a tabular form:
+> 
+> | English \ French | $F$ | $\bar{F}$ | **Total** |
+> | :---: | :---: | :---: | :---: |
+> | **$E$** | $20$ | $40$ | $60$ |
+> | **$\bar{E}$** | $30$ | $30$ | $60$ |
+> | **Total** | $50$ | $70$ | **$120$** |
+> 
+> The conditional probability of $E$ given $F$ is the required probability. Since the sample space is simple:
+> 
+> **Formula:**
+> $$P[E \mid F] = \frac{P[EF]}{P[F]} = \frac{N[EF]}{N[F]}$$
+> 
+> **Calculation:**
+> $$P[E \mid F] = \frac{20}{50} = \frac{2}{5} = 0.4$$
+> 
+> **Answer:** The required probability is **$\frac{2}{5}$** (or **$0.4$**).
+
