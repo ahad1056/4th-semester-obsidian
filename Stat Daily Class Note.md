@@ -1798,4 +1798,4 @@ For a Binomial distribution $B(n, p)$ with $n$ trials, probability of success $p
 **Tags:** #statistics #binomial-distribution #mgf #cgf #skewness #mean-and-variance #poisson-approximation #class-notes
 
 # 15 December class 4
-![[IMG_20261215_123306.webp]]![[IMG_20261215_123312.webp]]![[IMG_20261215_123318.webp]]![[IMG_20261215_123326.webp]]![[IMG_20261215_123332.webp]]![[IMG_20261215_123341.webp]]![[IMG_20261215_123346.webp]]
+![[IMG_20261215_123306.webp|139]]![[IMG_20261215_123312.webp|123]]![[IMG_20261215_123318.webp|136]]![[IMG_20261215_123326.webp|130]]![[IMG_20261215_123332.webp|140]]![[IMG_20261215_123341.webp|132]]![[IMG_20261215_123346.webp|140]]

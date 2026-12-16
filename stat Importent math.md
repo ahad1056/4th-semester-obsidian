@@ -840,3 +840,159 @@
 > $$V(X) = E(X^2) - [E(X)]^2$$
 > $$V(X) = (n^2p^2 - np^2 + np) - (np)^2$$
 > $$V(X) = np - np^2 = np(1 - p) = \mathbf{npq} \quad \text{(Proved)}$$
+
+
+## Binomial Distribution: Derivations, Recurrence & Problems
+
+> [!note] Conditions (Assumptions) of a Binomial Experiment & PMF Derivation
+> **4 Key Properties of a Binomial Trial:**
+> 1. Each trial results in only **2 mutually exclusive outcomes**: *Success ($S$)* and *Failure ($F$)*.
+> 2. The **number of trials ($n$) is fixed** and finite.
+> 3. The **probability of success ($p$)** remains **constant** from trial to trial (and $q = 1 - p$).
+> 4. All trials are **statistically independent**.
+> 
+> **Derivation of Binomial PMF:**
+> Suppose an experiment consists of $n$ independent trials, and we want $x$ successes and $(n - x)$ failures. 
+> * For one specific sequence (e.g., $\underbrace{S, S, \dots, S}_{x \text{ times}}, \underbrace{F, F, \dots, F}_{(n-x) \text{ times}}$), by independence:
+>   $$P(\text{one sequence}) = \underbrace{p \cdot p \cdots p}_{x} \cdot \underbrace{q \cdot q \cdots q}_{n-x} = p^x q^{n-x}$$
+> * Since $x$ successes can be arranged among $n$ trials in **${}^nC_x$** mutually exclusive ways, the total probability of getting $x$ successes is:
+>   $$P(X = x) = {}^nC_x \, p^x \, q^{n-x}, \quad x = 0, 1, 2, \dots, n \quad (\text{where } p + q = 1)$$
+
+---
+
+> [!example] Example 18: Proof of Variance ($V(X) = npq$) and $\text{Mean} > \text{Variance}$ for Binomial Distribution
+> **Problem:** For a Binomial distribution with PMF $P(x) = {}^nC_x \, p^x \, q^{n-x}$ ($x = 0, 1, \dots, n$), prove that:
+> 1. $V(X) = npq$
+> 2. $\text{Mean} > \text{Variance}$
+> 
+> **Proof (1): Variance, $V(X) = npq$**
+> We know that $V(X) = E(X^2) - [E(X)]^2$, where $E(X) = np$ and $E(X^2) = E[X(X - 1) + X] = E[X(X - 1)] + E(X)$.
+> 
+> First, compute $E[X(X - 1)]$:
+> $$E[X(X - 1)] = \sum_{x=0}^{n} x(x - 1) P(x) = \sum_{x=0}^{n} x(x - 1) \, {}^nC_x \, p^x \, q^{n-x}$$
+> Since terms for $x = 0$ and $x = 1$ become zero, the sum runs from $x = 2$ to $n$:
+> $$E[X(X - 1)] = \sum_{x=2}^{n} x(x - 1) \cdot \frac{n(n - 1)(n - 2)\cdots 3 \cdot 2 \cdot 1}{x(x - 1)(x - 2)\cdots 3 \cdot 2 \cdot 1 \cdot (n - x)!} \, p^x \, q^{n-x}$$
+> $$= n(n - 1)p^2 \sum_{x=2}^{n} \frac{(n - 2)!}{(x - 2)!(n - x)!} \, p^{x-2} \, q^{(n-2)-(x-2)}$$
+> $$= n(n - 1)p^2 \sum_{x=2}^{n} {}^{n-2}C_{x-2} \, p^{x-2} \, q^{(n-2)-(x-2)}$$
+> Expanding the summation:
+> $$= n(n - 1)p^2 \left[ {}^{n-2}C_0 q^{n-2} + {}^{n-2}C_1 p^1 q^{n-3} + \dots + {}^{n-2}C_{n-2} p^{n-2} \right]$$
+> $$= n(n - 1)p^2 (p + q)^{n-2} = n(n - 1)p^2 (1)^{n-2} = n(n - 1)p^2$$
+> 
+> Now, substitute into $E(X^2)$:
+> $$E(X^2) = E[X(X - 1)] + E(X) = n(n - 1)p^2 + np$$
+> 
+> Therefore, the Variance is:
+> $$V(X) = E(X^2) - [E(X)]^2$$
+> $$V(X) = n(n - 1)p^2 + np - (np)^2$$
+> $$V(X) = \cancel{n^2p^2} - np^2 + np - \cancel{n^2p^2}$$
+> $$V(X) = np(1 - p) = \mathbf{npq} \quad \text{(Proved)}$$
+> 
+> **Proof (2): $\text{Mean} > \text{Variance}$**
+> Since $p + q = 1$ and $0 < p < 1, \; 0 < q < 1$:
+> $$q < 1$$
+> Multiplying both sides by $np$ (where $np > 0$):
+> $$npq < np \implies \text{Variance} < \text{Mean}$$
+> $$\therefore \mathbf{\text{Mean } (np) > \text{Variance } (npq)} \quad \text{(Proved)}$$
+
+---
+
+> [!example] Example 19: Derivation of Recurrence Formula for Binomial Distribution
+> **Problem:** Derive the recurrence relation between $P(x + 1)$ and $P(x)$ for a Binomial distribution.
+> 
+> **Derivation:**
+> The probability mass function of a Binomial distribution is:
+> $$P(x) = {}^nC_x \, p^x \, q^{n-x} \quad \text{--- (i)}$$
+> Replacing $x$ by $(x + 1)$:
+> $$P(x + 1) = {}^nC_{x+1} \, p^{x+1} \, q^{n-x-1} \quad \text{--- (ii)}$$
+> Dividing equation (ii) by equation (i):
+> $$\frac{P(x + 1)}{P(x)} = \frac{{}^nC_{x+1} \, p^{x+1} \, q^{n-x-1}}{{}^nC_x \, p^x \, q^{n-x}}$$
+> $$= \frac{\frac{n!}{(x + 1)!(n - x - 1)!}}{\frac{n!}{x!(n - x)!}} \cdot \frac{p^{x+1}}{p^x} \cdot \frac{q^{n-x-1}}{q^{n-x}}$$
+> $$= \frac{\cancel{n!}}{(x + 1) \cancel{x!} (n - x - 1)!} \cdot \frac{\cancel{x!} (n - x)(n - x - 1)!}{\cancel{n!}} \cdot p \cdot q^{-1}$$
+> $$\frac{P(x + 1)}{P(x)} = \left( \frac{n - x}{x + 1} \right) \frac{p}{q}$$
+> 
+> **Recurrence Formula:**
+> $$P(x + 1) = \left[ \frac{n - x}{x + 1} \cdot \frac{p}{q} \right] P(x)$$
+
+---
+
+> [!example] Example 20: Finding Binomial PMF from Given Mean and Variance
+> **Problem:** Suppose for a Binomial distribution, $\text{Mean} = 4$ and $\text{Variance} = 3$. Find the probability mass function $P(x)$.
+> 
+> **Given Data:**
+> * $\text{Mean} = np = 4 \quad \text{--- (i)}$
+> * $\text{Variance} = npq = 3 \quad \text{--- (ii)}$
+> 
+> **Solution:**
+> Dividing equation (ii) by equation (i):
+> $$\frac{npq}{np} = \frac{3}{4} \implies q = \frac{3}{4}$$
+> Since $p + q = 1$:
+> $$p = 1 - q = 1 - \frac{3}{4} = \frac{1}{4}$$
+> Substituting $p = \frac{1}{4}$ into equation (i):
+> $$n \left(\frac{1}{4}\right) = 4 \implies n = 4 \times 4 = 16$$
+> 
+> **Answer:** The required probability mass function is:
+> $$P(x) = {}^{16}C_x \left(\frac{1}{4}\right)^x \left(\frac{3}{4}\right)^{16-x}, \quad x = 0, 1, 2, \dots, 16$$
+
+---
+
+## Poisson Distribution: Limiting Case, Mean, Variance & Recurrence
+
+> [!example] Example 21: Derivation of Poisson Distribution as a Limiting Case of Binomial Distribution
+> **Problem:** Show that the Poisson distribution is a limiting case of the Binomial distribution when $n \to \infty$, $p \to 0$, and $np = \lambda$ (finite constant).
+> 
+> **Derivation:**
+> The Binomial PMF is given by:
+> $$P(x) = {}^nC_x \, p^x \, q^{n-x} = {}^nC_x \, p^x (1 - p)^{n-x}$$
+> Rewrite $(1 - p)^{n-x} = \frac{(1 - p)^n}{(1 - p)^x}$:
+> $$P(x) = \frac{n!}{x!(n - x)!} \left(\frac{p}{1 - p}\right)^x (1 - p)^n$$
+> $$P(x) = \frac{n(n - 1)(n - 2)\cdots (n - x + 1)\cancel{(n - x)!}}{x!\cancel{(n - x)!}} \left(\frac{p}{1 - p}\right)^x (1 - p)^n$$
+> Let $np = \lambda \implies p = \frac{\lambda}{n}$. Substituting $p = \frac{\lambda}{n}$:
+> $$P(x) = \frac{n(n - 1)(n - 2)\cdots (n - x + 1)}{x!} \left( \frac{\frac{\lambda}{n}}{1 - \frac{\lambda}{n}} \right)^x \left(1 - \frac{\lambda}{n}\right)^n$$
+> Factoring out $n$ from each of the $x$ terms in the numerator gives $n^x$, which cancels with $n^x$ in $\left(\frac{\lambda}{n}\right)^x$:
+> $$P(x) = \frac{\cancel{n^x} \left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right)\cdots \left(1 - \frac{x - 1}{n}\right)}{x!} \cdot \frac{\frac{\lambda^x}{\cancel{n^x}}}{\left(1 - \frac{\lambda}{n}\right)^x} \cdot \left(1 - \frac{\lambda}{n}\right)^n$$
+> Taking $\lim_{n \to \infty}$ on both sides (using $\lim_{n \to \infty} \left(1 - \frac{k}{n}\right) = 1$ and $\lim_{n \to \infty} \left(1 - \frac{\lambda}{n}\right)^n = e^{-\lambda}$):
+> $$\lim_{n \to \infty} P(x) = \frac{\lambda^x}{x!} \cdot \frac{1 \cdot 1 \cdots 1}{1} \cdot e^{-\lambda}$$
+> $$\therefore P(X = x) = \frac{e^{-\lambda} \lambda^x}{x!}, \quad x = 0, 1, 2, \dots, \infty \quad (\lambda > 0) \quad \text{(Proved)}$$
+
+---
+
+> [!example] Example 22: Proof of Mean ($\lambda$), Variance ($\lambda$), and Recurrence Formula for Poisson Distribution
+> **Problem:** Suppose $X$ is a discrete random variable following a Poisson distribution with PMF:
+> $$P(X = x) = \frac{e^{-\lambda} \lambda^x}{x!}, \quad x = 0, 1, 2, \dots, \infty \quad (\lambda > 0)$$
+> Prove that:
+> 1. $\text{Mean } E(X) = \lambda$
+> 2. $\text{Variance } V(X) = \lambda$
+> 3. Derive the recurrence formula: $P(x + 1) = \frac{\lambda}{x + 1} P(x)$
+> 
+> **Proof (1): Mean of Poisson Distribution, $E(X) = \lambda$**
+> $$\text{Mean} = E(X) = \sum_{x=0}^{\infty} x \cdot P(x) = \sum_{x=0}^{\infty} x \cdot \frac{e^{-\lambda} \lambda^x}{x!}$$
+> Since the term at $x = 0$ is $0$, the summation starts from $x = 1$:
+> $$E(X) = \sum_{x=1}^{\infty} \cancel{x} \cdot \frac{e^{-\lambda} \lambda \cdot \lambda^{x-1}}{\cancel{x}(x - 1)!}$$
+> $$E(X) = \lambda e^{-\lambda} \sum_{x=1}^{\infty} \frac{\lambda^{x-1}}{(x - 1)!}$$
+> Expanding the series ($1 + \frac{\lambda}{1!} + \frac{\lambda^2}{2!} + \dots = e^{\lambda}$):
+> $$E(X) = \lambda e^{-\lambda} \cdot e^{\lambda} = \lambda e^0 = \mathbf{\lambda} \quad \text{(Proved)}$$
+> 
+> **Proof (2): Variance of Poisson Distribution, $V(X) = \lambda$**
+> We know $V(X) = E(X^2) - [E(X)]^2 = E[X(X - 1)] + E(X) - [E(X)]^2$.
+> 
+> First, compute $E[X(X - 1)]$:
+> $$E[X(X - 1)] = \sum_{x=0}^{\infty} x(x - 1) P(x) = \sum_{x=2}^{\infty} \cancel{x(x - 1)} \frac{e^{-\lambda} \lambda^2 \cdot \lambda^{x-2}}{\cancel{x(x - 1)}(x - 2)!}$$
+> $$E[X(X - 1)] = e^{-\lambda} \lambda^2 \sum_{x=2}^{\infty} \frac{\lambda^{x-2}}{(x - 2)!}$$
+> $$E[X(X - 1)] = e^{-\lambda} \lambda^2 \cdot e^{\lambda} = \lambda^2$$
+> 
+> Now, substitute $E[X(X - 1)] = \lambda^2$ and $E(X) = \lambda$ into $V(X)$:
+> $$V(X) = E[X(X - 1)] + E(X) - [E(X)]^2$$
+> $$V(X) = \lambda^2 + \lambda - (\lambda)^2 = \mathbf{\lambda} \quad \text{(Proved)}$$
+> *(Note: For a Poisson distribution, **$\text{Mean} = \text{Variance} = \lambda$**.)*
+> 
+> **Proof (3): Recurrence Formula for Poisson Distribution**
+> We have:
+> $$P(x) = \frac{e^{-\lambda} \lambda^x}{x!} \quad \text{--- (i)}$$
+> Replacing $x$ by $(x + 1)$:
+> $$P(x + 1) = \frac{e^{-\lambda} \lambda^{x+1}}{(x + 1)!} \quad \text{--- (ii)}$$
+> Dividing equation (ii) by equation (i):
+> $$\frac{P(x + 1)}{P(x)} = \frac{\frac{e^{-\lambda} \lambda^{x+1}}{(x + 1)!}}{\frac{e^{-\lambda} \lambda^x}{x!}} = \frac{\cancel{e^{-\lambda}} \lambda^x \cdot \lambda}{(x + 1)\cancel{x!}} \cdot \frac{\cancel{x!}}{\cancel{e^{-\lambda}} \cancel{\lambda^x}}$$
+> $$\frac{P(x + 1)}{P(x)} = \frac{\lambda}{x + 1}$$
+> 
+> **Recurrence Formula:**
+> $$P(x + 1) = \frac{\lambda}{x + 1} P(x)$$
