@@ -6,7 +6,7 @@
       {
         "id": "e56464a1bae1c199",
         "type": "tabs",
-        "dimension": 50.80971659919028,
+        "dimension": 44.73684210526316,
         "children": [
           {
             "id": "132f988e7447856a",
@@ -27,7 +27,7 @@
       {
         "id": "6b2b0eb9ba74b13f",
         "type": "tabs",
-        "dimension": 49.19028340080971,
+        "dimension": 55.26315789473685,
         "children": [
           {
             "id": "27ee9344b06eb183",
@@ -222,11 +222,11 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "27ee9344b06eb183",
+  "active": "132f988e7447856a",
   "lastOpenFiles": [
+    "stat Importent math.md",
     "stat Importent math-1797442529918.webp",
     "Stat Daily Class Note.md",
-    "stat Importent math.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "Kowshik.md",
     "CT1.md",
@@ -249,7 +249,6 @@
     "Diffraction 6 problems.md",
     "401 Solid state Electronics '3'/solid state electronics.md",
     "Solid State Daily Class Note.md",
-    "IMG_20261213_121642.webp",
     "Chemestry.md",
     "raw file.md",
     "physics.md",
