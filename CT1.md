@@ -1,12 +1,6 @@
-# UNIVERSITY OF SCIENCE AND TECHNOLOGY CHITTAGONG (USTC)
-### Department of Electrical and Electronic Engineering (EEE)
 
-> [!info] Class Test Solution Guide
-> * **Course Code:** CSE 115
-> * **Course Title:** Computer Programming
-> * **Topic:** Functions in C Programming
-> * **Semester:** 1st | **Year:** 2026 (July–December)
-> * **Total Marks:** 20 | **CLO:** CLO 3
+
+CT1
 
 ---
 
