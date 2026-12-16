@@ -625,7 +625,6 @@
 > * Probability of drawing $1$ Black ball:
 >   $$P(1B) = \frac{{}^3C_1}{{}^ {10}C_1} = \frac{3}{10} = \mathbf{0.3}$$
 
-![[stat Importent math-1797094048703.webp]]
 
 > [!example] Example 13 (Example 5.2.1): Conditional Probability from Contingency Table
 > **Problem:** In a class of $120$ students, $60$ are studying English, $50$ are studying French, and $20$ are studying both English and French. If a student is selected at random from this class, what is the probability that he is studying English if it is given that he is studying French?
@@ -655,3 +654,126 @@
 > 
 > **Answer:** The required probability is **$\frac{2}{5}$** (or **$0.4$**).
 
+## Bayes' Theorem & Discrete Probability Distributions
+
+> [!example] Example 14 (Example 5.5.6): Bayes' Theorem — Engineer Recruitment Problem
+> **Problem:** Mr. Karim is the director of a Municipality. He has been appointing $30\%$, $50\%$, and $20\%$ engineers from three countries $A$, $B$, and $C$, respectively. He knows from previous experiences that $0.02\%$, $0.01\%$, and $0.05\%$ engineers from countries $A$, $B$, and $C$, respectively, are inefficient. Recently, Mr. Karim appointed $500$ engineers from these three countries. After one month's working record, it is found that Mr. Zack is an inefficient engineer.
+> 1. What is the probability that he was from country $C$?
+> 2. Also calculate the probability that he was from country $A$ or $B$?
+> ![[stat Importent math-1797442529918.webp]]
+> **Solution:**
+> Let us define the following events:
+> * $B_1$: The engineer is from country $A$
+> * $B_2$: The engineer is from country $B$
+> * $B_3$: The engineer is from country $C$
+> * $A$: The selected engineer is inefficient
+> 
+> **Given Data:**
+> * Prior Probabilities:
+>   $$P[B_1] = 30\% = 0.30, \quad P[B_2] = 50\% = 0.50, \quad P[B_3] = 20\% = 0.20$$
+> * Conditional Probabilities (Inefficiency rates):
+>   $$P[A \mid B_1] = 0.02\% = 0.0002, \quad P[A \mid B_2] = 0.01\% = 0.0001, \quad P[A \mid B_3] = 0.05\% = 0.0005$$
+> 
+> We are asked to find $P[B_3 \mid A]$ and $P[(B_1 \cup B_2) \mid A]$.
+> 
+> **Step 1: Total Probability of an Inefficient Engineer, $P[A]$:**
+> $$P[A] = \sum_{i=1}^{3} P[B_i] \cdot P[A \mid B_i]$$
+> $$P[A] = P[B_1] \cdot P[A \mid B_1] + P[B_2] \cdot P[A \mid B_2] + P[B_3] \cdot P[A \mid B_3]$$
+> $$P[A] = (0.30)(0.0002) + (0.50)(0.0001) + (0.20)(0.0005)$$
+> $$P[A] = 0.00006 + 0.00005 + 0.00010 = 0.00021$$
+> 
+> **Step 2: Probability that Mr. Zack was from Country $C$, $P[B_3 \mid A]$:**
+> Applying Bayes' Theorem:
+> $$P[B_3 \mid A] = \frac{P[B_3] \cdot P[A \mid B_3]}{\sum_{i=1}^{3} P[B_i] \cdot P[A \mid B_i]} = \frac{(0.20)(0.0005)}{0.00021} = \frac{0.00010}{0.00021} = \mathbf{\frac{10}{21}}$$
+> 
+> **Step 3: Probability that Mr. Zack was from Country $A$ or $B$, $P[(B_1 \cup B_2) \mid A]$:**
+> Since $B_1$ and $B_2$ are mutually exclusive events:
+> $$P[(B_1 \cup B_2) \mid A] = P[B_1 \mid A] + P[B_2 \mid A]$$
+> Now,
+> $$P[B_1 \mid A] = \frac{P[B_1] \cdot P[A \mid B_1]}{P[A]} = \frac{(0.30)(0.0002)}{0.00021} = \frac{0.00006}{0.00021} = \frac{6}{21}$$
+> $$P[B_2 \mid A] = \frac{P[B_2] \cdot P[A \mid B_2]}{P[A]} = \frac{(0.50)(0.0001)}{0.00021} = \frac{0.00005}{0.00021} = \frac{5}{21}$$
+> Therefore,
+> $$P[(B_1 \cup B_2) \mid A] = \frac{6}{21} + \frac{5}{21} = \mathbf{\frac{11}{21}}$$
+> 
+> **Answer:** The probability that he was from country $C$ is **$\frac{10}{21}$**, and the probability that he was from country $A$ or $B$ is **$\frac{11}{21}$**.
+
+---
+
+> [!example] Example 15 (Example 5.5.12): Bayes' Theorem — Medical Diagnosis Problem
+> **Problem:** Dr. Salem diagnoses cancer correctly in $80\%$ of cases. The chance that a patient will die by his treatment after a correct diagnosis is $30\%$, and the chance of death by a wrong diagnosis is $90\%$. A patient of Dr. Salem who had cancer died. What is the probability that his diagnosis was wrong?
+> 
+> **Solution:**
+> Let us define the following events:
+> * $B_1$: Cancer is correctly diagnosed
+> * $B_2$: Cancer is not correctly diagnosed (wrong diagnosis)
+> * $A$: A patient of Dr. Salem who had cancer died
+> 
+> **Given Data:**
+> * $P[B_1] = 80\% = 0.80$
+> * $P[B_2] = 1 - 0.80 = 20\% = 0.20$
+> * $P[A \mid B_1] = 30\% = 0.30$
+> * $P[A \mid B_2] = 90\% = 0.90$
+> 
+> We have to find $P[B_2 \mid A]$.
+> 
+> **Formula (Bayes' Theorem):**
+> $$P[B_2 \mid A] = \frac{P[B_2] \cdot P[A \mid B_2]}{P[B_1] \cdot P[A \mid B_1] + P[B_2] \cdot P[A \mid B_2]}$$
+> 
+> **Calculation:**
+> $$P[B_2 \mid A] = \frac{(0.20)(0.90)}{(0.80)(0.30) + (0.20)(0.90)}$$
+> $$P[B_2 \mid A] = \frac{0.18}{0.24 + 0.18} = \frac{0.18}{0.42} = \frac{18}{42} = \mathbf{\frac{3}{7}}$$
+> 
+> **Answer:** The probability that his diagnosis was wrong is **$\frac{3}{7}$** (or $\approx 0.4286$).
+
+---
+
+> [!example] Example 16: Probability Distribution of Tossing 3 Fair Coins (Sample Space & Binomial Method)
+> **Problem:** Three fair coins are tossed simultaneously (or a fair coin is tossed $3$ times). Let $X$ denote the **number of Tails** obtained. Find the probability distribution of $X$ using:
+> 1. The Sample Space approach
+> 2. The Binomial Distribution formula
+> 
+> **Solution:**
+> 
+> **Method 1: Using Sample Space**
+> The sample space $S$ consists of $2^3 = 8$ equally likely outcomes:
+> $$S = \{HHH, \; HHT, \; HTH, \; THH, \; HTT, \; THT, \; TTH, \; TTT\}$$
+> Counting the number of Tails ($X$) for each outcome:
+> * $X = 0$ (No tail): $\{HHH\} \implies 1 \text{ outcome} \implies P(X = 0) = \frac{1}{8}$
+> * $X = 1$ (One tail): $\{HHT, HTH, THH\} \implies 3 \text{ outcomes} \implies P(X = 1) = \frac{3}{8}$
+> * $X = 2$ (Two tails): $\{HTT, THT, TTH\} \implies 3 \text{ outcomes} \implies P(X = 2) = \frac{3}{8}$
+> * $X = 3$ (Three tails): $\{TTT\} \implies 1 \text{ outcome} \implies P(X = 3) = \frac{1}{8}$
+> 
+> **Method 2: Using Binomial Probability Mass Function (PMF)**
+> Here, number of trials $n = 3$, probability of success (getting a Tail) $p = \frac{1}{2}$, and probability of failure $q = 1 - p = \frac{1}{2}$.
+> 
+> **Formula:**
+> $$P(X = x) = {}^nC_x \, p^x \, q^{n-x}, \quad x = 0, 1, 2, \dots, n$$
+> 
+> Substituting $n = 3$, $p = \frac{1}{2}$, and $q = \frac{1}{2}$:
+> $$P(X = x) = {}^3C_x \left(\frac{1}{2}\right)^x \left(\frac{1}{2}\right)^{3-x} = {}^3C_x \left(\frac{1}{2}\right)^3 = \frac{{}^3C_x}{8}, \quad x = 0, 1, 2, 3$$
+> 
+> * For $x = 0$: $P(0) = {}^3C_0 \left(\frac{1}{2}\right)^3 = 1 \times \frac{1}{8} = \mathbf{\frac{1}{8}}$
+> * For $x = 1$: $P(1) = {}^3C_1 \left(\frac{1}{2}\right)^3 = 3 \times \frac{1}{8} = \mathbf{\frac{3}{8}}$
+> * For $x = 2$: $P(2) = {}^3C_2 \left(\frac{1}{2}\right)^3 = 3 \times \frac{1}{8} = \mathbf{\frac{3}{8}}$
+> * For $x = 3$: $P(3) = {}^3C_3 \left(\frac{1}{2}\right)^3 = 1 \times \frac{1}{8} = \mathbf{\frac{1}{8}}$
+> 
+> **Verification of PMF Conditions:**
+> 1. $P(x) \ge 0$ for all $x$.
+> 2. $\sum_{x=0}^{3} P(x) = \frac{1}{8} + \frac{3}{8} + \frac{3}{8} + \frac{1}{8} = \frac{8}{8} = 1$.
+
+---
+
+> [!note] Classification of Probability Functions & Distributions
+> * **Probability Functions:**
+>   1. **Probability Mass Function (PMF), $p(x)$:** Used for **Discrete** random variables.
+>   2. **Probability Density Function (PDF), $f(x)$:** Used for **Continuous** random variables.
+> * **Major Types of Probability Distributions:**
+>   * **Discrete Probability Distributions:**
+>     1. **Bernoulli Distribution:** For a single trial ($n = 1$) with two outcomes (Success $= 1$, Failure $= 0$):
+>        $$P(X = x) = p^x q^{1-x}, \quad x = 0, 1 \quad (\text{where } p + q = 1 \implies q = 1 - p)$$
+>     2. **Binomial Distribution:** A discrete random variable $X$ follows a Binomial distribution with parameters $n$ and $p$ if its PMF is:
+>        $$P(X = x) = {}^nC_x \, p^x \, q^{n-x}, \quad x = 0, 1, 2, \dots, n$$
+>        where $n = \text{number of independent trials}$, $x = \text{number of successes}$, $p = \text{probability of success}$, and $q = 1 - p$.
+>     3. **Poisson Distribution:** Used for counting rare events occurring in a fixed interval of time or space.
+>   * **Continuous Probability Distributions:**
+>     1. **Normal Distribution:** Symmetrical bell-shaped continuous distribution.
