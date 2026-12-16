@@ -34,9 +34,23 @@
               "icon": "lucide-file",
               "title": "stat Importent math"
             }
+          },
+          {
+            "id": "6e72124b3361a08f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Assaingment2.md",
+                "mode": "source",
+                "source": true
+              },
+              "icon": "lucide-file",
+              "title": "Assaingment2"
+            }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -215,14 +229,14 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "620769d00730aa3a",
+  "active": "6e72124b3361a08f",
   "lastOpenFiles": [
+    "CSE.md",
     "Stat Daily Class Note.md",
     "stat Importent math.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "Sujoy.md",
     "Math.md",
-    "CSE.md",
     "Assaingment2.md",
     "Assaingment.md",
     "Kowshik.md",
