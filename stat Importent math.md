@@ -778,4 +778,65 @@
 >   * **Continuous Probability Distributions:**
 >     1. **Normal Distribution:** Symmetrical bell-shaped continuous distribution.
 
+## Properties & Proofs of Binomial Distribution
 
+> [!note] Properties of Binomial Distribution & Shape Characteristics
+> * **Shape Characteristics of a Distribution:** The shape of any probability distribution is measured using **Moments**, **Skewness** (symmetry/asymmetry), and **Kurtosis** (peakedness/flatness).
+> 
+> ### 8 Key Properties of Binomial Distribution:
+> 1. **Total Probability is Unity:** The sum of probabilities of all possible outcomes is always $1$:
+>    $$\sum_{x=0}^{n} P(x) = 1$$
+> 2. **Mean:** The arithmetic mean of a binomial distribution is:
+>    $$\text{Mean } (\mu) = np$$
+> 3. **Variance:** The variance of a binomial distribution is:
+>    $$\text{Variance } (\sigma^2) = npq \quad (\text{where } p + q = 1)$$
+> 4. **Mean vs. Variance:** Since $0 < q < 1$, multiplying $np$ by $q$ always gives a smaller value ($npq < np$). Therefore, for a binomial distribution:
+>    $$\text{Mean} > \text{Variance}$$
+> 5. **Symmetry:** If $p = q = 0.5$, the distribution is **perfectly symmetrical**.
+> 6. **Skewness:** Skewness is given by $\gamma_1 = \frac{q - p}{\sqrt{npq}}$.
+>    * If **$p < q$** (i.e., $p < 0.5$), the distribution is **positively skewed**.
+>    * If **$p > q$** (i.e., $p > 0.5$), the distribution is **negatively skewed**.
+> 7. **Limiting Form (Poisson Approximation):** As the number of trials becomes very large ($n \to \infty$) and the probability of success becomes very small ($p \to 0$) such that $np = \lambda$ remains finite, the **Binomial distribution tends to the Poisson distribution**.
+> 8. **Generating Functions:**
+>    * **Moment Generating Function (M.G.F.):** $M_X(t) = (q + pe^t)^n$
+>    * **Cumulant Generating Function (C.G.F.):** $K_X(t) = \ln [M_X(t)] = n \ln(q + pe^t)$
+> * **Uniqueness Property:** Mean ($np$) and Variance ($npq$) uniquely specify a Binomial distribution (since $q = \frac{\text{Variance}}{\text{Mean}}$, $p = 1 - q$, and $n = \frac{\text{Mean}}{p}$).
+
+---
+
+> [!example] Example 17: Important Proofs for Binomial Distribution
+> **Problem:** If a discrete random variable $X$ follows a Binomial Distribution with probability mass function:
+> $$P(X = x) = {}^nC_x \, p^x \, q^{n-x}, \quad x = 0, 1, 2, \dots, n \quad (\text{where } p + q = 1)$$
+> Prove that:
+> 1. Total probability is unity, i.e., $\sum_{x=0}^{n} P(x) = 1$
+> 2. $\text{Mean } E(X) = np$
+> 3. $\text{Variance } V(X) = npq$
+> 
+> **Proof (1): Total Probability is Unity**
+> $$\sum_{x=0}^{n} P(x) = \sum_{x=0}^{n} {}^nC_x \, p^x \, q^{n-x}$$
+> $$= {}^nC_0 p^0 q^n + {}^nC_1 p^1 q^{n-1} + {}^nC_2 p^2 q^{n-2} + \dots + {}^nC_n p^n q^0$$
+> By the Binomial Theorem, $(q + p)^n = \sum_{x=0}^{n} {}^nC_x \, p^x \, q^{n-x}$:
+> $$= (p + q)^n$$
+> Since $p + q = 1$:
+> $$= (1)^n = \mathbf{1} \quad \text{(Proved)}$$
+> 
+> **Proof (2): Mean of Binomial Distribution, $E(X) = np$**
+> $$E(X) = \sum_{x=0}^{n} x \cdot P(x) = \sum_{x=0}^{n} x \cdot {}^nC_x \, p^x \, q^{n-x}$$
+> Since the term for $x = 0$ is $0$, the summation starts from $x = 1$:
+> $$E(X) = \sum_{x=1}^{n} x \cdot \frac{n!}{x!(n - x)!} p^x q^{n-x}$$
+> $$= \sum_{x=1}^{n} \frac{n(n - 1)!}{(x - 1)!(n - x)!} p \cdot p^{x-1} q^{n-x}$$
+> $$= np \sum_{x=1}^{n} {}^{n-1}C_{x-1} \, p^{x-1} \, q^{(n-1)-(x-1)}$$
+> $$= np (p + q)^{n-1} = np (1)^{n-1} = \mathbf{np} \quad \text{(Proved)}$$
+> 
+> **Proof (3): Variance of Binomial Distribution, $V(X) = npq$**
+> First, we find $E[X(X - 1)]$:
+> $$E[X(X - 1)] = \sum_{x=0}^{n} x(x - 1) \cdot {}^nC_x \, p^x \, q^{n-x}$$
+> Terms for $x = 0$ and $x = 1$ vanish, so starting from $x = 2$:
+> $$E[X(X - 1)] = \sum_{x=2}^{n} x(x - 1) \frac{n(n - 1)(n - 2)!}{x(x - 1)(x - 2)!(n - x)!} p^2 \cdot p^{x-2} q^{n-x}$$
+> $$= n(n - 1)p^2 \sum_{x=2}^{n} {}^{n-2}C_{x-2} \, p^{x-2} \, q^{(n-2)-(x-2)}$$
+> $$= n(n - 1)p^2 (p + q)^{n-2} = n(n - 1)p^2 = n^2p^2 - np^2$$
+> Now, $E(X^2) = E[X(X - 1)] + E(X) = n^2p^2 - np^2 + np$.
+> Therefore, Variance is:
+> $$V(X) = E(X^2) - [E(X)]^2$$
+> $$V(X) = (n^2p^2 - np^2 + np) - (np)^2$$
+> $$V(X) = np - np^2 = np(1 - p) = \mathbf{npq} \quad \text{(Proved)}$$
