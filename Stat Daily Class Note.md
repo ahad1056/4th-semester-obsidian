@@ -1797,10 +1797,10 @@ For a Binomial distribution $B(n, p)$ with $n$ trials, probability of success $p
 ---
 **Tags:** #statistics #binomial-distribution #mgf #cgf #skewness #mean-and-variance #poisson-approximation #class-notes
 
-# 15 December class 4
+# 15 December class 14
 ![[IMG_20261215_123306.webp|139]]![[IMG_20261215_123312.webp|123]]![[IMG_20261215_123318.webp|136]]![[IMG_20261215_123326.webp|130]]![[IMG_20261215_123332.webp|140]]![[IMG_20261215_123341.webp|132]]![[IMG_20261215_123346.webp|140]] 
 
-# Class Notes: Statistics - Binomial Variance, Recurrence & Poisson Distribution (Dec 15, 2026)
+### Class Notes: Statistics - Binomial Variance, Recurrence & Poisson Distribution (Dec 15, 2026)
 
 ## 📊 Binomial Distribution: Derivation of PMF, Variance & Recurrence
 
@@ -1897,3 +1897,5 @@ $$P(x + 1) = \frac{\lambda}{x + 1}\,P(x)$$
 
 ---
 **Tags:** #statistics #binomial-distribution #poisson-distribution #variance-derivation #recurrence-formula #limiting-distribution #class-notes
+
+# ahad
