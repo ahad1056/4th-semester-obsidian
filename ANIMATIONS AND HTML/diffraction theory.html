@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Diffraction Theory - Visualizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #141414;
+            color: #e5e5e5;
+            margin: 0;
+            overflow: hidden;
+            user-select: none;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: default;
+        }
+        input[type="range"] {
+            accent-color: #3b82f6;
+        }
+        .eq-box {
+            background: rgba(20, 20, 20, 0.85);
+            border: 1px solid #2d2d2d;
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen relative">
+
+    <!-- Pure Visualization Canvas -->
+    <canvas id="scene"></canvas>
+
+    <!-- Unobtrusive Toggle Button -->
+    <button
+        id="toggle-ui-btn"
+        onclick="togglePanel()"
+        title="Show/Hide Controls & Theory"
+        class="fixed top-3 right-3 z-20 flex items-center gap-1.5 bg-[#1e1e1e]/60 hover:bg-[#1e1e1e]/95 backdrop-blur-md border border-[#333] text-gray-300 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all shadow-md"
+    >
+        <span id="toggle-icon">☰</span>
+        <span id="toggle-label">Info</span>
+    </button>
+
+    <!-- Collapsible Control & Explanation Panel (Hidden by Default) -->
+    <div
+        id="ui-panel"
+        class="hidden fixed top-12 right-3 z-20 w-[calc(100vw-24px)] max-w-xs sm:max-w-sm max-h-[calc(100vh-64px)] overflow-y-auto bg-[#1e1e1e]/92 backdrop-blur-md border border-[#333] p-3.5 rounded-xl shadow-2xl space-y-3"
+    >
+        <!-- Header -->
+        <div class="border-b border-[#333] pb-2">
+            <h1 class="text-xs font-semibold tracking-wide text-white">General Diffraction Theory (Laue)</h1>
+            <p class="text-[11px] text-gray-400 mt-0.5">Drag detector <b>R′</b> or adjust angle below</p>
+        </div>
+
+        <!-- Interactive Controls -->
+        <div class="space-y-2.5">
+            <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                    <span class="text-gray-300">Scattering Angle (2θ)</span>
+                    <span id="angle-val" class="mono text-emerald-400 font-semibold">42°</span>
+                </div>
+                <input id="angle-slider" type="range" min="-70" max="70" value="-42" class="w-full h-1.5 bg-[#333] rounded-lg cursor-pointer">
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5">
+                <button id="btn-play" onclick="togglePlay()" class="py-1.5 rounded-lg text-[11px] font-medium border border-[#3b82f6] bg-[#3b82f6]/20 text-blue-300 hover:bg-[#3b82f6]/35 transition">
+                    ⏸ Pause
+                </button>
+                <button id="btn-mode" onclick="toggleMulti()" class="py-1.5 rounded-lg text-[11px] font-medium border border-[#333] bg-[#262626] text-gray-300 hover:bg-[#333] transition">
+                    • Single Point (r)
+                </button>
+            </div>
+
+            <button id="btn-vec" onclick="toggleVectorBox()" class="w-full py-1.5 rounded-lg text-[11px] font-medium border border-[#333] bg-[#262626] text-amber-300 hover:bg-[#333] transition">
+                Show K = k′ − k Triangle: ON
+            </button>
+        </div>
+
+        <!-- Live Vector Info -->
+        <div class="eq-box space-y-1 text-[11px]">
+            <div class="flex justify-between">
+                <span class="text-gray-400">Elastic scattering:</span>
+                <span class="mono text-gray-200">|k| = |k′| = 2π/λ</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-400">Scattering vector |K|:</span>
+                <span id="k-mag" class="mono text-amber-300 font-semibold">0.72 |k|</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-400">Relative Intensity I(K):</span>
+                <span id="int-val" class="mono text-emerald-400 font-semibold">—</span>
+            </div>
+        </div>
+
+        <!-- Step-by-step Theory (Bengali) -->
+        <div class="space-y-2 border-t border-[#333] pt-2.5 text-xs text-gray-300 leading-relaxed">
+            <div class="eq-box">
+                <div class="text-[10px] uppercase tracking-wider text-cyan-400 font-semibold mb-1">1. Incoming Wave (R → r)</div>
+                <div class="mono text-[11px] text-white">E(r, t) ∝ e<sup>i k·(r−R) − iωt</sup></div>
+                <p class="text-[11px] text-gray-400 mt-1">
+                    উৎস <b>R</b> দূরে থাকায় স্যাম্পলের <b>r</b> বিন্দুতে X-ray একটি plane wave হিসেবে পৌঁছায় এবং ইলেকট্রনগুলোকে দোলায়।
+                </p>
+            </div>
+
+            <div class="eq-box">
+                <div class="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold mb-1">2. Scattered Wave (r → R′)</div>
+                <div class="mono text-[11px] text-white">E(R′, t) ∝ E(r, t) ρ(r) e<sup>i k′·(R′−r)</sup></div>
+                <p class="text-[11px] text-gray-400 mt-1">
+                    দোলমান ইলেকট্রন ঘনত্ব <b>ρ(r)</b> সব দিকে নতুন তরঙ্গ ছড়ায়। ডিটেক্টর <b>R′</b>-এর দিকে যাওয়া অংশটি <b>k′</b> ভেক্টর ধরে যায়।
+                </p>
+            </div>
+
+            <div class="eq-box">
+                <div class="text-[10px] uppercase tracking-wider text-amber-400 font-semibold mb-1">3. Intensity & Scattering Vector</div>
+                <div class="mono text-[11px] text-white">I(K) ∝ |∫ ρ(r) e<sup>−i K·r</sup> dV|²</div>
+                <div class="mono text-[10px] text-amber-300 mt-0.5">K = k′ − k</div>
+                <p class="text-[11px] text-gray-400 mt-1">
+                    সমগ্র ক্রিস্টাল ভলিউম <b>V</b>-তে ইন্টিগ্রেট করলে পাওয়া তীব্রতা সরাসরি ইলেকট্রন ঘনত্ব <b>ρ(r)</b>-এর সাথে যুক্ত থাকে।
+                </p>
+            </div>
+        </div>
+
+        <!-- Color Legend -->
+        <div class="flex flex-wrap gap-x-3 gap-y-1 bg-[#141414]/60 border border-[#2d2d2d] px-2.5 py-2 rounded-lg text-[10px] mono">
+            <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span> k (Incoming)</div>
+            <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> k′ (Scattered)</div>
+            <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span> K = k′−k</div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('scene');
+        const ctx = canvas.getContext('2d');
+
+        let W = 0, H = 0, dpr = 1;
+        let playing = true;
+        let multiScatter = false;
+        let showVectorTriangle = true;
+        let detAngleDeg = -42; // negative = upwards (like Fig 2.10)
+        let phase = 0;
+        let draggingDetector = false;
+
+        // UI Helpers
+        function togglePanel() {
+            const panel = document.getElementById('ui-panel');
+            const icon = document.getElementById('toggle-icon');
+            const label = document.getElementById('toggle-label');
+            const isHidden = panel.classList.toggle('hidden');
+            icon.textContent = isHidden ? '☰' : '✕';
+            label.textContent = isHidden ? 'Info' : 'Close';
+        }
+
+        function togglePlay() {
+            playing = !playing;
+            document.getElementById('btn-play').textContent = playing ? '⏸ Pause' : '▶ Play';
+        }
+
+        function toggleMulti() {
+            multiScatter = !multiScatter;
+            document.getElementById('btn-mode').textContent = multiScatter
+                ? '⋮ Multi Lattice (ρ)'
+                : '• Single Point (r)';
+        }
+
+        function toggleVectorBox() {
+            showVectorTriangle = !showVectorTriangle;
+            document.getElementById('btn-vec').textContent = `Show K = k′ − k Triangle: ${showVectorTriangle ? 'ON' : 'OFF'}`;
+        }
+
+        const slider = document.getElementById('angle-slider');
+        slider.addEventListener('input', (e) => {
+            detAngleDeg = Number(e.target.value);
+            updateReadouts();
+        });
+
+        function resize() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = window.innerWidth;
+            H = window.innerHeight;
+            canvas.width = Math.floor(W * dpr);
+            canvas.height = Math.floor(H * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Geometry layout relative to viewport
+        function getLayout() {
+            const cx = W * 0.46;
+            const cy = H * 0.54;
+            const scale = Math.min(W, H) / 480;
+            const R = { x: cx - 195 * scale, y: cy + 5 * scale };
+            const rad = (detAngleDeg * Math.PI) / 180;
+            const detDist = 195 * scale;
+            const Rprime = {
+                x: cx + Math.cos(rad) * detDist,
+                y: cy + Math.sin(rad) * detDist
+            };
+            const scatterers = multiScatter
+                ? [
+                    { x: cx - 22 * scale, y: cy - 34 * scale, rx: -22, ry: -34 },
+                    { x: cx + 18 * scale, y: cy - 22 * scale, rx: 18, ry: -22 },
+                    { x: cx - 10 * scale, y: cy + 6 * scale, rx: -10, ry: 6 },
+                    { x: cx + 26 * scale, y: cy + 16 * scale, rx: 26, ry: 16 },
+                    { x: cx - 26 * scale, y: cy + 38 * scale, rx: -26, ry: 38 }
+                  ]
+                : [{ x: cx - 6 * scale, y: cy + 2 * scale, rx: 0, ry: 0 }];
+
+            return { cx, cy, scale, R, Rprime, rad, scatterers };
+        }
+
+        // Compute normalized intensity I(K) = |sum exp(-i K·r)|^2 / N^2
+        function computeIntensity(scatterers, rad) {
+            const kMag = 0.085; // wave number in pixel^-1
+            const kx = kMag, ky = 0;
+            const kpx = kMag * Math.cos(rad), kpy = kMag * Math.sin(rad);
+            const Kx = kpx - kx, Ky = kpy - ky;
+
+            let re = 0, im = 0;
+            for (const s of scatterers) {
+                const dot = -(Kx * s.rx + Ky * s.ry);
+                re += Math.cos(dot);
+                im += Math.sin(dot);
+            }
+            const mag2 = re * re + im * im;
+            return mag2 / (scatterers.length * scatterers.length);
+        }
+
+        function updateReadouts() {
+            const { rad, scatterers } = getLayout();
+            document.getElementById('angle-val').textContent = `${Math.abs(detAngleDeg)}°`;
+            const kRatio = 2 * Math.abs(Math.sin(rad / 2));
+            document.getElementById('k-mag').textContent = `${kRatio.toFixed(2)} |k|`;
+            const I = computeIntensity(scatterers, rad);
+            document.getElementById('int-val').textContent = `${(I * 100).toFixed(0)}%`;
+        }
+
+        // Drag Detector directly on canvas
+        function pointerDown(x, y) {
+            const { Rprime } = getLayout();
+            if (Math.hypot(x - Rprime.x, y - Rprime.y) < 34) {
+                draggingDetector = true;
+                canvas.style.cursor = 'grabbing';
+            }
+        }
+        function pointerMove(x, y) {
+            const { cx, cy, Rprime } = getLayout();
+            if (draggingDetector) {
+                let deg = (Math.atan2(y - cy, x - cx) * 180) / Math.PI;
+                deg = Math.max(-70, Math.min(70, Math.round(deg)));
+                detAngleDeg = deg;
+                slider.value = String(deg);
+                updateReadouts();
+            } else {
+                canvas.style.cursor = Math.hypot(x - Rprime.x, y - Rprime.y) < 34 ? 'grab' : 'default';
+            }
+        }
+        function pointerUp() {
+            draggingDetector = false;
+            canvas.style.cursor = 'default';
+        }
+        canvas.addEventListener('mousedown', (e) => pointerDown(e.clientX, e.clientY));
+        window.addEventListener('mousemove', (e) => pointerMove(e.clientX, e.clientY));
+        window.addEventListener('mouseup', pointerUp);
+        canvas.addEventListener('touchstart', (e) => pointerDown(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+        window.addEventListener('touchmove', (e) => pointerMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+        window.addEventListener('touchend', pointerUp);
+
+        // Drawing Helpers
+        function drawArrow(x1, y1, x2, y2, color, width = 2.4, head = 10) {
+            const ang = Math.atan2(y2 - y1, x2 - x1);
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = width;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - head * Math.cos(ang - 0.38), y2 - head * Math.sin(ang - 0.38));
+            ctx.lineTo(x2 - head * Math.cos(ang + 0.38), y2 - head * Math.sin(ang + 0.38));
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawSampleBlob(cx, cy, s) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.beginPath();
+            const pts = [
+                [-68, -42], [-18, -74], [48, -62], [78, -8],
+                [66, 52], [12, 76], [-44, 68], [-76, 18]
+            ];
+            for (let i = 0; i < pts.length; i++) {
+                const curr = pts[i];
+                const next = pts[(i + 1) % pts.length];
+                const mx = (curr[0] + next[0]) * 0.5 * s;
+                const my = (curr[1] + next[1]) * 0.5 * s;
+                if (i === 0) {
+                    const prev = pts[pts.length - 1];
+                    ctx.moveTo((prev[0] + curr[0]) * 0.5 * s, (prev[1] + curr[1]) * 0.5 * s);
+                }
+                ctx.quadraticCurveTo(curr[0] * s, curr[1] * s, mx, my);
+            }
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(59, 130, 246, 0.08)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(180, 195, 215, 0.65)';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawVectorTriangle(x, y, s, rad) {
+            const len = 54 * s;
+            const kEnd = { x: x + len, y: y };
+            const kpEnd = { x: x + Math.cos(rad) * len, y: y + Math.sin(rad) * len };
+
+            ctx.save();
+            ctx.fillStyle = 'rgba(22, 22, 22, 0.72)';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.lineWidth = 1;
+            const boxX = x - 18 * s;
+            const boxY = Math.min(y, kpEnd.y) - 22 * s;
+            const boxW = len + 44 * s;
+            const boxH = Math.abs(kpEnd.y - y) + 46 * s;
+            ctx.beginPath();
+            ctx.roundRect(boxX, boxY, boxW, boxH, 10);
+            ctx.fill();
+            ctx.stroke();
+
+            // k (cyan)
+            drawArrow(x, y, kEnd.x, kEnd.y, '#22d3ee', 2.2, 8);
+            // k' (green)
+            drawArrow(x, y, kpEnd.x, kpEnd.y, '#34d399', 2.2, 8);
+            // K = k' - k (amber)
+            drawArrow(kEnd.x, kEnd.y, kpEnd.x, kpEnd.y, '#fbbf24', 2.2, 8);
+
+            ctx.font = `600 ${Math.round(11 * s)}px "JetBrains Mono", monospace`;
+            ctx.fillStyle = '#22d3ee';
+            ctx.fillText('k', x + len * 0.45, y + (rad < 0 ? 15 * s : -8 * s));
+            ctx.fillStyle = '#34d399';
+            ctx.fillText("k′", x + Math.cos(rad) * len * 0.45 - 12 * s, y + Math.sin(rad) * len * 0.55);
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillText('K', (kEnd.x + kpEnd.x) * 0.5 + 8 * s, (kEnd.y + kpEnd.y) * 0.5 + 4 * s);
+            ctx.restore();
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = '#141414';
+            ctx.fillRect(0, 0, W, H);
+
+            const { cx, cy, scale, R, Rprime, rad, scatterers } = getLayout();
+            const wavelength = 24 * scale;
+            const travel = (phase * wavelength) % wavelength;
+
+            // 1. Incoming Wavefronts (Source R -> Sample)
+            ctx.save();
+            ctx.strokeStyle = 'rgba(34, 211, 238, 0.28)';
+            ctx.lineWidth = 1.4;
+            for (let i = 0; i < 8; i++) {
+                const d = i * wavelength + travel;
+                if (d < 200 * scale) {
+                    const alpha = Math.max(0.05, 0.42 - d / (520 * scale));
+                    ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.arc(R.x, R.y, d, -0.46, 0.46);
+                    ctx.stroke();
+                }
+            }
+            ctx.restore();
+
+            // 2. Sample Blob (Volume V)
+            drawSampleBlob(cx, cy, scale);
+
+            // 3. Secondary Scattered Wavefronts from each scatterer r
+            ctx.save();
+            const spread = multiScatter ? 0.55 : 0.65;
+            scatterers.forEach((sc, idx) => {
+                const osc = Math.sin(phase * Math.PI * 2 - idx * 0.3);
+                // Arcs toward detector
+                for (let i = 0; i < 7; i++) {
+                    const d = i * wavelength + travel;
+                    if (d < 175 * scale) {
+                        const alpha = Math.max(0.04, (multiScatter ? 0.26 : 0.42) - d / (420 * scale));
+                        ctx.strokeStyle = `rgba(52, 211, 153, ${alpha.toFixed(2)})`;
+                        ctx.lineWidth = multiScatter ? 1.15 : 1.5;
+                        ctx.setLineDash([4, 4]);
+                        ctx.beginPath();
+                        ctx.arc(sc.x, sc.y, d, rad - spread, rad + spread);
+                        ctx.stroke();
+                    }
+                }
+                ctx.setLineDash([]);
+
+                // Oscillating electron glow
+                const pulseR = (5 + osc * 1.6) * scale;
+                const g = ctx.createRadialGradient(sc.x, sc.y, 1, sc.x, sc.y, pulseR * 2.4);
+                g.addColorStop(0, 'rgba(251, 191, 36, 0.95)');
+                g.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(sc.x, sc.y, pulseR * 2.4, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#fde68a';
+                ctx.beginPath();
+                ctx.arc(sc.x, sc.y, 3.6 * scale, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.restore();
+
+            // 4. Wave vectors k (incoming) and k' (outgoing)
+            const target = scatterers[Math.floor(scatterers.length / 2)];
+            drawArrow(
+                R.x + 18 * scale, R.y,
+                target.x - 16 * scale, target.y,
+                '#22d3ee', 2.6, 10
+            );
+            drawArrow(
+                target.x + Math.cos(rad) * 18 * scale, target.y + Math.sin(rad) * 18 * scale,
+                Rprime.x - Math.cos(rad) * 18 * scale, Rprime.y - Math.sin(rad) * 18 * scale,
+                '#34d399', 2.6, 10
+            );
+
+            // 5. Source R and Detector R' nodes
+            ctx.fillStyle = '#22d3ee';
+            ctx.beginPath();
+            ctx.arc(R.x, R.y, 5.5 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Detector R' subtle halo (shows it's draggable)
+            ctx.fillStyle = 'rgba(52, 211, 153, 0.16)';
+            ctx.beginPath();
+            ctx.arc(Rprime.x, Rprime.y, 13 * scale, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#34d399';
+            ctx.beginPath();
+            ctx.arc(Rprime.x, Rprime.y, 5.5 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Minimal Physics Symbols (matching Fig. 2.10)
+            ctx.font = `600 ${Math.round(13 * scale)}px "JetBrains Mono", monospace`;
+            ctx.fillStyle = '#e5e5e5';
+            ctx.fillText('R', R.x - 20 * scale, R.y + 4 * scale);
+            ctx.fillText('R′', Rprime.x + 12 * scale, Rprime.y + 4 * scale);
+            ctx.fillStyle = '#fde68a';
+            ctx.fillText('r', target.x - 15 * scale, target.y + 18 * scale);
+
+            ctx.fillStyle = '#22d3ee';
+            ctx.fillText('k', (R.x + target.x) * 0.5 - 4 * scale, (R.y + target.y) * 0.5 + 20 * scale);
+            ctx.fillStyle = '#34d399';
+            ctx.fillText(
+                'k′',
+                (target.x + Rprime.x) * 0.5 + Math.sin(rad) * 16 * scale,
+                (target.y + Rprime.y) * 0.5 - Math.cos(rad) * 16 * scale
+            );
+
+            // 6. Optional Vector Triangle inset (K = k' - k)
+            if (showVectorTriangle) {
+                drawVectorTriangle(Math.max(32, W * 0.055), H - 56 * scale, scale * 0.9, rad);
+            }
+
+            if (playing) {
+                phase += 0.018;
+            }
+            requestAnimationFrame(draw);
+        }
+
+        updateReadouts();
+        draw();
+    </script>
+</body>
+</html>
