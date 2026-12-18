@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miller Indices - Minimal 3D Visualizer</title>
+    <!-- Tailwind CSS for minimal UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js for 3D rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #141414; /* Obsidian-friendly dark background */
+            color: #e5e5e5;
+            margin: 0;
+            overflow: hidden;
+            user-select: none;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+        canvas:active {
+            cursor: grabbing;
+        }
+        .btn-plane {
+            transition: all 0.2s ease;
+        }
+        .btn-plane.active {
+            background-color: #3b82f6;
+            color: #ffffff;
+            border-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen w-screen relative">
+
+    <!-- Top Minimal Header -->
+    <div class="absolute top-4 left-4 right-4 z-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pointer-events-none">
+        <div class="bg-[#1e1e1e]/90 backdrop-blur-md border border-[#333] px-4 py-3 rounded-xl pointer-events-auto shadow-lg">
+            <h1 class="text-sm font-semibold tracking-wide text-white">Lattice Planes & Miller Indices</h1>
+            <p class="text-xs text-gray-400 mt-0.5">Drag to rotate • Observe parallel axes</p>
+        </div>
+
+        <!-- Plane Selector Buttons -->
+        <div class="flex gap-2 bg-[#1e1e1e]/90 backdrop-blur-md border border-[#333] p-1.5 rounded-xl pointer-events-auto shadow-lg">
+            <button onclick="selectPlane('100')" id="btn-100" class="btn-plane active px-3 py-1.5 rounded-lg text-xs font-medium mono border border-transparent hover:bg-[#2a2a2a]">
+                (1,0,0)
+            </button>
+            <button onclick="selectPlane('110')" id="btn-110" class="btn-plane px-3 py-1.5 rounded-lg text-xs font-medium mono border border-transparent hover:bg-[#2a2a2a]">
+                (1,1,0)
+            </button>
+            <button onclick="selectPlane('111')" id="btn-111" class="btn-plane px-3 py-1.5 rounded-lg text-xs font-medium mono border border-transparent hover:bg-[#2a2a2a]">
+                (1,1,1)
+            </button>
+        </div>
+    </div>
+
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container" class="flex-1 w-full h-full"></div>
+
+    <!-- Bottom Minimal Explanation Card (Obsidian Ready) -->
+    <div class="absolute bottom-4 left-4 right-4 sm:right-auto sm:w-96 z-10 pointer-events-none">
+        <div class="bg-[#1e1e1e]/90 backdrop-blur-md border border-[#333] p-4 rounded-xl pointer-events-auto shadow-lg">
+            <div class="flex items-center justify-between border-b border-[#333] pb-2 mb-2">
+                <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider" id="panel-title">Plane (1, 0, 0)</span>
+                <span class="text-xs mono text-gray-400" id="panel-step">1/∞ = 0</span>
+            </div>
+            
+            <div class="space-y-1.5 text-xs">
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Intercepts (a₁, a₂, a₃):</span>
+                    <span class="mono text-amber-300 font-semibold" id="val-intercepts">(1, ∞, ∞)</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Reciprocal (1/x, 1/y, 1/z):</span>
+                    <span class="mono text-emerald-400 font-semibold" id="val-reciprocal">(1/1, 1/∞, 1/∞) = (1, 0, 0)</span>
+                </div>
+            </div>
+
+            <p class="text-xs text-gray-300 mt-3 leading-relaxed border-t border-[#333] pt-2.5" id="panel-desc">
+                এই প্লেনটি শুধু <b class="text-white">a₁ (লাল)</b> অক্ষকে <b>1</b> এ ছেদ করে। এটি <b class="text-white">a₂</b> ও <b class="text-white">a₃</b> অক্ষের সমান্তরাল—তাই কখনোই ছেদ করে না (অর্থাৎ অসীমে <b>∞</b> ছেদ করে)। তাই এর Miller Index হয় <b>(1,0,0)</b>।
+            </p>
+        </div>
+    </div>
+
+    <!-- Axis Legend -->
+    <div class="absolute bottom-4 right-4 hidden sm:flex flex-col gap-1.5 bg-[#1e1e1e]/80 backdrop-blur-md border border-[#333] px-3 py-2 rounded-lg text-[11px] mono pointer-events-none">
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> a₁ (Up/Z)</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-green-500"></span> a₂ (Right/X)</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> a₃ (Front/Y)</div>
+    </div>
+
+    <script>
+        // --- Three.js Scene Setup ---
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x141414);
+
+        const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(3.2, 2.4, 3.8);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Main group centered around (0,0,0)
+        // Cube vertices range from -0.5 to +0.5, corresponding to crystallographic coords (0 to 1)
+        const group = new THREE.Group();
+        scene.add(group);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+        scene.add(ambientLight);
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+        dirLight.position.set(5, 8, 5);
+        scene.add(dirLight);
+
+        // Helper: Convert textbook coords (a1=Up, a2=Right/Back, a3=Front/Left) to Three.js (x, y, z)
+        // Origin of unit cell in textbook figure: bottom-back-right corner
+        // Let's keep it very intuitive matching the uploaded Figure 2.9:
+        // Origin O at (-0.6, -0.6, -0.6)
+        const S = 1.2; // Unit cell edge length
+        const O = new THREE.Vector3(-S/2, -S/2, -S/2);
+
+        function coordToWorld(a1, a2, a3) {
+            // a1 = vertical (Y in Three.js)
+            // a2 = right (X in Three.js)
+            // a3 = forward (Z in Three.js)
+            return new THREE.Vector3(
+                O.x + a2 * S,
+                O.y + a1 * S,
+                O.z + a3 * S
+            );
+        }
+
+        // Draw Unit Cell Wireframe
+        const cubeGeo = new THREE.BoxGeometry(S, S, S);
+        const edges = new THREE.EdgesGeometry(cubeGeo);
+        const lineMat = new THREE.LineBasicMaterial({ color: 0x444444, transparent: true, opacity: 0.7 });
+        const cubeLines = new THREE.LineSegments(edges, lineMat);
+        group.add(cubeLines);
+
+        // Draw Lattice Points (Atoms at 8 corners)
+        const sphereGeo = new THREE.SphereGeometry(0.065, 24, 24);
+        const sphereMat = new THREE.MeshStandardMaterial({ color: 0x999999, roughness: 0.3, metalness: 0.4 });
+        
+        for (let i = 0; i <= 1; i++) {
+            for (let j = 0; j <= 1; j++) {
+                for (let k = 0; k <= 1; k++) {
+                    const atom = new THREE.Mesh(sphereGeo, sphereMat);
+                    atom.position.copy(coordToWorld(i, j, k));
+                    group.add(atom);
+                }
+            }
+        }
+
+        // Draw Origin Highlight Dot
+        const originDot = new THREE.Mesh(
+            new THREE.SphereGeometry(0.085, 20, 20),
+            new THREE.MeshBasicMaterial({ color: 0xffffff })
+        );
+        originDot.position.copy(O);
+        group.add(originDot);
+
+        // Draw Crystallographic Axes (Arrows starting from Origin O)
+        function addAxis(dir, color, length = 1.65) {
+            const arrow = new THREE.ArrowHelper(dir.clone().normalize(), O, length, color, 0.14, 0.08);
+            group.add(arrow);
+        }
+        addAxis(new THREE.Vector3(0, 1, 0), 0xef4444); // a1 (Red - Up)
+        addAxis(new THREE.Vector3(1, 0, 0), 0x22c55e); // a2 (Green - Right)
+        addAxis(new THREE.Vector3(0, 0, 1), 0x3b82f6); // a3 (Blue - Front)
+
+        // Active Plane Mesh & Outline
+        let currentPlaneGroup = new THREE.Group();
+        group.add(currentPlaneGroup);
+
+        // Data for the 3 planes shown in Figure 2.9
+        const planeData = {
+            '100': {
+                title: 'Plane (1, 0, 0)',
+                intercepts: '(1, ∞, ∞)',
+                reciprocal: '(1/1, 1/∞, 1/∞) = (1, 0, 0)',
+                step: '1/∞ = 0',
+                desc: 'এই প্লেনটি শুধু <b class="text-white">a₁ (লাল)</b> অক্ষকে <b>1</b> এ ছেদ করে। এটি <b class="text-white">a₂</b> ও <b class="text-white">a₃</b> অক্ষের সমান্তরাল—তাই কখনোই ছেদ করে না (অর্থাৎ অসীমে <b>∞</b> ছেদ করে)। তাই এর Miller Index হয় <b>(1,0,0)</b>।',
+                vertices: [
+                    [1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]
+                ],
+                indices: [0, 1, 2, 0, 2, 3],
+                interceptPoints: [[1, 0, 0]]
+            },
+            '110': {
+                title: 'Plane (1, 1, 0)',
+                intercepts: '(1, 1, ∞)',
+                reciprocal: '(1/1, 1/1, 1/∞) = (1, 1, 0)',
+                step: 'Parallel to a₃',
+                desc: 'এই প্লেনটি <b class="text-white">a₁ (লাল)</b> এবং <b class="text-white">a₂ (সবুজ)</b> অক্ষকে <b>1</b> এ ছেদ করে। কিন্তু <b class="text-white">a₃ (নীল)</b> অক্ষের সাথে পুরোপুরি সমান্তরাল থাকায় একে অসীমে (<b>∞</b>) ছেদ করে, তাই 3য় সংখ্যাটি <b>0</b>।',
+                vertices: [
+                    [1, 0, 0], [0, 1, 0], [0, 1, 1], [1, 0, 1]
+                ],
+                indices: [0, 1, 2, 0, 2, 3],
+                interceptPoints: [[1, 0, 0], [0, 1, 0]]
+            },
+            '111': {
+                title: 'Plane (1, 1, 1)',
+                intercepts: '(1, 1, 1)',
+                reciprocal: '(1/1, 1/1, 1/1) = (1, 1, 1)',
+                step: 'Cuts all 3 axes',
+                desc: 'এই প্লেনটি কোনো অক্ষেরই সমান্তরাল নয়। এটি <b class="text-white">a₁</b>, <b class="text-white">a₂</b> এবং <b class="text-white">a₃</b> তিনটি অক্ষকেই <b>1</b> দূরত্বে ছেদ করে। তাই এখানে কোনো <b>∞</b> বা <b>0</b> নেই।',
+                vertices: [
+                    [1, 0, 0], [0, 1, 0], [0, 0, 1]
+                ],
+                indices: [0, 1, 2],
+                interceptPoints: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+            }
+        };
+
+        function selectPlane(key) {
+            // Update Buttons
+            document.querySelectorAll('.btn-plane').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + key).classList.add('active');
+
+            // Update Text UI
+            const data = planeData[key];
+            document.getElementById('panel-title').innerText = data.title;
+            document.getElementById('panel-step').innerText = data.step;
+            document.getElementById('val-intercepts').innerText = data.intercepts;
+            document.getElementById('val-reciprocal').innerText = data.reciprocal;
+            document.getElementById('panel-desc').innerHTML = data.desc;
+
+            // Clear old plane
+            while (currentPlaneGroup.children.length > 0) {
+                currentPlaneGroup.remove(currentPlaneGroup.children[0]);
+            }
+
+            // Build Plane Mesh
+            const positions = [];
+            data.vertices.forEach(v => {
+                const p = coordToWorld(v[0], v[1], v[2]);
+                positions.push(p.x, p.y, p.z);
+            });
+
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+            geo.setIndex(data.indices);
+            geo.computeVertexNormals();
+
+            const mat = new THREE.MeshBasicMaterial({
+                color: 0x3b82f6,
+                transparent: true,
+                opacity: 0.45,
+                side: THREE.DoubleSide
+            });
+            const planeMesh = new THREE.Mesh(geo, mat);
+            currentPlaneGroup.add(planeMesh);
+
+            // Plane Border Outline
+            const borderPts = data.vertices.map(v => coordToWorld(v[0], v[1], v[2]));
+            borderPts.push(borderPts[0].clone()); // close loop
+            const borderGeo = new THREE.BufferGeometry().setFromPoints(borderPts);
+            const borderMat = new THREE.LineBasicMaterial({ color: 0x60a5fa, linewidth: 2 });
+            currentPlaneGroup.add(new THREE.Line(borderGeo, borderMat));
+
+            // Highlight Intercept Points with Glowing Yellow Spheres
+            const intGeo = new THREE.SphereGeometry(0.11, 20, 20);
+            const intMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+            data.interceptPoints.forEach(pt => {
+                const dot = new THREE.Mesh(intGeo, intMat);
+                dot.position.copy(coordToWorld(pt[0], pt[1], pt[2]));
+                currentPlaneGroup.add(dot);
+            });
+        }
+
+        // --- Smooth Mouse & Touch Rotation ---
+        let isDragging = false;
+        let prevX = 0, prevY = 0;
+
+        // Initial isometric-like viewing angle
+        group.rotation.x = 0.25;
+        group.rotation.y = -0.65;
+
+        function onDown(x, y) {
+            isDragging = true;
+            prevX = x;
+            prevY = y;
+        }
+        function onMove(x, y) {
+            if (!isDragging) return;
+            const dx = x - prevX;
+            const dy = y - prevY;
+            group.rotation.y += dx * 0.008;
+            group.rotation.x += dy * 0.008;
+            prevX = x;
+            prevY = y;
+        }
+        function onUp() { isDragging = false; }
+
+        renderer.domElement.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
+        window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+        window.addEventListener('mouseup', onUp);
+
+        renderer.domElement.addEventListener('touchstart', e => onDown(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+        window.addEventListener('touchmove', e => onMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+        window.addEventListener('touchend', onUp);
+
+        // Resize Handler
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            if (!isDragging) {
+                group.rotation.y += 0.0025; // Gentle slow rotation for clarity
+            }
+            renderer.render(scene, camera);
+        }
+
+        window.onload = function () {
+            selectPlane('100');
+            animate();
+        };
+    </script>
+</body>
+</html>
