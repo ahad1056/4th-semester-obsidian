@@ -1,0 +1,14 @@
+.internal-embed[src$=".html"],
+.internal-embed[src$=".htm"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.internal-embed[src$=".html"] iframe,
+.internal-embed[src$=".htm"] iframe {
+  background: transparent !important;
+  border: none !important;
+}
