@@ -992,3 +992,49 @@ CT1
 > Multiplication of 12 and 8 = 96
 > ```
 
+# Module 8: User-Defined Functions in C
+
+Before solving the problems, master these core concepts of user-defined functions:
+
+1. Definition: A **User-Defined Function (UDF)** is a self-contained block of code created by the programmer (not built into C libraries like `printf()` or `scanf()`) to perform a specific, reusable task.
+
+2. Key Advantages:
+   - **Code Reusability:** Write the logic once and call it anywhere, any number of times.
+   - **Modularity:** Breaks a large, complex program into smaller, manageable parts.
+   - **Easy Debugging & Maintenance:** Errors are easier to find and fix inside a single function.
+   - **Improved Readability:** Makes the `main()` function clean, short, and easy to understand.
+
+1. Three Building Blocks of a Function:
+   - **Function Declaration (Prototype):** Tells the compiler the function's name, return type, and parameters before `main()`.
+   - **Function Call:** Executes the function inside `main()` (or another function).
+   - **Function Definition:** Contains the actual body/logic of the function.
+4. Basic Syntax:
+```c
+return_type function_name(data_type param1, data_type param2) {
+    // Function body (code to execute)
+    return value; // Omit if return_type is void
+}
+```
+5. Parameter Passing Methods:
+   - **Call by Value:** Passes a *copy* of the variable. Changes inside the function do **not** affect the original variable.
+   - **Call by Reference:** Passes the *memory address* (`&`) using pointers (`*`). Changes inside the function **directly modify** the original variable.
+
+// Basic Skeleton of a C Program with a User-Defined Function
+
+```c
+#include <stdio.h>
+
+// 1. Function Declaration
+return_type myFunction(int a, int b);
+
+int main() {
+    // 2. Function Call
+    myFunction(x, y);
+    return 0;
+}
+
+// 3. Function Definition
+return_type myFunction(int a, int b) {
+    // Your logic goes here
+}
+```
