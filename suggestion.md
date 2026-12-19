@@ -121,8 +121,6 @@ $$F_2 = G \frac{(2m_1)(2m_2)}{(r/2)^2} = G \frac{4 m_1 m_2}{r^2 / 4} = 16 \left(
 
 ---
 
-## 2. Diagrams to Include
-
 ![[suggestion-1797704912683.webp|431]]
 
 > [!todo] Diagram 1: Horizontal Spring–Mass System
@@ -177,9 +175,8 @@ Differentiating velocity with respect to time $t$:
 $$a(t) = \frac{dv}{dt} = -A\omega^2 \sin(\omega t + \phi) = -\omega^2 x$$
 * **Maximum acceleration magnitude** (at $x = \pm A$): $a_{\max} = \omega^2 A$
 * **Minimum acceleration** (at $x = 0$): $a_{\min} = 0$
-
+![[suggestion-1797705043276.webp|444]]
 > [!todo] Diagram 2: Displacement ($x$), Velocity ($v$), and Acceleration ($a$) vs. Time ($t$)
-> **What to draw/generate:** Three vertically aligned sine/cosine wave graphs sharing the same horizontal time axis ($0, T/4, T/2, 3T/4, T$):
 > * Top: $x(t) = A\sin(\omega t)$
 > * Middle: $v(t) = \omega A\cos(\omega t)$ *(leads $x$ by $\pi/2$)*
 > * Bottom: $a(t) = -\omega^2 A\sin(\omega t)$ *(leads $x$ by $\pi$, inverted)*
@@ -198,8 +195,7 @@ $$U = \int_0^x kx\,dx = \frac{1}{2}kx^2 = \frac{1}{2}m\omega^2 x^2$$
 #### 3. Total Mechanical Energy ($E$)
 $$E = K + U = \frac{1}{2}k(A^2 - x^2) + \frac{1}{2}kx^2 = \frac{1}{2}kA^2 = \frac{1}{2}m\omega^2 A^2$$
 
-> [!note] Conservation of Energy
-> Total energy $E$ is **constant** (independent of $x$ and $t$) and directly proportional to the **square of the amplitude** ($E \propto A^2$).
+![[suggestion-1797705163807.webp|461]]
 
 > [!todo] Diagram 3: Energy vs. Displacement Graph
 > **What to draw/generate:** A parabola graph with displacement $x$ on the horizontal axis (from $-A$ to $+A$) and Energy on the vertical axis:
@@ -290,6 +286,7 @@ Given: $m = 0.5 \ \text{kg}$, $k = 200 \ \text{N m}^{-1}$, $A = 0.1 \ \text{m}$
 ---
 
 ## 2. Diagram to Include
+![[suggestion-1797705239698.webp|462]] 
 
 > [!todo] Diagram: Free-Body Diagram of a Simple Pendulum
 > **What to draw/generate:** A rigid ceiling support with a string of effective length $L$ angled at $\theta$ (small angle) from the vertical dashed equilibrium line, holding a circular bob of mass $m$. Label:
@@ -386,16 +383,7 @@ $$\frac{T_2 - T_1}{T_1} \times 100\% = (1.2 - 1) \times 100\% = 20\%$$
 
 ---
 
-## 6. Common Exam Traps
-
-> [!warning] Watch Out!
-> 1. **Forgetting the Bob's Radius:** If a problem gives string length $l$ *and* bob diameter $d$ (or radius $r$), always add $r = d/2$ to get effective length $L = l + r$.
-> 2. **Large Angles:** A simple pendulum is strictly SHO **only** when $\theta < 10^\circ$ (so that $\sin\theta \approx \theta$).
-> 3. **Pendulum Clock in Space / Free Fall:** In a freely falling lift or orbiting satellite, $g_{\text{eff}} = 0$, so $T \to \infty$ (the pendulum stops oscillating).
-
----
-
-## 7. Practice Problems
+## 6. Practice Problems
 
 1. What is the effective length of a simple pendulum whose time period is $1.5 \text{ s}$? ($g = 9.8 \text{ m s}^{-2}$)
 2. A pendulum is taken to a planet where $g' = 4g$. How does its time period change?
@@ -405,3 +393,133 @@ $$\frac{T_2 - T_1}{T_1} \times 100\% = (1.2 - 1) \times 100\% = 20\%$$
 > 1. $0.559 \text{ m}$ (or $55.9 \text{ cm}$)
 > 2. The time period is **halved** ($T' = T/2$).
 > 3. Effective length $L = 98 + 2 = 100 \text{ cm} = 1.0 \text{ m} \implies T \approx 2.01 \text{ s}$.
+
+
+---
+---
+# Electromagnetic Waves (EM Waves)
+
+---
+## 1. Definition & Key Properties
+
+* **Electromagnetic Wave (EM Wave):** A transverse wave composed of mutually perpendicular, oscillating **electric field ($\vec{E}$)** and **magnetic field ($\vec{B}$)** that propagate together through space or a medium, carrying energy and momentum.
+
+### Fundamental Properties
+1. **Transverse Nature:** Both $\vec{E}$ and $\vec{B}$ oscillate **perpendicular ($90^\circ$)** to each other and also **perpendicular** to the direction of wave propagation ($\vec{c}$).
+2. **No Medium Required:** Unlike sound waves, EM waves can travel through a **vacuum** (empty space).
+3. **Speed in Vacuum:** All EM waves travel at the exact same speed in a vacuum:
+   $$c = \frac{1}{\sqrt{\mu_0 \varepsilon_0}} \approx 3.0 \times 10^8 \ \text{m s}^{-1}$$
+4. **Charge Neutrality:** They carry no net electric charge, so they are **not deflected** by external electric or magnetic fields.
+5. **Wave–Particle Duality:** They exhibit wave properties (interference, diffraction, polarization) as well as particle properties (photons with energy $E = hf$).
+
+---
+
+## 2. Diagrams to Include
+![[electromagnetic_wave_spectrum_visualizer_obsidian_ready.html]] 
+
+---
+
+## 3. Categories of Electromagnetic Waves (EM Spectrum)
+
+> [!tip] Memory Trick (Longest $\lambda$ to Shortest $\lambda$)
+> **R**ed **M**artians **I**nvaded **V**enus **U**sing **X**-ray **G**uns
+> *(Radio → Microwave → Infrared → Visible → Ultraviolet → X-ray → Gamma)*
+
+| Category | Wavelength Range ($\lambda$) | Frequency Range ($f$) | Typical Source | Main Applications / Uses |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Radio Waves** | $> 1 \text{ mm}$ (up to km) | $< 3 \times 10^{11} \text{ Hz}$ | Oscillating circuits / antennas | Radio, TV broadcasting, mobile communication |
+| **2. Microwaves** | $1 \text{ mm} - 1 \text{ m}$ | $3 \times 10^8 - 3 \times 10^{11} \text{ Hz}$ | Magnetron / klystron | Microwave ovens, radar, satellite links |
+| **3. Infrared (IR)** | $700 \text{ nm} - 1 \text{ mm}$ | $3 \times 10^{11} - 4.3 \times 10^{14} \text{ Hz}$ | Warm/hot bodies | Thermal imaging, TV remotes, night vision |
+| **4. Visible Light** | $400 \text{ nm} - 700 \text{ nm}$ | $4.3 \times 10^{14} - 7.5 \times 10^{14} \text{ Hz}$ | Sun, lamps, LEDs | Human vision, photography, optical fibers |
+| **5. Ultraviolet (UV)** | $10 \text{ nm} - 400 \text{ nm}$ | $7.5 \times 10^{14} - 3 \times 10^{16} \text{ Hz}$ | Sun, mercury vapor lamps | Sterilization, counterfeit detection, Vitamin D |
+| **6. X-rays** | $0.01 \text{ nm} - 10 \text{ nm}$ | $3 \times 10^{16} - 3 \times 10^{19} \text{ Hz}$ | X-ray tube (high-speed electrons hitting metal) | Medical imaging, airport security, crystallography |
+| **7. Gamma Rays ($\gamma$)** | $< 0.01 \text{ nm}$ | $> 3 \times 10^{19} \text{ Hz}$ | Radioactive nuclei / nuclear reactions | Cancer radiotherapy, sterilizing medical tools |
+
+*(Note: $1 \text{ nm} = 10^{-9} \text{ m}$)*
+
+---
+
+## 4. Formula Cheat Sheet
+
+> [!summary] Key Formulas
+> 1. **Wave Equation (in vacuum):** $c = f\lambda$
+> 2. **Speed from EM Constants:** $c = \dfrac{1}{\sqrt{\mu_0 \varepsilon_0}} = \dfrac{E_0}{B_0}$
+> 3. **Speed in a Medium:** $v = \dfrac{c}{n} = f\lambda_{\text{medium}}$ *(frequency $f$ stays constant)*
+> 4. **Photon Energy:** $E = hf = \dfrac{hc}{\lambda}$
+> 5. **Time Period:** $T = \dfrac{1}{f}$
+
+| Constant / Symbol | Meaning | Value / SI Unit |
+| :---: | :--- | :--- |
+| $c$ | Speed of light in vacuum | $3.0 \times 10^8 \ \text{m s}^{-1}$ |
+| $h$ | Planck's constant | $6.626 \times 10^{-34} \ \text{J s}$ |
+| $\varepsilon_0$ | Permittivity of free space | $8.854 \times 10^{-12} \ \text{F m}^{-1}$ |
+| $\mu_0$ | Permeability of free space | $4\pi \times 10^{-7} \ \text{H m}^{-1}$ |
+| $E_0, B_0$ | Peak electric & magnetic fields | $\text{N C}^{-1}$ (or $\text{V m}^{-1}$), $\text{T}$ (Tesla) |
+
+---
+
+## 5. Worked Examples
+
+### Example 1: Finding Wavelength from Frequency
+**Problem:** A local FM radio station broadcasts at a frequency of $100 \ \text{MHz}$. Calculate the wavelength of the radio wave.
+
+**Solution:**
+Given: $f = 100 \ \text{MHz} = 100 \times 10^6 \ \text{Hz} = 1.0 \times 10^8 \ \text{Hz}$, $c = 3.0 \times 10^8 \ \text{m s}^{-1}$
+
+$$c = f\lambda \implies \lambda = \frac{c}{f} = \frac{3.0 \times 10^8}{1.0 \times 10^8} = 3.0 \ \text{m}$$
+
+**Answer:** $3.0 \ \text{m}$
+
+---
+
+### Example 2: Energy of a Photon (*Exam Favourite*)
+**Problem:** Calculate the frequency and energy of a single photon of green light with wavelength $\lambda = 500 \ \text{nm}$.
+
+**Solution:**
+Given: $\lambda = 500 \ \text{nm} = 500 \times 10^{-9} \ \text{m} = 5.0 \times 10^{-7} \ \text{m}$, $c = 3.0 \times 10^8 \ \text{m s}^{-1}$, $h = 6.626 \times 10^{-34} \ \text{J s}$
+
+1. **Frequency ($f$):**
+   $$f = \frac{c}{\lambda} = \frac{3.0 \times 10^8}{5.0 \times 10^{-7}} = 6.0 \times 10^{14} \ \text{Hz}$$
+
+2. **Photon Energy ($E$):**
+   $$E = hf = (6.626 \times 10^{-34}) \times (6.0 \times 10^{14}) = 3.976 \times 10^{-19} \ \text{J}$$
+
+*(To convert to electron-volts: $1 \ \text{eV} = 1.6 \times 10^{-19} \ \text{J} \implies E \approx \dfrac{3.976 \times 10^{-19}}{1.6 \times 10^{-19}} \approx 2.48 \ \text{eV}$.)*
+
+---
+
+### Example 3: Electric and Magnetic Field Relationship
+**Problem:** The peak magnetic field of a plane electromagnetic wave in vacuum is $B_0 = 2.0 \times 10^{-8} \ \text{T}$. Find the peak electric field amplitude $E_0$.
+
+**Solution:**
+Given: $B_0 = 2.0 \times 10^{-8} \ \text{T}$, $c = 3.0 \times 10^8 \ \text{m s}^{-1}$
+
+$$\frac{E_0}{B_0} = c \implies E_0 = c B_0 = (3.0 \times 10^8) \times (2.0 \times 10^{-8}) = 6.0 \ \text{V m}^{-1}$$
+
+**Answer:** $6.0 \ \text{V m}^{-1}$ (or $6.0 \ \text{N C}^{-1}$)
+
+---
+
+## 6. Common Exam Traps
+
+> [!warning] Watch Out!
+> 1. **Prefix Conversions:** Always convert prefixes before calculating:
+>    * $1 \ \text{kHz} = 10^3 \ \text{Hz}$, $\quad 1 \ \text{MHz} = 10^6 \ \text{Hz}$, $\quad 1 \ \text{GHz} = 10^9 \ \text{Hz}$
+>    * $1 \ \text{nm} = 10^{-9} \ \text{m}$, $\quad 1 \ \text{\AA} \text{ (Angstrom)} = 10^{-10} \ \text{m}$
+> 2. **Crossing into a Medium:** When an EM wave enters glass or water from vacuum, its **speed ($v$) and wavelength ($\lambda$) decrease**, but its **frequency ($f$) stays the same**.
+> 3. **Order Confusion:** Remember: **shorter wavelength = higher frequency = higher energy** (Gamma rays are the most energetic, Radio waves are the least).
+
+---
+
+## 7. Practice Problems
+
+1. An X-ray has a wavelength of $0.1 \ \text{nm}$. Calculate its frequency.
+2. What is the energy of a photon of frequency $5.0 \times 10^{14} \ \text{Hz}$ in Joules?
+3. If the peak electric field of an EM wave in vacuum is $150 \ \text{V m}^{-1}$, find the peak magnetic field $B_0$.
+4. **Short Question:** Why can electromagnetic waves travel through a vacuum while sound waves cannot?
+
+> [!check]- Answer Key
+> 1. $3.0 \times 10^{18} \ \text{Hz}$
+> 2. $3.313 \times 10^{-19} \ \text{J}$
+> 3. $5.0 \times 10^{-7} \ \text{T}$
+> 4. Sound waves are mechanical waves that require particles of a medium to vibrate and transfer energy; EM waves consist of self-propagating oscillating electric and magnetic fields that need no material medium.
