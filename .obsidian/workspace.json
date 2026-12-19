@@ -35,7 +35,8 @@
               "title": "Solid State Daily Class Note"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -214,10 +215,10 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "c5bcacc84dc02231",
+  "active": "723ffa536f6c5799",
   "lastOpenFiles": [
-    "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "401 Solid state Electronics '3'/Miller indices.md",
+    "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "di.md",
     "ANIMATIONS AND HTML/diffraction theory.html",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer (1).html",
