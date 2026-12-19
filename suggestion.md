@@ -103,3 +103,190 @@ $$F_2 = G \frac{(2m_1)(2m_2)}{(r/2)^2} = G \frac{4 m_1 m_2}{r^2 / 4} = 16 \left(
 > 2. $4.9 \ \text{m s}^{-2}$
 > 3. $\approx 11.2 \ \text{km s}^{-1}$ (or $1.12 \times 10^4 \ \text{m s}^{-1}$)
 > 4. Because its value does not depend on the nature of the masses, the medium between them, temperature, time, or location—it remains identical throughout the universe.
+
+
+---
+---
+# Simple Harmonic Oscillation (SHO / SHM)
+
+## 1. Definition & Essential Conditions
+
+* **Simple Harmonic Oscillation (SHO):** A special type of periodic  motion in which the **restoring force** is always directly proportional to the displacement from the equilibrium position and is directed toward the mean position.
+  $$F \propto -x \implies a \propto -x$$
+
+### Key Conditions for SHO
+1. The motion must be periodic and oscillatory along a straight line (for linear SHO).
+2. Acceleration is directly proportional to displacement ($a \propto -x$).
+3. The restoring force always acts opposite to the displacement (toward the equilibrium position $x = 0$).
+
+---
+
+## 2. Diagrams to Include
+
+> [!todo] Diagram 1: Horizontal Spring–Mass System
+> **What to draw/generate:** A clean horizontal spring–mass block system on a frictionless surface showing three stacked positions:
+> 1. **Mean / Equilibrium position ($x = 0$):** $v = v_{\max}$, $a = 0$, $F = 0$.
+> 2. **Maximum compression ($x = -A$):** $v = 0$, $a = +a_{\max}$ (arrow pointing right).
+> 3. **Maximum extension ($x = +A$):** $v = 0$, $a = -a_{\max}$ (arrow pointing left).
+
+---
+
+## 3. Derivation of Differential Equation & Solution
+
+### A. Differential Equation of SHO
+According to **Hooke's Law**, the restoring force exerted by a spring on a mass $m$ displaced by $x$ from equilibrium is:
+$$F = -kx$$
+*(where $k$ is the spring constant or force constant, unit: $\text{N m}^{-1}$)*
+
+From **Newton's Second Law of Motion**:
+$$F = ma = m \frac{d^2x}{dt^2}$$
+
+Equating both expressions for $F$:
+$$m \frac{d^2x}{dt^2} = -kx$$
+
+Dividing both sides by $m$:
+$$\frac{d^2x}{dt^2} + \frac{k}{m} x = 0$$
+
+Let $\omega^2 = \dfrac{k}{m}$ (where $\omega$ is the **angular frequency**):
+$$\boxed{\frac{d^2x}{dt^2} + \omega^2 x = 0}$$
+
+---
+
+### B. General Solution (Displacement, Velocity & Acceleration)
+
+The general solution of the differential equation is:
+$$x(t) = A \sin(\omega t + \phi)$$
+Where:
+* $A$ = **Amplitude** (maximum displacement from $x = 0$)
+* $\omega = \sqrt{\dfrac{k}{m}}$ = **Angular frequency** ($\text{rad s}^{-1}$)
+* $(\omega t + \phi)$ = **Phase** at time $t$
+* $\phi$ = **Initial phase 
+
+#### 1. Velocity ($v$)
+Differentiating displacement with respect to time $t$:
+$$v(t) = \frac{dx}{dt} = A\omega \cos(\omega t + \phi)$$
+
+In terms of displacement $x$ (using $\cos\theta = \sqrt{1 - \sin^2\theta}$ and $\sin(\omega t + \phi) = \frac{x}{A}$):
+$$v = \pm \omega \sqrt{A^2 - x^2}$$
+* **Maximum velocity** (at $x = 0$): $v_{\max} = \omega A$
+* **Minimum velocity** (at $x = \pm A$): $v_{\min} = 0$
+
+#### 2. Acceleration ($a$)
+Differentiating velocity with respect to time $t$:
+$$a(t) = \frac{dv}{dt} = -A\omega^2 \sin(\omega t + \phi) = -\omega^2 x$$
+* **Maximum acceleration magnitude** (at $x = \pm A$): $a_{\max} = \omega^2 A$
+* **Minimum acceleration** (at $x = 0$): $a_{\min} = 0$
+
+> [!todo] Diagram 2: Displacement ($x$), Velocity ($v$), and Acceleration ($a$) vs. Time ($t$)
+> **What to draw/generate:** Three vertically aligned sine/cosine wave graphs sharing the same horizontal time axis ($0, T/4, T/2, 3T/4, T$):
+> * Top: $x(t) = A\sin(\omega t)$
+> * Middle: $v(t) = \omega A\cos(\omega t)$ *(leads $x$ by $\pi/2$)*
+> * Bottom: $a(t) = -\omega^2 A\sin(\omega t)$ *(leads $x$ by $\pi$, inverted)*
+
+---
+
+### C. Energy of a Simple Harmonic Oscillator
+
+#### 1. Kinetic Energy ($K$)
+$$K = \frac{1}{2}mv^2 = \frac{1}{2}m\omega^2(A^2 - x^2) = \frac{1}{2}k(A^2 - x^2)$$
+
+#### 2. Potential Energy ($U$)
+Work done against the restoring force $F = -kx$:
+$$U = \int_0^x kx\,dx = \frac{1}{2}kx^2 = \frac{1}{2}m\omega^2 x^2$$
+
+#### 3. Total Mechanical Energy ($E$)
+$$E = K + U = \frac{1}{2}k(A^2 - x^2) + \frac{1}{2}kx^2 = \frac{1}{2}kA^2 = \frac{1}{2}m\omega^2 A^2$$
+
+> [!note] Conservation of Energy
+> Total energy $E$ is **constant** (independent of $x$ and $t$) and directly proportional to the **square of the amplitude** ($E \propto A^2$).
+
+> [!todo] Diagram 3: Energy vs. Displacement Graph
+> **What to draw/generate:** A parabola graph with displacement $x$ on the horizontal axis (from $-A$ to $+A$) and Energy on the vertical axis:
+> * Upward-opening parabola for Potential Energy ($U = \frac{1}{2}kx^2$).
+> * Downward-opening parabola for Kinetic Energy ($K$).
+> * Flat horizontal dashed line at $E = \frac{1}{2}kA^2$ showing Total Energy is constant.
+
+---
+
+## 4. Formula Sheet
+
+> [!summary] Quick Reference
+> * **Differential Equation:** $\dfrac{d^2x}{dt^2} + \omega^2 x = 0$
+> * **Angular Frequency:** $\omega = \sqrt{\dfrac{k}{m}} = 2\pi f = \dfrac{2\pi}{T}$
+> * **Time Period:** $T = \dfrac{2\pi}{\omega} = 2\pi\sqrt{\dfrac{m}{k}}$
+> * **Frequency:** $f = \dfrac{1}{T} = \dfrac{1}{2\pi}\sqrt{\dfrac{k}{m}}$
+> * **Velocity:** $v = \pm\omega\sqrt{A^2 - x^2}$ ; $\quad v_{\max} = \omega A$
+> * **Acceleration:** $a = -\omega^2 x$ ; $\quad a_{\max} = \omega^2 A$
+> * **Total Energy:** $E = \dfrac{1}{2}kA^2 = \dfrac{1}{2}m\omega^2 A^2$
+
+### Position Summary Table
+
+| Position | Displacement ($x$) | Velocity ($v$) | Acceleration ($a$) | KE ($K$) | PE ($U$) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Mean (Equilibrium)** | $0$ | Max ($\omega A$) | $0$ | Max ($E$) | $0$ |
+| **Extreme Ends** | $\pm A$ | $0$ | Max ($\mp \omega^2 A$) | $0$ | Max ($E$) |
+
+---
+
+## 5. Real-Life Examples
+1. A mass attached to an ideal coiled spring oscillating horizontally or vertically.
+2. A simple pendulum oscillating at small angles ($\theta < 10^\circ$).
+3. Vibrations of a tuning fork or a plucked guitar string.
+4. Oscillations of a liquid column in a U-tube.
+
+---
+
+## 6. Worked Examples
+
+### Example 1: Extracting Parameters from an Equation (*Exam Favourite*)
+**Problem:** The displacement of a particle executing SHO is given by:
+$$x(t) = 0.05 \sin\left(10\pi t + \frac{\pi}{6}\right) \ \text{m}$$
+Find: (a) amplitude, (b) frequency, (c) time period, (d) maximum velocity, and (e) maximum acceleration.
+
+**Solution:**
+Comparing with the standard equation $x(t) = A \sin(\omega t + \phi)$:
+* **(a) Amplitude:** $A = 0.05 \ \text{m}$
+* **Angular frequency:** $\omega = 10\pi \ \text{rad s}^{-1}$
+* **(b) Frequency:** $f = \dfrac{\omega}{2\pi} = \dfrac{10\pi}{2\pi} = 5 \ \text{Hz}$
+* **(c) Time Period:** $T = \dfrac{1}{f} = \dfrac{1}{5} = 0.2 \ \text{s}$
+* **(d) Max Velocity:** $v_{\max} = \omega A = 10\pi \times 0.05 = 0.5\pi \approx 1.57 \ \text{m s}^{-1}$
+* **(e) Max Acceleration:** $a_{\max} = \omega^2 A = (10\pi)^2 \times 0.05 = 5\pi^2 \approx 49.35 \ \text{m s}^{-2}$
+
+---
+
+### Example 2: Spring–Mass Energy & Velocity
+**Problem:** A $0.5 \ \text{kg}$ mass attached to a spring ($k = 200 \ \text{N m}^{-1}$) oscillates with an amplitude of $0.1 \ \text{m}$. Calculate: (a) time period, (b) total energy, and (c) speed when $x = 0.06 \ \text{m}$.
+
+**Solution:**
+Given: $m = 0.5 \ \text{kg}$, $k = 200 \ \text{N m}^{-1}$, $A = 0.1 \ \text{m}$
+
+* **Angular frequency:**
+  $$\omega = \sqrt{\frac{k}{m}} = \sqrt{\frac{200}{0.5}} = \sqrt{400} = 20 \ \text{rad s}^{-1}$$
+* **(a) Time Period:**
+  $$T = \frac{2\pi}{\omega} = \frac{2\pi}{20} = \frac{\pi}{10} \approx 0.314 \ \text{s}$$
+* **(b) Total Energy:**
+  $$E = \frac{1}{2}kA^2 = \frac{1}{2} \times 200 \times (0.1)^2 = 1.0 \ \text{J}$$
+* **(c) Speed at $x = 0.06 \ \text{m}$:**
+  $$v = \omega \sqrt{A^2 - x^2} = 20 \sqrt{(0.1)^2 - (0.06)^2} = 20 \sqrt{0.01 - 0.0036} = 20 \times 0.08 = 1.6 \ \text{m s}^{-1}$$
+
+---
+
+## 7. Common Exam Traps
+
+> [!warning] Watch Out!
+> 1. **Negative Sign:** Never drop the minus sign in $F = -kx$ or $a = -\omega^2 x$—it defines the restoring nature of SHO.
+> 2. **Degrees vs. Radians:** In $x(t) = A\sin(\omega t + \phi)$, always keep your calculator in **RAD** mode when substituting values for $t$.
+> 3. **Time Period & Amplitude:** In ideal SHO, the time period $T$ is **independent of amplitude $A$**.
+
+---
+
+## 8. Practice Problems
+
+1. A particle executes SHO according to $x = 0.2 \cos(4t) \ \text{m}$. Find its amplitude, time period, and maximum velocity.
+2. A $2 \ \text{kg}$ block is attached to a spring with $k = 50 \ \text{N m}^{-1}$. Calculate its angular frequency, time period, and frequency.
+3. **Conceptual Problem:** At what displacement $x$ (in terms of amplitude $A$) is the kinetic energy equal to the potential energy of a simple harmonic oscillator?
+
+> [!check]- Answer Key
+> 1. $A = 0.2 \ \text{m}$, $T = \frac{\pi}{2} \approx 1.57 \ \text{s}$, $v_{\max} = 0.8 \ \text{m s}^{-1}$
+> 2. $\omega = 5 \ \text{rad s}^{-1}$, $T \approx 1.26 \ \text{s}$, $f \approx 0.80 \ \text{Hz}$
+> 3. $x = \pm \dfrac{A}{\sqrt{2}}$ (since $\frac{1}{2}k(A^2 - x^2) = \frac{1}{2}kx^2 \implies A^2 = 2x^2$)
