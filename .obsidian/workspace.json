@@ -4,25 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "893b32086609808e",
+        "id": "df2c5beaf8786358",
         "type": "tabs",
         "children": [
           {
-            "id": "c5bcacc84dc02231",
+            "id": "9ad915f745b307b8",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "401 Solid state Electronics '3'/Chapter 1 - Lattes Structure.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Chapter 1 - Lattes Structure"
+              "title": "New tab"
             }
           },
           {
-            "id": "723ffa536f6c5799",
+            "id": "e1344be2c1df8aec",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -215,10 +211,14 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "723ffa536f6c5799",
+  "active": "e1344be2c1df8aec",
   "lastOpenFiles": [
-    "physics.md",
+    "401 Solid state Electronics '3'/Miller indices.md",
+    "Dashboard.md",
+    "401 Solid state Electronics '3'/solid state electronics.md",
+    "401 Solid state Electronics '3'/Chapter 1 - Lattes Structure.md",
     "suggestion.md",
+    "physics.md",
     "Lab preparation.md",
     "Diffraction 6 problems.md",
     "Kowshik.md",
@@ -226,11 +226,7 @@
     "Assaingment1.md",
     "IMG_20261203_020730.jpg",
     "Math.md",
-    "Dashboard.md",
     "Solid State Daily Class Note.md",
-    "401 Solid state Electronics '3'/Chapter 1 - Lattes Structure.md",
-    "401 Solid state Electronics '3'/solid state electronics.md",
-    "401 Solid state Electronics '3'/Miller indices.md",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "di.md",
     "ANIMATIONS AND HTML/diffraction theory.html",
