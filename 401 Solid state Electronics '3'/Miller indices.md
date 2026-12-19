@@ -17,12 +17,12 @@ A **crystal system** classifies crystals based purely on the **geometry and symm
 - Defined by **lattice parameters**: edge lengths ($a, b, c$) and interaxial angles ($\alpha, \beta, \gamma$).
 - There are **7 crystal systems**:
   1. Cubic
-  2. Tetragonal
-  3. Orthorhombic
+  2. Trigonal (Rhombohedral)
+  3. Tetragonal
   4. Hexagonal
-  5. Trigonal (Rhombohedral)
-  6. Monoclinic
-  7. Triclinic
+  5. Monoclinic
+  6. Triclinic
+  7. Orthorhombic
 
 ## 2. Crystal Structure
 A **crystal structure** describes the **actual 3D arrangement of atoms, ions, or molecules** inside a crystal.
