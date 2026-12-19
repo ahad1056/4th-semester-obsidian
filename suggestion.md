@@ -123,8 +123,9 @@ $$F_2 = G \frac{(2m_1)(2m_2)}{(r/2)^2} = G \frac{4 m_1 m_2}{r^2 / 4} = 16 \left(
 
 ## 2. Diagrams to Include
 
+![[suggestion-1797704912683.webp|431]]
+
 > [!todo] Diagram 1: Horizontal Spring–Mass System
-> **What to draw/generate:** A clean horizontal spring–mass block system on a frictionless surface showing three stacked positions:
 > 1. **Mean / Equilibrium position ($x = 0$):** $v = v_{\max}$, $a = 0$, $F = 0$.
 > 2. **Maximum compression ($x = -A$):** $v = 0$, $a = +a_{\max}$ (arrow pointing right).
 > 3. **Maximum extension ($x = +A$):** $v = 0$, $a = -a_{\max}$ (arrow pointing left).
@@ -228,17 +229,9 @@ $$E = K + U = \frac{1}{2}k(A^2 - x^2) + \frac{1}{2}kx^2 = \frac{1}{2}kA^2 = \fra
 
 ---
 
-## 5. Real-Life Examples
-1. A mass attached to an ideal coiled spring oscillating horizontally or vertically.
-2. A simple pendulum oscillating at small angles ($\theta < 10^\circ$).
-3. Vibrations of a tuning fork or a plucked guitar string.
-4. Oscillations of a liquid column in a U-tube.
+## 5. Worked Examples
 
----
-
-## 6. Worked Examples
-
-### Example 1: Extracting Parameters from an Equation (*Exam Favourite*)
+### Example 1: Extracting Parameters from an Equation
 **Problem:** The displacement of a particle executing SHO is given by:
 $$x(t) = 0.05 \sin\left(10\pi t + \frac{\pi}{6}\right) \ \text{m}$$
 Find: (a) amplitude, (b) frequency, (c) time period, (d) maximum velocity, and (e) maximum acceleration.
@@ -271,16 +264,7 @@ Given: $m = 0.5 \ \text{kg}$, $k = 200 \ \text{N m}^{-1}$, $A = 0.1 \ \text{m}$
 
 ---
 
-## 7. Common Exam Traps
-
-> [!warning] Watch Out!
-> 1. **Negative Sign:** Never drop the minus sign in $F = -kx$ or $a = -\omega^2 x$—it defines the restoring nature of SHO.
-> 2. **Degrees vs. Radians:** In $x(t) = A\sin(\omega t + \phi)$, always keep your calculator in **RAD** mode when substituting values for $t$.
-> 3. **Time Period & Amplitude:** In ideal SHO, the time period $T$ is **independent of amplitude $A$**.
-
----
-
-## 8. Practice Problems
+## 6. Practice Problems
 
 1. A particle executes SHO according to $x = 0.2 \cos(4t) \ \text{m}$. Find its amplitude, time period, and maximum velocity.
 2. A $2 \ \text{kg}$ block is attached to a spring with $k = 50 \ \text{N m}^{-1}$. Calculate its angular frequency, time period, and frequency.
@@ -290,3 +274,134 @@ Given: $m = 0.5 \ \text{kg}$, $k = 200 \ \text{N m}^{-1}$, $A = 0.1 \ \text{m}$
 > 1. $A = 0.2 \ \text{m}$, $T = \frac{\pi}{2} \approx 1.57 \ \text{s}$, $v_{\max} = 0.8 \ \text{m s}^{-1}$
 > 2. $\omega = 5 \ \text{rad s}^{-1}$, $T \approx 1.26 \ \text{s}$, $f \approx 0.80 \ \text{Hz}$
 > 3. $x = \pm \dfrac{A}{\sqrt{2}}$ (since $\frac{1}{2}k(A^2 - x^2) = \frac{1}{2}kx^2 \implies A^2 = 2x^2$)
+> 4
+
+---
+---
+# Simple Pendulum
+
+
+## 1. Fundamental Definitions
+
+* **Ideal Simple Pendulum:** A heavy point mass suspended from a rigid, frictionless support by a weightless, inextensible, and perfectly flexible string.
+* **Practical Simple Pendulum:** A small, dense metallic sphere suspended by a light, flexible thread from a rigid support.
+* **Seconds Pendulum:** A simple pendulum whose time period is exactly **$2 \text{ s}$** (it takes $1 \text{ s}$ to swing from one extreme to the other).
+
+---
+
+## 2. Diagram to Include
+
+> [!todo] Diagram: Free-Body Diagram of a Simple Pendulum
+> **What to draw/generate:** A rigid ceiling support with a string of effective length $L$ angled at $\theta$ (small angle) from the vertical dashed equilibrium line, holding a circular bob of mass $m$. Label:
+> * **Tension ($T$)** acting upward along the string toward the pivot.
+> * **Weight ($mg$)** acting straight downward from the center of the bob.
+> * **Two components of weight:**
+>   1. $mg \cos\theta$ along the string outward (balances tension $T$).
+>   2. $mg \sin\theta$ tangent to the circular arc toward the mean position (**restoring force**).
+> * Arc displacement $x$ (or $s$) along the curved path from the mean position.
+
+---
+
+## 3. Equation of Motion & Time Period (Brief Derivation)
+
+When the bob is displaced by a small angle $\theta$ from its equilibrium position, the restoring force tangent to the arc is:
+$$F = -mg \sin\theta$$
+
+For **small oscillations** ($\theta < 10^\circ$, expressed in radians):
+$$\sin\theta \approx \theta = \frac{x}{L}$$
+
+Thus, the restoring force becomes:
+$$F = -mg \frac{x}{L} = -\left(\frac{mg}{L}\right)x$$
+
+Applying Newton's Second Law ($F = ma = m \frac{d^2x}{dt^2}$):
+$$m \frac{d^2x}{dt^2} = -\frac{mg}{L}x \implies \frac{d^2x}{dt^2} + \frac{g}{L}x = 0$$
+
+Comparing this with the standard SHO differential equation $\dfrac{d^2x}{dt^2} + \omega^2 x = 0$:
+$$\omega = \sqrt{\frac{g}{L}}$$
+
+Therefore, the **Time Period ($T$)** is:
+$$T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{L}{g}}$$
+
+---
+
+## 4. Formula Cheat Sheet & Laws
+
+> [!summary] Key Formulas
+> * **Time Period:** $T = 2\pi\sqrt{\dfrac{L}{g}}$
+> * **Frequency:** $f = \dfrac{1}{T} = \dfrac{1}{2\pi}\sqrt{\dfrac{g}{L}}$
+> * **Effective Length:** $L = l + r$
+> * **Finding $g$ using a pendulum:** $g = \dfrac{4\pi^2 L}{T^2}$
+> * **Seconds Pendulum Length** ($T = 2 \text{ s}$): $L = \dfrac{g}{\pi^2} \approx 0.993 \text{ m}$ (at $g = 9.8 \text{ m s}^{-2}$)
+
+### Laws of a Simple Pendulum (for small angles)
+1. **Law of Isochronism:** The time period $T$ is independent of the amplitude (for $\theta < 10^\circ$).
+2. **Law of Mass:** The time period $T$ is independent of the mass or material of the bob.
+3. **Law of Length:** $T \propto \sqrt{L}$ (longer pendulum $\rightarrow$ slower swing).
+4. **Law of Gravity:** $T \propto \dfrac{1}{\sqrt{g}}$ (weaker gravity $\rightarrow$ slower swing).
+
+---
+
+## 5. Worked Examples
+
+### Example 1: Finding the Time Period
+**Problem:** Calculate the time period of a simple pendulum of effective length $1.0 \text{ m}$ at a place where $g = 9.8 \text{ m s}^{-2}$.
+
+**Solution:**
+Given: $L = 1.0 \text{ m}$, $g = 9.8 \text{ m s}^{-2}$
+
+$$T = 2\pi\sqrt{\frac{L}{g}} = 2\pi\sqrt{\frac{1.0}{9.8}} = 2 \times 3.1416 \times 0.3194 \approx 2.01 \text{ s}$$
+
+**Answer:** $2.01 \text{ s}$
+
+---
+
+### Example 2: Seconds Pendulum on the Moon
+**Problem:** Find the length of a seconds pendulum on the Moon, where acceleration due to gravity is one-sixth of that on Earth ($g_E = 9.8 \text{ m s}^{-2}$).
+
+**Solution:**
+For a seconds pendulum, $T = 2 \text{ s}$.
+On the Moon: $g_M = \dfrac{g_E}{6} = \dfrac{9.8}{6} \approx 1.633 \text{ m s}^{-2}$
+
+$$T = 2\pi\sqrt{\frac{L_M}{g_M}} \implies T^2 = \frac{4\pi^2 L_M}{g_M}$$
+$$L_M = \frac{g_M T^2}{4\pi^2} = \frac{1.633 \times 2^2}{4\pi^2} = \frac{1.633}{\pi^2} \approx 0.165 \text{ m} \quad (16.5 \text{ cm})$$
+
+**Answer:** $0.165 \text{ m}$ (or $16.5 \text{ cm}$)
+
+---
+
+### Example 3: Percentage Change (*Exam Favourite*)
+**Problem:** If the effective length of a simple pendulum is increased by $44\%$, what is the percentage increase in its time period?
+
+**Solution:**
+Initial length $= L_1$, New length $L_2 = L_1 + 0.44 L_1 = 1.44 L_1$.
+
+Since $T \propto \sqrt{L}$:
+$$\frac{T_2}{T_1} = \sqrt{\frac{L_2}{L_1}} = \sqrt{1.44} = 1.2$$
+$$T_2 = 1.2 T_1$$
+
+Percentage increase:
+$$\frac{T_2 - T_1}{T_1} \times 100\% = (1.2 - 1) \times 100\% = 20\%$$
+
+**Answer:** The time period increases by **$20\%$**.
+
+---
+
+## 6. Common Exam Traps
+
+> [!warning] Watch Out!
+> 1. **Forgetting the Bob's Radius:** If a problem gives string length $l$ *and* bob diameter $d$ (or radius $r$), always add $r = d/2$ to get effective length $L = l + r$.
+> 2. **Large Angles:** A simple pendulum is strictly SHO **only** when $\theta < 10^\circ$ (so that $\sin\theta \approx \theta$).
+> 3. **Pendulum Clock in Space / Free Fall:** In a freely falling lift or orbiting satellite, $g_{\text{eff}} = 0$, so $T \to \infty$ (the pendulum stops oscillating).
+
+---
+
+## 7. Practice Problems
+
+1. What is the effective length of a simple pendulum whose time period is $1.5 \text{ s}$? ($g = 9.8 \text{ m s}^{-2}$)
+2. A pendulum is taken to a planet where $g' = 4g$. How does its time period change?
+3. A spherical bob of diameter $4 \text{ cm}$ is suspended by a $98 \text{ cm}$ string. Calculate its time period. ($g = 9.8 \text{ m s}^{-2}$)
+
+> [!check]- Answer Key
+> 1. $0.559 \text{ m}$ (or $55.9 \text{ cm}$)
+> 2. The time period is **halved** ($T' = T/2$).
+> 3. Effective length $L = 98 + 2 = 100 \text{ cm} = 1.0 \text{ m} \implies T \approx 2.01 \text{ s}$.
