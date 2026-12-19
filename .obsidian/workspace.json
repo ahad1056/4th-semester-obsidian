@@ -97,8 +97,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 241.45176315307617,
-    "collapsed": true
+    "width": 241.45176315307617
   },
   "right": {
     "id": "6f01bfb913ba84a3",
@@ -216,14 +215,14 @@
   },
   "active": "c5bcacc84dc02231",
   "lastOpenFiles": [
+    "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "Solid State Daily Class Note.md",
     "401 Solid state Electronics '3'/Miller indices.md",
-    "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
+    "401 Solid state Electronics '3'/solid state electronics.md",
+    "Dashboard.md",
     "di.md",
     "ANIMATIONS AND HTML/diffraction theory.html",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer (1).html",
-    "401 Solid state Electronics '3'/solid state electronics.md",
-    "Dashboard.md",
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
     "Stat Daily Class Note.md",
     "stat Importent math.md",
