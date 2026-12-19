@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "401 Solid state Electronics '3'/Miller indices.md",
+                "file": "401 Solid state Electronics '3'/Chapter 1 - Lattes Structure.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Miller indices"
+              "title": "Chapter 1 - Lattes Structure"
             }
           },
           {
@@ -27,15 +27,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Solid State Daily Class Note.md",
-                "mode": "preview",
+                "file": "Assaingment1.md",
+                "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Solid State Daily Class Note"
+              "title": "Assaingment1"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -214,13 +215,18 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "c5bcacc84dc02231",
+  "active": "723ffa536f6c5799",
   "lastOpenFiles": [
-    "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
-    "Solid State Daily Class Note.md",
-    "401 Solid state Electronics '3'/Miller indices.md",
-    "401 Solid state Electronics '3'/solid state electronics.md",
+    "CSE.md",
+    "Kowshik.md",
+    "Math.md",
+    "Assaingment1.md",
     "Dashboard.md",
+    "Solid State Daily Class Note.md",
+    "401 Solid state Electronics '3'/Chapter 1 - Lattes Structure.md",
+    "401 Solid state Electronics '3'/solid state electronics.md",
+    "401 Solid state Electronics '3'/Miller indices.md",
+    "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "di.md",
     "ANIMATIONS AND HTML/diffraction theory.html",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer (1).html",
@@ -229,13 +235,9 @@
     "stat Importent math.md",
     "stat Importent math-1797442529918.webp",
     "481 Statistics and Probability '3'/statistics and probability.md",
-    "Kowshik.md",
     "CT1.md",
-    "Assaingment1.md",
-    "CSE.md",
     "Assaingment2.md",
     "Sujoy.md",
-    "Math.md",
     "Assaingment.md",
     "IMG_20261215_123346.webp",
     "IMG_20261215_123341.webp",
