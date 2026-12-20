@@ -421,9 +421,6 @@ $$\frac{T_2 - T_1}{T_1} \times 100\% = (1.2 - 1) \times 100\% = 20\%$$
 
 ## 3. Categories of Electromagnetic Waves (EM Spectrum)
 
-> [!tip] Memory Trick (Longest $\lambda$ to Shortest $\lambda$)
-> **R**ed **M**artians **I**nvaded **V**enus **U**sing **X**-ray **G**uns
-> *(Radio → Microwave → Infrared → Visible → Ultraviolet → X-ray → Gamma)*
 
 | Category | Wavelength Range ($\lambda$) | Frequency Range ($f$) | Typical Source | Main Applications / Uses |
 | :--- | :--- | :--- | :--- | :--- |
@@ -439,7 +436,7 @@ $$\frac{T_2 - T_1}{T_1} \times 100\% = (1.2 - 1) \times 100\% = 20\%$$
 
 ---
 
-## 4. Formula Cheat Sheet
+## 4. Formula  Sheet
 
 > [!summary] Key Formulas
 > 1. **Wave Equation (in vacuum):** $c = f\lambda$
@@ -500,18 +497,7 @@ $$\frac{E_0}{B_0} = c \implies E_0 = c B_0 = (3.0 \times 10^8) \times (2.0 \time
 
 ---
 
-## 6. Common Exam Traps
-
-> [!warning] Watch Out!
-> 1. **Prefix Conversions:** Always convert prefixes before calculating:
->    * $1 \ \text{kHz} = 10^3 \ \text{Hz}$, $\quad 1 \ \text{MHz} = 10^6 \ \text{Hz}$, $\quad 1 \ \text{GHz} = 10^9 \ \text{Hz}$
->    * $1 \ \text{nm} = 10^{-9} \ \text{m}$, $\quad 1 \ \text{\AA} \text{ (Angstrom)} = 10^{-10} \ \text{m}$
-> 2. **Crossing into a Medium:** When an EM wave enters glass or water from vacuum, its **speed ($v$) and wavelength ($\lambda$) decrease**, but its **frequency ($f$) stays the same**.
-> 3. **Order Confusion:** Remember: **shorter wavelength = higher frequency = higher energy** (Gamma rays are the most energetic, Radio waves are the least).
-
----
-
-## 7. Practice Problems
+## 6. Practice Problems
 
 1. An X-ray has a wavelength of $0.1 \ \text{nm}$. Calculate its frequency.
 2. What is the energy of a photon of frequency $5.0 \times 10^{14} \ \text{Hz}$ in Joules?
