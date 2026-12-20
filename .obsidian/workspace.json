@@ -23,12 +23,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard.md",
+                "file": "English practice.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Dashboard"
+              "title": "English practice"
             }
           }
         ],
@@ -213,6 +213,8 @@
   },
   "active": "e1344be2c1df8aec",
   "lastOpenFiles": [
+    "Dashboard.md",
+    "English practice.md",
     "ANIMATIONS AND HTML/electromagnetic_wave_spectrum_visualizer_obsidian_ready.html",
     "suggestion.md",
     "suggestion-1797705239698.webp",
@@ -220,7 +222,6 @@
     "suggestion-1797705043276.webp",
     "suggestion-1797704912683.webp",
     "401 Solid state Electronics '3'/Miller indices.md",
-    "Dashboard.md",
     "401 Solid state Electronics '3'/solid state electronics.md",
     "401 Solid state Electronics '3'/Chapter 1 - Lattes Structure.md",
     "physics.md",
