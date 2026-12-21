@@ -1,9 +1,9 @@
 {
-  "id": "chrome-pinch-zoom",
-  "name": "Chrome Pinch Zoom",
+  "id": "footnote-popup",
+  "name": "Mobile Footnote Popup",
   "version": "1.0.0",
   "minAppVersion": "1.0.0",
-  "description": "Enables smooth Chrome-like pinch-to-zoom on mobile and desktop.",
+  "description": "Shows footnote previews in a popup box on tap.",
   "author": "You",
   "isDesktopOnly": false
 }

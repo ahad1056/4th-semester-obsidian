@@ -1,109 +1,118 @@
-const { Plugin, Platform } = require('obsidian');
+const { Plugin, MarkdownRenderer, Platform } = require('obsidian');
 
-module.exports = class ChromePinchZoom extends Plugin {
+module.exports = class FootnotePopupPlugin extends Plugin {
     onload() {
-        if (Platform.isDesktop) {
-            try {
-                const { webFrame } = require('electron');
-                webFrame.setVisualZoomLevelLimits(1, 5);
-            } catch (e) {}
-            return;
-        }
+        // ল্যাপটপ/ডেস্কটপে এই কোডটি চলবেই না, তাই কোনো সমস্যা হবে না
+        if (!Platform.isMobile) return;
 
-        this.scale = 1;
-        this.posX = 0;
-        this.posY = 0;
-        this.initialDistance = 0;
-        this.initialScale = 1;
-        this.isPanning = false;
-        this.startX = 0;
-        this.startY = 0;
+        this.popupEl = null;
 
-        const getTarget = () => document.querySelector('.workspace-leaf.mod-active .view-content');
-
-        const applyTransform = (el) => {
-            if (!el) return;
-            el.style.transformOrigin = '0 0';
-            el.style.transform = `translate(${this.posX}px, ${this.posY}px) scale(${this.scale})`;
-        };
-
-        this.onTouchStart = (e) => {
-            const el = getTarget();
-            if (!el) return;
-
-            if (e.touches.length === 2) {
-                this.isPanning = false;
-                this.initialDistance = Math.hypot(
-                    e.touches[0].pageX - e.touches[1].pageX,
-                    e.touches[0].pageY - e.touches[1].pageY
-                );
-                this.initialScale = this.scale;
-            } else if (e.touches.length === 1 && this.scale > 1) {
-                this.isPanning = true;
-                this.startX = e.touches[0].pageX - this.posX;
-                this.startY = e.touches[0].pageY - this.posY;
+        this.closePopup = () => {
+            if (this.popupEl) {
+                this.popupEl.remove();
+                this.popupEl = null;
             }
         };
 
-        this.onTouchMove = (e) => {
-            const el = getTarget();
-            if (!el) return;
+        this.showPopup = async (anchorEl, fnId, content, sourcePath) => {
+            this.closePopup();
 
-            if (e.touches.length === 2 && this.initialDistance > 0) {
-                e.preventDefault();
-                const currentDistance = Math.hypot(
-                    e.touches[0].pageX - e.touches[1].pageX,
-                    e.touches[0].pageY - e.touches[1].pageY
-                );
-                const ratio = currentDistance / this.initialDistance;
-                const newScale = Math.min(Math.max(1, this.initialScale * ratio), 4);
+            const popup = document.createElement('div');
+            popup.className = 'mobile-footnote-popover';
+            Object.assign(popup.style, {
+                position: 'fixed',
+                zIndex: '9999',
+                maxWidth: 'min(90vw, 340px)',
+                maxHeight: '45vh',
+                overflowY: 'auto',
+                padding: '10px 14px',
+                borderRadius: '10px',
+                backgroundColor: 'var(--background-primary)',
+                border: '1px solid var(--background-modifier-border)',
+                boxShadow: '0 6px 24px rgba(0, 0, 0, 0.35)',
+                color: 'var(--text-normal)',
+                fontSize: '0.92em',
+                lineHeight: '1.5',
+            });
 
-                // Pinch-er majhkhan (center) dhore zoom korar hisheb
-                const midX = (e.touches[0].pageX + e.touches[1].pageX) / 2;
-                const midY = (e.touches[0].pageY + e.touches[1].pageY) / 2;
+            const header = document.createElement('div');
+            header.textContent = `[^${fnId}]`;
+            Object.assign(header.style, {
+                fontSize: '0.8em',
+                fontWeight: '600',
+                color: 'var(--text-muted)',
+                marginBottom: '4px',
+            });
+            popup.appendChild(header);
 
-                this.posX = midX - (midX - this.posX) * (newScale / this.scale);
-                this.posY = midY - (midY - this.posY) * (newScale / this.scale);
-                this.scale = newScale;
+            const body = document.createElement('div');
+            await MarkdownRenderer.render(this.app, content, body, sourcePath, this);
+            popup.appendChild(body);
 
-                if (this.scale === 1) {
-                    this.posX = 0;
-                    this.posY = 0;
+            // পপআপের ভেতরে ট্যাপ করলে যেন বন্ধ না হয়
+            popup.addEventListener('click', (ev) => ev.stopPropagation());
+
+            document.body.appendChild(popup);
+            this.popupEl = popup;
+
+            // ফুটনোটের ঠিক উপরে বা নিচে স্মার্টভাবে পজিশন সেট করা
+            const rect = anchorEl.getBoundingClientRect();
+            const popupRect = popup.getBoundingClientRect();
+            const margin = 10;
+
+            let left = rect.left + rect.width / 2 - popupRect.width / 2;
+            left = Math.max(margin, Math.min(left, window.innerWidth - popupRect.width - margin));
+
+            let top = rect.bottom + 8;
+            if (top + popupRect.height > window.innerHeight - margin) {
+                top = Math.max(margin, rect.top - popupRect.height - 8);
+            }
+
+            popup.style.left = `${left}px`;
+            popup.style.top = `${top}px`;
+        };
+
+        this.onClick = async (e) => {
+            if (this.popupEl && !this.popupEl.contains(e.target)) {
+                const insideFn = e.target.closest('.footnote-link, .cm-footref');
+                if (!insideFn) {
+                    this.closePopup();
+                    return;
                 }
-                applyTransform(el);
-            } else if (e.touches.length === 1 && this.isPanning && this.scale > 1) {
+            }
+
+            const fnLink = e.target.closest('.footnote-link, .cm-footref');
+            if (!fnLink) return;
+
+            const activeFile = this.app.workspace.getActiveFile();
+            if (!activeFile) return;
+
+            let fnId = fnLink.getAttribute('data-href') || fnLink.innerText || '';
+            fnId = fnId.replace(/^#?fn-/, '').replace(/[\[\]^]/g, '').trim();
+            if (!fnId) return;
+
+            const text = await this.app.vault.read(activeFile);
+            const escapedId = fnId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`^\\[\\^${escapedId}\\]:\\s*([\\s\\S]*?)(?=\\n\\[\\^|\\n\\n|$)`, 'm');
+            const match = text.match(regex);
+
+            if (match && match[1]) {
                 e.preventDefault();
-                this.posX = e.touches[0].pageX - this.startX;
-                this.posY = e.touches[0].pageY - this.startY;
-                applyTransform(el);
+                e.stopPropagation();
+                await this.showPopup(fnLink, fnId, match[1].trim(), activeFile.path);
             }
         };
 
-        this.onTouchEnd = () => {
-            this.initialDistance = 0;
-            this.isPanning = false;
-        };
+        this.onScroll = () => this.closePopup();
 
-        document.addEventListener('touchstart', this.onTouchStart, { passive: true });
-        document.addEventListener('touchmove', this.onTouchMove, { passive: false });
-        document.addEventListener('touchend', this.onTouchEnd, { passive: true });
+        document.addEventListener('click', this.onClick, true);
+        window.addEventListener('scroll', this.onScroll, true);
     }
 
     onunload() {
-        if (Platform.isDesktop) {
-            try {
-                const { webFrame } = require('electron');
-                webFrame.setVisualZoomLevelLimits(1, 1);
-            } catch (e) {}
-            return;
-        }
-
-        document.removeEventListener('touchstart', this.onTouchStart);
-        document.removeEventListener('touchmove', this.onTouchMove);
-        document.removeEventListener('touchend', this.onTouchEnd);
-        document.querySelectorAll('.view-content').forEach((el) => {
-            el.style.transform = '';
-            el.style.transformOrigin = '';
-        });
+        if (!Platform.isMobile) return;
+        this.closePopup();
+        document.removeEventListener('click', this.onClick, true);
+        window.removeEventListener('scroll', this.onScroll, true);
     }
 };
