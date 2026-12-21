@@ -1,3 +1,3 @@
 # first lession 
 london to edenburg , three people , one hundrade pound , 5 dayes, im in edenburg , he is in london , this is the london to edenburg challange , three people from hi , iam fran, iam 25 , and iam from cambridege, bob, hello , iam bob , i am 20 , and iam from newyork . hello hi , iam fran , nice to meet you , howla , hi iam powla , nice to meet you ,  my name is bob , nice to meet you , hi , hello , iam fran , iam powla , nice to meet you , and you , powla bob fran , nice to meet you and you ? welcome to london at bbc here are your phones , here is your money , 100 pound , ten , twenty , therty , fourty , fifty , sixty , seventy , eighty , ninty , hundrade ,. and here are your maps ,
-
+london to edinburg . you have one hundrade pound , and you have five days . 
