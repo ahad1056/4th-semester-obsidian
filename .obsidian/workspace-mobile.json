@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Kowshik.md",
-                "mode": "preview",
+                "file": "Dashboard.md",
+                "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Kowshik"
+              "title": "Dashboard"
             }
           },
           {
@@ -197,6 +197,9 @@
   },
   "active": "7049c109541acbd1",
   "lastOpenFiles": [
+    "physics.md",
+    "CT3.md",
+    "Kowshik.md",
     "Dashboard.md",
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
@@ -225,7 +228,6 @@
     "ANIMATIONS AND HTML/diffraction theory.html",
     "di.md",
     "CSE.md",
-    "Kowshik.md",
     "Assaingment1.md",
     "stat Importent math.md",
     "CT1.md",
@@ -233,8 +235,6 @@
     "Assaingment.md",
     "491 Professional Law and Ethics '3'/491 Professional Law and Ethics - Course Index.md",
     "LAW daily class notes.md",
-    "physics.md",
-    "Diffraction 6 problems.md",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_interference_visualizer.html",
     "ANIMATIONS AND HTML/electromagnetic_wave_spectrum_visualizer_obsidian_ready.html",
