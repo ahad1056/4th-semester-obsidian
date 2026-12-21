@@ -331,7 +331,9 @@
 	
 	> **Key Takeaway:** Multiple different **crystal structures** can belong to the same **crystal system**. For example, simple cubic Polonium (Po), NaCl, and Diamond all have different atomic arrangements (**crystal structures**), yet all of them belong to the **Cubic crystal system** ($a = b = c,\ \alpha = \beta = \gamma = 90^\circ$).
 
-[^5]: 
+
+[^5]: hi
+
 
 [^6]: ### [Y21 | Q1c | 3 Marks] What do you mean by lattice and basis? Explain simple cubic, body-centered cubic, and face-centered cubic lattice structures.
 	

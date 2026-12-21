@@ -1,36 +1,64 @@
-const { Plugin, Modal, MarkdownRenderer, Platform } = require('obsidian');
+const { Plugin, Modal, MarkdownRenderer, Platform, Notice } = require('obsidian');
 
 class FootnoteModal extends Modal {
-    constructor(app, title, content, sourcePath, plugin, htmlEl = null) {
+    constructor(app, title, content, sourcePath, plugin) {
         super(app);
         this.fnTitle = title;
         this.fnContent = content;
         this.sourcePath = sourcePath;
         this.plugin = plugin;
-        this.htmlEl = htmlEl;
     }
 
     onOpen() {
-        const { contentEl, titleEl } = this;
-        titleEl.setText(`ফুটনোট ${this.fnTitle}`);
-        contentEl.style.maxHeight = '72vh';
-        contentEl.style.overflowY = 'auto';
-        contentEl.style.lineHeight = '1.6';
+        const { modalEl, contentEl, titleEl } = this;
 
-        if (this.htmlEl) {
-            contentEl.appendChild(this.htmlEl);
-        } else {
-            MarkdownRenderer.render(
-                this.app,
-                this.fnContent,
-                contentEl,
-                this.sourcePath,
-                this.plugin
-            );
-        }
+        // পপআপ বক্সের উচ্চতা ঠিক রাখা এবং টাইটেলকে উপরে স্থির রাখা
+        Object.assign(modalEl.style, {
+            display: 'flex',
+            flexDirection: 'column',
+            maxHeight: '80vh',
+            overflow: 'hidden',
+        });
+
+        titleEl.setText(`ফুটনোট ${this.fnTitle}`);
+        titleEl.style.flexShrink = '0';
+
+        // শুধু ভেতরের লেখার অংশটি আঙুল দিয়ে স্মুথভাবে স্ক্রল করার জন্য
+        Object.assign(contentEl.style, {
+            flex: '1 1 auto',
+            minHeight: '0',
+            overflowY: 'auto',
+            overflowX: 'hidden',
+            webkitOverflowScrolling: 'touch',
+            overscrollBehavior: 'contain',
+            touchAction: 'pan-y',
+            paddingRight: '6px',
+            lineHeight: '1.6',
+        });
+
+        // অন্য কোনো টাচ/জুম প্লাগইন যেন পপআপের স্ক্রল না আটকায়
+        this.stopTouchBubble = (ev) => {
+            if (ev.touches && ev.touches.length === 1) {
+                ev.stopPropagation();
+            }
+        };
+        contentEl.addEventListener('touchstart', this.stopTouchBubble, { passive: true });
+        contentEl.addEventListener('touchmove', this.stopTouchBubble, { passive: true });
+
+        MarkdownRenderer.render(
+            this.app,
+            this.fnContent,
+            contentEl,
+            this.sourcePath,
+            this.plugin
+        );
     }
 
     onClose() {
+        if (this.stopTouchBubble) {
+            this.contentEl.removeEventListener('touchstart', this.stopTouchBubble);
+            this.contentEl.removeEventListener('touchmove', this.stopTouchBubble);
+        }
         this.contentEl.empty();
     }
 }
@@ -46,53 +74,59 @@ module.exports = class FootnotePopupPlugin extends Plugin {
             const activeFile = this.app.workspace.getActiveFile();
             if (!activeFile) return;
 
+            let rawText = (fnLink.innerText || '').replace(/[\[\]^]/g, '').trim();
             let rawHref = fnLink.getAttribute('href') || fnLink.getAttribute('data-href') || '';
-            let fnId = rawHref || fnLink.innerText || '';
-            fnId = fnId.replace(/^#?fn-/, '').replace(/[\[\]^]/g, '').trim();
+            let fnId = rawText || rawHref.replace(/^#?fn-/, '').split('-')[0].replace(/[\[\]^]/g, '').trim();
             if (!fnId) return;
 
             e.preventDefault();
             e.stopPropagation();
             e.stopImmediatePropagation();
 
-            // 1. Reading View: সরাসরি নিচের rendered footnote থেকে কপি করা (image, math সবসহ)
-            const targetId = rawHref.startsWith('#') ? rawHref.slice(1) : '';
-            if (targetId) {
-                const container = fnLink.closest('.markdown-preview-view') || document;
-                const fnLi = container.querySelector(`li[id="${CSS.escape(targetId)}"]`) || document.getElementById(targetId);
-                if (fnLi) {
-                    const clone = fnLi.cloneNode(true);
-                    clone.querySelectorAll('.footnote-backref').forEach((el) => el.remove());
-                    const wrapper = document.createElement('div');
-                    while (clone.firstChild) {
-                        wrapper.appendChild(clone.firstChild);
-                    }
-                    new FootnoteModal(this.app, `[^${fnId}]`, '', activeFile.path, this, wrapper).open();
-                    return;
-                }
-            }
-
-            // 2. Fallback (Live Preview): raw markdown থেকে পড়া
-            this.openFootnoteFromFile(fnId, activeFile);
+            this.openFootnote(fnId, activeFile);
         };
 
         document.addEventListener('click', this.onClick, true);
     }
 
-    async openFootnoteFromFile(fnId, activeFile) {
-        const text = (await this.app.vault.read(activeFile)).replace(/\r\n/g, '\n');
-        const escapedId = fnId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const regex = new RegExp(`^\\[\\^${escapedId}\\]:\\s*([\\s\\S]*?)(?=\\n\\[\\^[^\\]]+\\]:|$)`, 'm');
-        const match = text.match(regex);
+    async openFootnote(fnId, activeFile) {
+        try {
+            const text = (await this.app.vault.read(activeFile)).replace(/\r\n/g, '\n');
+            const lines = text.split('\n');
+            const targetPrefix = `[^${fnId}]:`;
+            const nextFootnoteRegex = /^\s*\[\^[^\]]+\]:/;
 
-        if (match && match[1]) {
+            let startIndex = -1;
+            for (let i = 0; i < lines.length; i++) {
+                if (lines[i].trimStart().startsWith(targetPrefix)) {
+                    startIndex = i;
+                    break;
+                }
+            }
+
+            if (startIndex === -1) {
+                new Notice(`ফুটনোট [^${fnId}] খুঁজে পাওয়া যায়নি।`);
+                return;
+            }
+
+            const collected = [];
+            collected.push(lines[startIndex].trimStart().slice(targetPrefix.length).trim());
+
+            for (let i = startIndex + 1; i < lines.length; i++) {
+                if (nextFootnoteRegex.test(lines[i])) break;
+                collected.push(lines[i].replace(/^(?:\t| {1,4})/, ''));
+            }
+
+            const fullContent = collected.join('\n').trim();
             new FootnoteModal(
                 this.app,
                 `[^${fnId}]`,
-                match[1].trim(),
+                fullContent,
                 activeFile.path,
                 this
             ).open();
+        } catch (err) {
+            new Notice('ফুটনোট খুলতে সমস্যা হয়েছে।');
         }
     }
 
