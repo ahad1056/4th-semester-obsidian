@@ -3,17 +3,17 @@
 ## 💎 MODULE 1: Crystal Structure & Bonding in Crystal
 
 ### 🔹 Unit Cell, Lattices, & Symmetry
-- `[Y18,Q1a,M2]` Distinguish between primitive cell and non primitive cell.
-- `[Y19,Q1a,M3]` How is an ideal crystal or crystal structure formed? Write short notes on primitive unit cell and Wigner-Seitz primitive cell.
-- `[Y19,Q2a,M1.5]` Draw a plane lattice and indicate two kinds of double cells and one triple cells in that lattice.
-- `[Y20,Q1a,M3]` How is an ideal crystal or crystal structure formed? What is the difference between a crystal structure and crystal system?
-- `[Y20,Q1c,M3]` Show that 5-fold rotational symmetry is impossible in a lattice.
-- `[Y21,Q1c,M3]` What do you mean by lattice and basis? Explain simple cubic, body centered cubic, face centered cubic lattice structures.
-- `[Y22,Q1a,M3]` What is a unit cell in solid crystals? Distinguish between primitive and non-primitive unit cells with necessary figures.
-- `[Y22,Q2a,M2]` What are the conventional unit cells of two dimensional bravais lattices? Mention their characteristics.
-- `[Y23,Q1c,M3]` Explain the structure of simple cubic, body-centered cubic (BCC), and face-centered cubic (FCC) lattices.
-- `[Y23,Q2a,M1]` Distinguish between crystalline and amorphous solids with examples.
-- `[Y23,Q2b,M2]` Briefly explain the primary methods for repeating a fundamental group of atoms with figures.
+- `[Y18,Q1a,M2]` Distinguish between primitive cell and non primitive cell.[^1]
+- `[Y19,Q1a,M3]` How is an ideal crystal or crystal structure formed? Write short notes on primitive unit cell and Wigner-Seitz primitive cell. [^2]
+- `[Y19,Q2a,M1.5]` Draw a plane lattice and indicate two kinds of double cells and one triple cells in that lattice.[^3]
+- `[Y20,Q1a,M3]` How is an ideal crystal or crystal structure formed? What is the difference between a crystal structure and crystal system?[^4]
+- `[Y20,Q1c,M3]` Show that 5-fold rotational symmetry is impossible in a lattice.[^5]
+- `[Y21,Q1c,M3]` What do you mean by lattice and basis? Explain simple cubic, body centered cubic, face centered cubic lattice structures.[^6]
+- `[Y22,Q1a,M3]` What is a unit cell in solid crystals? Distinguish between primitive and non-primitive unit cells with necessary figures.[^7]
+- `[Y22,Q2a,M2]` What are the conventional unit cells of two dimensional bravais lattices? Mention their characteristics.[^8]
+- `[Y23,Q1c,M3]` Explain the structure of simple cubic, body-centered cubic (BCC), and face-centered cubic (FCC) lattices.[^9]
+- `[Y23,Q2a,M1]` Distinguish between crystalline and amorphous solids with examples.[^10]
+- `[Y23,Q2b,M2]` Briefly explain the primary methods for repeating a fundamental group of atoms with figures.[^11]
 - `[Y23,Q2c,M3]` Write the characteristics of unit cells in three dimensional Bravais lattices.
 - `[Y23,Q2d,M3]` What do you understand by lattice and basis? Explain body centered and face centered cubic lattice structures with figures.
 - `[Y24,Q1a,M2]` What do you understand by symmetry in crystals? Describe different symmetry considerations in crystallography with suitable diagrams.
@@ -233,3 +233,366 @@
 - `[Y24,Q8c,M3]` Using Shockley's equation sketch the transfer characteristics for a p-channel enhancement-type MOSFET device with 𝐼𝐷𝑆𝑆 = 4 mA and 𝑉𝑝 = 3 V.
 - `[Y24,Q8d,M2]` What do you understand by the term MOS scaling? Explain how scaling influences threshold voltage and leakage currents.
 - 
+
+[^1]: ### [Y18 | Q1a | 2 Marks] Distinguish between primitive cell and non-primitive cell.
+	
+	A **unit cell** is the smallest repeating structural unit of a crystal lattice. Depending on the number and position of lattice points it contains, it is classified into two types:
+	
+	| Feature                        | Primitive Cell                                                               | Non-Primitive Cell                                                                                             |
+	| :----------------------------- | :--------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------- |
+	| **Number of Lattice Points**   | Contains exactly **one (1)** effective lattice point per unit cell.          | Contains **more than one (>1)** effective lattice point per unit cell.                                         |
+	| **Position of Lattice Points** | Lattice points are located **only at the corners** of the cell.              | Lattice points are located at the **corners as well as** at the body center, face centers, or base centers.    |
+	| **Volume**                     | Has the **minimum possible volume** ($V_{min}$) for a given crystal lattice. | Has a volume that is an **integer multiple** ($n \times V_{min}$, where $n > 1$) of the primitive cell volume. |
+	| **Crystal Symmetry**           | May **not** always display the full symmetry of the crystal lattice.         | Usually chosen to clearly display the **full symmetry** of the crystal lattice.                                |
+	| **Examples**                   | Simple Cubic (**SC**), Wigner-Seitz cell.                                    | Body-Centered Cubic (**BCC**, 2 points), Face-Centered Cubic (**FCC**, 4 points).                              |
+	
+	> **Key Takeaway:** Every lattice has a unique minimum volume per lattice point; a primitive cell encloses exactly one lattice point, while a non-primitive cell encloses multiple lattice points to make the crystal geometry easier to visualize.
+
+
+[^2]: ### [Y19 | Q1a | 3 Marks] How is an ideal crystal or crystal structure formed? Write short notes on primitive unit cell and Wigner-Seitz primitive cell.
+	
+	#### 1. Formation of an Ideal Crystal (Crystal Structure)
+	An **ideal crystal** is formed by the periodic, infinite repetition of identical structural units in three-dimensional space. Mathematically and physically, it is formed by attaching a **basis** to every point of a **space lattice**.
+	
+	$$\text{Space Lattice} + \text{Basis} = \text{Crystal Structure}$$
+	
+	* **Space Lattice:** An infinite array of imaginary geometric points in space such that every point has identical surroundings. Any lattice point can be reached from an origin by the translation vector:
+	  $$\vec{T} = n_1\vec{a} + n_2\vec{b} + n_3\vec{c}$$
+	  where $n_1, n_2, n_3$ are integers and $\vec{a}, \vec{b}, \vec{c}$ are fundamental translation vectors.
+	* **Basis:** A single atom or a group of atoms identical in composition, arrangement, and orientation attached to each lattice point.
+	
+	When the exact same basis is placed identically at every point of the space lattice, an **ideal crystal structure** is formed.
+	
+	---
+	
+	#### 2. Primitive Unit Cell
+	A **primitive unit cell** is the smallest possible unit cell that can completely fill the entire space lattice when repeated by lattice translation vectors without overlapping or leaving gaps.
+	
+	* **Lattice Points:** Contains effectively **only one (1)** lattice point per cell (located strictly at the corners; each of the 8 corners contributes $\frac{1}{8}$, so $8 \times \frac{1}{8} = 1$).
+	* **Minimum Volume:** It has the minimum possible volume for a given lattice, given by the scalar triple product of the primitive translation vectors:
+	  $$V_p = |\vec{a} \cdot (\vec{b} \times \vec{c})|$$
+	* **Uniqueness:** A lattice can have multiple choices of primitive cells (all having the same minimum volume), though they may not always display the full symmetry of the crystal.
+	* **Example:** Simple Cubic (**SC**) unit cell.
+	
+	---
+	
+	#### 3. Wigner-Seitz Primitive Cell
+	The **Wigner-Seitz cell** is a special type of primitive cell defined around a single lattice point such that **every point inside the cell is closer to that central lattice point than to any other lattice point**.
+	
+	**Steps to Construct a Wigner-Seitz Cell:**
+	1. Choose any lattice point as the **origin** and draw straight lines connecting it to all its neighboring lattice points.
+	2. At the **midpoint** of each connecting line, draw a plane (or a line in 2D) perpendicular to that line (called a **perpendicular bisector plane**).
+	3. The smallest enclosed polyhedral volume (or polygon in 2D) surrounding the origin is the **Wigner-Seitz primitive cell**.
+	
+	* **Key Properties:**
+	  * Always contains **one (1)** lattice point (located at its center rather than corners).
+	  * Always exhibits the **full point symmetry** of the crystal lattice.
+	  * Used in solid-state physics to define the **First Brillouin Zone** (which is simply the Wigner-Seitz cell in the reciprocal lattice).
+
+
+[^3]: ### [Y19 | Q2a | 1.5 Marks] Draw a plane lattice and indicate two kinds of double cells and one triple cell in that lattice.
+	
+	#### 1. Concept
+	In a 2D plane lattice, the multiplicity of a unit cell is determined by the **effective number of lattice points ($n$)** inside it (or the ratio of its area to the primitive cell area $A_p$):
+	* **Double Cell ($n = 2$):** Area $= 2A_p$
+	* **Triple Cell ($n = 3$):** Area $= 3A_p$
+	
+	---
+	
+	#### 2. Plane Lattice Diagram
+	
+    ![[Solid State ANALYSED QUESTION-1797814178786.webp|296]] 
+
+[^4]: ### [Y20 | Q1a | 3 Marks] How is an ideal crystal or crystal structure formed? What is the difference between a crystal structure and a crystal system?
+	
+	#### 1. Formation of an Ideal Crystal (Crystal Structure)
+	An **ideal crystal** is formed by the infinite, perfectly periodic repetition of identical structural units in three-dimensional space without any defects or impurities. Physically, it is constructed by attaching an identical **basis** to every point of a **space lattice**.
+	
+	$$\text{Space Lattice} + \text{Basis} = \text{Crystal Structure}$$
+	
+	* **Space Lattice:** An infinite array of imaginary geometric points in 3D space where every point has an identical environment. Any lattice point can be located from an origin by the translation vector:
+	  $$\vec{T} = n_1\vec{a} + n_2\vec{b} + n_3\vec{c}$$
+	  where $n_1, n_2, n_3$ are integers and $\vec{a}, \vec{b}, \vec{c}$ are fundamental translation vectors.
+	* **Basis:** A single atom or a group of atoms identical in chemical composition, arrangement, and orientation attached to each lattice point.
+	
+	When the exact same basis is placed in the exact same orientation at every point of the space lattice, an **ideal crystal structure** is formed.
+	
+	---
+	
+	#### 2. Difference Between Crystal Structure and Crystal System
+	
+	| Feature | Crystal Structure | Crystal System |
+	| :--- | :--- | :--- |
+	| **Definition** | The actual **3D arrangement of atoms, ions, or molecules** inside a crystal (Space Lattice + Basis). | A **geometric category** used to classify crystal lattices based on their unit cell symmetry and shape. |
+	| **Determined By** | Both the **space lattice** and the **basis** (type, number, and position of atoms). | Only the **unit cell parameters**—edge lengths ($a, b, c$) and interfacial angles ($\alpha, \beta, \gamma$). |
+	| **Role of Atoms** | Directly specifies **where the actual atoms are located** and how they are bonded. | Deals purely with the **symmetry and geometry** of the empty lattice framework; ignores atomic species. |
+	| **Total Number** | **Thousands** of distinct crystal structures exist in nature (and new ones can be synthesized). | Exactly **7 crystal systems** exist in 3D space (which contain 14 Bravais lattices). |
+	| **Examples** | **NaCl** (rock salt), **Diamond cubic**, **CsCl**, **Zinc blende**, **HCP** (magnesium). | **Cubic**, **Tetragonal**, **Orthorhombic**, **Hexagonal**, **Trigonal (Rhombohedral)**, **Monoclinic**, **Triclinic**. |
+	
+	> **Key Takeaway:** Multiple different **crystal structures** can belong to the same **crystal system**. For example, simple cubic Polonium (Po), NaCl, and Diamond all have different atomic arrangements (**crystal structures**), yet all of them belong to the **Cubic crystal system** ($a = b = c,\ \alpha = \beta = \gamma = 90^\circ$).
+
+[^5]: 
+
+[^6]: ### [Y21 | Q1c | 3 Marks] What do you mean by lattice and basis? Explain simple cubic, body-centered cubic, and face-centered cubic lattice structures.
+	
+	#### 1. Lattice and Basis
+	* **Space Lattice (Crystal Lattice):** A space lattice is an infinite, periodic 3D array of imaginary geometric points in space such that **every point has an identical environment** (surroundings). Any lattice point can be reached from a chosen origin by the translation vector:
+	  $$\vec{T} = n_1\vec{a} + n_2\vec{b} + n_3\vec{c}$$
+	  where $n_1, n_2, n_3$ are integers and $\vec{a}, \vec{b}, \vec{c}$ are fundamental translation vectors.
+	
+	* **Basis:** A basis is a single atom or a group of atoms identical in chemical composition, arrangement, and orientation that is attached to each lattice point. It defines the actual physical content of the crystal.
+	
+	$$\text{Space Lattice} + \text{Basis} = \text{Crystal Structure}$$
+	
+	---
+	
+	#### 2. Cubic Lattice Structures
+	In the **cubic crystal system**, the unit cell has equal edge lengths ($a = b = c$) and mutually perpendicular angles ($\alpha = \beta = \gamma = 90^\circ$). There are three types of cubic Bravais lattices:
+	
+	##### A. Simple Cubic (SC) Lattice
+	* **Arrangement:** Lattice points (atoms) are located **only at the 8 corners** of the cube. Atoms touch each other along the cube edge.
+	* **Effective Number of Atoms ($Z$):** Each corner atom is shared by 8 adjacent unit cells ($\frac{1}{8}$ contribution each).
+	  $$Z = 8 \times \frac{1}{8} = 1$$
+	* **Lattice Constant ($a$) & Atomic Radius ($R$):** $a = 2R$
+	* **Coordination Number (CN):** **6** (each atom has 6 nearest neighbors).
+	* **Atomic Packing Factor (APF):**
+	  $$\text{APF} = \frac{1 \times \frac{4}{3}\pi R^3}{(2R)^3} = \frac{\pi}{6} \approx 0.524 \text{ (or } 52.4\%)$$
+	* **Example:** Polonium ($\text{Po}$).
+	
+	##### B. Body-Centered Cubic (BCC) Lattice
+	* **Arrangement:** Lattice points are located at the **8 corners** plus **1 additional point at the exact body center** of the cube. Atoms touch along the body diagonal.
+	* **Effective Number of Atoms ($Z$):**
+	  $$Z = \left(8 \times \frac{1}{8}\right) + (1 \times 1) = 2$$
+	* **Lattice Constant ($a$) & Atomic Radius ($R$):** The body diagonal length is $\sqrt{3}a = 4R$, so:
+	  $$a = \frac{4R}{\sqrt{3}}$$
+	* **Coordination Number (CN):** **8** (each corner atom is surrounded by 8 body-center atoms).
+	* **Atomic Packing Factor (APF):**
+	  $$\text{APF} = \frac{2 \times \frac{4}{3}\pi R^3}{\left(\frac{4R}{\sqrt{3}}\right)^3} = \frac{\sqrt{3}\pi}{8} \approx 0.680 \text{ (or } 68.0\%)$$
+	* **Examples:** Iron ($\alpha\text{-Fe}$), Sodium ($\text{Na}$), Tungsten ($\text{W}$), Chromium ($\text{Cr}$).
+	
+	##### C. Face-Centered Cubic (FCC) Lattice
+	* **Arrangement:** Lattice points are located at the **8 corners** plus **1 point at the center of each of the 6 faces**. Atoms touch along the face diagonal.
+	* **Effective Number of Atoms ($Z$):** Each face-centered atom is shared by 2 adjacent unit cells ($\frac{1}{2}$ contribution each).
+	  $$Z = \left(8 \times \frac{1}{8}\right) + \left(6 \times \frac{1}{2}\right) = 4$$
+	* **Lattice Constant ($a$) & Atomic Radius ($R$):** The face diagonal length is $\sqrt{2}a = 4R$, so:
+	  $$a = 2\sqrt{2}R$$
+	* **Coordination Number (CN):** **12** (highest packing density among cubic lattices).
+	* **Atomic Packing Factor (APF):**
+	  $$\text{APF} = \frac{4 \times \frac{4}{3}\pi R^3}{(2\sqrt{2}R)^3} = \frac{\sqrt{2}\pi}{6} \approx 0.740 \text{ (or } 74.0\%)$$
+	* **Examples:** Copper ($\text{Cu}$), Aluminum ($\text{Al}$), Gold ($\text{Au}$), Silver ($\text{Ag}$).
+	
+	---
+	
+	#### 3. Quick Summary Table
+	
+	| Property | Simple Cubic (SC) | Body-Centered Cubic (BCC) | Face-Centered Cubic (FCC) |
+	| :--- | :---: | :---: | :---: |
+	| **Cell Type** | Primitive | Non-primitive | Non-primitive |
+	| **Effective Atoms ($Z$)** | $1$ | $2$ | $4$ |
+	| **Relation ($a$ & $R$)** | $a = 2R$ | $a = \frac{4R}{\sqrt{3}}$ | $a = 2\sqrt{2}R$ |
+	| **Coordination Number** | $6$ | $8$ | $12$ |
+	| **Packing Factor (APF)** | $52.4\%$ | $68.0\%$ | $74.0\%$ |
+	| **Examples** | $\text{Po}$ | $\text{Fe, Na, W}$ | $\text{Cu, Al, Au, Ag}$ |
+
+[^7]: ### [Y22 | Q1a | 3 Marks] What is a unit cell in solid crystals? Distinguish between primitive and non-primitive unit cells with necessary figures.
+	
+	#### 1. Unit Cell in Solid Crystals
+	A **unit cell** is the smallest repeating three-dimensional structural unit of a crystal lattice. When repeated infinitely by parallel translations along the three crystallographic axes (without overlapping or leaving gaps), it generates the entire crystal lattice and retains all its structural and symmetry properties.
+	
+	A unit cell is completely characterized by six **lattice parameters**:
+	* **Edge lengths (interfacial vectors):** $a, b, c$
+	* **Interaxial angles:** $\alpha$ (between $b$ and $c$), $\beta$ (between $a$ and $c$), and $\gamma$ (between $a$ and $b$)
+	
+	Its volume is given by the scalar triple product of the translation vectors:
+	$$V = |\vec{a} \cdot (\vec{b} \times \vec{c})|$$
+	
+	---
+	
+	#### 2. Distinction Between Primitive and Non-Primitive Unit Cells
+	
+	| Feature | Primitive Unit Cell | Non-Primitive (Conventional) Unit Cell |
+	| :--- | :--- | :--- |
+	| **Effective Lattice Points ($Z$)** | Contains exactly **1** lattice point per unit cell. | Contains **more than 1** ($Z > 1$) lattice points per unit cell. |
+	| **Position of Lattice Points** | Lattice points are located **only at the 8 corners** of the cell. | Lattice points are located at the **8 corners as well as** at the body center, face centers, or base centers. |
+	| **Calculation Example** | **SC:** $Z = 8 \times \frac{1}{8} = 1$ | **BCC:** $Z = \left(8 \times \frac{1}{8}\right) + 1 = 2$<br>**FCC:** $Z = \left(8 \times \frac{1}{8}\right) + \left(6 \times \frac{1}{2}\right) = 4$ |
+	| **Volume** | Has the **minimum possible volume** ($V_{\min}$) for a given crystal lattice. | Has a volume that is an **integer multiple** ($V = n \cdot V_{\min}$, where $n > 1$) of the primitive cell volume. |
+	| **Crystal Symmetry** | May **not** always display the full geometric symmetry of the crystal lattice. | Usually chosen to clearly display the **full symmetry** of the crystal lattice. |
+	| **Examples** | Simple Cubic (**SC**), Wigner-Seitz cell. | Body-Centered Cubic (**BCC**), Face-Centered Cubic (**FCC**), Base-Centered. |
+	
+	---
+	
+	#### 3. Necessary Figures
+	
+	![[Solid State ANALYSED QUESTION-1797815154250.webp|355]]
+	![[Solid State ANALYSED QUESTION-1797815342993.webp|211]]
+	* **Figure (a) — Primitive Unit Cell (Simple Cubic, SC):** Lattice points lie strictly at the 8 corners. Each corner is shared by 8 adjacent cells ($\frac{1}{8}$ contribution each), giving an effective count of **$Z = 8 \times \frac{1}{8} = 1$**.
+	* **Figure (b) — Non-Primitive Unit Cell (Body-Centered Cubic, BCC):** Lattice points lie at the 8 corners plus 1 point entirely inside the body center, giving an effective count of **$Z = \left(8 \times \frac{1}{8}\right) + 1 = 2$**.
+	
+	> **Key Takeaway:** Every primitive cell is a unit cell with the minimum volume per lattice point, while a non-primitive cell encloses multiple lattice points to make the symmetry and geometry of the crystal easier to visualize.
+
+[^8]: ### [Y22 | Q2a | 2 Marks] What are the conventional unit cells of two-dimensional Bravais lattices? Mention their characteristics.
+	
+	In two-dimensional (2D) space, all possible periodic arrangements of lattice points are classified into **5 Bravais lattices** grouped under **4 crystal systems** (Oblique, Square, Hexagonal, and Rectangular).
+	
+	A 2D unit cell is defined by two translation vector magnitudes ($a, b$) and the angle ($\gamma$) between them.
+	
+	---
+	
+	#### Characteristics of the 5 Two-Dimensional Bravais Lattices
+	
+	| No. | Bravais Lattice | Crystal System | Cell Type | Effective Lattice Points ($Z$) | Edge Lengths | Interaxial Angle ($\gamma$) | Rotational Symmetry |
+	| :-: | :--- | :--- | :--- | :-: | :---: | :---: | :---: |
+	| **1** | **Oblique** | Oblique | Primitive ($p$) | $1$ | $a \neq b$ | $\gamma \neq 90^\circ$ (arbitrary) | 2-fold ($180^\circ$) |
+	| **2** | **Square** | Square | Primitive ($p$) | $1$ | $a = b$ | $\gamma = 90^\circ$ | 4-fold ($90^\circ$) |
+	| **3** | **Hexagonal** | Hexagonal | Primitive ($p$) | $1$ | $a = b$ | $\gamma = 120^\circ$ | 6-fold ($60^\circ$) |
+	| **4** | **Rectangular** | Rectangular | Primitive ($p$) | $1$ | $a \neq b$ | $\gamma = 90^\circ$ | 2-fold ($180^\circ$) |
+	| **5** | **Centered Rectangular** | Rectangular | Centered / Non-primitive ($c$) | $2$ | $a \neq b$ | $\gamma = 90^\circ$ | 2-fold ($180^\circ$) |
+	
+	---
+	
+	#### Brief Notes on the Conventional Unit Cells
+	1. **Oblique (Parallelogram):** The most general 2D lattice with unequal sides and an arbitrary angle ($\gamma \neq 90^\circ, 120^\circ$).
+	2. **Square:** Equal sides meeting at right angles; exhibits the highest 4-fold rotational symmetry about each point.
+	3. **Hexagonal (Rhombus):** Equal sides separated by $120^\circ$ (or $60^\circ$). Combining three such rhombic cells forms a regular hexagon around a central point.
+	4. **Rectangular (Simple):** Unequal sides meeting at right angles, with lattice points only at the 4 corners ($Z = 4 \times \frac{1}{4} = 1$).
+	5. **Centered Rectangular:** A non-primitive conventional cell with unequal sides at right angles, having lattice points at the 4 corners plus **1 additional point at the center** ($Z = 4 \times \frac{1}{4} + 1 = 2$). Its primitive cell is a rhombus, but the centered rectangle is chosen to clearly show the orthogonal symmetry.
+	
+	> **Key Takeaway:** Out of the 5 two-dimensional Bravais lattices, **4 are primitive** ($Z = 1$) and only **1 (Centered Rectangular) is non-primitive** ($Z = 2$).
+
+[^9]: ### [Y23 | Q1c | 3 Marks] Explain the structure of simple cubic, body-centered cubic (BCC), and face-centered cubic (FCC) lattices.
+	
+	In the **cubic crystal system**, the conventional unit cell has equal edge lengths ($a = b = c$) and mutually perpendicular interaxial angles ($\alpha = \beta = \gamma = 90^\circ$). Depending on the arrangement of lattice points (atoms), there are three cubic Bravais lattices:
+	
+	---
+	
+	#### 1. Simple Cubic (SC) Lattice
+	
+	* **Structure & Geometry:** Atoms (lattice points) are located **only at the 8 corners** of the cube. Adjacent corner atoms touch each other directly along the edges of the cube. It is a **primitive unit cell**.
+	* **Effective Number of Atoms ($Z$):** Each corner atom is shared by 8 adjacent unit cells ($\frac{1}{8}$ contribution per cell).
+	  $$Z = 8 \times \frac{1}{8} = 1$$
+	* **Lattice Constant ($a$) & Atomic Radius ($R$):** Since two corner atoms touch along an edge of length $a$:
+	  $$a = 2R \implies R = \frac{a}{2}$$
+	* **Nearest-Neighbor Distance ($d$):** $d = a = 2R$
+	* **Coordination Number (CN):** **6** (each atom has 6 equidistant nearest neighbors along the $\pm x, \pm y, \pm z$ axes).
+	* **Atomic Packing Factor (APF):**
+	  $$\text{APF} = \frac{Z \times \frac{4}{3}\pi R^3}{a^3} = \frac{1 \times \frac{4}{3}\pi R^3}{(2R)^3} = \frac{\pi}{6} \approx 0.524 \text{ (or } 52.4\%)$$
+	* **Void Space:** $100\% - 52.4\% = 47.6\%$ (loosely packed).
+	* **Example:** Polonium ($\text{Po}$) at room temperature.
+	
+	---
+	
+	#### 2. Body-Centered Cubic (BCC) Lattice
+	
+	* **Structure & Geometry:** Atoms are located at the **8 corners** of the cube plus **1 additional atom at the exact body center**. The corner atoms do *not* touch each other along the edges; instead, they touch the central atom along the **body diagonal**. It is a **non-primitive unit cell**.
+	* **Effective Number of Atoms ($Z$):** The 8 corner atoms contribute $\frac{1}{8}$ each, and the body-center atom lies entirely inside the cell (contribution $= 1$).
+	  $$Z = \left(8 \times \frac{1}{8}\right) + (1 \times 1) = 2$$
+	* **Lattice Constant ($a$) & Atomic Radius ($R$):** Along the body diagonal of length $\sqrt{3}a$, there is one full central atom and two half corner atoms ($4R$):
+	  $$\sqrt{3}a = 4R \implies a = \frac{4R}{\sqrt{3}}$$
+	* **Nearest-Neighbor Distance ($d$):** $d = \frac{\sqrt{3}}{2}a = 2R$
+	* **Coordination Number (CN):** **8** (each body-center atom is directly surrounded by 8 corner atoms).
+	* **Atomic Packing Factor (APF):**
+	  $$\text{APF} = \frac{2 \times \frac{4}{3}\pi R^3}{\left(\frac{4R}{\sqrt{3}}\right)^3} = \frac{\frac{8}{3}\pi R^3}{\frac{64}{3\sqrt{3}}R^3} = \frac{\sqrt{3}\pi}{8} \approx 0.680 \text{ (or } 68.0\%)$$
+	* **Void Space:** $100\% - 68.0\% = 32.0\%$.
+	* **Examples:** Iron ($\alpha\text{-Fe}$), Sodium ($\text{Na}$), Potassium ($\text{K}$), Chromium ($\text{Cr}$), Tungsten ($\text{W}$).
+	
+	---
+	
+	#### 3. Face-Centered Cubic (FCC) Lattice
+	
+	* **Structure & Geometry:** Atoms are located at the **8 corners** of the cube plus **1 atom at the center of each of the 6 faces**. Atoms touch each other along the **face diagonal**. It is a **non-primitive unit cell** and represents one of the closest possible packings of spheres.
+	* **Effective Number of Atoms ($Z$):** Each corner atom contributes $\frac{1}{8}$, and each face-centered atom is shared by 2 adjacent unit cells ($\frac{1}{2}$ contribution each).
+	  $$Z = \left(8 \times \frac{1}{8}\right) + \left(6 \times \frac{1}{2}\right) = 1 + 3 = 4$$
+	* **Lattice Constant ($a$) & Atomic Radius ($R$):** Along a face diagonal of length $\sqrt{2}a$, there is one full face-center atom and two half corner atoms ($4R$):
+	  $$\sqrt{2}a = 4R \implies a = \frac{4R}{\sqrt{2}} = 2\sqrt{2}R$$
+	* **Nearest-Neighbor Distance ($d$):** $d = \frac{a}{\sqrt{2}} = 2R$
+	* **Coordination Number (CN):** **12** (each atom has 4 nearest neighbors in each of the three mutually perpendicular planes: $xy$, $yz$, and $zx$).
+	* **Atomic Packing Factor (APF):**
+	  $$\text{APF} = \frac{4 \times \frac{4}{3}\pi R^3}{(2\sqrt{2}R)^3} = \frac{\frac{16}{3}\pi R^3}{16\sqrt{2}R^3} = \frac{\pi}{3\sqrt{2}} = \frac{\sqrt{2}\pi}{6} \approx 0.740 \text{ (or } 74.0\%)$$
+	* **Void Space:** $100\% - 74.0\% = 26.0\%$ (most densely packed cubic lattice).
+	* **Examples:** Copper ($\text{Cu}$), Aluminum ($\text{Al}$), Gold ($\text{Au}$), Silver ($\text{Ag}$), Nickel ($\text{Ni}$).
+	
+	---
+	
+	#### Comparison Summary
+	
+	| Property | Simple Cubic (SC) | Body-Centered Cubic (BCC) | Face-Centered Cubic (FCC) |
+	| :--- | :---: | :---: | :---: |
+	| **Cell Type** | Primitive | Non-primitive | Non-primitive |
+	| **Atomic Touching Direction** | Cube edge | Body diagonal | Face diagonal |
+	| **Effective Atoms ($Z$)** | $1$ | $2$ | $4$ |
+	| **Relation ($a$ & $R$)** | $a = 2R$ | $a = \frac{4R}{\sqrt{3}}$ | $a = 2\sqrt{2}R$ |
+	| **Nearest-Neighbor Distance ($d$)** | $a$ | $\frac{\sqrt{3}}{2}a$ | $\frac{a}{\sqrt{2}}$ |
+	| **Coordination Number (CN)** | $6$ | $8$ | $12$ |
+	| **Packing Factor (APF)** | $52.4\%$ | $68.0\%$ | $74.0\%$ |
+	| **Examples** | $\text{Po}$ | $\text{Fe, Na, Cr, W}$ | $\text{Cu, Al, Au, Ag}$ |
+
+[^10]: ### [Y23 | Q2a | 1 Mark] Distinguish between crystalline and amorphous solids with examples.
+	
+	| Feature | Crystalline Solids | Amorphous Solids |
+	| :--- | :--- | :--- |
+	| **Atomic Arrangement** | Atoms/ions are arranged in a **regular, repeating 3D pattern** (long-range order). | Atoms/molecules are arranged **randomly** (short-range order only). |
+	| **Melting Point** | Have a **sharp, definite** melting point. | Melt gradually over a **range of temperatures**. |
+	| **Physical Properties** | **Anisotropic** (properties like conductivity and refractive index vary with direction). | **Isotropic** (properties are identical in all directions). |
+	| **Examples** | **NaCl**, **Diamond**, **Quartz**, metals (Fe, Cu). | **Glass**, **Rubber**, **Plastic**, **Fused silica**. |
+
+
+
+[^11]: ### [Y23 | Q2b | 2 Marks] Briefly explain the primary methods for repeating a fundamental group of atoms with figures.
+	
+	In crystallography, a crystal structure is built by repeating a fundamental group of atoms (the **basis** or **motif**) throughout space. There are **four primary symmetry operations** (methods) used to repeat this fundamental group:
+	
+	---
+	
+	#### 1. Translation
+	* The fundamental group of atoms is shifted (displaced) along a straight line by a constant distance without rotating or flipping it.
+	* Mathematically, the displacement is given by the lattice translation vector:
+	  $$\vec{T} = n_1\vec{a} + n_2\vec{b} + n_3\vec{c}$$
+	* This is the most basic operation required to generate a periodic space lattice.
+	
+	```text
+	   (p) ----> (p) ----> (p) ----> (p)
+	        a         a         a
+	```
+	
+	---
+	
+	#### 2. Rotation
+	* The group of atoms is rotated about an imaginary axis (the **axis of symmetry**) through an angle $\theta = \frac{360^\circ}{n}$, where $n$ is the fold of symmetry.
+	* In a periodic crystal lattice, only **1-, 2-, 3-, 4-, and 6-fold** rotations are allowed (5-fold is forbidden).
+	
+	```text
+	        (d)
+	         |
+	   (p) --•-- (b)      [4-fold rotation, θ = 90°]
+	         |
+	        (q)
+	```
+	
+	---
+	
+	#### 3. Reflection (Mirror Symmetry)
+	* The group of atoms is reflected across an imaginary plane (the **mirror plane**, $m$) so that one side is the exact mirror image of the other, just like a left hand and a right hand.
+	* Every atom at perpendicular distance $d$ on one side has an identical image at distance $d$ on the opposite side.
+	
+	```text
+	        |  (Mirror Plane, m)
+	   (b)  |  (d)
+	        |
+	   < d >|< d >
+	```
+	
+	---
+	
+	#### 4. Inversion (Center of Symmetry)
+	* Every atom in the group is projected through a fixed central point (the **center of inversion**, $i$) to an equal distance on the exact opposite side.
+	* In Cartesian coordinates, a point $(x, y, z)$ maps to $(-x, -y, -z)$.
+	
+	```text
+	   (p)
+	      \
+	       •  (Inversion Center, i)
+	        \
+	        (d)
+	```
+	
+	> **Note:** In 3D crystals, combining these primary operations also produces compound operations such as **screw axes** (rotation + translation) and **glide planes** (reflection + translation).

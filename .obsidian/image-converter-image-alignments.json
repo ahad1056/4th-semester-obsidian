@@ -1,1 +1,36 @@
-{}
+{
+  "suggestion.md": {
+    "b995d66b8048974b41bee47c8241d445": {
+      "position": "center",
+      "width": "",
+      "height": "",
+      "wrap": true
+    },
+    "59322b33652835fdb0d701716293e2ff": {
+      "position": "center",
+      "width": "",
+      "height": "",
+      "wrap": false
+    },
+    "d9b25d45edc162e6eefec1b8acbacbe8": {
+      "position": "center",
+      "width": "",
+      "height": "",
+      "wrap": false
+    },
+    "9a5b14e76e6783e8248b07ca96c69d27": {
+      "position": "center",
+      "width": "",
+      "height": "",
+      "wrap": false
+    }
+  },
+  "Solid State ANALYSED QUESTION.md": {
+    "dae5bc929f7eeedee12cb8cb0490082c": {
+      "position": "right",
+      "width": "",
+      "height": "",
+      "wrap": true
+    }
+  }
+}
