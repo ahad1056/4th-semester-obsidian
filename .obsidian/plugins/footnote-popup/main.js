@@ -34,39 +34,43 @@ module.exports = class FootnotePopupPlugin extends Plugin {
     onload() {
         if (!Platform.isMobile) return;
 
-        this.onClick = async (e) => {
-            const target = e.target;
-            // Reading view (.footnote-link) অথবা Live Preview (.cm-footref) চেক করা
-            const fnLink = target.closest('.footnote-link, .cm-footref');
+        this.onClick = (e) => {
+            const fnLink = e.target.closest('.footnote-link, .cm-footref');
             if (!fnLink) return;
 
             const activeFile = this.app.workspace.getActiveFile();
             if (!activeFile) return;
 
-            // ফুটনোটের নাম/নম্বর বের করা
             let fnId = fnLink.getAttribute('data-href') || fnLink.innerText || '';
             fnId = fnId.replace(/^#?fn-/, '').replace(/[\[\]^]/g, '').trim();
             if (!fnId) return;
 
-            const text = await this.app.vault.read(activeFile);
-            const escapedId = fnId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const regex = new RegExp(`^\\[\\^${escapedId}\\]:\\s*([\\s\\S]*?)(?=\\n\\[\\^|\\n\\n|$)`, 'm');
-            const match = text.match(regex);
+            // await করার আগেই স্ক্রল/জাম্প বন্ধ করা হচ্ছে
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
 
-            if (match && match[1]) {
-                e.preventDefault();
-                e.stopPropagation();
-                new FootnoteModal(
-                    this.app,
-                    `[^${fnId}]`,
-                    match[1].trim(),
-                    activeFile.path,
-                    this
-                ).open();
-            }
+            this.openFootnote(fnId, activeFile);
         };
 
         document.addEventListener('click', this.onClick, true);
+    }
+
+    async openFootnote(fnId, activeFile) {
+        const text = await this.app.vault.read(activeFile);
+        const escapedId = fnId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`^\\[\\^${escapedId}\\]:\\s*([\\s\\S]*?)(?=\\n\\[\\^|\\n\\n|$)`, 'm');
+        const match = text.match(regex);
+
+        if (match && match[1]) {
+            new FootnoteModal(
+                this.app,
+                `[^${fnId}]`,
+                match[1].trim(),
+                activeFile.path,
+                this
+            ).open();
+        }
     }
 
     onunload() {
