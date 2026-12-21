@@ -8,7 +8,7 @@
 - `[Y19,Q2a,M1.5]` Draw a plane lattice and indicate two kinds of double cells and one triple cells in that lattice.[^3]
 - `[Y20,Q1a,M3]` How is an ideal crystal or crystal structure formed? What is the difference between a crystal structure and crystal system?[^4]
 - `[Y20,Q1c,M3]` Show that 5-fold rotational symmetry is impossible in a lattice.[^5]
-- `[Y21,Q1c,M3]` What do you mean by lattice and basis? Explain simple cubic, body centered cubic, face centered cubic lattice structures.
+- `[Y21,Q1c,M3]` What do you mean by lattice and basis? Explain simple cubic, body centered cubic, face centered cubic lattice structures.[^6]
 - `[Y22,Q1a,M3]` What is a unit cell in solid crystals? Distinguish between primitive and non-primitive unit cells with necessary figures.
 - `[Y22,Q2a,M2]` What are the conventional unit cells of two dimensional bravais lattices? Mention their characteristics.
 - `[Y23,Q1c,M3]` Explain the structure of simple cubic, body-centered cubic (BCC), and face-centered cubic (FCC) lattices.
@@ -332,3 +332,64 @@
 	> **Key Takeaway:** Multiple different **crystal structures** can belong to the same **crystal system**. For example, simple cubic Polonium (Po), NaCl, and Diamond all have different atomic arrangements (**crystal structures**), yet all of them belong to the **Cubic crystal system** ($a = b = c,\ \alpha = \beta = \gamma = 90^\circ$).
 
 [^5]: 
+
+[^6]: ### [Y21 | Q1c | 3 Marks] What do you mean by lattice and basis? Explain simple cubic, body-centered cubic, and face-centered cubic lattice structures.
+	
+	#### 1. Lattice and Basis
+	* **Space Lattice (Crystal Lattice):** A space lattice is an infinite, periodic 3D array of imaginary geometric points in space such that **every point has an identical environment** (surroundings). Any lattice point can be reached from a chosen origin by the translation vector:
+	  $$\vec{T} = n_1\vec{a} + n_2\vec{b} + n_3\vec{c}$$
+	  where $n_1, n_2, n_3$ are integers and $\vec{a}, \vec{b}, \vec{c}$ are fundamental translation vectors.
+	
+	* **Basis:** A basis is a single atom or a group of atoms identical in chemical composition, arrangement, and orientation that is attached to each lattice point. It defines the actual physical content of the crystal.
+	
+	$$\text{Space Lattice} + \text{Basis} = \text{Crystal Structure}$$
+	
+	---
+	
+	#### 2. Cubic Lattice Structures
+	In the **cubic crystal system**, the unit cell has equal edge lengths ($a = b = c$) and mutually perpendicular angles ($\alpha = \beta = \gamma = 90^\circ$). There are three types of cubic Bravais lattices:
+	
+	##### A. Simple Cubic (SC) Lattice
+	* **Arrangement:** Lattice points (atoms) are located **only at the 8 corners** of the cube. Atoms touch each other along the cube edge.
+	* **Effective Number of Atoms ($Z$):** Each corner atom is shared by 8 adjacent unit cells ($\frac{1}{8}$ contribution each).
+	  $$Z = 8 \times \frac{1}{8} = 1$$
+	* **Lattice Constant ($a$) & Atomic Radius ($R$):** $a = 2R$
+	* **Coordination Number (CN):** **6** (each atom has 6 nearest neighbors).
+	* **Atomic Packing Factor (APF):**
+	  $$\text{APF} = \frac{1 \times \frac{4}{3}\pi R^3}{(2R)^3} = \frac{\pi}{6} \approx 0.524 \text{ (or } 52.4\%)$$
+	* **Example:** Polonium ($\text{Po}$).
+	
+	##### B. Body-Centered Cubic (BCC) Lattice
+	* **Arrangement:** Lattice points are located at the **8 corners** plus **1 additional point at the exact body center** of the cube. Atoms touch along the body diagonal.
+	* **Effective Number of Atoms ($Z$):**
+	  $$Z = \left(8 \times \frac{1}{8}\right) + (1 \times 1) = 2$$
+	* **Lattice Constant ($a$) & Atomic Radius ($R$):** The body diagonal length is $\sqrt{3}a = 4R$, so:
+	  $$a = \frac{4R}{\sqrt{3}}$$
+	* **Coordination Number (CN):** **8** (each corner atom is surrounded by 8 body-center atoms).
+	* **Atomic Packing Factor (APF):**
+	  $$\text{APF} = \frac{2 \times \frac{4}{3}\pi R^3}{\left(\frac{4R}{\sqrt{3}}\right)^3} = \frac{\sqrt{3}\pi}{8} \approx 0.680 \text{ (or } 68.0\%)$$
+	* **Examples:** Iron ($\alpha\text{-Fe}$), Sodium ($\text{Na}$), Tungsten ($\text{W}$), Chromium ($\text{Cr}$).
+	
+	##### C. Face-Centered Cubic (FCC) Lattice
+	* **Arrangement:** Lattice points are located at the **8 corners** plus **1 point at the center of each of the 6 faces**. Atoms touch along the face diagonal.
+	* **Effective Number of Atoms ($Z$):** Each face-centered atom is shared by 2 adjacent unit cells ($\frac{1}{2}$ contribution each).
+	  $$Z = \left(8 \times \frac{1}{8}\right) + \left(6 \times \frac{1}{2}\right) = 4$$
+	* **Lattice Constant ($a$) & Atomic Radius ($R$):** The face diagonal length is $\sqrt{2}a = 4R$, so:
+	  $$a = 2\sqrt{2}R$$
+	* **Coordination Number (CN):** **12** (highest packing density among cubic lattices).
+	* **Atomic Packing Factor (APF):**
+	  $$\text{APF} = \frac{4 \times \frac{4}{3}\pi R^3}{(2\sqrt{2}R)^3} = \frac{\sqrt{2}\pi}{6} \approx 0.740 \text{ (or } 74.0\%)$$
+	* **Examples:** Copper ($\text{Cu}$), Aluminum ($\text{Al}$), Gold ($\text{Au}$), Silver ($\text{Ag}$).
+	
+	---
+	
+	#### 3. Quick Summary Table
+	
+	| Property | Simple Cubic (SC) | Body-Centered Cubic (BCC) | Face-Centered Cubic (FCC) |
+	| :--- | :---: | :---: | :---: |
+	| **Cell Type** | Primitive | Non-primitive | Non-primitive |
+	| **Effective Atoms ($Z$)** | $1$ | $2$ | $4$ |
+	| **Relation ($a$ & $R$)** | $a = 2R$ | $a = \frac{4R}{\sqrt{3}}$ | $a = 2\sqrt{2}R$ |
+	| **Coordination Number** | $6$ | $8$ | $12$ |
+	| **Packing Factor (APF)** | $52.4\%$ | $68.0\%$ | $74.0\%$ |
+	| **Examples** | $\text{Po}$ | $\text{Fe, Na, W}$ | $\text{Cu, Al, Au, Ag}$ |
