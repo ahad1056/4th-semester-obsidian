@@ -9,8 +9,8 @@
 - `[Y20,Q1a,M3]` How is an ideal crystal or crystal structure formed? What is the difference between a crystal structure and crystal system?[^4]
 - `[Y20,Q1c,M3]` Show that 5-fold rotational symmetry is impossible in a lattice.[^5]
 - `[Y21,Q1c,M3]` What do you mean by lattice and basis? Explain simple cubic, body centered cubic, face centered cubic lattice structures.[^6]
-- `[Y22,Q1a,M3]` What is a unit cell in solid crystals? Distinguish between primitive and non-primitive unit cells with necessary figures.
-- `[Y22,Q2a,M2]` What are the conventional unit cells of two dimensional bravais lattices? Mention their characteristics.
+- `[Y22,Q1a,M3]` What is a unit cell in solid crystals? Distinguish between primitive and non-primitive unit cells with necessary figures.[^7]
+- `[Y22,Q2a,M2]` What are the conventional unit cells of two dimensional bravais lattices? Mention their characteristics. [^8]
 - `[Y23,Q1c,M3]` Explain the structure of simple cubic, body-centered cubic (BCC), and face-centered cubic (FCC) lattices.
 - `[Y23,Q2a,M1]` Distinguish between crystalline and amorphous solids with examples.
 - `[Y23,Q2b,M2]` Briefly explain the primary methods for repeating a fundamental group of atoms with figures.
@@ -393,3 +393,40 @@
 	| **Coordination Number** | $6$ | $8$ | $12$ |
 	| **Packing Factor (APF)** | $52.4\%$ | $68.0\%$ | $74.0\%$ |
 	| **Examples** | $\text{Po}$ | $\text{Fe, Na, W}$ | $\text{Cu, Al, Au, Ag}$ |
+
+[^7]: ### [Y22 | Q1a | 3 Marks] What is a unit cell in solid crystals? Distinguish between primitive and non-primitive unit cells with necessary figures.
+	
+	#### 1. Unit Cell in Solid Crystals
+	A **unit cell** is the smallest repeating three-dimensional structural unit of a crystal lattice. When repeated infinitely by parallel translations along the three crystallographic axes (without overlapping or leaving gaps), it generates the entire crystal lattice and retains all its structural and symmetry properties.
+	
+	A unit cell is completely characterized by six **lattice parameters**:
+	* **Edge lengths (interfacial vectors):** $a, b, c$
+	* **Interaxial angles:** $\alpha$ (between $b$ and $c$), $\beta$ (between $a$ and $c$), and $\gamma$ (between $a$ and $b$)
+	
+	Its volume is given by the scalar triple product of the translation vectors:
+	$$V = |\vec{a} \cdot (\vec{b} \times \vec{c})|$$
+	
+	---
+	
+	#### 2. Distinction Between Primitive and Non-Primitive Unit Cells
+	
+	| Feature | Primitive Unit Cell | Non-Primitive (Conventional) Unit Cell |
+	| :--- | :--- | :--- |
+	| **Effective Lattice Points ($Z$)** | Contains exactly **1** lattice point per unit cell. | Contains **more than 1** ($Z > 1$) lattice points per unit cell. |
+	| **Position of Lattice Points** | Lattice points are located **only at the 8 corners** of the cell. | Lattice points are located at the **8 corners as well as** at the body center, face centers, or base centers. |
+	| **Calculation Example** | **SC:** $Z = 8 \times \frac{1}{8} = 1$ | **BCC:** $Z = \left(8 \times \frac{1}{8}\right) + 1 = 2$<br>**FCC:** $Z = \left(8 \times \frac{1}{8}\right) + \left(6 \times \frac{1}{2}\right) = 4$ |
+	| **Volume** | Has the **minimum possible volume** ($V_{\min}$) for a given crystal lattice. | Has a volume that is an **integer multiple** ($V = n \cdot V_{\min}$, where $n > 1$) of the primitive cell volume. |
+	| **Crystal Symmetry** | May **not** always display the full geometric symmetry of the crystal lattice. | Usually chosen to clearly display the **full symmetry** of the crystal lattice. |
+	| **Examples** | Simple Cubic (**SC**), Wigner-Seitz cell. | Body-Centered Cubic (**BCC**), Face-Centered Cubic (**FCC**), Base-Centered. |
+	
+	---
+	
+	#### 3. Necessary Figures
+	
+	![[Solid State ANALYSED QUESTION-1797815154250.webp|355]]
+	![[Solid State ANALYSED QUESTION-1797815342993.webp|211]]
+	* **Figure (a) — Primitive Unit Cell (Simple Cubic, SC):** Lattice points lie strictly at the 8 corners. Each corner is shared by 8 adjacent cells ($\frac{1}{8}$ contribution each), giving an effective count of **$Z = 8 \times \frac{1}{8} = 1$**.
+	* **Figure (b) — Non-Primitive Unit Cell (Body-Centered Cubic, BCC):** Lattice points lie at the 8 corners plus 1 point entirely inside the body center, giving an effective count of **$Z = \left(8 \times \frac{1}{8}\right) + 1 = 2$**.
+	
+	> **Key Takeaway:** Every primitive cell is a unit cell with the minimum volume per lattice point, while a non-primitive cell encloses multiple lattice points to make the symmetry and geometry of the crystal easier to visualize.
+[^8]: 
