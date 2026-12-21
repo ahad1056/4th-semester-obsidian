@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "physics.md",
+                "file": "a..md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "physics"
+              "title": "a."
             }
           }
         ]
@@ -202,6 +202,8 @@
   },
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
+    "physics.md",
+    "a..md",
     "Kowshik.md",
     "Solid State ANALYSED QUESTION.md",
     "IMG_20261220_105855.webp",
@@ -222,7 +224,6 @@
     "suggestion-1797705163807.webp",
     "401 Solid state Electronics '3'/Miller indices.md",
     "401 Solid state Electronics '3'/Chapter 1 - Lattes Structure.md",
-    "physics.md",
     "Lab preparation.md",
     "Diffraction 6 problems.md",
     "CSE.md",
@@ -241,7 +242,6 @@
     "Assaingment2.md",
     "Sujoy.md",
     "Assaingment.md",
-    "Chemestry.md",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_interference_visualizer.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
     "ANIMATIONS AND HTML/diffraction_of_light_visualizer_fixed.html",
