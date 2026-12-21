@@ -12,7 +12,7 @@ class FootnoteModal extends Modal {
     onOpen() {
         const { contentEl, titleEl } = this;
         titleEl.setText(`ফুটনোট ${this.fnTitle}`);
-        contentEl.style.maxHeight = '60vh';
+        contentEl.style.maxHeight = '70vh';
         contentEl.style.overflowY = 'auto';
         contentEl.style.lineHeight = '1.6';
 
@@ -45,7 +45,6 @@ module.exports = class FootnotePopupPlugin extends Plugin {
             fnId = fnId.replace(/^#?fn-/, '').replace(/[\[\]^]/g, '').trim();
             if (!fnId) return;
 
-            // await করার আগেই স্ক্রল/জাম্প বন্ধ করা হচ্ছে
             e.preventDefault();
             e.stopPropagation();
             e.stopImmediatePropagation();
@@ -59,7 +58,8 @@ module.exports = class FootnotePopupPlugin extends Plugin {
     async openFootnote(fnId, activeFile) {
         const text = await this.app.vault.read(activeFile);
         const escapedId = fnId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const regex = new RegExp(`^\\[\\^${escapedId}\\]:\\s*([\\s\\S]*?)(?=\\n\\[\\^|\\n\\n|$)`, 'm');
+        // পরবর্তী ফুটনোট (যেমন [^22]:) বা ফাইলের শেষ পর্যন্ত পুরো লেখা নেবে
+        const regex = new RegExp(`^\\[\\^${escapedId}\\]:\\s*([\\s\\S]*?)(?=\\n\\[\\^[^\\]]+\\]:|$)`, 'm');
         const match = text.match(regex);
 
         if (match && match[1]) {
