@@ -1,0 +1,9 @@
+{
+  "id": "footnote-popup",
+  "name": "Mobile Footnote Popup",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Shows footnote previews in a popup box on tap.",
+  "author": "You",
+  "isDesktopOnly": false
+}

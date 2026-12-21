@@ -1898,4 +1898,5 @@ $$P(x + 1) = \frac{\lambda}{x + 1}\,P(x)$$
 ---
 **Tags:** #statistics #binomial-distribution #poisson-distribution #variance-derivation #recurrence-formula #limiting-distribution #class-notes
 
-# ahad
+# 20 December class 15
+![[IMG_20261220_105848.webp]]![[IMG_20261220_105855.webp]]![[IMG_20261220_105818.webp]]![[IMG_20261220_105809.webp]]![[IMG_20261220_105755.webp]]

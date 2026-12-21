@@ -9,5 +9,20 @@
   },
   "promptDelete": false,
   "readableLineLength": true,
-  "openBehavior": "file:Dashboard.md"
+  "openBehavior": "file:Dashboard.md",
+  "mobileToolbarCommands": [
+    "editor:undo",
+    "editor:redo",
+    "editor:attach-file",
+    "obsidian-footnotes:insert-autonumbered-footnote",
+    "editor:toggle-code",
+    "editor:toggle-blockquote",
+    "editor:insert-link",
+    "editor:toggle-bullet-list",
+    "editor:toggle-numbered-list",
+    "editor:toggle-checklist-status",
+    "editor:indent-list",
+    "editor:unindent-list",
+    "editor:configure-toolbar"
+  ]
 }
