@@ -10,10 +10,10 @@
 - `[Y20,Q1c,M3]` Show that 5-fold rotational symmetry is impossible in a lattice.[^5]
 - `[Y21,Q1c,M3]` What do you mean by lattice and basis? Explain simple cubic, body centered cubic, face centered cubic lattice structures.[^6]
 - `[Y22,Q1a,M3]` What is a unit cell in solid crystals? Distinguish between primitive and non-primitive unit cells with necessary figures.[^7]
-- `[Y22,Q2a,M2]` What are the conventional unit cells of two dimensional bravais lattices? Mention their characteristics. [^8]
-- `[Y23,Q1c,M3]` Explain the structure of simple cubic, body-centered cubic (BCC), and face-centered cubic (FCC) lattices.
-- `[Y23,Q2a,M1]` Distinguish between crystalline and amorphous solids with examples.
-- `[Y23,Q2b,M2]` Briefly explain the primary methods for repeating a fundamental group of atoms with figures.
+- `[Y22,Q2a,M2]` What are the conventional unit cells of two dimensional bravais lattices? Mention their characteristics.[^8]
+- `[Y23,Q1c,M3]` Explain the structure of simple cubic, body-centered cubic (BCC), and face-centered cubic (FCC) lattices.[^9]
+- `[Y23,Q2a,M1]` Distinguish between crystalline and amorphous solids with examples.[^10]
+- `[Y23,Q2b,M2]` Briefly explain the primary methods for repeating a fundamental group of atoms with figures.[^11]
 - `[Y23,Q2c,M3]` Write the characteristics of unit cells in three dimensional Bravais lattices.
 - `[Y23,Q2d,M3]` What do you understand by lattice and basis? Explain body centered and face centered cubic lattice structures with figures.
 - `[Y24,Q1a,M2]` What do you understand by symmetry in crystals? Describe different symmetry considerations in crystallography with suitable diagrams.
@@ -429,4 +429,170 @@
 	* **Figure (b) — Non-Primitive Unit Cell (Body-Centered Cubic, BCC):** Lattice points lie at the 8 corners plus 1 point entirely inside the body center, giving an effective count of **$Z = \left(8 \times \frac{1}{8}\right) + 1 = 2$**.
 	
 	> **Key Takeaway:** Every primitive cell is a unit cell with the minimum volume per lattice point, while a non-primitive cell encloses multiple lattice points to make the symmetry and geometry of the crystal easier to visualize.
-[^8]: 
+
+[^8]: ### [Y22 | Q2a | 2 Marks] What are the conventional unit cells of two-dimensional Bravais lattices? Mention their characteristics.
+	
+	In two-dimensional (2D) space, all possible periodic arrangements of lattice points are classified into **5 Bravais lattices** grouped under **4 crystal systems** (Oblique, Square, Hexagonal, and Rectangular).
+	
+	A 2D unit cell is defined by two translation vector magnitudes ($a, b$) and the angle ($\gamma$) between them.
+	
+	---
+	
+	#### Characteristics of the 5 Two-Dimensional Bravais Lattices
+	
+	| No. | Bravais Lattice | Crystal System | Cell Type | Effective Lattice Points ($Z$) | Edge Lengths | Interaxial Angle ($\gamma$) | Rotational Symmetry |
+	| :-: | :--- | :--- | :--- | :-: | :---: | :---: | :---: |
+	| **1** | **Oblique** | Oblique | Primitive ($p$) | $1$ | $a \neq b$ | $\gamma \neq 90^\circ$ (arbitrary) | 2-fold ($180^\circ$) |
+	| **2** | **Square** | Square | Primitive ($p$) | $1$ | $a = b$ | $\gamma = 90^\circ$ | 4-fold ($90^\circ$) |
+	| **3** | **Hexagonal** | Hexagonal | Primitive ($p$) | $1$ | $a = b$ | $\gamma = 120^\circ$ | 6-fold ($60^\circ$) |
+	| **4** | **Rectangular** | Rectangular | Primitive ($p$) | $1$ | $a \neq b$ | $\gamma = 90^\circ$ | 2-fold ($180^\circ$) |
+	| **5** | **Centered Rectangular** | Rectangular | Centered / Non-primitive ($c$) | $2$ | $a \neq b$ | $\gamma = 90^\circ$ | 2-fold ($180^\circ$) |
+	
+	---
+	
+	#### Brief Notes on the Conventional Unit Cells
+	1. **Oblique (Parallelogram):** The most general 2D lattice with unequal sides and an arbitrary angle ($\gamma \neq 90^\circ, 120^\circ$).
+	2. **Square:** Equal sides meeting at right angles; exhibits the highest 4-fold rotational symmetry about each point.
+	3. **Hexagonal (Rhombus):** Equal sides separated by $120^\circ$ (or $60^\circ$). Combining three such rhombic cells forms a regular hexagon around a central point.
+	4. **Rectangular (Simple):** Unequal sides meeting at right angles, with lattice points only at the 4 corners ($Z = 4 \times \frac{1}{4} = 1$).
+	5. **Centered Rectangular:** A non-primitive conventional cell with unequal sides at right angles, having lattice points at the 4 corners plus **1 additional point at the center** ($Z = 4 \times \frac{1}{4} + 1 = 2$). Its primitive cell is a rhombus, but the centered rectangle is chosen to clearly show the orthogonal symmetry.
+	
+	> **Key Takeaway:** Out of the 5 two-dimensional Bravais lattices, **4 are primitive** ($Z = 1$) and only **1 (Centered Rectangular) is non-primitive** ($Z = 2$).
+
+[^9]: ### [Y23 | Q1c | 3 Marks] Explain the structure of simple cubic, body-centered cubic (BCC), and face-centered cubic (FCC) lattices.
+	
+	In the **cubic crystal system**, the conventional unit cell has equal edge lengths ($a = b = c$) and mutually perpendicular interaxial angles ($\alpha = \beta = \gamma = 90^\circ$). Depending on the arrangement of lattice points (atoms), there are three cubic Bravais lattices:
+	
+	---
+	
+	#### 1. Simple Cubic (SC) Lattice
+	
+	* **Structure & Geometry:** Atoms (lattice points) are located **only at the 8 corners** of the cube. Adjacent corner atoms touch each other directly along the edges of the cube. It is a **primitive unit cell**.
+	* **Effective Number of Atoms ($Z$):** Each corner atom is shared by 8 adjacent unit cells ($\frac{1}{8}$ contribution per cell).
+	  $$Z = 8 \times \frac{1}{8} = 1$$
+	* **Lattice Constant ($a$) & Atomic Radius ($R$):** Since two corner atoms touch along an edge of length $a$:
+	  $$a = 2R \implies R = \frac{a}{2}$$
+	* **Nearest-Neighbor Distance ($d$):** $d = a = 2R$
+	* **Coordination Number (CN):** **6** (each atom has 6 equidistant nearest neighbors along the $\pm x, \pm y, \pm z$ axes).
+	* **Atomic Packing Factor (APF):**
+	  $$\text{APF} = \frac{Z \times \frac{4}{3}\pi R^3}{a^3} = \frac{1 \times \frac{4}{3}\pi R^3}{(2R)^3} = \frac{\pi}{6} \approx 0.524 \text{ (or } 52.4\%)$$
+	* **Void Space:** $100\% - 52.4\% = 47.6\%$ (loosely packed).
+	* **Example:** Polonium ($\text{Po}$) at room temperature.
+	
+	---
+	
+	#### 2. Body-Centered Cubic (BCC) Lattice
+	
+	* **Structure & Geometry:** Atoms are located at the **8 corners** of the cube plus **1 additional atom at the exact body center**. The corner atoms do *not* touch each other along the edges; instead, they touch the central atom along the **body diagonal**. It is a **non-primitive unit cell**.
+	* **Effective Number of Atoms ($Z$):** The 8 corner atoms contribute $\frac{1}{8}$ each, and the body-center atom lies entirely inside the cell (contribution $= 1$).
+	  $$Z = \left(8 \times \frac{1}{8}\right) + (1 \times 1) = 2$$
+	* **Lattice Constant ($a$) & Atomic Radius ($R$):** Along the body diagonal of length $\sqrt{3}a$, there is one full central atom and two half corner atoms ($4R$):
+	  $$\sqrt{3}a = 4R \implies a = \frac{4R}{\sqrt{3}}$$
+	* **Nearest-Neighbor Distance ($d$):** $d = \frac{\sqrt{3}}{2}a = 2R$
+	* **Coordination Number (CN):** **8** (each body-center atom is directly surrounded by 8 corner atoms).
+	* **Atomic Packing Factor (APF):**
+	  $$\text{APF} = \frac{2 \times \frac{4}{3}\pi R^3}{\left(\frac{4R}{\sqrt{3}}\right)^3} = \frac{\frac{8}{3}\pi R^3}{\frac{64}{3\sqrt{3}}R^3} = \frac{\sqrt{3}\pi}{8} \approx 0.680 \text{ (or } 68.0\%)$$
+	* **Void Space:** $100\% - 68.0\% = 32.0\%$.
+	* **Examples:** Iron ($\alpha\text{-Fe}$), Sodium ($\text{Na}$), Potassium ($\text{K}$), Chromium ($\text{Cr}$), Tungsten ($\text{W}$).
+	
+	---
+	
+	#### 3. Face-Centered Cubic (FCC) Lattice
+	
+	* **Structure & Geometry:** Atoms are located at the **8 corners** of the cube plus **1 atom at the center of each of the 6 faces**. Atoms touch each other along the **face diagonal**. It is a **non-primitive unit cell** and represents one of the closest possible packings of spheres.
+	* **Effective Number of Atoms ($Z$):** Each corner atom contributes $\frac{1}{8}$, and each face-centered atom is shared by 2 adjacent unit cells ($\frac{1}{2}$ contribution each).
+	  $$Z = \left(8 \times \frac{1}{8}\right) + \left(6 \times \frac{1}{2}\right) = 1 + 3 = 4$$
+	* **Lattice Constant ($a$) & Atomic Radius ($R$):** Along a face diagonal of length $\sqrt{2}a$, there is one full face-center atom and two half corner atoms ($4R$):
+	  $$\sqrt{2}a = 4R \implies a = \frac{4R}{\sqrt{2}} = 2\sqrt{2}R$$
+	* **Nearest-Neighbor Distance ($d$):** $d = \frac{a}{\sqrt{2}} = 2R$
+	* **Coordination Number (CN):** **12** (each atom has 4 nearest neighbors in each of the three mutually perpendicular planes: $xy$, $yz$, and $zx$).
+	* **Atomic Packing Factor (APF):**
+	  $$\text{APF} = \frac{4 \times \frac{4}{3}\pi R^3}{(2\sqrt{2}R)^3} = \frac{\frac{16}{3}\pi R^3}{16\sqrt{2}R^3} = \frac{\pi}{3\sqrt{2}} = \frac{\sqrt{2}\pi}{6} \approx 0.740 \text{ (or } 74.0\%)$$
+	* **Void Space:** $100\% - 74.0\% = 26.0\%$ (most densely packed cubic lattice).
+	* **Examples:** Copper ($\text{Cu}$), Aluminum ($\text{Al}$), Gold ($\text{Au}$), Silver ($\text{Ag}$), Nickel ($\text{Ni}$).
+	
+	---
+	
+	#### Comparison Summary
+	
+	| Property | Simple Cubic (SC) | Body-Centered Cubic (BCC) | Face-Centered Cubic (FCC) |
+	| :--- | :---: | :---: | :---: |
+	| **Cell Type** | Primitive | Non-primitive | Non-primitive |
+	| **Atomic Touching Direction** | Cube edge | Body diagonal | Face diagonal |
+	| **Effective Atoms ($Z$)** | $1$ | $2$ | $4$ |
+	| **Relation ($a$ & $R$)** | $a = 2R$ | $a = \frac{4R}{\sqrt{3}}$ | $a = 2\sqrt{2}R$ |
+	| **Nearest-Neighbor Distance ($d$)** | $a$ | $\frac{\sqrt{3}}{2}a$ | $\frac{a}{\sqrt{2}}$ |
+	| **Coordination Number (CN)** | $6$ | $8$ | $12$ |
+	| **Packing Factor (APF)** | $52.4\%$ | $68.0\%$ | $74.0\%$ |
+	| **Examples** | $\text{Po}$ | $\text{Fe, Na, Cr, W}$ | $\text{Cu, Al, Au, Ag}$ |
+
+[^10]: ### [Y23 | Q2a | 1 Mark] Distinguish between crystalline and amorphous solids with examples.
+	
+	| Feature | Crystalline Solids | Amorphous Solids |
+	| :--- | :--- | :--- |
+	| **Atomic Arrangement** | Atoms/ions are arranged in a **regular, repeating 3D pattern** (long-range order). | Atoms/molecules are arranged **randomly** (short-range order only). |
+	| **Melting Point** | Have a **sharp, definite** melting point. | Melt gradually over a **range of temperatures**. |
+	| **Physical Properties** | **Anisotropic** (properties like conductivity and refractive index vary with direction). | **Isotropic** (properties are identical in all directions). |
+	| **Examples** | **NaCl**, **Diamond**, **Quartz**, metals (Fe, Cu). | **Glass**, **Rubber**, **Plastic**, **Fused silica**. |
+
+
+
+[^11]: ### [Y23 | Q2b | 2 Marks] Briefly explain the primary methods for repeating a fundamental group of atoms with figures.
+	
+	In crystallography, a crystal structure is built by repeating a fundamental group of atoms (the **basis** or **motif**) throughout space. There are **four primary symmetry operations** (methods) used to repeat this fundamental group:
+	
+	---
+	
+	#### 1. Translation
+	* The fundamental group of atoms is shifted (displaced) along a straight line by a constant distance without rotating or flipping it.
+	* Mathematically, the displacement is given by the lattice translation vector:
+	  $$\vec{T} = n_1\vec{a} + n_2\vec{b} + n_3\vec{c}$$
+	* This is the most basic operation required to generate a periodic space lattice.
+	
+	```text
+	   (p) ----> (p) ----> (p) ----> (p)
+	        a         a         a
+	```
+	
+	---
+	
+	#### 2. Rotation
+	* The group of atoms is rotated about an imaginary axis (the **axis of symmetry**) through an angle $\theta = \frac{360^\circ}{n}$, where $n$ is the fold of symmetry.
+	* In a periodic crystal lattice, only **1-, 2-, 3-, 4-, and 6-fold** rotations are allowed (5-fold is forbidden).
+	
+	```text
+	        (d)
+	         |
+	   (p) --•-- (b)      [4-fold rotation, θ = 90°]
+	         |
+	        (q)
+	```
+	
+	---
+	
+	#### 3. Reflection (Mirror Symmetry)
+	* The group of atoms is reflected across an imaginary plane (the **mirror plane**, $m$) so that one side is the exact mirror image of the other, just like a left hand and a right hand.
+	* Every atom at perpendicular distance $d$ on one side has an identical image at distance $d$ on the opposite side.
+	
+	```text
+	        |  (Mirror Plane, m)
+	   (b)  |  (d)
+	        |
+	   < d >|< d >
+	```
+	
+	---
+	
+	#### 4. Inversion (Center of Symmetry)
+	* Every atom in the group is projected through a fixed central point (the **center of inversion**, $i$) to an equal distance on the exact opposite side.
+	* In Cartesian coordinates, a point $(x, y, z)$ maps to $(-x, -y, -z)$.
+	
+	```text
+	   (p)
+	      \
+	       •  (Inversion Center, i)
+	        \
+	        (d)
+	```
+	
+	> **Note:** In 3D crystals, combining these primary operations also produces compound operations such as **screw axes** (rotation + translation) and **glide planes** (reflection + translation).
