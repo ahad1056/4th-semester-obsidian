@@ -3,8 +3,8 @@
 ## 💎 MODULE 1: Crystal Structure & Bonding in Crystal
 
 ### 🔹 Unit Cell, Lattices, & Symmetry
-- `[Y18,Q1a,M2]` Distinguish between primitive cell and non primitive cell.
-- `[Y19,Q1a,M3]` How is an ideal crystal or crystal structure formed? Write short notes on primitive unit cell and Wigner-Seitz primitive cell.
+- `[Y18,Q1a,M2]` Distinguish between primitive cell and non primitive cell.[^1]
+- `[Y19,Q1a,M3]` How is an ideal crystal or crystal structure formed? Write short notes on primitive unit cell and Wigner-Seitz primitive cell. [^2]
 - `[Y19,Q2a,M1.5]` Draw a plane lattice and indicate two kinds of double cells and one triple cells in that lattice.
 - `[Y20,Q1a,M3]` How is an ideal crystal or crystal structure formed? What is the difference between a crystal structure and crystal system?
 - `[Y20,Q1c,M3]` Show that 5-fold rotational symmetry is impossible in a lattice.
@@ -233,3 +233,57 @@
 - `[Y24,Q8c,M3]` Using Shockley's equation sketch the transfer characteristics for a p-channel enhancement-type MOSFET device with 𝐼𝐷𝑆𝑆 = 4 mA and 𝑉𝑝 = 3 V.
 - `[Y24,Q8d,M2]` What do you understand by the term MOS scaling? Explain how scaling influences threshold voltage and leakage currents.
 - 
+
+[^1]: ### [Y18 | Q1a | 2 Marks] Distinguish between primitive cell and non-primitive cell.
+	
+	A **unit cell** is the smallest repeating structural unit of a crystal lattice. Depending on the number and position of lattice points it contains, it is classified into two types:
+	
+	| Feature                        | Primitive Cell                                                               | Non-Primitive Cell                                                                                             |
+	| :----------------------------- | :--------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------- |
+	| **Number of Lattice Points**   | Contains exactly **one (1)** effective lattice point per unit cell.          | Contains **more than one (>1)** effective lattice point per unit cell.                                         |
+	| **Position of Lattice Points** | Lattice points are located **only at the corners** of the cell.              | Lattice points are located at the **corners as well as** at the body center, face centers, or base centers.    |
+	| **Volume**                     | Has the **minimum possible volume** ($V_{min}$) for a given crystal lattice. | Has a volume that is an **integer multiple** ($n \times V_{min}$, where $n > 1$) of the primitive cell volume. |
+	| **Crystal Symmetry**           | May **not** always display the full symmetry of the crystal lattice.         | Usually chosen to clearly display the **full symmetry** of the crystal lattice.                                |
+	| **Examples**                   | Simple Cubic (**SC**), Wigner-Seitz cell.                                    | Body-Centered Cubic (**BCC**, 2 points), Face-Centered Cubic (**FCC**, 4 points).                              |
+	
+	> **Key Takeaway:** Every lattice has a unique minimum volume per lattice point; a primitive cell encloses exactly one lattice point, while a non-primitive cell encloses multiple lattice points to make the crystal geometry easier to visualize.
+
+[^2]: ### [Y19 | Q1a | 3 Marks] How is an ideal crystal or crystal structure formed? Write short notes on primitive unit cell and Wigner-Seitz primitive cell.
+	
+	#### 1. Formation of an Ideal Crystal (Crystal Structure)
+	An **ideal crystal** is formed by the periodic, infinite repetition of identical structural units in three-dimensional space. Mathematically and physically, it is formed by attaching a **basis** to every point of a **space lattice**.
+	
+	$$\text{Space Lattice} + \text{Basis} = \text{Crystal Structure}$$
+	
+	* **Space Lattice:** An infinite array of imaginary geometric points in space such that every point has identical surroundings. Any lattice point can be reached from an origin by the translation vector:
+	  $$\vec{T} = n_1\vec{a} + n_2\vec{b} + n_3\vec{c}$$
+	  where $n_1, n_2, n_3$ are integers and $\vec{a}, \vec{b}, \vec{c}$ are fundamental translation vectors.
+	* **Basis:** A single atom or a group of atoms identical in composition, arrangement, and orientation attached to each lattice point.
+	
+	When the exact same basis is placed identically at every point of the space lattice, an **ideal crystal structure** is formed.
+	
+	---
+	
+	#### 2. Primitive Unit Cell
+	A **primitive unit cell** is the smallest possible unit cell that can completely fill the entire space lattice when repeated by lattice translation vectors without overlapping or leaving gaps.
+	
+	* **Lattice Points:** Contains effectively **only one (1)** lattice point per cell (located strictly at the corners; each of the 8 corners contributes $\frac{1}{8}$, so $8 \times \frac{1}{8} = 1$).
+	* **Minimum Volume:** It has the minimum possible volume for a given lattice, given by the scalar triple product of the primitive translation vectors:
+	  $$V_p = |\vec{a} \cdot (\vec{b} \times \vec{c})|$$
+	* **Uniqueness:** A lattice can have multiple choices of primitive cells (all having the same minimum volume), though they may not always display the full symmetry of the crystal.
+	* **Example:** Simple Cubic (**SC**) unit cell.
+	
+	---
+	
+	#### 3. Wigner-Seitz Primitive Cell
+	The **Wigner-Seitz cell** is a special type of primitive cell defined around a single lattice point such that **every point inside the cell is closer to that central lattice point than to any other lattice point**.
+	
+	**Steps to Construct a Wigner-Seitz Cell:**
+	1. Choose any lattice point as the **origin** and draw straight lines connecting it to all its neighboring lattice points.
+	2. At the **midpoint** of each connecting line, draw a plane (or a line in 2D) perpendicular to that line (called a **perpendicular bisector plane**).
+	3. The smallest enclosed polyhedral volume (or polygon in 2D) surrounding the origin is the **Wigner-Seitz primitive cell**.
+	
+	* **Key Properties:**
+	  * Always contains **one (1)** lattice point (located at its center rather than corners).
+	  * Always exhibits the **full point symmetry** of the crystal lattice.
+	  * Used in solid-state physics to define the **First Brillouin Zone** (which is simply the Wigner-Seitz cell in the reciprocal lattice).
