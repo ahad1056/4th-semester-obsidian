@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard.md",
+                "file": "English practice.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Dashboard"
+              "title": "English practice"
             }
           },
           {
@@ -191,13 +191,14 @@
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
       "bases:Create new base": false,
-      "obsidian-git:Open Git source control": false
+      "obsidian-git:Open Git source control": false,
+      "obsidian-excalidraw-plugin:New drawing": false
     }
   },
   "active": "7049c109541acbd1",
   "lastOpenFiles": [
-    "401 Solid state Electronics '3'/solid state electronics.md",
     "Dashboard.md",
+    "401 Solid state Electronics '3'/solid state electronics.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "Solid State ANALYSED QUESTION.md",
     "401 Solid state Electronics '3'/Miller indices.md",

@@ -598,3 +598,4 @@
 	```
 	
 	> **Note:** In 3D crystals, combining these primary operations also produces compound operations such as **screw axes** (rotation + translation) and **glide planes** (reflection + translation).
+[^12]: 

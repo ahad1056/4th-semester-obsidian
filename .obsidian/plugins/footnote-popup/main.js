@@ -23,15 +23,15 @@ class FootnoteModal extends Modal {
         titleEl.setText(`ফুটনোট ${this.fnTitle}`);
         titleEl.style.flexShrink = '0';
 
-        // শুধু ভেতরের লেখার অংশটি আঙুল দিয়ে স্মুথভাবে স্ক্রল করার জন্য
+        // উপরে-নিচে এবং ডানে-বামে দুই দিকেই স্মুথভাবে স্ক্রল করার জন্য
         Object.assign(contentEl.style, {
             flex: '1 1 auto',
             minHeight: '0',
             overflowY: 'auto',
-            overflowX: 'hidden',
+            overflowX: 'auto',
             webkitOverflowScrolling: 'touch',
             overscrollBehavior: 'contain',
-            touchAction: 'pan-y',
+            touchAction: 'pan-x pan-y',
             paddingRight: '6px',
             lineHeight: '1.6',
         });
