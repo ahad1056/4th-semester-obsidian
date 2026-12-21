@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard.md",
+                "file": "physics.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Dashboard"
+              "title": "physics"
             }
           },
           {
@@ -175,8 +175,8 @@
         "state": {
           "type": "git-view",
           "state": {},
-          "icon": "lucide-ghost",
-          "title": "git-view"
+          "icon": "git-pull-request",
+          "title": "Source Control"
         }
       }
     ],
@@ -197,10 +197,11 @@
   },
   "active": "7049c109541acbd1",
   "lastOpenFiles": [
+    "ANIMATIONS AND HTML/electromagnetic_wave_spectrum_visualizer_obsidian_ready.html",
     "physics.md",
-    "CT3.md",
     "Kowshik.md",
     "Dashboard.md",
+    "CT3.md",
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
     "401 Solid state Electronics '3'/solid state electronics.md",
@@ -234,10 +235,8 @@
     "Assaingment2.md",
     "Assaingment.md",
     "491 Professional Law and Ethics '3'/491 Professional Law and Ethics - Course Index.md",
-    "LAW daily class notes.md",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_interference_visualizer.html",
-    "ANIMATIONS AND HTML/electromagnetic_wave_spectrum_visualizer_obsidian_ready.html",
     "ANIMATIONS AND HTML/diffraction_of_light_visualizer_fixed.html",
     "ANIMATIONS AND HTML/diffraction_of_light_interference_comparison_visualizer.html",
     "ANIMATIONS AND HTML/shm_clean_interactive_visualizer_obsidian_ready.html",
