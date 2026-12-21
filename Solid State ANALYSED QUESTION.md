@@ -5,9 +5,9 @@
 ### 🔹 Unit Cell, Lattices, & Symmetry
 - `[Y18,Q1a,M2]` Distinguish between primitive cell and non primitive cell.[^1]
 - `[Y19,Q1a,M3]` How is an ideal crystal or crystal structure formed? Write short notes on primitive unit cell and Wigner-Seitz primitive cell. [^2]
-- `[Y19,Q2a,M1.5]` Draw a plane lattice and indicate two kinds of double cells and one triple cells in that lattice.
-- `[Y20,Q1a,M3]` How is an ideal crystal or crystal structure formed? What is the difference between a crystal structure and crystal system?
-- `[Y20,Q1c,M3]` Show that 5-fold rotational symmetry is impossible in a lattice.
+- `[Y19,Q2a,M1.5]` Draw a plane lattice and indicate two kinds of double cells and one triple cells in that lattice.[^3]
+- `[Y20,Q1a,M3]` How is an ideal crystal or crystal structure formed? What is the difference between a crystal structure and crystal system?[^4]
+- `[Y20,Q1c,M3]` Show that 5-fold rotational symmetry is impossible in a lattice.[^5]
 - `[Y21,Q1c,M3]` What do you mean by lattice and basis? Explain simple cubic, body centered cubic, face centered cubic lattice structures.
 - `[Y22,Q1a,M3]` What is a unit cell in solid crystals? Distinguish between primitive and non-primitive unit cells with necessary figures.
 - `[Y22,Q2a,M2]` What are the conventional unit cells of two dimensional bravais lattices? Mention their characteristics.
@@ -248,6 +248,7 @@
 	
 	> **Key Takeaway:** Every lattice has a unique minimum volume per lattice point; a primitive cell encloses exactly one lattice point, while a non-primitive cell encloses multiple lattice points to make the crystal geometry easier to visualize.
 
+
 [^2]: ### [Y19 | Q1a | 3 Marks] How is an ideal crystal or crystal structure formed? Write short notes on primitive unit cell and Wigner-Seitz primitive cell.
 	
 	#### 1. Formation of an Ideal Crystal (Crystal Structure)
@@ -287,3 +288,47 @@
 	  * Always contains **one (1)** lattice point (located at its center rather than corners).
 	  * Always exhibits the **full point symmetry** of the crystal lattice.
 	  * Used in solid-state physics to define the **First Brillouin Zone** (which is simply the Wigner-Seitz cell in the reciprocal lattice).
+
+
+[^3]: ### [Y19 | Q2a | 1.5 Marks] Draw a plane lattice and indicate two kinds of double cells and one triple cell in that lattice.
+	
+	#### 1. Concept
+	In a 2D plane lattice, the multiplicity of a unit cell is determined by the **effective number of lattice points ($n$)** inside it (or the ratio of its area to the primitive cell area $A_p$):
+	* **Double Cell ($n = 2$):** Area $= 2A_p$
+	* **Triple Cell ($n = 3$):** Area $= 3A_p$
+	
+	---
+	
+	#### 2. Plane Lattice Diagram
+	
+    ![[Solid State ANALYSED QUESTION-1797814178786.webp|296]] 
+
+[^4]: ### [Y20 | Q1a | 3 Marks] How is an ideal crystal or crystal structure formed? What is the difference between a crystal structure and a crystal system?
+	
+	#### 1. Formation of an Ideal Crystal (Crystal Structure)
+	An **ideal crystal** is formed by the infinite, perfectly periodic repetition of identical structural units in three-dimensional space without any defects or impurities. Physically, it is constructed by attaching an identical **basis** to every point of a **space lattice**.
+	
+	$$\text{Space Lattice} + \text{Basis} = \text{Crystal Structure}$$
+	
+	* **Space Lattice:** An infinite array of imaginary geometric points in 3D space where every point has an identical environment. Any lattice point can be located from an origin by the translation vector:
+	  $$\vec{T} = n_1\vec{a} + n_2\vec{b} + n_3\vec{c}$$
+	  where $n_1, n_2, n_3$ are integers and $\vec{a}, \vec{b}, \vec{c}$ are fundamental translation vectors.
+	* **Basis:** A single atom or a group of atoms identical in chemical composition, arrangement, and orientation attached to each lattice point.
+	
+	When the exact same basis is placed in the exact same orientation at every point of the space lattice, an **ideal crystal structure** is formed.
+	
+	---
+	
+	#### 2. Difference Between Crystal Structure and Crystal System
+	
+	| Feature | Crystal Structure | Crystal System |
+	| :--- | :--- | :--- |
+	| **Definition** | The actual **3D arrangement of atoms, ions, or molecules** inside a crystal (Space Lattice + Basis). | A **geometric category** used to classify crystal lattices based on their unit cell symmetry and shape. |
+	| **Determined By** | Both the **space lattice** and the **basis** (type, number, and position of atoms). | Only the **unit cell parameters**—edge lengths ($a, b, c$) and interfacial angles ($\alpha, \beta, \gamma$). |
+	| **Role of Atoms** | Directly specifies **where the actual atoms are located** and how they are bonded. | Deals purely with the **symmetry and geometry** of the empty lattice framework; ignores atomic species. |
+	| **Total Number** | **Thousands** of distinct crystal structures exist in nature (and new ones can be synthesized). | Exactly **7 crystal systems** exist in 3D space (which contain 14 Bravais lattices). |
+	| **Examples** | **NaCl** (rock salt), **Diamond cubic**, **CsCl**, **Zinc blende**, **HCP** (magnesium). | **Cubic**, **Tetragonal**, **Orthorhombic**, **Hexagonal**, **Trigonal (Rhombohedral)**, **Monoclinic**, **Triclinic**. |
+	
+	> **Key Takeaway:** Multiple different **crystal structures** can belong to the same **crystal system**. For example, simple cubic Polonium (Po), NaCl, and Diamond all have different atomic arrangements (**crystal structures**), yet all of them belong to the **Cubic crystal system** ($a = b = c,\ \alpha = \beta = \gamma = 90^\circ$).
+
+[^5]: 
