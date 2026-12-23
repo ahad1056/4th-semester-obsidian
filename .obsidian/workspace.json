@@ -11,10 +11,14 @@
             "id": "9ad915f745b307b8",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "IHCP test.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "IHCP test"
             }
           }
         ]
@@ -198,6 +202,10 @@
   },
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
+    "bis data - Sheet1.pdf",
+    "cole_cole_plot_paper.pdf",
+    "BIS.md",
+    "IHCP test.md",
     "Dashboard.md",
     "physics.md",
     "a..md",
@@ -235,15 +243,11 @@
     "stat Importent math.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "CT1.md",
-    "Assaingment2.md",
-    "Sujoy.md",
-    "Assaingment.md",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_interference_visualizer.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
     "ANIMATIONS AND HTML/diffraction_of_light_visualizer_fixed.html",
     "ANIMATIONS AND HTML/diffraction_of_light_interference_comparison_visualizer.html",
     "Untitled.canvas",
-    "ANIMATIONS AND HTML/melde_s_apparatus_interactive_visualizer_obsidian_ready.html",
-    "ANIMATIONS AND HTML/shm_clean_interactive_visualizer_obsidian_ready.html"
+    "ANIMATIONS AND HTML/melde_s_apparatus_interactive_visualizer_obsidian_ready.html"
   ]
 }
