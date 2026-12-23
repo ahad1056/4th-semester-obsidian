@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Demodulation.md",
+                "file": "Lab 1.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Demodulation"
+              "title": "Lab 1"
             }
           },
           {
@@ -222,8 +222,8 @@
   },
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
-    "Lab 1.md",
     "Demodulation.md",
+    "Lab 1.md",
     "Lab 2.md",
     "Communication Lab.md",
     "Lab 4.md",
