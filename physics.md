@@ -3,7 +3,7 @@
 
 [[Lab preparation]]
 [[Diffraction 6 problems]]
-
+[[CT3]] 
 ## Oscillation (Simple Harmonic Motion)
 
 ### Displacement, Velocity & Acceleration
