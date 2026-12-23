@@ -179,8 +179,71 @@ subplot(3,1,2); plot(t, r);  title('After Multiplying with Carrier (r = s.*c)');
 subplot(3,1,3); plot(t, mr); title('After Low-Pass Filter (Recovered Signal mr)');
 ```
 
+
+
+
+---
+## Demodulation Syntax — Step-by-Step Guide (Filter Analogy)
+
+> [!info] **Core Idea**
+> Demodulation separates the **original low-frequency message signal ($f_m$)** from the **unwanted high-frequency component ($2f_c$)** using a **Low-Pass Filter (LPF)**—just like a sieve that lets small grains pass and blocks large ones.
+
+```matlab
+r = s.*c;                % Step 1: Mix signal with carrier (message + 2*fc)
+Wn = (2*fm)/(fs/2);      % Step 2: Set normalized cutoff frequency (40 / 4000 = 0.01)
+[b, a] = butter(1, Wn);  % Step 3: Design the Low-Pass Filter
+mr = filter(b, a, r);    % Step 4: Apply the filter to recover the clean message
+```
+
 ---
 
+### Step 1: `r = s.*c;` (`creates message + 2*fc`)
+- **`fm = 20 Hz` (Message):** Low-frequency wave carrying the actual information.
+- **`fc = 500 Hz` (Carrier):** High-frequency wave used for long-distance transmission.
+- Multiplying the modulated signal (`s`) by the carrier (`c`) again applies the trigonometric identity $\cos^2\theta = \frac{1 + \cos 2\theta}{2}$, splitting `r` into two main components:
+  1. **Low-frequency message:** $20\text{ Hz}$ *(desired signal)*
+  2. **Double-carrier frequency:** $2 \times f_c = 2 \times 500 = 1000\text{ Hz}$ *(unwanted high-frequency component)*
+
+---
+
+### Step 2: `Wn = (2*fm)/(fs/2);` (Cutoff & Nyquist Frequency)
+To keep **$20\text{ Hz}$** and remove **$1000\text{ Hz}$**, we define a frequency limit for the filter:
+
+- **Cutoff Frequency ($2 \times f_m = 40\text{ Hz}$):** The threshold of the filter. *Frequencies below 40 Hz pass through; frequencies above 40 Hz are attenuated.*
+- **Nyquist Frequency ($f_s / 2 = 4000\text{ Hz}$):** With a sampling rate of `fs = 8000 Hz`, the highest frequency the system can represent without aliasing is half of `fs` (`8000 / 2 = 4000 Hz`).
+- **Normalized Cutoff (`Wn`):** MATLAB expects the cutoff frequency as a fraction of the Nyquist frequency ($0 < W_n < 1$) rather than in Hz:
+  $$W_n = \frac{40}{4000} = 0.01$$
+
+---
+
+### Step 3: `[b, a] = butter(1, Wn);` (Designing the Filter)
+> [!note] **Important**
+> This line **only designs the filter**—no signal has been filtered yet.
+
+- **`butter`:** MATLAB function for designing a Butterworth Low-Pass Filter.
+- **`1` (Order):** Filter order (a 1st-order filter behaves like a basic RC low-pass filter).
+- **`Wn` (`0.01`):** Normalized cutoff frequency (corresponding to 40 Hz).
+- **`b` & `a`:** Vectors storing the filter's mathematical transfer function coefficients (numerator `b` and denominator `a`).
+
+---
+
+### Step 4: `mr = filter(b, a, r);` (Applying the Filter)
+Now the actual filtering takes place:
+- **`r`:** Combined signal (`20 Hz` message + `1000 Hz` unwanted component).
+- **`b, a`:** The Butterworth filter designed in Step 3.
+- **Output (`mr`):** The `1000 Hz` component is blocked, leaving the recovered **`20 Hz` message signal** stored in `mr`.
+
+---
+
+### Quick Revision Table
+
+| MATLAB Line | Simple Meaning | Academic Term |
+| :--- | :--- | :--- |
+| `r = s.*c;` | Separates the message (20 Hz) and high-freq term (1000 Hz) | Product Detector / Mixing |
+| `Wn = (2*fm)/(fs/2);` | Sets the filter limit as a ratio (0.01) | Normalized Cutoff Frequency |
+| `[b, a] = butter(1, Wn);` | Creates the filter formula (no filtering yet) | 1st-Order Butterworth LPF Design |
+| `mr = filter(b, a, r);` | Passes `r` through the filter to get the clean message | Digital Low-Pass Filtering |
+---
 ## 7. Quick Viva & Exam Questions
 
 > [!question] **Q1: Why is `s1.*c` used instead of `s1*c`?**
