@@ -13,15 +13,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Lab 1.md",
-                "mode": "preview",
+                "file": "Lab 2.md",
+                "mode": "source",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Lab 1"
+              "title": "Lab 2"
             }
           },
           {
@@ -222,10 +222,10 @@
   },
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
-    "Demodulation.md",
-    "Lab 1.md",
-    "Lab 2.md",
     "Communication Lab.md",
+    "Lab 1.md",
+    "Demodulation.md",
+    "Lab 2.md",
     "Lab 4.md",
     "Lab 3.md",
     "403 Communication system '3+1'/Communication system.md",
