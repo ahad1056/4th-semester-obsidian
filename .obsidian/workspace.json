@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Lab 1.md",
+                "file": "Lab 2.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Lab 1"
+              "title": "Lab 2"
             }
           }
         ]
@@ -205,6 +205,7 @@
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
     "Communication Lab.md",
+    "Lab 2.md",
     "Lab 1.md",
     "403 Communication system '3+1'/Communication system.md",
     "Dashboard.md",
@@ -245,7 +246,6 @@
     "ANIMATIONS AND HTML/diffraction theory.html",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer (1).html",
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
-    "Stat Daily Class Note.md",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_interference_visualizer.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
     "ANIMATIONS AND HTML/diffraction_of_light_visualizer_fixed.html",
