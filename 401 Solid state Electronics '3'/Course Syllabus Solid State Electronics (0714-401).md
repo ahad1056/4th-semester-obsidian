@@ -34,7 +34,7 @@
 ## ⚡ MODULE 3: Free Electron Theory & Band Theory of Solid
 - [x] Schrödinger Drude-Lorentz theory, Application of classical free electron theory ✅ 2026-12-23
 - [ ] Maxwell-Boltzmann distribution, Thermionic emission
-- [ ] Fermi-Dirac and Bose-Einstein distribution functions
+- [x] Fermi-Dirac and Bose-Einstein distribution functions ✅ 2026-12-23
 - [ ] Equilibrium carrier concentrations, Equilibrium thermal generation, Intrinsic carrier concentration, Fermi level
 - [ ] Dopants, Extrinsic semiconductors, Statistics of donors and acceptors
 - [x] Drift current, Electrical mobility, Carrier scattering, Diffusion, Hall effect ✅ 2026-12-23
