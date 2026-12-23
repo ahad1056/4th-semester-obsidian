@@ -14,7 +14,7 @@
 - `[Y23,Q1c,M3]` Explain the structure of simple cubic, body-centered cubic (BCC), and face-centered cubic (FCC) lattices.[^9]
 - `[Y23,Q2a,M1]` Distinguish between crystalline and amorphous solids with examples.[^10]
 - `[Y23,Q2b,M2]` Briefly explain the primary methods for repeating a fundamental group of atoms with figures.[^11]
-- `[Y23,Q2c,M3]` Write the characteristics of unit cells in three dimensional Bravais lattices.
+- `[Y23,Q2c,M3]` Write the characteristics of unit cells in three dimensional Bravais lattices.[^12]
 - `[Y23,Q2d,M3]` What do you understand by lattice and basis? Explain body centered and face centered cubic lattice structures with figures.
 - `[Y24,Q1a,M2]` What do you understand by symmetry in crystals? Describe different symmetry considerations in crystallography with suitable diagrams.
 - `[Y24,Q1c,M2]` Define lattice and basis in crystallography. How does the combination of lattice and basis describe the complete crystal structure?
@@ -597,4 +597,46 @@
 	        (d)
 	```
 	
+<<<<<<< HEAD
+	> **Note:** In 3D crystals, combining these primary operations also produces compound operations such as **screw axes** (rotation + translation) and **glide planes** (reflection + translation).
+
+[^12]: ### [Y23 | Q2c | 3 Marks] Write the characteristics of unit cells in three-dimensional Bravais lattices.
+	
+	In three-dimensional (3D) space, all possible periodic arrangements of lattice points are classified into **14 Bravais lattices** grouped under **7 crystal systems**. Each unit cell is completely characterized by six **lattice parameters**: three edge lengths ($a, b, c$) and three interaxial angles ($\alpha, \beta, \gamma$).
+	
+	---
+	
+	#### 1. Types of Unit Cell Centering
+	The 14 Bravais lattices are built using four basic centering notations:
+	* **P (Primitive / Simple):** Lattice points only at the 8 corners ($Z = 1$).
+	* **I (Body-Centered):** Lattice points at the 8 corners + 1 at the body center ($Z = 2$).
+	* **F (Face-Centered):** Lattice points at the 8 corners + 6 at the face centers ($Z = 4$).
+	* **C (Base-Centered / End-Centered):** Lattice points at the 8 corners + 2 at the centers of one pair of opposite faces ($Z = 2$).
+	
+	---
+	
+	#### 2. Characteristics of the 7 Crystal Systems and 14 Bravais Lattices
+	
+	| No. | Crystal System | Number of Bravais Lattices | Lattice Types | Edge Lengths | Interaxial Angles | Examples |
+	| :-: | :--- | :-: | :---: | :---: | :---: | :--- |
+	| **1** | **Cubic** | 3 | P, I, F | $a = b = c$ | $\alpha = \beta = \gamma = 90^\circ$ | $\text{NaCl, Cu, Fe, Polonium}$ |
+	| **2** | **Tetragonal** | 2 | P, I | $a = b \neq c$ | $\alpha = \beta = \gamma = 90^\circ$ | White tin ($\text{Sn}$), $\text{TiO}_2$ |
+	| **3** | **Orthorhombic** | 4 | P, C, I, F | $a \neq b \neq c$ | $\alpha = \beta = \gamma = 90^\circ$ | Rhombic sulfur, $\text{BaSO}_4, \text{KNO}_3$ |
+	| **4** | **Hexagonal** | 1 | P | $a = b \neq c$ | $\alpha = \beta = 90^\circ,\ \gamma = 120^\circ$ | Graphite, $\text{Zn, Mg}$ |
+	| **5** | **Trigonal (Rhombohedral)** | 1 | P (R) | $a = b = c$ | $\alpha = \beta = \gamma \neq 90^\circ$ | Calcite ($\text{CaCO}_3$), $\text{Bi}$ |
+	| **6** | **Monoclinic** | 2 | P, C | $a \neq b \neq c$ | $\alpha = \gamma = 90^\circ \neq \beta$ | Monoclinic sulfur, Gypsum |
+	| **7** | **Triclinic** | 1 | P | $a \neq b \neq c$ | $\alpha \neq \beta \neq \gamma \neq 90^\circ$ | $\text{K}_2\text{Cr}_2\text{O}_7,\ \text{CuSO}_4\cdot 5\text{H}_2\text{O}$ |
+	
+	---
+	
+	#### 3. Key Structural Observations
+	* **Most Symmetric System:** The **Cubic** system possesses the highest symmetry ($a = b = c$ and all angles $90^\circ$).
+	* **Least Symmetric System:** The **Triclinic** system has the lowest symmetry (all edges unequal and no right angles).
+	* **Most Versatile System:** The **Orthorhombic** system is the only crystal system that exhibits all four types of centering (**P, C, I, F**).
+	* **Volume Formula:** For a general triclinic unit cell, the volume is given by:
+	  $$V = abc\sqrt{1 - \cos^2\alpha - \cos^2\beta - \cos^2\gamma + 2\cos\alpha\cos\beta\cos\gamma}$$
+	  *(This simplifies to $V = abc$ for orthogonal systems and $V = a^3$ for the cubic system.)*
+	* **Total Count Check:** $3 + 2 + 4 + 1 + 1 + 2 + 1 = \mathbf{14}$ three-dimensional Bravais lattices.
+=======
 	> **Note:** In 3D crystals, combining these primary operations also produces compound operations such as **screw axes** (rotation + translation) and **glide planes** (reflection + translation
+>>>>>>> origin/main

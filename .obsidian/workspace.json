@@ -11,28 +11,13 @@
             "id": "9ad915f745b307b8",
             "type": "leaf",
             "state": {
-              "type": "empty",
+              "type": "graph",
               "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
-            }
-          },
-          {
-            "id": "e1344be2c1df8aec",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Solid State ANALYSED QUESTION.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Solid State ANALYSED QUESTION"
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -211,29 +196,34 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "e1344be2c1df8aec",
+  "active": "9ad915f745b307b8",
   "lastOpenFiles": [
+    "Dashboard.md",
+    "physics.md",
+    "a..md",
+    "Kowshik.md",
+    "Solid State ANALYSED QUESTION.md",
+    "IMG_20261220_105855.webp",
+    "IMG_20261220_105848.webp",
+    "IMG_20261220_105818.webp",
+    "IMG_20261220_105809.webp",
+    "IMG_20261220_105755.webp",
+    "![[[[![[.md",
     "Solid State ANALYSED QUESTION-1797815342993.webp",
     "Solid State ANALYSED QUESTION-1797815154250.webp",
     "Solid State ANALYSED QUESTION-1797814178786.webp",
     "401 Solid state Electronics '3'/solid state electronics.md",
-    "Dashboard.md",
     "English practice.md",
     "ANIMATIONS AND HTML/electromagnetic_wave_spectrum_visualizer_obsidian_ready.html",
     "suggestion.md",
     "suggestion-1797705239698.webp",
     "suggestion-1797705163807.webp",
-    "suggestion-1797705043276.webp",
-    "suggestion-1797704912683.webp",
     "401 Solid state Electronics '3'/Miller indices.md",
     "401 Solid state Electronics '3'/Chapter 1 - Lattes Structure.md",
-    "physics.md",
     "Lab preparation.md",
     "Diffraction 6 problems.md",
-    "Kowshik.md",
     "CSE.md",
     "Assaingment1.md",
-    "IMG_20261203_020730.jpg",
     "Math.md",
     "Solid State Daily Class Note.md",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
@@ -243,16 +233,11 @@
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
     "Stat Daily Class Note.md",
     "stat Importent math.md",
-    "stat Importent math-1797442529918.webp",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "CT1.md",
     "Assaingment2.md",
     "Sujoy.md",
     "Assaingment.md",
-    "IMG_20261215_123346.webp",
-    "IMG_20261215_123341.webp",
-    "Chemestry.md",
-    "raw file.md",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_interference_visualizer.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
     "ANIMATIONS AND HTML/diffraction_of_light_visualizer_fixed.html",
