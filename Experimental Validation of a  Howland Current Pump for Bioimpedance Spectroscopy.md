@@ -11,7 +11,7 @@ $R_e = 315.5\,\Omega$, $R_i = 216.5\,\Omega$, $C_m = 10.22\text{ nF}$
 **Constant Current Performance (Fig. 1):** CH1 remained stable between **35.2 mV and 38.4 mV** across the entire sweep, confirming a nearly constant injected current of **~0.75–0.82 mA** (~0.80 mA at low frequencies).
 
 
-
+---
 
 
 
@@ -21,7 +21,7 @@ $R_e = 315.5\,\Omega$, $R_i = 216.5\,\Omega$, $C_m = 10.22\text{ nF}$
 **Cole-Cole Plot Validation (Fig. 2):** The measured data forms a clear semicircle that closely matches the theoretical 2R-1C curve ($R_0 = 315.5\,\Omega$, $R_\infty = 128.4\,\Omega$), peaking around **30–50 kHz**.
 
 
-
+---
  ![[Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797998230127.webp|380]]                                          fig 3 : setup of Improved Howland Current Pump 
 
 
@@ -41,3 +41,14 @@ $R_e = 315.5\,\Omega$, $R_i = 216.5\,\Omega$, $C_m = 10.22\text{ nF}$
 
 
 **Sources of Minor Deviation:** Slight drift at high frequencies (above 200 kHz) is due to TL072 bandwidth limits, small signal noise on $R_{sense}$, parasitic capacitance, and component tolerances
+
+
+
+
+
+---
+## LT spice simulation of the Experiment . 
+![[Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797999873169.webp|403]]
+![[Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797999919523.webp]]
+
+---
