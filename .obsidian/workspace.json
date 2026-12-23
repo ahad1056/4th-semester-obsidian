@@ -14,7 +14,7 @@
               "type": "markdown",
               "state": {
                 "file": "Lab 3.md",
-                "mode": "preview",
+                "mode": "source",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
@@ -86,7 +86,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 241.45176315307617
+    "width": 241.45176315307617,
+    "collapsed": true
   },
   "right": {
     "id": "6f01bfb913ba84a3",

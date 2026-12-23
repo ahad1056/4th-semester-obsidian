@@ -163,71 +163,106 @@ title('Demodulated Output');
 ## 7. Expected Waveforms
 
 ### RF / Carrier Frequency ($0^\circ$ Phase & $90^\circ$ Phase)
-<svg viewBox="0 0 640 155" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:transparent;">
-  <!-- 0 Phase -->
-  <text x="160" y="16" text-anchor="middle" font-size="12" font-family="sans-serif" fill="currentColor" font-weight="bold">RF/CARRIER FREQUENCY (0° PHASE)</text>
-  <line x1="25" y1="80" x2="295" y2="80" stroke="currentColor" stroke-width="1" opacity="0.6"/>
-  <line x1="30" y1="26" x2="30" y2="136" stroke="currentColor" stroke-width="1" opacity="0.6"/>
-  <path d="M 30 80 Q 46 22, 62 80 T 94 80 T 126 80 T 158 80 T 190 80 T 222 80 T 254 80 T 286 80" fill="none" stroke="#e53935" stroke-width="2"/>
-  <text x="255" y="148" font-size="10" fill="currentColor" opacity="0.8">TIME (T)</text>
-  <text x="14" y="84" font-size="10" fill="currentColor" opacity="0.8">V</text>
-
-  <!-- 90 Phase -->
-  <text x="480" y="16" text-anchor="middle" font-size="12" font-family="sans-serif" fill="currentColor" font-weight="bold">RF/CARRIER FREQUENCY (90° PHASE)</text>
-  <line x1="345" y1="80" x2="615" y2="80" stroke="currentColor" stroke-width="1" opacity="0.6"/>
-  <line x1="350" y1="26" x2="350" y2="136" stroke="currentColor" stroke-width="1" opacity="0.6"/>
-  <path d="M 350 32 C 362 32, 366 80, 366 80 S 374 128, 382 128 S 398 80, 398 80 S 406 32, 414 32 S 430 80, 430 80 S 438 128, 446 128 S 462 80, 462 80 S 470 32, 478 32 S 494 80, 494 80 S 502 128, 510 128 S 526 80, 526 80 S 534 32, 542 32 S 558 80, 558 80 S 566 128, 574 128 S 590 80, 590 80 S 598 32, 606 32" fill="none" stroke="#e53935" stroke-width="2"/>
-  <text x="575" y="148" font-size="10" fill="currentColor" opacity="0.8">TIME (T)</text>
-  <text x="334" y="84" font-size="10" fill="currentColor" opacity="0.8">V</text>
+<svg viewBox="0 0 700 180" width="100%" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" style="background:transparent;">
+  <defs>
+    <marker id="arrow-ssb-1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.7"/>
+    </marker>
+  </defs>
+  <text x="175" y="20" text-anchor="middle" font-size="12" font-family="sans-serif" fill="currentColor" font-weight="bold">RF/CARRIER FREQUENCY (0° PHASE)</text>
+  <line x1="35" y1="58" x2="315" y2="58" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.2"/>
+  <line x1="35" y1="132" x2="315" y2="132" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.2"/>
+  <line x1="30" y1="95" x2="322" y2="95" stroke="currentColor" stroke-width="1.2" opacity="0.7" marker-end="url(#arrow-ssb-1)"/>
+  <line x1="40" y1="154" x2="40" y2="34" stroke="currentColor" stroke-width="1.2" opacity="0.7" marker-end="url(#arrow-ssb-1)"/>
+  <path d="M 40 95 Q 47.5 22, 55 95 T 70 95 T 85 95 T 100 95 T 115 95 T 130 95 T 145 95 T 160 95 T 175 95 T 190 95 T 205 95 T 220 95 T 235 95 T 250 95 T 265 95 T 280 95 T 295 95 T 310 95" fill="none" stroke="#e53935" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="315" y="168" text-anchor="end" font-size="10.5" font-family="sans-serif" fill="currentColor" opacity="0.85">TIME (T)</text>
+  <text x="18" y="99" font-size="10" font-family="sans-serif" fill="currentColor" opacity="0.85">V</text>
+  <text x="515" y="20" text-anchor="middle" font-size="12" font-family="sans-serif" fill="currentColor" font-weight="bold">RF/CARRIER FREQUENCY (90° PHASE)</text>
+  <line x1="375" y1="58" x2="655" y2="58" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.2"/>
+  <line x1="375" y1="132" x2="655" y2="132" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.2"/>
+  <line x1="370" y1="95" x2="662" y2="95" stroke="currentColor" stroke-width="1.2" opacity="0.7" marker-end="url(#arrow-ssb-1)"/>
+  <line x1="380" y1="154" x2="380" y2="34" stroke="currentColor" stroke-width="1.2" opacity="0.7" marker-end="url(#arrow-ssb-1)"/>
+  <path d="M 380 58 C 385 58, 390 132, 395 132 S 405 58, 410 58 S 420 132, 425 132 S 435 58, 440 58 S 450 132, 455 132 S 465 58, 470 58 S 480 132, 485 132 S 495 58, 500 58 S 510 132, 515 132 S 525 58, 530 58 S 540 132, 545 132 S 555 58, 560 58 S 570 132, 575 132 S 585 58, 590 58 S 600 132, 605 132 S 615 58, 620 58 S 630 132, 635 132 S 645 58, 650 58" fill="none" stroke="#e53935" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="655" y="168" text-anchor="end" font-size="10.5" font-family="sans-serif" fill="currentColor" opacity="0.85">TIME (T)</text>
+  <text x="358" y="99" font-size="10" font-family="sans-serif" fill="currentColor" opacity="0.85">V</text>
 </svg>
 
 ### AF / Modulating Frequency ($0^\circ$ Phase & $90^\circ$ Phase)
-<svg viewBox="0 0 640 155" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:transparent;">
-  <!-- 0 Phase -->
-  <text x="160" y="16" text-anchor="middle" font-size="12" font-family="sans-serif" fill="currentColor" font-weight="bold">AF/MODULATING FREQUENCY (0° PHASE)</text>
-  <line x1="25" y1="80" x2="295" y2="80" stroke="currentColor" stroke-width="1" opacity="0.6"/>
-  <line x1="30" y1="26" x2="30" y2="136" stroke="currentColor" stroke-width="1" opacity="0.6"/>
-  <path d="M 30 80 Q 92 16, 154 80 T 278 80" fill="none" stroke="#1e88e5" stroke-width="2.2"/>
-  <text x="245" y="148" font-size="10" fill="currentColor" opacity="0.8">TIME (T)</text>
-  <text x="14" y="84" font-size="10" fill="currentColor" opacity="0.8">V</text>
-
-  <!-- 90 Phase -->
-  <text x="480" y="16" text-anchor="middle" font-size="12" font-family="sans-serif" fill="currentColor" font-weight="bold">AF/MODULATING FREQUENCY (90° PHASE)</text>
-  <line x1="345" y1="80" x2="615" y2="80" stroke="currentColor" stroke-width="1" opacity="0.6"/>
-  <line x1="350" y1="26" x2="350" y2="136" stroke="currentColor" stroke-width="1" opacity="0.6"/>
-  <path d="M 350 32 C 390 32, 412 80, 412 80 S 438 128, 474 128 S 536 80, 536 80 S 562 32, 598 32" fill="none" stroke="#1e88e5" stroke-width="2.2"/>
-  <text x="565" y="148" font-size="10" fill="currentColor" opacity="0.8">TIME (T)</text>
-  <text x="334" y="84" font-size="10" fill="currentColor" opacity="0.8">V</text>
+<svg viewBox="0 0 700 180" width="100%" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" style="background:transparent;">
+  <defs>
+    <marker id="arrow-ssb-2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.7"/>
+    </marker>
+  </defs>
+  <text x="175" y="20" text-anchor="middle" font-size="12" font-family="sans-serif" fill="currentColor" font-weight="bold">AF/MODULATING FREQUENCY (0° PHASE)</text>
+  <line x1="35" y1="58" x2="315" y2="58" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.2"/>
+  <line x1="35" y1="132" x2="315" y2="132" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.2"/>
+  <line x1="30" y1="95" x2="322" y2="95" stroke="currentColor" stroke-width="1.2" opacity="0.7" marker-end="url(#arrow-ssb-2)"/>
+  <line x1="40" y1="154" x2="40" y2="34" stroke="currentColor" stroke-width="1.2" opacity="0.7" marker-end="url(#arrow-ssb-2)"/>
+  <path d="M 40 95 C 62 46, 85 46, 107.5 95 C 130 144, 152.5 144, 175 95 C 197.5 46, 220 46, 242.5 95 C 265 144, 287.5 144, 310 95" fill="none" stroke="#1e88e5" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="315" y="168" text-anchor="end" font-size="10.5" font-family="sans-serif" fill="currentColor" opacity="0.85">TIME (T)</text>
+  <text x="18" y="99" font-size="10" font-family="sans-serif" fill="currentColor" opacity="0.85">V</text>
+  <text x="515" y="20" text-anchor="middle" font-size="12" font-family="sans-serif" fill="currentColor" font-weight="bold">AF/MODULATING FREQUENCY (90° PHASE)</text>
+  <line x1="375" y1="58" x2="655" y2="58" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.2"/>
+  <line x1="375" y1="132" x2="655" y2="132" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.2"/>
+  <line x1="370" y1="95" x2="662" y2="95" stroke="currentColor" stroke-width="1.2" opacity="0.7" marker-end="url(#arrow-ssb-2)"/>
+  <line x1="380" y1="154" x2="380" y2="34" stroke="currentColor" stroke-width="1.2" opacity="0.7" marker-end="url(#arrow-ssb-2)"/>
+  <path d="M 380 58 C 404 58, 423.5 132, 447.5 132 S 491 58, 515 58 S 558.5 132, 582.5 132 S 626 58, 650 58" fill="none" stroke="#1e88e5" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="655" y="168" text-anchor="end" font-size="10.5" font-family="sans-serif" fill="currentColor" opacity="0.85">TIME (T)</text>
+  <text x="358" y="99" font-size="10" font-family="sans-serif" fill="currentColor" opacity="0.85">V</text>
 </svg>
 
 ### DSB-SC Output (A & B)
-<svg viewBox="0 0 600 135" width="100%" xmlns="http://www.w3.org/2000/svg">
-  <line x1="20" y1="68" x2="580" y2="68" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-  <line x1="25" y1="10" x2="25" y2="126" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-  <path d="M 25 68 L 35 60 L 45 80 L 55 50 L 65 90 L 75 40 L 85 100 L 95 32 L 105 108 L 115 26 L 125 114 L 135 22 L 145 116 L 155 20 L 165 116 L 175 22 L 185 114 L 195 26 L 205 108 L 215 32 L 225 100 L 235 40 L 245 90 L 255 50 L 265 80 L 275 60 L 285 68 L 295 76 L 305 56 L 315 86 L 325 46 L 335 96 L 345 36 L 355 104 L 365 28 L 375 110 L 385 22 L 395 114 L 405 20 L 415 116 L 425 20 L 435 114 L 445 22 L 455 110 L 465 28 L 475 104 L 485 36 L 495 96 L 505 46 L 515 86 L 525 56 L 535 76 L 545 68" fill="none" stroke="#e53935" stroke-width="1.8"/>
-  <text x="530" y="130" text-anchor="end" font-size="11" fill="currentColor" opacity="0.8">TIME (T)</text>
-  <text x="10" y="72" font-size="10" fill="currentColor" opacity="0.8">V</text>
+<svg viewBox="0 0 700 165" width="100%" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" style="background:transparent;">
+  <defs>
+    <marker id="arrow-ssb-3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.7"/>
+    </marker>
+  </defs>
+  <line x1="40" y1="24" x2="640" y2="24" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.18"/>
+  <line x1="40" y1="140" x2="640" y2="140" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.18"/>
+  <line x1="340" y1="18" x2="340" y2="146" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.35"/>
+  <line x1="30" y1="82" x2="665" y2="82" stroke="currentColor" stroke-width="1.1" opacity="0.65" marker-end="url(#arrow-ssb-3)"/>
+  <line x1="40" y1="152" x2="40" y2="12" stroke="currentColor" stroke-width="1.1" opacity="0.65" marker-end="url(#arrow-ssb-3)"/>
+  <path d="M 40 82 C 140 5, 240 5, 340 82 C 440 159, 540 159, 640 82" fill="none" stroke="#e53935" stroke-width="1.1" stroke-dasharray="4,4" opacity="0.45"/>
+  <path d="M 40 82 C 140 159, 240 159, 340 82 C 440 5, 540 5, 640 82" fill="none" stroke="#e53935" stroke-width="1.1" stroke-dasharray="4,4" opacity="0.45"/>
+  <path d="M 40 82 Q 47.5 73, 55 82 Q 62.5 109, 70 82 Q 77.5 38, 85 82 Q 92.5 143, 100 82 Q 107.5 7, 115 82 Q 122.5 170, 130 82 Q 137.5 -17, 145 82 Q 152.5 189, 160 82 Q 167.5 -31, 175 82 Q 182.5 198, 190 82 Q 197.5 -34, 205 82 Q 212.5 195, 220 82 Q 227.5 -25, 235 82 Q 242.5 181, 250 82 Q 257.5 -6, 265 82 Q 272.5 157, 280 82 Q 287.5 21, 295 82 Q 302.5 126, 310 82 Q 317.5 55, 325 82 Q 332.5 91, 340 82 Q 347.5 91, 355 82 Q 362.5 55, 370 82 Q 377.5 126, 385 82 Q 392.5 21, 400 82 Q 407.5 157, 415 82 Q 422.5 -6, 430 82 Q 437.5 181, 445 82 Q 452.5 -25, 460 82 Q 467.5 195, 475 82 Q 482.5 -34, 490 82 Q 497.5 198, 505 82 Q 512.5 -31, 520 82 Q 527.5 189, 535 82 Q 542.5 -17, 550 82 Q 557.5 170, 565 82 Q 572.5 7, 580 82 Q 587.5 143, 595 82 Q 602.5 38, 610 82 Q 617.5 109, 625 82 Q 632.5 73, 640 82" fill="none" stroke="#e53935" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="340" y="16" text-anchor="middle" font-size="10.5" font-family="sans-serif" font-weight="bold" fill="currentColor">180° Phase Reversal</text>
+  <text x="640" y="156" text-anchor="end" font-size="11" font-family="sans-serif" fill="currentColor" opacity="0.85">TIME (T)</text>
+  <text x="15" y="86" font-size="10" font-family="sans-serif" fill="currentColor" opacity="0.85">V</text>
 </svg>
 
 ### Single Sideband (SSB-SC) Output
-<svg viewBox="0 0 600 135" width="100%" xmlns="http://www.w3.org/2000/svg">
-  <line x1="20" y1="68" x2="580" y2="68" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-  <line x1="25" y1="10" x2="25" y2="126" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-  <path d="M 25 68 L 35 28 L 45 108 L 55 24 L 65 112 L 75 26 L 85 110 L 95 30 L 105 106 L 115 36 L 125 100 L 135 42 L 145 94 L 155 48 L 165 88 L 175 50 L 185 86 L 195 48 L 205 88 L 215 42 L 225 94 L 235 36 L 245 100 L 255 30 L 265 106 L 275 26 L 285 110 L 295 24 L 305 112 L 315 26 L 325 110 L 335 30 L 345 106 L 355 36 L 365 100 L 375 42 L 385 94 L 395 48 L 405 88 L 415 50 L 425 86 L 435 48 L 445 88 L 455 42 L 465 94 L 475 36 L 485 100 L 495 30 L 505 106 L 515 26 L 525 110 L 535 28 L 545 68" fill="none" stroke="#43a047" stroke-width="1.8"/>
-  <text x="530" y="130" text-anchor="end" font-size="11" fill="currentColor" opacity="0.8">TIME (T)</text>
-  <text x="10" y="72" font-size="10" fill="currentColor" opacity="0.8">V</text>
+<svg viewBox="0 0 700 165" width="100%" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" style="background:transparent;">
+  <defs>
+    <marker id="arrow-ssb-4" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.7"/>
+    </marker>
+  </defs>
+  <line x1="40" y1="26" x2="640" y2="26" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.18"/>
+  <line x1="40" y1="138" x2="640" y2="138" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.18"/>
+  <line x1="30" y1="82" x2="665" y2="82" stroke="currentColor" stroke-width="1.1" opacity="0.65" marker-end="url(#arrow-ssb-4)"/>
+  <line x1="40" y1="152" x2="40" y2="12" stroke="currentColor" stroke-width="1.1" opacity="0.65" marker-end="url(#arrow-ssb-4)"/>
+  <path d="M 40 82 Q 46 6, 52 82 Q 58 164, 64 82 Q 70 -2, 76 82 Q 82 168, 88 82 Q 94 2, 100 82 Q 106 162, 112 82 Q 118 10, 124 82 Q 130 152, 136 82 Q 142 22, 148 82 Q 154 140, 160 82 Q 166 34, 172 82 Q 178 128, 184 82 Q 190 42, 196 82 Q 202 122, 208 82 Q 214 40, 220 82 Q 226 128, 232 82 Q 238 30, 244 82 Q 250 138, 256 82 Q 262 18, 268 82 Q 274 150, 280 82 Q 286 6, 292 82 Q 298 160, 304 82 Q 310 0, 316 82 Q 322 166, 328 82 Q 334 -2, 340 82 Q 346 164, 352 82 Q 358 4, 364 82 Q 370 156, 376 82 Q 382 14, 388 82 Q 394 146, 400 82 Q 406 26, 412 82 Q 418 134, 424 82 Q 430 38, 436 82 Q 442 124, 448 82 Q 454 42, 460 82 Q 466 124, 472 82 Q 478 36, 484 82 Q 490 132, 496 82 Q 502 24, 508 82 Q 514 144, 520 82 Q 526 12, 532 82 Q 538 156, 544 82 Q 550 2, 556 82 Q 562 164, 568 82 Q 574 -2, 580 82 Q 586 166, 592 82 Q 598 4, 604 82 Q 610 158, 616 82 Q 622 14, 628 82 Q 634 146, 640 82" fill="none" stroke="#43a047" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="640" y="156" text-anchor="end" font-size="11" font-family="sans-serif" fill="currentColor" opacity="0.85">TIME (T)</text>
+  <text x="15" y="86" font-size="10" font-family="sans-serif" fill="currentColor" opacity="0.85">V</text>
 </svg>
 
 ### SSB Demodulated Output
-<svg viewBox="0 0 600 120" width="100%" xmlns="http://www.w3.org/2000/svg">
-  <line x1="20" y1="60" x2="580" y2="60" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-  <line x1="25" y1="10" x2="25" y2="110" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-  <path d="M 25 60 Q 155 5, 285 60 T 545 60" fill="none" stroke="#8e24aa" stroke-width="2.4"/>
-  <text x="545" y="108" text-anchor="end" font-size="11" fill="currentColor" opacity="0.8">TIME (T)</text>
-  <text x="10" y="64" font-size="10" fill="currentColor" opacity="0.8">V</text>
+<svg viewBox="0 0 700 145" width="100%" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" style="background:transparent;">
+  <defs>
+    <marker id="arrow-ssb-5" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.7"/>
+    </marker>
+  </defs>
+  <line x1="40" y1="22" x2="640" y2="22" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.18"/>
+  <line x1="40" y1="124" x2="640" y2="124" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.18"/>
+  <line x1="30" y1="73" x2="665" y2="73" stroke="currentColor" stroke-width="1.1" opacity="0.65" marker-end="url(#arrow-ssb-5)"/>
+  <line x1="40" y1="134" x2="40" y2="12" stroke="currentColor" stroke-width="1.1" opacity="0.65" marker-end="url(#arrow-ssb-5)"/>
+  <path d="M 40 73 C 140 5, 240 5, 340 73 C 440 141, 540 141, 640 73" fill="none" stroke="#8e24aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="640" y="132" text-anchor="end" font-size="11" font-family="sans-serif" fill="currentColor" opacity="0.85">TIME (T)</text>
+  <text x="15" y="77" font-size="10" font-family="sans-serif" fill="currentColor" opacity="0.85">V</text>
 </svg>
-
----
 
 ## 8. Result
 
