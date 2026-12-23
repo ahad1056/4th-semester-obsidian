@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard.md",
+                "file": "Lab 1.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Dashboard"
+              "title": "Lab 1"
             }
           }
         ]
@@ -204,6 +204,10 @@
   },
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
+    "Communication Lab.md",
+    "Lab 1.md",
+    "403 Communication system '3+1'/Communication system.md",
+    "Dashboard.md",
     "CT3.md",
     "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797999919523.webp",
     "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797999873169.webp",
@@ -215,7 +219,6 @@
     "IHCP test-1797997929445.webp",
     "bis data - Sheet1.pdf",
     "cole_cole_plot_paper.pdf",
-    "Dashboard.md",
     "physics.md",
     "a..md",
     "Kowshik.md",
@@ -243,9 +246,6 @@
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer (1).html",
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
     "Stat Daily Class Note.md",
-    "stat Importent math.md",
-    "481 Statistics and Probability '3'/statistics and probability.md",
-    "CT1.md",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_interference_visualizer.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
     "ANIMATIONS AND HTML/diffraction_of_light_visualizer_fixed.html",
