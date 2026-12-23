@@ -23,8 +23,26 @@
               "icon": "lucide-file",
               "title": "Lab 1"
             }
+          },
+          {
+            "id": "f32223b84a0af96a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Lab 2.md",
+                "mode": "preview",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Lab 2"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -203,13 +221,13 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "9ad915f745b307b8",
+  "active": "f32223b84a0af96a",
   "lastOpenFiles": [
+    "Lab 1.md",
     "Communication Lab.md",
     "Lab 4.md",
     "Lab 3.md",
     "Lab 2.md",
-    "Lab 1.md",
     "403 Communication system '3+1'/Communication system.md",
     "Dashboard.md",
     "CT3.md",
