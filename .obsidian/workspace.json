@@ -41,8 +41,7 @@
               "title": "Lab 2"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -221,13 +220,13 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "f32223b84a0af96a",
+  "active": "9ad915f745b307b8",
   "lastOpenFiles": [
+    "Lab 2.md",
     "Lab 1.md",
     "Communication Lab.md",
     "Lab 4.md",
     "Lab 3.md",
-    "Lab 2.md",
     "403 Communication system '3+1'/Communication system.md",
     "Dashboard.md",
     "CT3.md",
