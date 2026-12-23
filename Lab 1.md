@@ -96,6 +96,12 @@ flowchart LR
 
 ## 4. MATLAB Program
 
+Main lines are 
+$$m = Am*cos(2*pi*fm*t);$$
+$$c = Ac*cos(2*pi*fc*t);$$
+$$u = ka*Am;$$
+$$s1 = Ac*(1 + u*cos(2*pi*fm*t)).*cos(2*pi*fc*t);$$
+
 ```matlab
 % program for AM modulation and demodulation
 close all
