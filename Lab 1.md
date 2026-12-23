@@ -10,7 +10,7 @@ tags:
   - matlab
 status: prepared
 ---
-
+[[Demodulation]]
 # Experiment No-1: Amplitude Modulation & Demodulation
 
 > [!info] **AIM**

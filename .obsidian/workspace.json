@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Lab 1.md",
+                "file": "Demodulation.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Lab 1"
+              "title": "Demodulation"
             }
           },
           {
@@ -222,8 +222,9 @@
   },
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
-    "Lab 2.md",
     "Lab 1.md",
+    "Demodulation.md",
+    "Lab 2.md",
     "Communication Lab.md",
     "Lab 4.md",
     "Lab 3.md",
@@ -260,7 +261,6 @@
     "CSE.md",
     "Assaingment1.md",
     "Math.md",
-    "Solid State Daily Class Note.md",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "ANIMATIONS AND HTML/diffraction theory.html",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer (1).html",
