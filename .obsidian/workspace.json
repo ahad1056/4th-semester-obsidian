@@ -13,12 +13,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy.md",
+                "file": "Dashboard.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy"
+              "title": "Dashboard"
             }
           }
         ]
@@ -201,6 +204,7 @@
   },
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
+    "CT3.md",
     "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797999919523.webp",
     "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797999873169.webp",
     "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797998351400.webp",
@@ -220,7 +224,6 @@
     "IMG_20261220_105848.webp",
     "IMG_20261220_105818.webp",
     "IMG_20261220_105809.webp",
-    "IMG_20261220_105755.webp",
     "![[[[![[.md",
     "401 Solid state Electronics '3'/solid state electronics.md",
     "English practice.md",
