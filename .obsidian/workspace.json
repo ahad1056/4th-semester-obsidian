@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Lab 3.md",
+                "file": "Lab 4.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Lab 3"
+              "title": "Lab 4"
             }
           }
         ]
@@ -206,6 +206,7 @@
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
     "Communication Lab.md",
+    "Lab 4.md",
     "Lab 3.md",
     "Lab 2.md",
     "Lab 1.md",
@@ -244,7 +245,6 @@
     "Math.md",
     "Solid State Daily Class Note.md",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
-    "di.md",
     "ANIMATIONS AND HTML/diffraction theory.html",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer (1).html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_interference_visualizer.html",
