@@ -11,6 +11,40 @@ tags:
 status: prepared
 ---
 [[Demodulation]]
+>[!info]
+>## AM Lab — Minimum Requirement Cheat Sheet
+>
+> > [!tip] **Exam Day Rule**
+> > Memorize only these **4 blocks** (~11 lines). Everything else is just repeating the same formula with a different `u` and calling `plot()`.
+>
+> ```matlab
+> % 1. Setup & Time Vector
+> fs = 8000; fm = 20; fc = 500; Ac = 1; Am = 1;
+> t = (0:0.1*fs)/fs;
+>
+> % 2. Base Signals
+> m = Am*cos(2*pi*fm*t);
+> c = Ac*cos(2*pi*fc*t);
+>
+> % 3. AM Modulation  [u < 1: Under | u = 1: Exact | u > 1: Over]
+> s1 = Ac*(1 + 0.5*cos(2*pi*fm*t)).*cos(2*pi*fc*t);  % Under (u = 0.5)
+> s2 = Ac*(1 + 1.0*cos(2*pi*fm*t)).*cos(2*pi*fc*t);  % Exact (u = 1.0)
+> s3 = Ac*(1 + 2.5*cos(2*pi*fm*t)).*cos(2*pi*fc*t);  % Over  (u = 2.5)
+>
+> % 4. Demodulation (Define filter ONCE, reuse for s1, s2, s3)
+> [b, a] = butter(1, 0.01);
+> mr1 = filter(b, a, s1.*c);
+> mr2 = filter(b, a, s2.*c);
+> mr3 = filter(b, a, s3.*c);
+> ```
+>
+> ### Quick Mental Checklist
+> - **Don't forget the dot (`.*`)** in `.*cos(...)` and `s1.*c`.
+> - **Change only `u` (`ka*Am`)** to switch between Under (`0.5`), Exact (`1.0`), and Over (`2.5`).
+> - **Write `[b, a] = butter(1, 0.01);` once** — you don't need to repeat it 3 times like the manual does.
+> - **Demodulation pattern:** `filter(b, a, s.*c)` — multiply by carrier `c`, then pass through the LPF.
+>
+
 # Experiment No-1: Amplitude Modulation & Demodulation
 
 > [!info] **AIM**
@@ -317,3 +351,31 @@ title('Demodulated signal for (ka.Am=2.5)');
 ## 8. Result
 
 Amplitude Modulation (under, perfect, and over modulation) and Demodulation were successfully studied using both the hardware trainer kit and MATLAB simulation, and the modulation index was calculated for each case.
+
+## 9. My code 
+clear all; clc; close all;
+```matlab
+% Parameters
+fs = 10000;          % Sampling frequency (Hz)
+fc = 5000;           % Carrier frequency (Hz)
+fm = 100;            % Message frequency (Hz)
+dt = 1/fs;           % Time step
+t  = 0:dt:0.015;     % Time vector
+
+Vm = 1; Vc = 2;      % Amplitudes
+m1 = 0.5; m2 = 1; m3 = 3;  % Modulation indices
+
+% Signals
+mes = Vm*cos(2*pi*fm*t);
+car = Vc*cos(2*pi*fc*t);
+
+% AM Signal (Over Modulation: m3 = 3)
+s1 = Vc*(1 + m3*cos(2*pi*fm*t)).*cos(2*pi*fc*t);
+
+plot(t, s1);
+title('AM Signal (m = 3, Over Modulation)');
+xlabel('Time (s)');
+ylabel('Amplitude (V)');
+
+```
+
