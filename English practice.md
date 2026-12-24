@@ -1,141 +1,39 @@
-# first lession 
-london to edenburg , three people , one hundrade pound , 5 dayes, im in edenburg , he is in london , this is the london to edenburg challange , three people from hi , iam fran, iam 25 , and iam from cambridege, bob, hello , iam bob , i am 20 , and iam from newyork . hello hi , iam fran , nice to meet you , howla , hi iam powla , nice to meet you ,  my name is bob , nice to meet you , hi , hello , iam fran , iam powla , nice to meet you , and you , powla bob fran , nice to meet you and you ? welcome to london at bbc here are your phones , here is your money , 100 pound , ten , twenty , therty , fourty , fifty , sixty , seventy , eighty , ninty , hundrade ,. and here are your maps ,
-london to edinburg . you have one hundrade pound , and you have five days . [^1]
+# First Lesson — Dictation Log
 
-[^1]: const { Plugin, Modal, MarkdownRenderer, Platform, Notice } = require('obsidian');
-	
-	class FootnoteModal extends Modal {
-	    constructor(app, title, content, sourcePath, plugin) {
-	        super(app);
-	        this.fnTitle = title;
-	        this.fnContent = content;
-	        this.sourcePath = sourcePath;
-	        this.plugin = plugin;
-	    }
-	
-	    onOpen() {
-	        const { modalEl, contentEl, titleEl } = this;
-	
-	        // পপআপ বক্সের উচ্চতা ঠিক রাখা এবং টাইটেলকে উপরে স্থির রাখা
-	        Object.assign(modalEl.style, {
-	            display: 'flex',
-	            flexDirection: 'column',
-	            maxHeight: '80vh',
-	            overflow: 'hidden',
-	        });
-	
-	        titleEl.setText(`ফুটনোট ${this.fnTitle}`);
-	        titleEl.style.flexShrink = '0';
-	
-	        // শুধু ভেতরের লেখার অংশটি আঙুল দিয়ে স্মুথভাবে স্ক্রল করার জন্য
-	        Object.assign(contentEl.style, {
-	            flex: '1 1 auto',
-	            minHeight: '0',
-	            overflowY: 'auto',
-	            overflowX: 'hidden',
-	            webkitOverflowScrolling: 'touch',
-	            overscrollBehavior: 'contain',
-	            touchAction: 'pan-y',
-	            paddingRight: '6px',
-	            lineHeight: '1.6',
-	        });
-	
-	        // অন্য কোনো টাচ/জুম প্লাগইন যেন পপআপের স্ক্রল না আটকায়
-	        this.stopTouchBubble = (ev) => {
-	            if (ev.touches && ev.touches.length === 1) {
-	                ev.stopPropagation();
-	            }
-	        };
-	        contentEl.addEventListener('touchstart', this.stopTouchBubble, { passive: true });
-	        contentEl.addEventListener('touchmove', this.stopTouchBubble, { passive: true });
-	
-	        MarkdownRenderer.render(
-	            this.app,
-	            this.fnContent,
-	            contentEl,
-	            this.sourcePath,
-	            this.plugin
-	        );
-	    }
-	
-	    onClose() {
-	        if (this.stopTouchBubble) {
-	            this.contentEl.removeEventListener('touchstart', this.stopTouchBubble);
-	            this.contentEl.removeEventListener('touchmove', this.stopTouchBubble);
-	        }
-	        this.contentEl.empty();
-	    }
-	}
-	
-	module.exports = class FootnotePopupPlugin extends Plugin {
-	    onload() {
-	        if (!Platform.isMobile) return;
-	
-	        this.onClick = (e) => {
-	            const fnLink = e.target.closest('.footnote-link, .cm-footref');
-	            if (!fnLink) return;
-	
-	            const activeFile = this.app.workspace.getActiveFile();
-	            if (!activeFile) return;
-	
-	            let rawText = (fnLink.innerText || '').replace(/[\[\]^]/g, '').trim();
-	            let rawHref = fnLink.getAttribute('href') || fnLink.getAttribute('data-href') || '';
-	            let fnId = rawText || rawHref.replace(/^#?fn-/, '').split('-')[0].replace(/[\[\]^]/g, '').trim();
-	            if (!fnId) return;
-	
-	            e.preventDefault();
-	            e.stopPropagation();
-	            e.stopImmediatePropagation();
-	
-	            this.openFootnote(fnId, activeFile);
-	        };
-	
-	        document.addEventListener('click', this.onClick, true);
-	    }
-	
-	    async openFootnote(fnId, activeFile) {
-	        try {
-	            const text = (await this.app.vault.read(activeFile)).replace(/\r\n/g, '\n');
-	            const lines = text.split('\n');
-	            const targetPrefix = `[^${fnId}]:`;
-	            const nextFootnoteRegex = /^\s*\[\^[^\]]+\]:/;
-	
-	            let startIndex = -1;
-	            for (let i = 0; i < lines.length; i++) {
-	                if (lines[i].trimStart().startsWith(targetPrefix)) {
-	                    startIndex = i;
-	                    break;
-	                }
-	            }
-	
-	            if (startIndex === -1) {
-	                new Notice(`ফুটনোট [^${fnId}] খুঁজে পাওয়া যায়নি।`);
-	                return;
-	            }
-	
-	            const collected = [];
-	            collected.push(lines[startIndex].trimStart().slice(targetPrefix.length).trim());
-	
-	            for (let i = startIndex + 1; i < lines.length; i++) {
-	                if (nextFootnoteRegex.test(lines[i])) break;
-	                collected.push(lines[i].replace(/^(?:\t| {1,4})/, ''));
-	            }
-	
-	            const fullContent = collected.join('\n').trim();
-	            new FootnoteModal(
-	                this.app,
-	                `[^${fnId}]`,
-	                fullContent,
-	                activeFile.path,
-	                this
-	            ).open();
-	        } catch (err) {
-	            new Notice('ফুটনোট খুলতে সমস্যা হয়েছে।');
-	        }
-	    }
-	
-	    onunload() {
-	        document.removeEventListener('click', this.onClick, true);
-	    }
-	};
-	
+## 1. Raw Text (Mistakes in Red)
+<span style="color:#ef4444">first lession</span>  
+<span style="color:#ef4444">london</span> to <span style="color:#ef4444">edenburg</span> , three people , one <span style="color:#ef4444">hundrade</span> <span style="color:#ef4444">pound</span> , 5 <span style="color:#ef4444">dayes</span>, <span style="color:#ef4444">im</span> in <span style="color:#ef4444">edenburg</span> , he is in <span style="color:#ef4444">london</span> , this is the <span style="color:#ef4444">london</span> to <span style="color:#ef4444">edenburg</span> <span style="color:#ef4444">challange</span> , three people from hi , <span style="color:#ef4444">iam</span> <span style="color:#ef4444">fran</span>, <span style="color:#ef4444">iam</span> 25 , and <span style="color:#ef4444">iam</span> from <span style="color:#ef4444">cambridege</span>, <span style="color:#ef4444">bob</span>, hello , <span style="color:#ef4444">iam</span> <span style="color:#ef4444">bob</span> , <span style="color:#ef4444">i</span> am 20 , and <span style="color:#ef4444">iam</span> from <span style="color:#ef4444">newyork</span> . hello hi , <span style="color:#ef4444">iam</span> <span style="color:#ef4444">fran</span> , nice to meet you , <span style="color:#ef4444">howla</span> , hi <span style="color:#ef4444">iam</span> <span style="color:#ef4444">powla</span> , nice to meet you , my name is <span style="color:#ef4444">bob</span> , nice to meet you , hi , hello , <span style="color:#ef4444">iam</span> <span style="color:#ef4444">fran</span> , <span style="color:#ef4444">iam</span> <span style="color:#ef4444">powla</span> , nice to meet you , and you , <span style="color:#ef4444">powla</span> <span style="color:#ef4444">bob</span> <span style="color:#ef4444">fran</span> , nice to meet you and you ? welcome to <span style="color:#ef4444">london</span> at <span style="color:#ef4444">bbc</span> here are your phones , here is your money , 100 <span style="color:#ef4444">pound</span> , ten , twenty , <span style="color:#ef4444">therty</span> , <span style="color:#ef4444">fourty</span> , fifty , sixty , seventy , eighty , <span style="color:#ef4444">ninty</span> , <span style="color:#ef4444">hundrade</span> ,. and here are your maps , <span style="color:#ef4444">london</span> to <span style="color:#ef4444">edinburg</span> . you have one <span style="color:#ef4444">hundrade</span> <span style="color:#ef4444">pound</span> , and you have five days .
+
+---
+
+## 2. Corrected Version (Fixes in Green)
+<span style="color:#22c55e">First Lesson</span>  
+<span style="color:#22c55e">London</span> to <span style="color:#22c55e">Edinburgh</span>, three people, one <span style="color:#22c55e">hundred</span> <span style="color:#22c55e">pounds</span>, 5 <span style="color:#22c55e">days</span>. <span style="color:#22c55e">I'm</span> in <span style="color:#22c55e">Edinburgh</span>, he is in <span style="color:#22c55e">London</span>. This is the <span style="color:#22c55e">London</span> to <span style="color:#22c55e">Edinburgh</span> <span style="color:#22c55e">challenge</span>. Three people... Hi, <span style="color:#22c55e">I am</span> <span style="color:#22c55e">Fran</span>, <span style="color:#22c55e">I am</span> 25, and <span style="color:#22c55e">I am</span> from <span style="color:#22c55e">Cambridge</span>. <span style="color:#22c55e">Bob</span>: Hello, <span style="color:#22c55e">I am</span> <span style="color:#22c55e">Bob</span>, <span style="color:#22c55e">I</span> am 20, and <span style="color:#22c55e">I am</span> from <span style="color:#22c55e">New York</span>. Hello, hi, <span style="color:#22c55e">I am</span> <span style="color:#22c55e">Fran</span>, nice to meet you. <span style="color:#22c55e">Paula</span>: Hi, <span style="color:#22c55e">I am</span> <span style="color:#22c55e">Paula</span>, nice to meet you. My name is <span style="color:#22c55e">Bob</span>, nice to meet you. Hi, hello, <span style="color:#22c55e">I am</span> <span style="color:#22c55e">Fran</span>, <span style="color:#22c55e">I am</span> <span style="color:#22c55e">Paula</span>, nice to meet you. And you? <span style="color:#22c55e">Paula</span>, <span style="color:#22c55e">Bob</span>, <span style="color:#22c55e">Fran</span>, nice to meet you. And you? Welcome to <span style="color:#22c55e">London</span> at <span style="color:#22c55e">BBC</span>. Here are your phones, here is your money: 100 <span style="color:#22c55e">pounds</span>—ten, twenty, <span style="color:#22c55e">thirty</span>, <span style="color:#22c55e">forty</span>, fifty, sixty, seventy, eighty, <span style="color:#22c55e">ninety</span>, <span style="color:#22c55e">hundred</span>. And here are your maps, <span style="color:#22c55e">London</span> to <span style="color:#22c55e">Edinburgh</span>. You have one <span style="color:#22c55e">hundred</span> <span style="color:#22c55e">pounds</span>, and you have five days.
+
+---
+
+## 3. Word Bank (Learn & Fix)
+
+| Wrong | Correct | Simple English Meaning | Spelling Trick |
+| :--- | :--- | :--- | :--- |
+| `lession` | **lesson** | A short class or study unit | No `i` — `less` + `on` |
+| `hundrade` | **hundred** | The number 100 | Ends in `-ed`, not `-ade` (Repeated 3x!) |
+| `dayes` | **days** | Plural of day (24 hours) | Just add `s` after `y` |
+| `challange` | **challenge** | A difficult task that tests your ability | `challe` + `nge` (has `e`, not `a`) |
+| `therty` | **thirty** | The number 30 | `th` + `ir` + `ty` |
+| `fourty` | **forty** | The number 40 | Drop the `u` from `four`! |
+| `ninty` | **ninety** | The number 90 | Keep the `e`: `nine` + `ty` |
+| `pound` | **pounds** | Plural form of British money | Add `s` for numbers greater than 1 |
+| `edenburg` / `edinburg` | **Edinburgh** | Capital city of Scotland | Ends in `-burgh` (capital `E`) |
+| `cambridege` | **Cambridge** | A famous university city in England | `cam` + `bridge` (no extra `e`) |
+| `newyork` | **New York** | A major city in the USA | Two separate words, both capitalized |
+| `powla` / `howla` | **Paula** | A common female name | Sounds like `paw-la`, spelled `au` |
+| `im` / `iam` | **I'm** / **I am** | Short and full forms meaning "myself is" | Always capitalize `I`; use apostrophe in `I'm` |
+
+---
+
+## 4. Practice Check
+- [x] Write `hundred`, `forty`, `ninety`, `thirty`, and `challenge` 3 times without looking.       ==🟢{Hundred forty ninety thirty challenge }== ✅ 2026-12-24
+- [x] Write one sentence using **challenge**:  ==🟢I challenge my self to improve my English within 3 month==. ✅ 2026-12-24
+- [x] Write one sentence using **lesson**: ==🟢I took a short lesson in the morning for improving my English== . ✅ 2026-12-24
+- [x] Write one sentence using **hundred pounds**: ==🟢Paula spent hundred pounds in Edinburgh  .== ✅ 2026-12-24
