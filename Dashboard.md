@@ -3,7 +3,6 @@
 [[4th_Semester_Master_Roadmap]]
 [[Daily_Note_Template]]
 
-[[Math 115 Differential Calculus]]
 [[Kowshik ]]
 [[Sujoy ]]
 [[English practice ]]
