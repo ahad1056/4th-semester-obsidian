@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02_Daily_Notes/2026-12-24.md",
+                "file": "Dashboard.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -21,20 +21,28 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "2026-12-24"
+              "title": "Dashboard"
             }
           },
           {
             "id": "220acb93482efd6c",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "raw file.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "raw file"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -49,7 +57,7 @@
         "state": {
           "type": "file-explorer",
           "state": {
-            "sortOrder": "alphabetical",
+            "sortOrder": "byModifiedTime",
             "autoReveal": false,
             "showSearch": false,
             "searchQuery": ""
@@ -118,7 +126,7 @@
         }
       }
     ],
-    "currentTab": 0
+    "currentTab": 1
   },
   "right": {
     "id": "24b9489d4c96c6cb",
@@ -163,7 +171,7 @@
         "state": {
           "type": "outline",
           "state": {
-            "file": "Machine Daily Class Notes.md",
+            "file": "raw file.md",
             "followCursor": false,
             "showSearch": false,
             "searchQuery": ""
@@ -171,19 +179,9 @@
           "icon": "lucide-list",
           "title": "Outline"
         }
-      },
-      {
-        "id": "a49cced28f428e53",
-        "type": "leaf",
-        "state": {
-          "type": "git-view",
-          "state": {},
-          "icon": "git-pull-request",
-          "title": "Source Control"
-        }
       }
     ],
-    "currentTab": 3
+    "currentTab": 2
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -198,11 +196,11 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "7049c109541acbd1",
+  "active": "220acb93482efd6c",
   "lastOpenFiles": [
+    "Dashboard.md",
     "Lab 4.md",
     "02_Daily_Notes/2026-12-24.md",
-    "Dashboard.md",
     "Communication Lab.md",
     "Lab 3.md",
     "Lab 1.md",
