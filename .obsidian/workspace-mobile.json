@@ -13,12 +13,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard.md",
+                "file": "02_Daily_Notes/2026-12-24.md",
                 "mode": "preview",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Dashboard"
+              "title": "2026-12-24"
             }
           },
           {
@@ -197,17 +200,19 @@
   },
   "active": "7049c109541acbd1",
   "lastOpenFiles": [
+    "Lab 4.md",
+    "02_Daily_Notes/2026-12-24.md",
+    "Dashboard.md",
+    "Communication Lab.md",
     "Lab 3.md",
     "Lab 1.md",
+    "403 Communication system '3+1'/Communication system.md",
     "Demodulation.md",
-    "Lab 4.md",
     "Lab 2.md",
     "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797999919523.webp",
     "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797999873169.webp",
-    "Communication Lab.md",
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
     "Electrical Machines/Chapter 1 - Induction Motor.md",
-    "Dashboard.md",
     "491 Professional Law and Ethics '3'/491 Professional Law and Ethics - Course Index.md",
     "401 Solid state Electronics '3'/solid state electronics.md",
     "BIS.md",
@@ -230,12 +235,10 @@
     "401 Solid state Electronics '3'/Miller indices.md",
     "401 Solid state Electronics '3'/Chapter 1 - Lattes Structure.md",
     "![[[[![[.md",
-    "suggestion.md",
     "suggestion-1797705239698.webp",
     "suggestion-1797705163807.webp",
     "suggestion-1797705043276.webp",
     "suggestion-1797704912683.webp",
-    "Stat Daily Class Note.md",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "ANIMATIONS AND HTML/diffraction theory.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
