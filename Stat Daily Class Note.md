@@ -1903,3 +1903,4 @@ $$P(x + 1) = \frac{\lambda}{x + 1}\,P(x)$$
 
 
 # 22 December class 16
+![[Stat Daily Class Note-1798077552684.webp|194x252]]![[Stat Daily Class Note-1798077552681.webp|188]]![[Stat Daily Class Note-1798077552682.webp|174]]![[Stat Daily Class Note-1798077552680.webp|189]]![[Stat Daily Class Note-1798077552678.webp|199]]
