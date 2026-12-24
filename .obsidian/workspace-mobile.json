@@ -30,15 +30,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard.md",
-                "mode": "source",
+                "file": "02_Daily_Notes/2026-12-24.md",
+                "mode": "preview",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Dashboard"
+              "title": "2026-12-24"
             }
           }
         ],
@@ -208,6 +208,9 @@
   },
   "active": "220acb93482efd6c",
   "lastOpenFiles": [
+    "Math suggestion for exam.md",
+    "MATH115 Differential and Integral Calculus Final Exam 2026.md",
+    "Dashboard.md",
     "403 Communication system '3+1'/Communication system.md",
     "Communication Daily Class Note.md",
     "Stat Daily Class Note-1798077552684.webp",
@@ -217,7 +220,6 @@
     "Stat Daily Class Note-1798077552678.webp",
     "Communication Daily Class Note-1798077870677.webp",
     "Communication Daily Class Note-1798077870676.webp",
-    "Dashboard.md",
     "Lab 4.md",
     "02_Daily_Notes/2026-12-24.md",
     "Communication Lab.md",
@@ -245,7 +247,6 @@
     "Solid State ANALYSED QUESTION.md",
     "English practice.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
-    "401 Solid state Electronics '3'/Miller indices.md",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "ANIMATIONS AND HTML/diffraction theory.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
