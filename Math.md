@@ -1,4 +1,5 @@
-
+[[Math 115 Differential Calculus]]
+[[Math suggestion for exam ]] 
 
 ## Part 1: Function, Domain & Range
 **Date:** 4 Aug 2026 | **Course:** Math 115
