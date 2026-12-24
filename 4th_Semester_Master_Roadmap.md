@@ -129,7 +129,7 @@ tags: [roadmap, 4th-semester, study-plan]
 ---
 
 ## 📈 Course 5: Probability, Statistics & Optimization (Pair C)
-- [ ] `[Stat | M1]` Measures of Dispersion: Range, Mean deviation & Quartile deviation #Stat #W01 📅 2026-11-19
+- [x] `[Stat | M1]` Measures of Dispersion: Range, Mean deviation & Quartile deviation #Stat #W01 📅 2026-11-19 ✅ 2026-12-24
 - [ ] `[Stat | M1]` Measures of Dispersion: Standard deviation & Coefficient of variation #Stat #W01 📅 2026-11-23
 - [ ] `[Stat | M2]` Probability: Basic concepts, conditional probability, independent events & Bayes theorem #Stat #W02 📅 2026-11-26
 - [ ] `[Stat | M2]` Distributions: Binomial distribution and its properties #Stat #W02 📅 2026-11-30
@@ -157,7 +157,7 @@ tags: [roadmap, 4th-semester, study-plan]
 ---
 
 ## 📡 Course 6: Analog Communication Systems (Pair C)
-- [ ] `[Comm | M1]` Comm Fundamentals: Basic principles, fundamental elements, System limitations & message source #Comm #W01 📅 2026-11-19
+- [x] `[Comm | M1]` Comm Fundamentals: Basic principles, fundamental elements, System limitations & message source #Comm #W01 📅 2026-11-19 ✅ 2026-12-24
 - [ ] `[Comm | M1]` Comm Fundamentals: Bandwidth requirements, types of transmission media & Transmission capacity #Comm #W01 📅 2026-11-23
 - [ ] `[Comm | M1]` Comm Fundamentals: Analog & digital communication, Baseband & carrier communication #Comm #W02 📅 2026-11-26
 - [ ] `[Comm | M1]` Noise: Definition, sources & characteristics of various types of noise #Comm #W02 📅 2026-11-30
