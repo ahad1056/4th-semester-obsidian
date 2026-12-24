@@ -42,22 +42,6 @@
             }
           }
         ]
-      },
-      {
-        "id": "a718127c48b2686d",
-        "type": "tabs",
-        "children": [
-          {
-            "id": "685369563c35ce4a",
-            "type": "leaf",
-            "state": {
-              "type": "marp-preview-view",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "Deck Preview"
-            }
-          }
-        ]
       }
     ],
     "direction": "vertical"
