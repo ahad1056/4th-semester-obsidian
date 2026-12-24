@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Communication Daily Class Note.md",
+                "file": "Stat Daily Class Note.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Communication Daily Class Note"
+              "title": "Stat Daily Class Note"
             }
           },
           {
@@ -204,8 +204,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200,
-    "collapsed": true
+    "width": 200
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -222,6 +221,7 @@
   },
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
+    "Communication Daily Class Note.md",
     "Communication Daily Class Note-1798077870677.webp",
     "Communication Daily Class Note-1798077870676.webp",
     "Stat Daily Class Note.md",
@@ -233,7 +233,6 @@
     "Stat Daily Class Note-1798077449047.webp",
     "Stat Daily Class Note-1798077449046.webp",
     "Stat Daily Class Note-1798077449045.webp",
-    "Stat Daily Class Note-1798077449043.webp",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "Dashboard.md",
     "Math 115 Differential Calculus.md",
