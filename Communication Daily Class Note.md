@@ -666,3 +666,123 @@ Prepare a concise study note/comparison on:
 # 23 December class 9
 
 ![[Communication Daily Class Note-1798077870677.webp|257]]![[Communication Daily Class Note-1798077870676.webp|252]]
+
+## Class Notes: Communication System - FM Generation, Block Diagrams, NBFM vs. WBFM & Problems
+
+## 📻 Generation of Frequency Modulation (FM)
+There are two primary methods for generating FM signals:
+
+1. **Direct Method[^79]:**
+   - Directly varies the frequency of an RF carrier oscillator in response to the modulating message signal (e.g., using a varactor diode or reactance modulator).
+   - Resonant oscillator frequency relation:
+     $$\omega_c = \frac{1}{\sqrt{LC}}$$
+   - Capable of directly producing **Wideband FM (WBFM)** with large frequency deviation, though frequency stability is lower without an automatic frequency control (AFC) loop.
+
+2. **Indirect Method (Armstrong Method)[^80]:**
+   - First generates a **Narrowband FM (NBFM)** signal ($m_f \ll 1$) using a crystal-controlled oscillator and a phase/balanced modulator (high frequency stability).
+   - Then passes the NBFM signal through **frequency multipliers** (and mixers, if needed) to increase the modulation index and frequency deviation to achieve **Wideband FM (WBFM)**.
+
+> **Correction Note:** In the handwritten note, `m < 1` is aligned with *Direct method* and `m > 1` with *Indirect method*, while the arrow beside the top line notes *narrowband $\to$ multiplier $\to$ wideband*. In standard communication systems, it is the **Indirect (Armstrong) method** that starts with NBFM ($m_f < 1$) and uses frequency multipliers to produce WBFM ($m_f > 1$).
+
+---
+
+## 📊 Comparison: Narrowband FM (NBFM) vs. Wideband FM (WBFM)
+*(Completed per the class prompt: `Narrow band & wide band? comparison?`)*
+
+| Feature | Narrowband FM (NBFM) | Wideband FM (WBFM) |
+| :--- | :--- | :--- |
+| **Modulation Index ($m_f$)** | Very small ($m_f \ll 1$, typically $< 0.3$) | Large ($m_f > 1$) |
+| **Max Frequency Deviation ($f_d$)** | Small (typically $\le 5\text{ kHz}$) | Large (up to $75\text{ kHz}$ in FM broadcast) |
+| **Significant Sidebands** | Effectively **1 pair** ($\pm f_m$), similar to AM | Many sideband pairs (governed by Bessel functions $J_n(m_f)$) |
+| **Bandwidth (Carson's Rule)** | $BW \approx 2f_m$ | $BW = 2(f_d + f_m) = 2f_m(m_f + 1)$ |
+| **Noise Immunity** | Low (comparable to AM) | High (much better SNR) |
+| **Primary Application** | Mobile voice radio, police/emergency comms | Commercial FM radio broadcast, TV audio |
+
+---
+
+## 🧩 Transmitter Block Diagrams (Mermaid)
+
+### 1. Block Diagram of an AM Transmitter
+```mermaid
+flowchart LR
+    AF["Audio / Message Signal"] --> PRE["Pre-Amplifier"]
+    PRE --> MOD["AM Modulator"]
+    CAR["Carrier Oscillator"] --> MOD
+    MOD --> PA["Power Amplifier (PA)"]
+    PA --> ANT(("Antenna"))
+```
+
+### 2. Block Diagram of an FM Transmitter
+```mermaid
+flowchart LR
+    AF["A.F. Signal"] --> PRE["Pre-Amplifier"]
+    PRE --> HPF["HPF / Pre-Emphasis"]
+    HPF --> MOD["FM Modulator"]
+    RF["RF Oscillator (note: noise sensitive)"] --> MOD
+    MOD --> MULT["Freq. Multiplier"]
+    MULT --> PA["Power Amplifier (PA)"]
+    PA --> ANT(("Antenna"))
+```
+*(Note: The `HPF` block shown in the lecture diagram corresponds to the **pre-emphasis** network—a high-pass filter that boosts high-frequency audio components before modulation to improve noise performance. The `noise` annotation near the `RF oscillator` highlights that oscillator phase/frequency noise directly degrades FM output quality if unstabilized.)*
+
+---
+
+## 🧮 Solved Problems & Homework
+
+### Problem 1: Effect of Doubling $m_f$ by Halving $f_m$
+**Question:** In an FM system, if $m_f$ is doubled by halving the modulating frequency, what will be the effect on the maximum frequency deviation?
+
+**Solution:**
+We know that the FM modulation index is:
+$$m_f = \frac{f_d}{f_m} \implies f_d = m_f \cdot f_m$$
+Now let the new modulation index be $m_f' = 2m_f$ and the new modulating frequency be $f_m' = \frac{f_m}{2}$:
+$$f_d' = m_f' \cdot f_m' = (2m_f)\left(\frac{f_m}{2}\right) = m_f \cdot f_m = f_d$$
+- **Conclusion:** The maximum frequency deviation ($f_d$) remains **unchanged**.
+
+---
+
+### Problem 2: Writing the FM Wave Equation
+**Question:** A $25\text{ MHz}$ carrier is modulated by a $400\text{ Hz}$ audio sine wave. If the carrier voltage is $4\text{ V}$ and the maximum deviation is $10\text{ kHz}$, write the equation for FM.
+
+**Solution:**
+- **Given:**
+  - Carrier frequency: $f_c = 25\text{ MHz} = 25 \times 10^6\text{ Hz}$
+  - Modulating frequency: $f_m = 400\text{ Hz}$
+  - Carrier peak voltage: $V_c = 4\text{ V}$
+  - Maximum frequency deviation: $f_d = 10\text{ kHz} = 10,000\text{ Hz}$
+- **Calculate Angular Frequencies & Modulation Index:**
+  $$\omega_c = 2\pi f_c = 2\pi (25 \times 10^6) = 5\pi \times 10^7 \approx 1.571 \times 10^8\text{ rad/s}$$
+  $$\omega_m = 2\pi f_m = 2\pi (400) = 800\pi \approx 2513.27\text{ rad/s}$$
+  $$m_f = \frac{f_d}{f_m} = \frac{10,000}{400} = 25$$
+- **Standard FM Equation:**
+  $$v_{\text{FM}}(t) = V_c \sin\!\big[\omega_c t + m_f \sin(\omega_m t)\big]$$
+  - Exact $\pi$ form:
+    $$v_{\text{FM}}(t) = 4 \sin\!\big[5\pi \times 10^7 t + 25 \sin(800\pi t)\big]\text{ V}$$
+  - Numerical form:
+    $$v_{\text{FM}}(t) = 4 \sin\!\big[1.571 \times 10^8 t + 25 \sin(2513.27 t)\big]\text{ V}$$
+
+---
+
+### Homework: Phase Modulation (PM) Equation (`PM এর জন্য eqn কেমন হবে ?`)
+*(Quick reference for your homework)*
+In **Phase Modulation (PM)**[^81], the instantaneous phase varies directly with the message signal $v_m(t) = V_m \sin(\omega_m t)$:
+$$v_{\text{PM}}(t) = V_c \sin\!\big[\omega_c t + k_p v_m(t)\big] = V_c \sin\!\big[\omega_c t + m_p \sin(\omega_m t)\big]$$
+where $m_p = k_p V_m$ is the **PM modulation index** (radians). Unlike FM ($m_f = \frac{k_f V_m}{\omega_m}$), **$m_p$ is independent of the modulating frequency $f_m$**.
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **Viva Questions:**
+  - *Why does the indirect (Armstrong) method use frequency multipliers?* Because it initially generates a stable NBFM signal ($m_f \ll 1$), and frequency multipliers scale up both the carrier frequency and the frequency deviation/modulation index to produce WBFM.
+  - *What happens to $f_d$ if $m_f$ doubles because $f_m$ is halved?* Nothing—$f_d = m_f f_m$ remains constant.
+- **Actionable Study Tip:** Keep the **AM vs. FM transmitter block diagrams** memorized in Obsidian using the Mermaid blocks above, and practice solving PM vs. FM equation problems side by side to see how $\omega_m$ affects $m_f$ but not $m_p$.
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^79]: **Direct FM Method:** An FM generation technique in which the modulating signal directly varies the reactance/capacitance (hence resonant frequency $\omega_c = 1/\sqrt{LC}$) of the carrier oscillator.
+[^80]: **Indirect FM (Armstrong) Method:** An FM generation technique that produces a crystal-stabilized NBFM signal first and uses frequency multipliers (and mixers) to expand the deviation into WBFM.
+[^81]: **Phase Modulation (PM):** An angle modulation technique in which the instantaneous phase angle of a constant-amplitude carrier varies linearly with the amplitude of the modulating signal ($m_p = k_p V_m$).
+
+---
+**Tags:** #communication-system #fm-generation #nbfm #wbfm #armstrong-method #am-block-diagram #fm-block-diagram #phase-modulation #mermaid #class-notes
