@@ -1598,39 +1598,39 @@ $$P(B_k \mid A) = \frac{P(B_k \cap A)}{P(A)} = \frac{P(B_k)\,P(A \mid B_k)}{\sum
 
 ## 📚 Solved Problem: Class of $120$ Students (English & French)
 
-**Problem Statement:** In a class of $120$ students, $60$ are studying English ($E$), $50$ are studying French ($F$), and $20$ are studying both English and French ($E \cap F$). If a student is selected at random, find the probability that the student is studying **English**, given that they are studying **French**—i.e., $P(E \mid F)$[cite: 47].
+**Problem Statement:** In a class of $120$ students, $60$ are studying English ($E$), $50$ are studying French ($F$), and $20$ are studying both English and French ($E \cap F$). If a student is selected at random, find the probability that the student is studying **English**, given that they are studying **French**—i.e., $P(E \mid F)$ .
 
 ### Counts & $2 \times 2$ Contingency Table
-Total students $N = 120$[cite: 47].
-- $n(E) = 60 \implies n(\bar{E}) = 120 - 60 = 60$[cite: 47]
-- $n(F) = 50 \implies n(\bar{F}) = 120 - 50 = 70$[cite: 47]
-- $n(E \cap F) = 20$[cite: 47]
+Total students $N = 120$ .
+- $n(E) = 60 \implies n(\bar{E}) = 120 - 60 = 60$ 
+- $n(F) = 50 \implies n(\bar{F}) = 120 - 50 = 70$ 
+- $n(E \cap F) = 20$ 
 - Remaining cells from inclusion–exclusion:
-  - $n(E \cap \bar{F}) = n(E) - n(E \cap F) = 60 - 20 = 40$[cite: 47]
-  - $n(\bar{E} \cap F) = n(F) - n(E \cap F) = 50 - 20 = 30$[cite: 47]
-  - $n(\bar{E} \cap \bar{F}) = N - [n(E \cap F) + n(E \cap \bar{F}) + n(\bar{E} \cap F)] = 120 - (20 + 40 + 30) = 30$[cite: 47]
+  - $n(E \cap \bar{F}) = n(E) - n(E \cap F) = 60 - 20 = 40$ 
+  - $n(\bar{E} \cap F) = n(F) - n(E \cap F) = 50 - 20 = 30$ 
+  - $n(\bar{E} \cap \bar{F}) = N - [n(E \cap F) + n(E \cap \bar{F}) + n(\bar{E} \cap F)] = 120 - (20 + 40 + 30) = 30$ 
 
 | English \ French | $F$ (French) | $\bar{F}$ (No French) | Row Total |
 | :--- | :---: | :---: | :---: |
 | **$E$ (English)** | $20$ | $40$ | **$60$** |
 | **$\bar{E}$ (No English)** | $30$ | $30$ | **$60$** |
-| **Column Total** | **$50$** | **$70$** | **$120$** |[cite: 47]
+| **Column Total** | **$50$** | **$70$** | **$120$** | 
 
-*(Correction note: In the handwritten summary list, `EF = 100` is written beside `\bar{F} = 70`; `100` is the number of students studying at least one language, $n(E \cup F) = 60 + 50 - 20 = 90$ or $120 - 30 = 90$, whereas $n(E \cap F) = 20$.)*[cite: 47]
+*(Correction note: In the handwritten summary list, `EF = 100` is written beside `\bar{F} = 70`; `100` is the number of students studying at least one language, $n(E \cup F) = 60 + 50 - 20 = 90$ or $120 - 30 = 90$, whereas $n(E \cap F) = 20$.)* 
 
 ### Step-by-Step Calculation
 - **Marginal Probabilities:**
-  $$P(E) = \frac{60}{120} = \frac{1}{2}, \qquad P(F) = \frac{50}{120} = \frac{5}{12}, \qquad P(E \cap F) = \frac{20}{120} = \frac{1}{6}$$[cite: 47]
+  $$P(E) = \frac{60}{120} = \frac{1}{2}, \qquad P(F) = \frac{50}{120} = \frac{5}{12}, \qquad P(E \cap F) = \frac{20}{120} = \frac{1}{6}$$ 
 - **Conditional Probability $P(E \mid F)$:**
   $$P(E \mid F) = \frac{P(E \cap F)}{P(F)} = \frac{\frac{1}{6}}{\frac{5}{12}} = \frac{1}{6} \times \frac{12}{5} = \frac{2}{5} = 0.4 = 40\%$$
-  *(Equivalently, directly from the $F$ column: $\frac{n(E \cap F)}{n(F)} = \frac{20}{50} = \frac{2}{5} = 40\%$.)*[cite: 47]
+  *(Equivalently, directly from the $F$ column: $\frac{n(E \cap F)}{n(F)} = \frac{20}{50} = \frac{2}{5} = 40\%$.)* 
 
 ---
 
 ## 📌 Exam, Viva & Actionable Study Tips
 - **High-Probability Exam Questions:** Be ready to derive the **Law of Total Probability** $P(A) = \sum_{i=1}^n P(B_i)P(A \mid B_i)$, state **Bayes' Theorem**, and solve conditional probability word problems using either probabilities or contingency table counts[cite: 45, 46, 47].
-- **Viva Question:** *What is the difference between $P(E \mid F)$ and $P(E \cap F)$?* $P(E \cap F)$ is the joint probability of both events occurring out of the entire sample space ($20/120 = 1/6$), whereas $P(E \mid F)$ restricts the sample space to event $F$ ($20/50 = 2/5$)[cite: 47].
-- **Actionable Study Tip:** Always draw a $2 \times 2$ table for two-event word problems—it makes spotting errors like `EF = 100` vs. `n(E \cap F) = 20` immediate and lets you cross-check $\frac{P(E \cap F)}{P(F)}$ against $\frac{n(E \cap F)}{n(F)}$[cite: 47].
+- **Viva Question:** *What is the difference between $P(E \mid F)$ and $P(E \cap F)$?* $P(E \cap F)$ is the joint probability of both events occurring out of the entire sample space ($20/120 = 1/6$), whereas $P(E \mid F)$ restricts the sample space to event $F$ ($20/50 = 2/5$) .
+- **Actionable Study Tip:** Always draw a $2 \times 2$ table for two-event word problems—it makes spotting errors like `EF = 100` vs. `n(E \cap F) = 20` immediate and lets you cross-check $\frac{P(E \cap F)}{P(F)}$ against $\frac{n(E \cap F)}{n(F)}$ .
 
 ---
 
@@ -1900,7 +1900,216 @@ $$P(x + 1) = \frac{\lambda}{x + 1}\,P(x)$$
 
 # 20 December class 15
 ![[IMG_20261220_105848.webp|135]]![[IMG_20261220_105855.webp|138]]![[IMG_20261220_105818.webp|144]]![[IMG_20261220_105809.webp|140]]![[IMG_20261220_105755.webp|141]]
+## Class Notes: Statistics - Poisson Recurrence & Problem, Normal Distribution, SND & MGF Comparison (Dec 20, 2026)
 
+## 🔁 Poisson Distribution: Recurrence Formula & Worked Problem
+
+### 1. Recurrence Relation (`!! Derive করতে হবে` — Completed)
+Given the Poisson PMF:
+$$P(x) = \frac{e^{-\lambda}\lambda^x}{x!}, \qquad P(x + 1) = \frac{e^{-\lambda}\lambda^{x + 1}}{(x + 1)!}$$
+Dividing $P(x + 1)$ by $P(x)$:
+$$\frac{P(x + 1)}{P(x)} = \frac{e^{-\lambda}\lambda^{x + 1}}{(x + 1)!} \cdot \frac{x!}{e^{-\lambda}\lambda^x} = \frac{\lambda \cdot x!}{(x + 1)\,x!} = \frac{\lambda}{x + 1}$$
+$$\therefore P(x + 1) = \frac{\lambda}{x + 1}\,P(x)$$
+
+### 2. Worked Problem: Finding $\lambda$, Mean, Variance & Probabilities
+**Problem:** Let $X \sim \text{Poisson}(\lambda)$ satisfy $P(X = 2) = 9\,P(X = 4) + 90\,P(X = 6)$. Find the mean, variance, $P(X = 0)$, $P(X = 1)$, and $P(X \ge 2)$ *(note: the incomplete `P(X = )` in the prompt corresponds to $P(X \ge 2)$ solved on the next page)*.
+
+**Step-by-Step Solution:**
+1. Substitute the Poisson PMF into the given equation:
+   $$\frac{e^{-\lambda}\lambda^2}{2!} = 9\,\frac{e^{-\lambda}\lambda^4}{4!} + 90\,\frac{e^{-\lambda}\lambda^6}{6!}$$
+2. Since $\lambda > 0$ and $e^{-\lambda} > 0$, divide both sides by $e^{-\lambda}\lambda^2$:
+   $$\frac{1}{2} = \frac{9}{24}\lambda^2 + \frac{90}{720}\lambda^4 = \frac{3}{8}\lambda^2 + \frac{1}{8}\lambda^4$$
+3. Multiply through by $8$:
+   $$4 = 3\lambda^2 + \lambda^4 \implies \lambda^4 + 3\lambda^2 - 4 = 0$$
+4. Let $x = \lambda^2$:
+   $$x^2 + 3x - 4 = 0 \implies (x + 4)(x - 1) = 0 \implies x = -4 \text{ or } x = 1$$
+   - $\lambda^2 = -4 \implies \lambda = \pm 2i$ (rejected; $\lambda$ cannot be imaginary)
+   - $\lambda^2 = 1 \implies \lambda = \pm 1$ (reject $-1$; $\lambda$ cannot be negative)
+   $$\therefore \lambda = 1$$
+5. **Mean & Variance:**
+   Since $\text{Mean} = \text{Variance} = \lambda$ for a Poisson distribution:
+   $$\text{Mean} = 1, \qquad \text{Variance} = 1$$
+6. **Probabilities:**
+   - $P(X = 0) = \dfrac{e^{-1}\cdot 1^0}{0!} = e^{-1} = \dfrac{1}{e} \approx 0.3679$ *(written as $0.367$ in the notes)*
+   - $P(X = 1) = \dfrac{e^{-1}\cdot 1^1}{1!} = e^{-1} = \dfrac{1}{e} \approx 0.3679$
+   - $P(X \ge 2) = 1 - P(X < 2) = 1 - [P(X = 0) + P(X = 1)] = 1 - 2e^{-1} = \dfrac{e - 2}{e} \approx 0.2642$
+
+---
+
+## 🔔 Normal Distribution (ND)
+A continuous random variable $X$ is said to follow a **Normal distribution**[^71] with mean $\mu$ and variance $\sigma^2$, denoted $X \sim N(\mu, \sigma^2)$, if its probability density function (PDF) is:
+$$f(x; \mu, \sigma^2) = \frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}, \qquad -\infty < x < \infty, \quad -\infty < \mu < \infty, \quad \sigma^2 > 0$$
+
+### Standard Normal Variate (SNV) & Distribution (SND)
+If $X \sim N(\mu, \sigma^2)$, the **Standard Normal Variate**[^72] $Z$ is defined as:
+$$Z = \frac{X - \text{mean}}{\sqrt{\text{variance}}} = \frac{X - E(X)}{\sqrt{V(X)}} = \frac{X - \mu}{\sigma}$$
+A normal variate whose mean is $0$ and variance is $1$ is called a **Standard Normal Variate** ($Z \sim N(0, 1)$).
+
+**Proof: Mean and Variance of SND are $0$ and $1$:**
+- **Mean:**
+  $$E(Z) = E\left(\frac{X - \mu}{\sigma}\right) = \frac{1}{\sigma}\,E(X - \mu) = \frac{1}{\sigma}\,[E(X) - \mu] = \frac{1}{\sigma}(\mu - \mu) = 0$$
+- **Variance:**
+  $$V(Z) = V\left(\frac{X - \mu}{\sigma}\right) = V\left(\frac{X}{\sigma} - \frac{\mu}{\sigma}\right) = V\left(\frac{X}{\sigma}\right) = \frac{1}{\sigma^2}\,V(X) = \frac{1}{\sigma^2}\cdot\sigma^2 = 1$$
+
+### Proof: Mean & Variance of Normal Distribution (`!! prove করতে হবে` — Completed)
+Let $z = \dfrac{x - \mu}{\sigma} \implies x = \mu + \sigma z$ and $dx = \sigma\,dz$ (limits remain $-\infty$ to $\infty$).
+1. **Mean ($E(X) = \mu$):**
+   $$E(X) = \int_{-\infty}^{\infty} x\,\frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}\,dx = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} (\mu + \sigma z)\,e^{-\frac{z^2}{2}}\,dz$$
+   $$= \mu \underbrace{\left[\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{-\frac{z^2}{2}}\,dz\right]}_{=\,1} + \frac{\sigma}{\sqrt{2\pi}}\underbrace{\int_{-\infty}^{\infty} z\,e^{-\frac{z^2}{2}}\,dz}_{=\,0\text{ (odd function)}} = \mu$$
+2. **Variance ($V(X) = \sigma^2$):**
+   $$V(X) = E\big[(X - \mu)^2\big] = \frac{1}{\sigma\sqrt{2\pi}}\int_{-\infty}^{\infty} (x - \mu)^2\,e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}\,dx = \frac{\sigma^2}{\sqrt{2\pi}}\int_{-\infty}^{\infty} z^2\,e^{-\frac{z^2}{2}}\,dz$$
+   Integrating by parts with $u = z$ and $dv = z\,e^{-\frac{z^2}{2}}\,dz$ (so $du = dz$ and $v = -e^{-\frac{z^2}{2}}$):
+   $$= \frac{\sigma^2}{\sqrt{2\pi}}\left(\underbrace{\Big[-z\,e^{-\frac{z^2}{2}}\Big]_{-\infty}^{\infty}}_{=\,0} + \int_{-\infty}^{\infty} e^{-\frac{z^2}{2}}\,dz\right) = \sigma^2 \cdot \frac{\sqrt{2\pi}}{\sqrt{2\pi}} = \sigma^2$$
+   *(Also note: $E(X^2) = V(X) + [E(X)]^2 = \sigma^2 + \mu^2$.)*
+
+---
+
+## 📊 Comparison Table: Binomial (B.D.) vs. Poisson (P.D.) vs. Normal (N.D.)
+
+| Feature | Binomial (B.D.) | Poisson (P.D.) | Normal (N.D.) |
+| :--- | :--- | :--- | :--- |
+| **Random Variable** | Discrete | Discrete | Continuous |
+| **Probability Function** | $P(X = x) = \binom{n}{x}p^x q^{n-x}$ | $P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}$ | $f(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}$ |
+| **Parameters** | $n, p$ | $\lambda$ | $\mu, \sigma^2$ |
+| **Mean** | $np$ | $\lambda$ | $\mu$ |
+| **Variance** | $npq$ | $\lambda$ | $\sigma^2$ |
+| **Shape / Skewness** | Symmetric if $p=q$; pos. if $p<q$; neg. if $p>q$ | Positively skewed | Symmetrical (bell-shaped) |
+| **Mean vs. Variance** | $\text{Mean} > \text{Variance}$ ($np > npq$) | $\text{Mean} = \text{Variance}$ | No fixed relation between $\mu$ and $\sigma^2$ |
+| **MGF $M_X(t)$** | $(q + pe^t)^n$ | $e^{\lambda(e^t - 1)}$ | $e^{\mu t + \frac{1}{2}\sigma^2 t^2}$ |
+| **CGF $K_X(t) = \ln M_X(t)$** | $n\ln(q + pe^t)$ | $\lambda(e^t - 1)$ | $\mu t + \frac{1}{2}\sigma^2 t^2$ |
+| **Moment Coefficients** | $\beta_1 = \frac{(q-p)^2}{npq}$, $\beta_2 = 3 + \frac{1-6pq}{npq}$ | $\beta_1 = \frac{1}{\lambda}$, $\beta_2 = 3 + \frac{1}{\lambda}$ | $\beta_1 = 0$, $\beta_2 = 3$ |
+
+*(Note: Limiting relations shown in class — (1) As $n \to \infty$, $p \to 0$, $np \to \lambda$ (finite), **B.D. $\to$ P.D.**; (2) As $n \to \infty$ (with $p$ fixed, not too close to $0$ or $1$), **B.D. $\to$ Normal**.)*
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **Must-Practice Proofs:**
+  1. Poisson recurrence formula: $P(x + 1) = \frac{\lambda}{x + 1}P(x)$.
+  2. Standard Normal Variate: prove $E(Z) = 0$ and $V(Z) = 1$.
+  3. Normal distribution: prove $E(X) = \mu$ and $V(X) = \sigma^2$ using the substitution $z = \frac{x - \mu}{\sigma}$.
+- **Viva Questions:**
+  - *What are $\beta_1$ (skewness coefficient) and $\beta_2$ (kurtosis coefficient) for a Normal distribution?* $\beta_1 = 0$ (perfectly symmetric) and $\beta_2 = 3$ (mesokurtic).
+  - *Under what condition does Binomial tend to Poisson vs. Normal?* To Poisson when $n \to \infty, p \to 0, np = \lambda$ (finite); to Normal when $n \to \infty$ with $p$ finite and neither very close to $0$ nor $1$.
+- **Actionable Study Tip:** Memorize the **B.D. / P.D. / N.D. comparison table** (Parameters, Mean, Variance, MGF, $\beta_1, \beta_2$)—it directly answers short comparison questions and helps you spot mistakes quickly during exams.
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^71]: **Normal Distribution:** A continuous, symmetric, bell-shaped probability distribution completely specified by its mean $\mu$ and variance $\sigma^2$, with PDF $f(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}$ for $-\infty < x < \infty$.
+[^72]: **Standard Normal Variate ($Z$):** A transformed normal random variable $Z = \frac{X - \mu}{\sigma}$ that has mean $E(Z) = 0$ and variance $V(Z) = 1$, denoted $Z \sim N(0, 1)$.
+
+---
+**Tags:** #statistics #poisson-distribution #recurrence-formula #normal-distribution #standard-normal-distribution #mgf #cgf #class-notes
 
 # 22 December class 16
-![[Stat Daily Class Note-1798077552684.webp|194x252]]![[Stat Daily Class Note-1798077552681.webp|188]]![[Stat Daily Class Note-1798077552682.webp|174]]![[Stat Daily Class Note-1798077552680.webp|189]]![[Stat Daily Class Note-1798077552678.webp|199]]
+![[Stat Daily Class Note-1798077552684.webp|194x252]]![[Stat Daily Class Note-1798077552681.webp|188]]![[Stat Daily Class Note-1798077552682.webp|174]]![[Stat Daily Class Note-1798077552680.webp|189]]![[Stat Daily Class Note-1798077552678.webp|199]] 
+
+## Class Notes: Statistics - Mean, Median, Mode & Standardization of Normal Distribution (Dec 22, 2026)
+
+## 1. Mean of the Normal Distribution
+Let $X$ be a continuous random variable following a Normal distribution with mean $\mu$ and variance $\sigma^2$, whose PDF is :
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}, \qquad -\infty < x < \infty, \quad -\infty < \mu < \infty, \quad \sigma^2 > 0$$
+
+### Proof: $E(X) = \mu$
+$$E(X) = \int_{-\infty}^{\infty} x\,f(x)\,dx = \int_{-\infty}^{\infty} x\,\frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}\,dx$$
+
+Let $z = \dfrac{x - \mu}{\sigma} \implies x = \mu + \sigma z$ and $dx = \sigma\,dz$ (limits remain $-\infty$ to $\infty$) :
+$$E(X) = \int_{-\infty}^{\infty} (\mu + \sigma z)\left(\frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{1}{2}z^2}\right)\sigma\,dz = \frac{1}{\sqrt{2\pi}}\left[\mu\int_{-\infty}^{\infty} e^{-\frac{1}{2}z^2}\,dz + \sigma\int_{-\infty}^{\infty} z\,e^{-\frac{1}{2}z^2}\,dz\right]$$
+
+- The second integral equals **$0$** because $z\,e^{-\frac{1}{2}z^2}$ is an **odd function** integrated over symmetric limits $(-\infty, \infty)$ .
+- Since $e^{-\frac{1}{2}z^2}$ is an **even function**, $\int_{-\infty}^{\infty} e^{-\frac{1}{2}z^2}\,dz = 2\int_{0}^{\infty} e^{-\frac{1}{2}z^2}\,dz$ :
+  $$E(X) = \frac{2\mu}{\sqrt{2\pi}}\int_{0}^{\infty} e^{-\frac{1}{2}z^2}\,dz$$
+
+Now substitute $u = \dfrac{1}{2}z^2 \implies z = \sqrt{2}\,u^{\frac{1}{2}} \implies dz = \dfrac{1}{\sqrt{2}}\,u^{\frac{1}{2} - 1}\,du$ .
+*(Correction note: In the handwritten margin, the differential is written as `du = \frac{1}{\sqrt{2}} u^{\frac{1}{2}-1}`; it is **`dz`** $= \frac{1}{\sqrt{2}}\,u^{\frac{1}{2}-1}\,du$ .)*
+
+Using the **Gamma Function**[^73] $\Gamma\left(\frac{1}{2}\right) = \int_{0}^{\infty} e^{-u} u^{\frac{1}{2} - 1}\,du = \sqrt{\pi}$:
+$$E(X) = \frac{2\mu}{\sqrt{2\pi}}\cdot\frac{1}{\sqrt{2}}\int_{0}^{\infty} e^{-u}\,u^{\frac{1}{2} - 1}\,du = \frac{2\mu}{2\sqrt{\pi}}\,\Gamma\!\left(\frac{1}{2}\right) = \frac{\mu}{\sqrt{\pi}}\cdot\sqrt{\pi} = \mu$$
+$$\therefore E(X) = \mu \quad \text{(Proved)}$$ 
+
+---
+
+## 2. Median of the Normal Distribution (`প্রমাণ করতে হবে!`)
+Let $M$ be the **median** of the Normal distribution $X \sim N(\mu, \sigma^2)$ . Since total probability is $1$:
+$$\int_{-\infty}^{\infty} f(x)\,dx = 1 \implies \int_{-\infty}^{M} f(x)\,dx + \int_{M}^{\infty} f(x)\,dx = 1$$
+By definition of the median, each half equals $\dfrac{1}{2}$ :
+$$\int_{-\infty}^{M} f(x)\,dx = \frac{1}{2}$$
+
+Split the integral at $x = \mu$:
+$$\int_{-\infty}^{\mu} f(x)\,dx + \int_{\mu}^{M} f(x)\,dx = \frac{1}{2}$$
+
+Evaluate the first term using $z = \dfrac{x - \mu}{\sigma}$ ($dx = \sigma\,dz$; as $x \to -\infty,\, z \to -\infty$, and at $x = \mu,\, z = 0$):
+$$\int_{-\infty}^{\mu} f(x)\,dx = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{0} e^{-\frac{1}{2}z^2}\,dz = \frac{1}{2}$$
+*(Since the standard normal curve is symmetric about $z = 0$ and its total area is $1$, the area from $-\infty$ to $0$ is $\frac{1}{2}$.)*
+
+Substituting back:
+$$\frac{1}{2} + \int_{\mu}^{M} f(x)\,dx = \frac{1}{2} \implies \int_{\mu}^{M} f(x)\,dx = 0$$
+Because $f(x) > 0$ for all finite $x$, the integral vanishes only when the upper and lower limits are equal:
+$$M = \mu \implies \therefore \text{Mean} = \text{Median}$$ 
+
+*(Correction note: In the handwritten notes, the substitution says `\frac{x - m}{\sigma} = z` while solving with `x = \mu + \sigma z`; it should consistently be $z = \frac{x - \mu}{\sigma}$ .)*
+
+---
+
+## 3. Mode of the Normal Distribution (`প্রমাণ করতে হবে`)
+Let $k = \dfrac{1}{\sigma\sqrt{2\pi}}$, so the Normal PDF is written as :
+$$f(x) = k\,e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}$$
+
+1. **First Derivative ($f'(x)$):**
+   $$f'(x) = k\,e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}\left\{-\frac{1}{2}\cdot\frac{2(x - \mu)}{\sigma^2}\right\} = -\frac{1}{\sigma^2}(x - \mu)\,f(x)$$
+   *(Correction note: The handwritten bracket misses the leading minus sign inside `{ }`, though the next line includes it properly .)*
+
+2. **Find Critical Point ($f'(x) = 0$):**
+   $$-\frac{1}{\sigma^2}(x - \mu)\,f(x) = 0$$
+   Since $f(x) > 0$ ($f(x) \neq 0$) for all $x$:
+   $$x - \mu = 0 \implies x = \mu$$
+
+3. **Second Derivative Test ($f''(x)$):**
+   $$f''(x) = -\frac{1}{\sigma^2}\big[f(x) + (x - \mu)\,f'(x)\big]$$
+   At $x = \mu$, $(x - \mu)\,f'(\mu) = 0$, so:
+   $$f''(\mu) = -\frac{1}{\sigma^2}\,f(\mu) < 0$$
+   *(Correction note: The boxed result at the bottom of the handwritten page writes `f''(x) = -1/\sigma^2` without multiplying by $f(\mu)$; since $f(\mu) = \frac{1}{\sigma\sqrt{2\pi}} > 0$ and $\sigma^2 > 0$, $f''(\mu)$ is strictly negative .)*
+
+Therefore, $f(x)$ attains its **maximum** at $x = \mu$, so **$\text{Mode} = \mu$** .
+
+> **Key Property:** For a Normal distribution, **$\text{Mean} = \text{Median} = \text{Mode} = \mu$**[cite: 47, 48, 50].
+
+---
+
+## 4. Standardization & Standard Normal CDF ($\Phi(z)$)
+For $X \sim N(\mu, \sigma^2)$, **Standardization**[^74] converts $X$ into the Standard Normal Variate $Z \sim N(0, 1)$:
+$$Z = \frac{X - \text{Mean}}{\text{S.D.}} = \frac{X - \mu}{\sigma}$$
+with Standard Normal PDF:
+$$f(z) = \frac{1}{\sqrt{2\pi}}\,e^{-\frac{1}{2}z^2}, \qquad -\infty < z < \infty$$[cite: 49]
+
+### Computing Interval Probabilities
+To find $P(a \le X \le b)$:
+$$P(a \le X \le b) = P\!\left(\frac{a - \mu}{\sigma} \le \frac{X - \mu}{\sigma} \le \frac{b - \mu}{\sigma}\right) = P(z_1 \le Z \le z_2) = \Phi(z_2) - \Phi(z_1)$$
+where $z_1 = \dfrac{a - \mu}{\sigma}$ and $z_2 = \dfrac{b - \mu}{\sigma}$[cite: 49].
+
+### Cumulative Distribution Function ($\Phi(z)$)[^75]
+$$\Phi(z) = P(Z \le z) = \int_{-\infty}^{z} f(t)\,dt = \int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}}\,e^{-\frac{1}{2}t^2}\,dt$$
+*(Correction note: The handwritten notes write $\Phi(z) = \int_{-\infty}^{} f(z)\,dz$ without the upper limit $z$, and $\Phi(z) = \int_{0}^{\infty} f(z)\,dz$ underneath. Note that $\int_{0}^{\infty} f(z)\,dz = 0.5$ is a constant half-area, whereas the CDF $\Phi(z)$ integrates from $-\infty$ up to $z$[cite: 49].)*
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **Must-Practice Proofs (`প্রমাণ করতে হবে`):**
+  1. $E(X) = \mu$ using $z = \frac{x-\mu}{\sigma}$ and $u = \frac{1}{2}z^2$ with $\Gamma(\frac{1}{2}) = \sqrt{\pi}$[cite: 47, 51].
+  2. $\text{Median} = \mu$ by splitting $\int_{-\infty}^{M} f(x)\,dx = \frac{1}{2}$ at $\mu$ .
+  3. $\text{Mode} = \mu$ using the first and second derivative tests ($f'(\mu) = 0$ and $f''(\mu) = -\frac{1}{\sigma^2}f(\mu) < 0$) .
+- **Viva Questions:**
+  - *What is the value of $\Gamma(\frac{1}{2})$?* $\sqrt{\pi}$ .
+  - *Why does the integral $\int_{-\infty}^{\infty} z e^{-z^2/2}\,dz$ vanish?* Because the integrand is an odd function integrated over symmetric limits $(-\infty, \infty)$ .
+- **Actionable Study Tip:** Draw the standard normal bell curve with shaded area between $z_1$ and $z_2$ and memorize $P(a \le X \le b) = \Phi(z_2) - \Phi(z_1)$ for solving Z-table exam problems quickly[cite: 49].
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^73]: **Gamma Function ($\Gamma(\alpha)$):** A generalization of the factorial function defined for $\alpha > 0$ as $\Gamma(\alpha) = \int_{0}^{\infty} e^{-u} u^{\alpha - 1}\,du$, with the important special value $\Gamma\!\left(\frac{1}{2}\right) = \sqrt{\pi}$.
+[^74]: **Standardization:** The linear transformation $Z = \frac{X - \mu}{\sigma}$ that shifts and scales a normal random variable $X \sim N(\mu, \sigma^2)$ to a standard normal variable $Z \sim N(0, 1)$ with mean $0$ and standard deviation $1$.
+[^75]: **Standard Normal CDF ($\Phi(z)$):** The cumulative probability function $\Phi(z) = P(Z \le z) = \int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}} e^{-t^2/2}\,dt$, whose tabulated values are used to compute normal probabilities via $P(z_1 \le Z \le z_2) = \Phi(z_2) - \Phi(z_1)$.
+
+---
+**Tags:** #statistics #normal-distribution #mean #median #mode #gamma-function #standardization #cdf #class-notes

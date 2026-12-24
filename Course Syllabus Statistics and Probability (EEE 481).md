@@ -8,20 +8,20 @@
 ---
 
 ## 📏 MODULE 1: Measures of Dispersion
-- [ ] Range
-- [ ] Mean deviation
-- [ ] Quartile deviation
-- [ ] Standard deviation
-- [ ] Coefficient of variation
+- [x] Range ✅ 2026-12-24
+- [x] Mean deviation ✅ 2026-12-24
+- [x] Quartile deviation ✅ 2026-12-24
+- [x] Standard deviation ✅ 2026-12-24
+- [x] Coefficient of variation ✅ 2026-12-24
 
 ---
 
 ## 🎲 MODULE 2: Theory of Probability & Probability Distributions
 - [ ] Basic concepts of probability, conditional probability, and independent events
 - [ ] Bayes theorem
-- [ ] Binomial distribution and its properties
-- [ ] Poisson distribution and its properties
-- [ ] Normal distribution and its properties
+- [x] Binomial distribution and its properties ✅ 2026-12-24
+- [x] Poisson distribution and its properties ✅ 2026-12-24
+- [x] Normal distribution and its properties ✅ 2026-12-24
 ## 🔀 MODULE 3: Random Variables & Joint Distributions
 - [ ] Discrete and continuous random variables
 - [ ] Probability mass function (PMF) and density function (PDF)

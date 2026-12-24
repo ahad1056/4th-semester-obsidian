@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Communication Daily Class Note.md",
+                "file": "Solid State Daily Class Note.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Communication Daily Class Note"
+              "title": "Solid State Daily Class Note"
             }
           },
           {
@@ -222,9 +222,14 @@
   },
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
+    "Dashboard.md",
+    "403 Communication system '3+1'/Communication system.md",
+    "Communication Daily Class Note.md",
+    "481 Statistics and Probability '3'/statistics and probability.md",
+    "Course Syllabus Statistics and Probability (EEE 481).md",
+    "Stat Daily Class Note.md",
     "Communication Daily Class Note-1798077870677.webp",
     "Communication Daily Class Note-1798077870676.webp",
-    "Stat Daily Class Note.md",
     "Stat Daily Class Note-1798077552684.webp",
     "Stat Daily Class Note-1798077552681.webp",
     "Stat Daily Class Note-1798077552682.webp",
@@ -233,9 +238,6 @@
     "Stat Daily Class Note-1798077449047.webp",
     "Stat Daily Class Note-1798077449046.webp",
     "Stat Daily Class Note-1798077449045.webp",
-    "Stat Daily Class Note-1798077449043.webp",
-    "481 Statistics and Probability '3'/statistics and probability.md",
-    "Dashboard.md",
     "Math 115 Differential Calculus.md",
     "English practice.md",
     "02_Daily_Notes/2026-12-24.md",
@@ -245,7 +247,6 @@
     "Demodulation.md",
     "Lab 4.md",
     "Lab 3.md",
-    "403 Communication system '3+1'/Communication system.md",
     "CT3.md",
     "BIS.md",
     "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy.md",
@@ -260,7 +261,6 @@
     "ANIMATIONS AND HTML/electromagnetic_wave_spectrum_visualizer_obsidian_ready.html",
     "suggestion.md",
     "401 Solid state Electronics '3'/Miller indices.md",
-    "401 Solid state Electronics '3'/Chapter 1 - Lattes Structure.md",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "ANIMATIONS AND HTML/diffraction theory.html",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer (1).html",
