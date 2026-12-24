@@ -157,7 +157,7 @@
         "state": {
           "type": "outgoing-link",
           "state": {
-            "file": "Machine Daily Class Notes.md",
+            "file": "Communication Daily Class Note.md",
             "linksCollapsed": false,
             "unlinkedCollapsed": true
           },
@@ -166,18 +166,13 @@
         }
       },
       {
-        "id": "c91c7a20644e3982",
+        "id": "84ba580a8e4aa3d8",
         "type": "leaf",
         "state": {
-          "type": "outline",
-          "state": {
-            "file": "raw file.md",
-            "followCursor": false,
-            "showSearch": false,
-            "searchQuery": ""
-          },
-          "icon": "lucide-list",
-          "title": "Outline"
+          "type": "git-view",
+          "state": {},
+          "icon": "git-pull-request",
+          "title": "Source Control"
         }
       }
     ],
@@ -198,7 +193,15 @@
   },
   "active": "220acb93482efd6c",
   "lastOpenFiles": [
+    "Stat Daily Class Note-1798077552684.webp",
+    "Stat Daily Class Note-1798077552682.webp",
+    "Stat Daily Class Note-1798077552681.webp",
+    "Stat Daily Class Note-1798077552680.webp",
+    "Stat Daily Class Note-1798077552678.webp",
+    "Communication Daily Class Note-1798077870677.webp",
+    "Communication Daily Class Note-1798077870676.webp",
     "403 Communication system '3+1'/Communication system.md",
+    "Communication Daily Class Note.md",
     "Dashboard.md",
     "Lab 4.md",
     "02_Daily_Notes/2026-12-24.md",
@@ -219,8 +222,6 @@
     "IHCP test-1797997974938.webp",
     "IHCP test-1797997929445.webp",
     "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy.md",
-    "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797998351400.webp",
-    "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797998230127.webp",
     "a..md",
     "Kowshik.md",
     "physics.md",
@@ -231,12 +232,6 @@
     "English practice.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "401 Solid state Electronics '3'/Miller indices.md",
-    "401 Solid state Electronics '3'/Chapter 1 - Lattes Structure.md",
-    "![[[[![[.md",
-    "suggestion-1797705239698.webp",
-    "suggestion-1797705163807.webp",
-    "suggestion-1797705043276.webp",
-    "suggestion-1797704912683.webp",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "ANIMATIONS AND HTML/diffraction theory.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
