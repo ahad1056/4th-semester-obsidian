@@ -30,7 +30,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Math suggestion for exam.md",
+                "file": "BIS.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -38,7 +38,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Math suggestion for exam"
+              "title": "BIS"
             }
           }
         ],
@@ -208,11 +208,12 @@
   },
   "active": "220acb93482efd6c",
   "lastOpenFiles": [
+    "Marp slide porikkha.md",
+    "Dashboard.md",
+    "Math suggestion for exam.md",
     "Midterm.md",
     "Math.md",
-    "Math suggestion for exam.md",
     "Kowshik.md",
-    "Dashboard.md",
     "MATH115 Differential and Integral Calculus Final Exam 2026.md",
     "403 Communication system '3+1'/Communication system.md",
     "Communication Daily Class Note.md",
@@ -246,7 +247,6 @@
     "ANIMATIONS AND HTML/electromagnetic_wave_spectrum_visualizer_obsidian_ready.html",
     "CT3.md",
     "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
-    "Solid State ANALYSED QUESTION.md",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "ANIMATIONS AND HTML/diffraction theory.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
