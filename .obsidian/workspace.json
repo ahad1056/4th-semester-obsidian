@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Math suggestion for exam.md",
+                "file": "Midterm.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Math suggestion for exam"
+              "title": "Midterm"
             }
           },
           {
@@ -222,8 +222,9 @@
   },
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
-    "MATH115 Differential and Integral Calculus Final Exam 2026.md",
     "Math suggestion for exam.md",
+    "Midterm.md",
+    "MATH115 Differential and Integral Calculus Final Exam 2026.md",
     "Math.md",
     "Kowshik.md",
     "Dashboard.md",
@@ -259,7 +260,6 @@
     "physics.md",
     "a..md",
     "Solid State ANALYSED QUESTION.md",
-    "![[[[![[.md",
     "ANIMATIONS AND HTML/electromagnetic_wave_spectrum_visualizer_obsidian_ready.html",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "ANIMATIONS AND HTML/diffraction theory.html",
