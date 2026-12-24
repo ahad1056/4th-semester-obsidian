@@ -33,8 +33,7 @@
 ---
 
 ## 4. Practice Check
-- [ ] Write `hundred`, `forty`, `ninety`, `thirty`, and `challenge` 3 times without looking.
-- Hundred forty ninety thirty challenge 
-- [ ] Write one sentence using **challenge**: 
-- [ ] Write one sentence using **lesson**: 
-- [ ] Write one sentence using **hundred pounds**:
+- [x] Write `hundred`, `forty`, `ninety`, `thirty`, and `challenge` 3 times without looking.       ==🟢{Hundred forty ninety thirty challenge }== ✅ 2026-12-24
+- [x] Write one sentence using **challenge**:  ==🟢I challenge my self to improve my English within 3 month==. ✅ 2026-12-24
+- [x] Write one sentence using **lesson**: ==🟢I took a short lesson in the morning for improving my English== . ✅ 2026-12-24
+- [ ] Write one sentence using **hundred pounds**: Paula spent hundred pounds in Edinburgh  .
