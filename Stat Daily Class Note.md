@@ -1821,7 +1821,7 @@ Consider $n$ independent Bernoulli trials, where $x$ is the number of successes,
 Given $E(X) = np$ and using $X^2 = X(X - 1) + X$:
 1. **Factorial Moment $E[X(X - 1)]$:**
    $$E[X(X - 1)] $$ $$= \sum_{x=0}^{n} x(x - 1)\binom{n}{x} p^x q^{n-x}$$ $$= \sum_{x=2}^{n} x(x - 1)\frac{n(n - 1)(n - 2)!}{x(x - 1)(x - 2)!(n - x)!} p^x q^{n-x}$$
-   $$= n(n - 1)p^2 \sum_{x=2}^{n} \binom{n - 2}{x - 2} p^{x - 2} q^{(n - 2) - (x - 2)} = n(n - 1)p^2 (q + p)^{n - 2} = n(n - 1)p^2$$
+   $$= n(n - 1)p^2 \sum_{x=2}^{n} \binom{n - 2}{x - 2} p^{x - 2} q^{(n - 2) - (x - 2)}$$ $$= n(n - 1)p^2 (q + p)^{n - 2} = n(n - 1)p^2$$
    *(Correction note: In the final expanded bracket on page 1, the binomial coefficients are written as $^nC_0, ^nC_1, \dots$ instead of $^{n-2}C_0, ^{n-2}C_1, \dots, ^{n-2}C_{n-2}$; with $q + p = 1$, that sum equals $(q + p)^{n-2} = 1$.)*
 2. **Second Raw Moment $E(X^2)$:**
    $$E(X^2) = E[X(X - 1)] + E(X) = n(n - 1)p^2 + np$$
@@ -1899,4 +1899,7 @@ $$P(x + 1) = \frac{\lambda}{x + 1}\,P(x)$$
 **Tags:** #statistics #binomial-distribution #poisson-distribution #variance-derivation #recurrence-formula #limiting-distribution #class-notes
 
 # 20 December class 15
-![[IMG_20261220_105848.webp]]![[IMG_20261220_105855.webp]]![[IMG_20261220_105818.webp]]![[IMG_20261220_105809.webp]]![[IMG_20261220_105755.webp]]
+![[IMG_20261220_105848.webp|135]]![[IMG_20261220_105855.webp|138]]![[IMG_20261220_105818.webp|144]]![[IMG_20261220_105809.webp|140]]![[IMG_20261220_105755.webp|141]]
+
+
+# 22 December class 16
