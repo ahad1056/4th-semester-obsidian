@@ -568,6 +568,99 @@ The block diagram shows two balanced modulators (`BM_1` and `BM_2`) with $90^\ci
 # 13 December class 8
 ![[IMG_20261213_102926.webp|212]]![[IMG_20261213_102935.webp|201]]![[IMG_20261213_102943.webp|208]]
 
+## Class Notes: Communication System - Pulse Modulation (PM) & Frequency Modulation (FM) (Dec 13)
+
+## 📶 Pulse Modulation (PM) Overview
+Pulse Modulation[^76] is broadly divided into three analog pulse types:
+- **PAM:** Pulse Amplitude Modulation
+- **PWM:** Pulse Width Modulation
+- **PPM:** Pulse Position Modulation 
+
+---
+
+## 📻 Frequency Modulation (FM) Derivation
+Let the message signal and unmodulated carrier wave be:
+$$v_m(t) = V_m \cos(\omega_m t)$$
+$$v_c(t) = V_c \sin(\omega_c t)$$
+
+In **FM**[^77], the instantaneous angular frequency ($\omega = \frac{d\phi}{dt}$) varies linearly with the message signal:
+$$\omega = \omega_c + k_f v_m(t) = \omega_c + k_f V_m \cos(\omega_m t)$$
+where $k_f$ is the frequency sensitivity constant (in $\text{rad/s/V}$).
+
+Integrating $\omega$ with respect to time gives the instantaneous phase angle $\phi(t)$:
+$$\phi(t) = \int \omega\,dt = \int \big[\omega_c + k_f V_m \cos(\omega_m t)\big]\,dt = \omega_c t + k_f \frac{V_m}{\omega_m} \sin(\omega_m t)$$
+
+Therefore, the standard single-tone FM wave equation is:
+$$v(t) = V_c \sin\!\left[\omega_c t + k_f \frac{V_m}{\omega_m} \sin(\omega_m t)\right]$$
+
+### Frequency Deviation & Variation Limits
+Using $\omega = 2\pi f \implies f = \frac{\omega}{2\pi}$:
+- **Maximum Frequency Deviation ($f_d$ or $\Delta f$):**
+  $$f_d = \frac{k_f V_m}{2\pi}$$
+- **Upper & Lower Frequency Limits:**
+  $$f_{\max} = f_c + k_f \frac{V_m}{2\pi}, \qquad f_{\min} = f_c - k_f \frac{V_m}{2\pi}$$
+- **Total Frequency Swing ($f_{\max} - f_{\min}$):**
+  $$f_{\max} - f_{\min} = \frac{2 k_f V_m}{2\pi} = \frac{k_f V_m}{\pi}$$
+*(Correction note: In the handwritten variation sketch, the label writes $f_c - f_{\max} = k_f \frac{V_m}{2\pi}$; the positive deviation is $f_{\max} - f_c = f_c - f_{\min} = k_f \frac{V_m}{2\pi}$.)* 
+
+---
+
+## 📈 FM Modulation Index ($m_f$)
+The **FM modulation index**[^78] is the ratio of maximum frequency deviation ($f_d$) to the modulating message frequency ($f_m$):
+$$m_f = \frac{f_d}{f_m} = \frac{\text{Deviation Frequency}}{\text{Message Frequency}} = \frac{k_f V_m}{2\pi} \times \frac{1}{f_m} = \frac{k_f V_m}{2\pi f_m} = \frac{k_f V_m}{\omega_m}$$
+
+Substituting $m_f$ into the FM equation gives:
+$$v(t) = V_c \sin\!\big[\omega_c t + m_f \sin(\omega_m t)\big]$$
+
+> **Exam Note (`ডেভিয়েশন নির্ণয় করতে বললে এই Derivation থেকে দেখাতে হবে — 3 marks`):** If asked to derive/find frequency deviation in an exam, show the steps starting from $\omega = \omega_c + k_f v_m(t)$ through $\phi(t)$ and $m_f = \frac{f_d}{f_m}$ (typically worth 3 marks). 
+
+---
+
+## 🧮 Solved Numerical Problem
+**Problem:** An FM voltage is given by:
+$$v(t) = 20 \sin\!\Big(5 \times 10^8 t + 4 \sin(1500 t)\Big)$$
+Find $f_c$, $f_m$, $m_f$, and $f_d$. Also calculate the average power dissipated by this FM voltage in a $20\,\Omega$ resistor.
+
+**Solution:**
+Comparing with the standard form $v(t) = V_c \sin\!\big[\omega_c t + m_f \sin(\omega_m t)\big]$, we get $V_c = 20\text{ V}$, $\omega_c = 5 \times 10^8\text{ rad/s}$, $m_f = 4$, and $\omega_m = 1500\text{ rad/s}$:
+1. **Carrier Frequency ($f_c$):**
+   $$f_c = \frac{\omega_c}{2\pi} = \frac{5 \times 10^8}{2\pi} \approx 7.958 \times 10^7\text{ Hz} \quad (79.58\text{ MHz})$$
+2. **Message Frequency ($f_m$):**
+   $$f_m = \frac{\omega_m}{2\pi} = \frac{1500}{2\pi} \approx 238.73\text{ Hz}$$
+   *(Note: The handwritten note rounds down to $7.95 \times 10^7$ and $2.38 \times 10^2$; more accurate rounding is $7.96 \times 10^7\text{ Hz}$ and $238.73\text{ Hz}$.)*
+3. **Modulation Index ($m_f$):**
+   $$m_f = 4$$
+4. **Maximum Frequency Deviation ($f_d$):**
+   $$f_d = m_f \cdot f_m = 4 \times 238.73 \approx 954.93\text{ Hz}$$
+   *(Note: Truncated as $954$ in the class note; exact product using $1500/(2\pi)$ is $954.93\text{ Hz}$.)*
+5. **Power Dissipated in $R = 20\,\Omega$:**
+   $$P = \frac{V_{\text{rms}}^2}{R} = \frac{\left(\frac{V_c}{\sqrt{2}}\right)^2}{R} = \frac{\left(\frac{20}{\sqrt{2}}\right)^2}{20} = \frac{200}{20} = \mathbf{10\text{ W}}$$ 
+
+---
+
+## 📝 Home Task
+Prepare a concise study note/comparison on:
+1. **AM vs. FM vs. PM** (modulated parameter, noise immunity, bandwidth, power efficiency, applications).
+2. **Wideband FM (WBFM) vs. Narrowband FM (NBFM)** (modulation index $m_f$ range, bandwidth approximation, number of significant sidebands). 
+
+---
+
+## 📌 Exam, Viva & Actionable Study Tips
+- **High-Yield Exam Questions:**
+  1. Derive the standard FM wave equation $v(t) = V_c \sin[\omega_c t + m_f \sin(\omega_m t)]$ and define $m_f = \frac{f_d}{f_m}$.
+  2. Identify $f_c$, $f_m$, $m_f$, $f_d$, and power dissipation from a given FM voltage expression.
+- **Viva Question:** *Why does FM power depend only on $V_c$ and $R$, independent of $m_f$?* Because frequency modulation varies only the phase/frequency of the carrier while keeping its peak amplitude $V_c$ constant.
+- **Actionable Study Tip:** Build a quick 3-column comparison table for **AM, FM, PM** and a 2-column table for **NBFM ($m_f \ll 1$) vs. WBFM ($m_f > 1$)** to complete your home task cleanly.
+
+---
+
+## 📖 Key Definitions (Footnotes)
+[^76]: **Pulse Modulation (PM):** A modulation family in which some characteristic of a periodic pulse train (amplitude in PAM, width/duration in PWM, or position in PPM) is varied in accordance with the analog message signal.
+[^77]: **Frequency Modulation (FM):** An angle modulation scheme in which the instantaneous frequency of a constant-amplitude carrier wave varies linearly with the amplitude of the modulating message signal.
+[^78]: **FM Modulation Index ($m_f$):** The dimensionless ratio of the maximum frequency deviation ($f_d$) to the modulating message frequency ($f_m$), i.e., $m_f = \frac{f_d}{f_m} = \frac{k_f V_m}{\omega_m}$.
+
+---
+**Tags:** #communication-system #pulse-modulation #frequency-modulation #modulation-index #frequency-deviation #class-notes
 
 
 # 23 December class 9

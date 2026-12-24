@@ -10,3 +10,4 @@
 - [[STAT-471 Exam Questions Archive (Clustered by Syllabus)|STAT-471 Exam Questions Archive (Clustered by Syllabus)]]
 - [[305 Statistics/PREVIOUS YEAR original question|PREVIOUS YEAR original question]]
 - [[Stat Daily Class Note]]
+

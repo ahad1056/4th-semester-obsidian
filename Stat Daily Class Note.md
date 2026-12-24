@@ -1598,39 +1598,39 @@ $$P(B_k \mid A) = \frac{P(B_k \cap A)}{P(A)} = \frac{P(B_k)\,P(A \mid B_k)}{\sum
 
 ## 📚 Solved Problem: Class of $120$ Students (English & French)
 
-**Problem Statement:** In a class of $120$ students, $60$ are studying English ($E$), $50$ are studying French ($F$), and $20$ are studying both English and French ($E \cap F$). If a student is selected at random, find the probability that the student is studying **English**, given that they are studying **French**—i.e., $P(E \mid F)$[cite: 47].
+**Problem Statement:** In a class of $120$ students, $60$ are studying English ($E$), $50$ are studying French ($F$), and $20$ are studying both English and French ($E \cap F$). If a student is selected at random, find the probability that the student is studying **English**, given that they are studying **French**—i.e., $P(E \mid F)$ .
 
 ### Counts & $2 \times 2$ Contingency Table
-Total students $N = 120$[cite: 47].
-- $n(E) = 60 \implies n(\bar{E}) = 120 - 60 = 60$[cite: 47]
-- $n(F) = 50 \implies n(\bar{F}) = 120 - 50 = 70$[cite: 47]
-- $n(E \cap F) = 20$[cite: 47]
+Total students $N = 120$ .
+- $n(E) = 60 \implies n(\bar{E}) = 120 - 60 = 60$ 
+- $n(F) = 50 \implies n(\bar{F}) = 120 - 50 = 70$ 
+- $n(E \cap F) = 20$ 
 - Remaining cells from inclusion–exclusion:
-  - $n(E \cap \bar{F}) = n(E) - n(E \cap F) = 60 - 20 = 40$[cite: 47]
-  - $n(\bar{E} \cap F) = n(F) - n(E \cap F) = 50 - 20 = 30$[cite: 47]
-  - $n(\bar{E} \cap \bar{F}) = N - [n(E \cap F) + n(E \cap \bar{F}) + n(\bar{E} \cap F)] = 120 - (20 + 40 + 30) = 30$[cite: 47]
+  - $n(E \cap \bar{F}) = n(E) - n(E \cap F) = 60 - 20 = 40$ 
+  - $n(\bar{E} \cap F) = n(F) - n(E \cap F) = 50 - 20 = 30$ 
+  - $n(\bar{E} \cap \bar{F}) = N - [n(E \cap F) + n(E \cap \bar{F}) + n(\bar{E} \cap F)] = 120 - (20 + 40 + 30) = 30$ 
 
 | English \ French | $F$ (French) | $\bar{F}$ (No French) | Row Total |
 | :--- | :---: | :---: | :---: |
 | **$E$ (English)** | $20$ | $40$ | **$60$** |
 | **$\bar{E}$ (No English)** | $30$ | $30$ | **$60$** |
-| **Column Total** | **$50$** | **$70$** | **$120$** |[cite: 47]
+| **Column Total** | **$50$** | **$70$** | **$120$** | 
 
-*(Correction note: In the handwritten summary list, `EF = 100` is written beside `\bar{F} = 70`; `100` is the number of students studying at least one language, $n(E \cup F) = 60 + 50 - 20 = 90$ or $120 - 30 = 90$, whereas $n(E \cap F) = 20$.)*[cite: 47]
+*(Correction note: In the handwritten summary list, `EF = 100` is written beside `\bar{F} = 70`; `100` is the number of students studying at least one language, $n(E \cup F) = 60 + 50 - 20 = 90$ or $120 - 30 = 90$, whereas $n(E \cap F) = 20$.)* 
 
 ### Step-by-Step Calculation
 - **Marginal Probabilities:**
-  $$P(E) = \frac{60}{120} = \frac{1}{2}, \qquad P(F) = \frac{50}{120} = \frac{5}{12}, \qquad P(E \cap F) = \frac{20}{120} = \frac{1}{6}$$[cite: 47]
+  $$P(E) = \frac{60}{120} = \frac{1}{2}, \qquad P(F) = \frac{50}{120} = \frac{5}{12}, \qquad P(E \cap F) = \frac{20}{120} = \frac{1}{6}$$ 
 - **Conditional Probability $P(E \mid F)$:**
   $$P(E \mid F) = \frac{P(E \cap F)}{P(F)} = \frac{\frac{1}{6}}{\frac{5}{12}} = \frac{1}{6} \times \frac{12}{5} = \frac{2}{5} = 0.4 = 40\%$$
-  *(Equivalently, directly from the $F$ column: $\frac{n(E \cap F)}{n(F)} = \frac{20}{50} = \frac{2}{5} = 40\%$.)*[cite: 47]
+  *(Equivalently, directly from the $F$ column: $\frac{n(E \cap F)}{n(F)} = \frac{20}{50} = \frac{2}{5} = 40\%$.)* 
 
 ---
 
 ## 📌 Exam, Viva & Actionable Study Tips
 - **High-Probability Exam Questions:** Be ready to derive the **Law of Total Probability** $P(A) = \sum_{i=1}^n P(B_i)P(A \mid B_i)$, state **Bayes' Theorem**, and solve conditional probability word problems using either probabilities or contingency table counts[cite: 45, 46, 47].
-- **Viva Question:** *What is the difference between $P(E \mid F)$ and $P(E \cap F)$?* $P(E \cap F)$ is the joint probability of both events occurring out of the entire sample space ($20/120 = 1/6$), whereas $P(E \mid F)$ restricts the sample space to event $F$ ($20/50 = 2/5$)[cite: 47].
-- **Actionable Study Tip:** Always draw a $2 \times 2$ table for two-event word problems—it makes spotting errors like `EF = 100` vs. `n(E \cap F) = 20` immediate and lets you cross-check $\frac{P(E \cap F)}{P(F)}$ against $\frac{n(E \cap F)}{n(F)}$[cite: 47].
+- **Viva Question:** *What is the difference between $P(E \mid F)$ and $P(E \cap F)$?* $P(E \cap F)$ is the joint probability of both events occurring out of the entire sample space ($20/120 = 1/6$), whereas $P(E \mid F)$ restricts the sample space to event $F$ ($20/50 = 2/5$) .
+- **Actionable Study Tip:** Always draw a $2 \times 2$ table for two-event word problems—it makes spotting errors like `EF = 100` vs. `n(E \cap F) = 20` immediate and lets you cross-check $\frac{P(E \cap F)}{P(F)}$ against $\frac{n(E \cap F)}{n(F)}$ .
 
 ---
 
@@ -2005,7 +2005,7 @@ Let $z = \dfrac{x - \mu}{\sigma} \implies x = \mu + \sigma z$ and $dx = \sigma\,
 # 22 December class 16
 ![[Stat Daily Class Note-1798077552684.webp|194x252]]![[Stat Daily Class Note-1798077552681.webp|188]]![[Stat Daily Class Note-1798077552682.webp|174]]![[Stat Daily Class Note-1798077552680.webp|189]]![[Stat Daily Class Note-1798077552678.webp|199]] 
 
-# Class Notes: Statistics - Mean, Median, Mode & Standardization of Normal Distribution (Dec 22, 2026)
+## Class Notes: Statistics - Mean, Median, Mode & Standardization of Normal Distribution (Dec 22, 2026)
 
 ## 1. Mean of the Normal Distribution
 Let $X$ be a continuous random variable following a Normal distribution with mean $\mu$ and variance $\sigma^2$, whose PDF is :
@@ -2021,19 +2021,19 @@ $$E(X) = \int_{-\infty}^{\infty} (\mu + \sigma z)\left(\frac{1}{\sigma\sqrt{2\pi
 - Since $e^{-\frac{1}{2}z^2}$ is an **even function**, $\int_{-\infty}^{\infty} e^{-\frac{1}{2}z^2}\,dz = 2\int_{0}^{\infty} e^{-\frac{1}{2}z^2}\,dz$ :
   $$E(X) = \frac{2\mu}{\sqrt{2\pi}}\int_{0}^{\infty} e^{-\frac{1}{2}z^2}\,dz$$
 
-Now substitute $u = \dfrac{1}{2}z^2 \implies z = \sqrt{2}\,u^{\frac{1}{2}} \implies dz = \dfrac{1}{\sqrt{2}}\,u^{\frac{1}{2} - 1}\,du$[cite: 47].
-*(Correction note: In the handwritten margin, the differential is written as `du = \frac{1}{\sqrt{2}} u^{\frac{1}{2}-1}`; it is **`dz`** $= \frac{1}{\sqrt{2}}\,u^{\frac{1}{2}-1}\,du$[cite: 47].)*
+Now substitute $u = \dfrac{1}{2}z^2 \implies z = \sqrt{2}\,u^{\frac{1}{2}} \implies dz = \dfrac{1}{\sqrt{2}}\,u^{\frac{1}{2} - 1}\,du$ .
+*(Correction note: In the handwritten margin, the differential is written as `du = \frac{1}{\sqrt{2}} u^{\frac{1}{2}-1}`; it is **`dz`** $= \frac{1}{\sqrt{2}}\,u^{\frac{1}{2}-1}\,du$ .)*
 
 Using the **Gamma Function**[^73] $\Gamma\left(\frac{1}{2}\right) = \int_{0}^{\infty} e^{-u} u^{\frac{1}{2} - 1}\,du = \sqrt{\pi}$:
 $$E(X) = \frac{2\mu}{\sqrt{2\pi}}\cdot\frac{1}{\sqrt{2}}\int_{0}^{\infty} e^{-u}\,u^{\frac{1}{2} - 1}\,du = \frac{2\mu}{2\sqrt{\pi}}\,\Gamma\!\left(\frac{1}{2}\right) = \frac{\mu}{\sqrt{\pi}}\cdot\sqrt{\pi} = \mu$$
-$$\therefore E(X) = \mu \quad \text{(Proved)}$$[cite: 47]
+$$\therefore E(X) = \mu \quad \text{(Proved)}$$ 
 
 ---
 
 ## 2. Median of the Normal Distribution (`প্রমাণ করতে হবে!`)
-Let $M$ be the **median** of the Normal distribution $X \sim N(\mu, \sigma^2)$[cite: 47]. Since total probability is $1$:
+Let $M$ be the **median** of the Normal distribution $X \sim N(\mu, \sigma^2)$ . Since total probability is $1$:
 $$\int_{-\infty}^{\infty} f(x)\,dx = 1 \implies \int_{-\infty}^{M} f(x)\,dx + \int_{M}^{\infty} f(x)\,dx = 1$$
-By definition of the median, each half equals $\dfrac{1}{2}$[cite: 50]:
+By definition of the median, each half equals $\dfrac{1}{2}$ :
 $$\int_{-\infty}^{M} f(x)\,dx = \frac{1}{2}$$
 
 Split the integral at $x = \mu$:
@@ -2046,19 +2046,19 @@ $$\int_{-\infty}^{\mu} f(x)\,dx = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{0} e^{-\f
 Substituting back:
 $$\frac{1}{2} + \int_{\mu}^{M} f(x)\,dx = \frac{1}{2} \implies \int_{\mu}^{M} f(x)\,dx = 0$$
 Because $f(x) > 0$ for all finite $x$, the integral vanishes only when the upper and lower limits are equal:
-$$M = \mu \implies \therefore \text{Mean} = \text{Median}$$[cite: 50]
+$$M = \mu \implies \therefore \text{Mean} = \text{Median}$$ 
 
-*(Correction note: In the handwritten notes, the substitution says `\frac{x - m}{\sigma} = z` while solving with `x = \mu + \sigma z`; it should consistently be $z = \frac{x - \mu}{\sigma}$[cite: 50].)*
+*(Correction note: In the handwritten notes, the substitution says `\frac{x - m}{\sigma} = z` while solving with `x = \mu + \sigma z`; it should consistently be $z = \frac{x - \mu}{\sigma}$ .)*
 
 ---
 
 ## 3. Mode of the Normal Distribution (`প্রমাণ করতে হবে`)
-Let $k = \dfrac{1}{\sigma\sqrt{2\pi}}$, so the Normal PDF is written as[cite: 48]:
+Let $k = \dfrac{1}{\sigma\sqrt{2\pi}}$, so the Normal PDF is written as :
 $$f(x) = k\,e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}$$
 
 1. **First Derivative ($f'(x)$):**
    $$f'(x) = k\,e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}\left\{-\frac{1}{2}\cdot\frac{2(x - \mu)}{\sigma^2}\right\} = -\frac{1}{\sigma^2}(x - \mu)\,f(x)$$
-   *(Correction note: The handwritten bracket misses the leading minus sign inside `{ }`, though the next line includes it properly[cite: 48].)*
+   *(Correction note: The handwritten bracket misses the leading minus sign inside `{ }`, though the next line includes it properly .)*
 
 2. **Find Critical Point ($f'(x) = 0$):**
    $$-\frac{1}{\sigma^2}(x - \mu)\,f(x) = 0$$
@@ -2069,9 +2069,9 @@ $$f(x) = k\,e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}$$
    $$f''(x) = -\frac{1}{\sigma^2}\big[f(x) + (x - \mu)\,f'(x)\big]$$
    At $x = \mu$, $(x - \mu)\,f'(\mu) = 0$, so:
    $$f''(\mu) = -\frac{1}{\sigma^2}\,f(\mu) < 0$$
-   *(Correction note: The boxed result at the bottom of the handwritten page writes `f''(x) = -1/\sigma^2` without multiplying by $f(\mu)$; since $f(\mu) = \frac{1}{\sigma\sqrt{2\pi}} > 0$ and $\sigma^2 > 0$, $f''(\mu)$ is strictly negative[cite: 48].)*
+   *(Correction note: The boxed result at the bottom of the handwritten page writes `f''(x) = -1/\sigma^2` without multiplying by $f(\mu)$; since $f(\mu) = \frac{1}{\sigma\sqrt{2\pi}} > 0$ and $\sigma^2 > 0$, $f''(\mu)$ is strictly negative .)*
 
-Therefore, $f(x)$ attains its **maximum** at $x = \mu$, so **$\text{Mode} = \mu$**[cite: 48].
+Therefore, $f(x)$ attains its **maximum** at $x = \mu$, so **$\text{Mode} = \mu$** .
 
 > **Key Property:** For a Normal distribution, **$\text{Mean} = \text{Median} = \text{Mode} = \mu$**[cite: 47, 48, 50].
 
@@ -2097,10 +2097,10 @@ $$\Phi(z) = P(Z \le z) = \int_{-\infty}^{z} f(t)\,dt = \int_{-\infty}^{z} \frac{
 ## 📌 Exam, Viva & Actionable Study Tips
 - **Must-Practice Proofs (`প্রমাণ করতে হবে`):**
   1. $E(X) = \mu$ using $z = \frac{x-\mu}{\sigma}$ and $u = \frac{1}{2}z^2$ with $\Gamma(\frac{1}{2}) = \sqrt{\pi}$[cite: 47, 51].
-  2. $\text{Median} = \mu$ by splitting $\int_{-\infty}^{M} f(x)\,dx = \frac{1}{2}$ at $\mu$[cite: 50].
-  3. $\text{Mode} = \mu$ using the first and second derivative tests ($f'(\mu) = 0$ and $f''(\mu) = -\frac{1}{\sigma^2}f(\mu) < 0$)[cite: 48].
+  2. $\text{Median} = \mu$ by splitting $\int_{-\infty}^{M} f(x)\,dx = \frac{1}{2}$ at $\mu$ .
+  3. $\text{Mode} = \mu$ using the first and second derivative tests ($f'(\mu) = 0$ and $f''(\mu) = -\frac{1}{\sigma^2}f(\mu) < 0$) .
 - **Viva Questions:**
-  - *What is the value of $\Gamma(\frac{1}{2})$?* $\sqrt{\pi}$[cite: 47].
+  - *What is the value of $\Gamma(\frac{1}{2})$?* $\sqrt{\pi}$ .
   - *Why does the integral $\int_{-\infty}^{\infty} z e^{-z^2/2}\,dz$ vanish?* Because the integrand is an odd function integrated over symmetric limits $(-\infty, \infty)$ .
 - **Actionable Study Tip:** Draw the standard normal bell curve with shaded area between $z_1$ and $z_2$ and memorize $P(a \le X \le b) = \Phi(z_2) - \Phi(z_1)$ for solving Z-table exam problems quickly[cite: 49].
 
