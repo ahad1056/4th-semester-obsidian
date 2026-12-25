@@ -24,5 +24,12 @@
     "editor:indent-list",
     "editor:unindent-list",
     "editor:configure-toolbar"
+  ],
+  "mobileNavbarCommands": [
+    "app:show-tab-switcher",
+    "switcher:open",
+    "app:go-back",
+    "app:go-forward",
+    "graph:open"
   ]
 }
