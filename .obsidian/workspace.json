@@ -14,7 +14,7 @@
               "type": "markdown",
               "state": {
                 "file": "English practice.md",
-                "mode": "preview",
+                "mode": "source",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
@@ -103,8 +103,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 241.45176315307617,
-    "collapsed": true
+    "width": 241.45176315307617
   },
   "right": {
     "id": "6f01bfb913ba84a3",
@@ -198,9 +197,19 @@
               "icon": "git-pull-request",
               "title": "Source Control"
             }
+          },
+          {
+            "id": "7615d9893ebac7ff",
+            "type": "leaf",
+            "state": {
+              "type": "review-queue-list-view",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "review-queue-list-view"
+            }
           }
         ],
-        "currentTab": 5
+        "currentTab": 6
       }
     ],
     "direction": "horizontal",
@@ -218,11 +227,13 @@
       "bases:Create new base": false,
       "obsidian-git:Open Git source control": false,
       "obsidian-excalidraw-plugin:New drawing": false,
-      "marp-slides:Show Slide Preview": false
+      "marp-slides:Show Slide Preview": false,
+      "obsidian-spaced-repetition:Review flashcards": false
     }
   },
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
+    "English practice.md",
     "Dashboard.md",
     "403 Communication system '3+1'/Communication system.md",
     "Lab 3.md",
@@ -249,7 +260,6 @@
     "Stat Daily Class Note-1798077449046.webp",
     "Stat Daily Class Note-1798077449045.webp",
     "Math 115 Differential Calculus.md",
-    "English practice.md",
     "02_Daily_Notes/2026-12-24.md",
     "Communication Lab.md",
     "Lab 1.md",

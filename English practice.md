@@ -61,7 +61,7 @@ In 2015, the world embarked on a bold plan for people, planet, and prosperity. W
 | `mesure`              | **measure**          | To find the size or level of something  | `mea` + `sure` (remember the `a`)                   | The report offers a clear **measure** of global progress.          |
 | `ergent`              | **urgent**           | Needing immediate action                | Starts with `u` (`ur` + `gent`)                     | We must focus on the **urgent** work ahead.                        |
 | `ahade`               | **ahead**            | Further forward in time or space        | `a` + `head`                                        | There are still many challenges **ahead** of us.                   |
-| `modarate`            | **moderate**         | Average; not too high or low            | `mod` + `er` + `ate` (`e` in middle)                | Only a few countries are making **moderate** progress.             |
+| `modarate`            | **moderate**         | Average; not too high or low            | `mode` + `rate` (`e` in middle)                     | Only a few countries are making **moderate** progress.             |
 | `sliped`              | **slipped**          | Fell backward or slid down              | Double `p` before `-ed`                             | Fifteen percent of targets have **slipped** below 2015 levels.     |
 | `gaind`               | **gained**           | Got or achieved something               | Ends in `-ed`, not just `d`                         | More people **gained** access to electricity this year.            |
 | `reches`              | **reaches**          | Arrives at or gets to                   | `reach` + `es`                                      | Electricity now **reaches** 92 percent of the population.          |
@@ -178,3 +178,82 @@ Write **1 real sentence** each using these words:
 - [ ] **Day 1 (Today):** Completed Sections A–D
 - [ ] **Day 3:** Redo **Section B (Spot & Fix)** without looking
 - [ ] **Day 7:** Re-test the **5 hardest words** from this note
+
+#flashcards/IELTS/Lesson2
+
+**percent** (Spell & say one sentence)
+?
+- **Spelling Trick:** Has `c` (`per` + `cent`), never `s`
+- **Meaning:** Out of 100 (`%`)
+- **Collocation:** `36 percent of`, `a 10 percent drop`
+- **Word:** Just 36 **percent** of the targets are on track.
+- **Speak (15s):** *What percent of your daily time goes to study vs. phone?*
+
+**billion** (Spell & use in context)
+?
+- **Spelling Trick:** Double `l` (`bi` + `ll` + `ion`)
+- **Meaning:** 1,000 million
+- **Collocation:** `a billion-dollar gap`, `nearly a billion people`
+- **Word:** Nearly a **billion** people gained access to clean water.
+- **Speak (15s):** *Name one company or project worth billions of dollars.*
+<!--SR:!2026-12-28,3,250-->
+
+**urgent** (Meaning, Synonym, Antonym & Speak)
+?
+- **Spelling Trick:** Starts with `u` (`ur` + `gent`)
+- **Meaning:** Needing immediate action
+- **Collocation:** `urgent action`, `urgent need`
+- **Word:** We need **urgent** action to fix the water crisis.
+- **Synonym (`critical`):** Clean energy is a **critical** issue for developing nations.
+- **Antonym (`optional`):** Regular exercise is not **optional** if you want to stay healthy.
+- **Speak (15s):** *What is one urgent task you need to finish this week?*
+
+**surged** (Meaning, Synonym, Antonym & Speak)
+?
+- **Spelling Trick:** `surge` + `d` (`u`, not `ea`)
+- **Meaning:** Increased suddenly and strongly
+- **Collocation:** `surged sharply`, `demand surged`
+- **Word:** Internet use **surged** from 40 to 74 percent.
+- **Synonym (`skyrocketed`):** Solar panel demand **skyrocketed** after prices dropped.
+- **Antonym (`declined`):** Aid funding **declined** sharply in 2025.
+- **Speak (15s):** *Describe one tech trend that has surged in Bangladesh recently.*
+
+**stagnant** (Meaning, Synonym, Antonym & Speak)
+?
+- **Spelling Trick:** Ends in `t`, no `u` at the end
+- **Meaning:** Not growing or moving
+- **Collocation:** `stagnant growth`, `remain stagnant`
+- **Word:** Growth remained **stagnant** for three straight years.
+- **Synonym (`static`):** Wages stayed **static** while living costs went up.
+- **Antonym (`dynamic`):** Bangladesh has a young and **dynamic** workforce.
+- **Speak (15s):** *Name one habit or skill that feels stagnant right now, and how you will make it dynamic.*
+
+**receive** (Spell & use in context)
+?
+- **Spelling Trick:** `i` before `e` except after `c` (`rec-ei-ve`)
+- **Meaning:** To get or be given something
+- **Collocation:** `receive funding`, `receive feedback`
+- **Word:** They pay more in debt than they **receive** in new aid.
+- **Synonym (`obtain`):** Students can **obtain** free resources online.
+- **Antonym (`send`):** Make sure to **send** the email before midnight.
+- **Speak (15s):** *What kind of feedback helps you improve the fastest?*
+
+**sustainable** (Meaning, Synonym, Antonym & Speak)
+?
+- **Spelling Trick:** `sustain` + `able` (not `sustenable`)
+- **Meaning:** Able to continue for a long time without causing harm
+- **Collocation:** `sustainable energy`, `sustainable growth`
+- **Word:** The 2026 **Sustainable** Development Goals report is out.
+- **Synonym (`renewable`):** **Renewable** sources now power a third of global electricity.
+- **Antonym (`unsustainable`):** Burning coal forever is completely **unsustainable**.
+- **Speak (15s):** *Why is sustainable energy important for an EEE engineer?*
+
+**decisive** (Meaning, Synonym, Antonym & Speak)
+?
+- **Spelling Trick:** `deci` + `sive` (Pronunciation: `de-CI-sive`)
+- **Meaning:** Able to produce clear results quickly
+- **Collocation:** `decisive action`, `decisive role`
+- **Word:** Leaders must take **decisive** actions for peace.
+- **Synonym (`firm`):** You need to be **firm** about your daily study schedule.
+- **Antonym (`hesitant`):** I used to be **hesitant** when speaking English.
+- **Speak (15s):** *Tell me about one decisive choice you made in university life.*
