@@ -39,5 +39,126 @@
 - [x] Write one sentence using **hundred pounds**: ==🟢Paula spent hundred pounds in Edinburgh  .== ✅ 2026-12-24
 
 
-# 2nd Lesson 25-12-26
-in 2015  the world embarked on a bold plan for people planet and prosperity with less than 5 years left the sustainable development goals repoart 2026 offers a clearide mesure  progress and the ergent work ahade , of the 139 sdg targets with trend data just the 36 persent on track or making modarate progress nearly half are moving too slowly or not moving at all and 15 persent have sliped below where we stood in 2015 , but the gains are real and this span the goals since 2015 nearly a bilion people gaind access to safely managed drinking water and 1.2 bilione to safely majage sanitation , electricity now reches 92 persent of the worlds population , a third of it from renewable sources , developing countries are currently driving global renewable capacity groth , digital connectivity is growoing fast , internet use is surged from 40 persent to 74 percent , and 5g coveragr now reaches 55 percent of the worlds population , for the first time on histry social protection covers more than half the global population , new hiv infection and aids releted deth each fallen roughly a third , disaster releted deths have drop 65 percent in the past decades , these are not marginal gains , they are proof of political will investment , innovation and international cooparetion transform lifes at scale . yet the wider picture is soberinn one in 10 pepole still lives in extreem proverty , 2.1 bilion face food insequrity on above 2015 levels 2025ranked as the secoend of the third warmest year on record . violent conflict searged to its highest levels in deceades , displacing 118 milion people . and not one of the gender equality targets is on track , sirious financing hedwings are threatning future sdg progress . in 2025 official development assistance fell by a recoard 23 percent and a further 6 percent drop is expected this year . external debt reached a recoard 8.9 trillion dollers , low and middel coutries are now pay more in debts servicing than they receve in new external financing . foreign direct investment has shifted towrds developed ecnomies with three quarters of the lest developed countries seeing stagnantu or declining inflowes in 2025 , th way forword is clear , we need to build upon proven successes and address the root causes of setbackes among these are deciseves actions for peace and stability sustain financing stronger institution and structural transformetion including delivering on the severe commitment to close 4trillion doller annual sdg financing gap strenthning food and energy and water system , expanding essential services addressing inequalityes and empowring women and yongpersion becawes no single nation can solve climet change prevent pandemic of dismantale inequaloity alone the world must defend multilaterlism and refuse to let geopolitical derail cooperation and we need better data to help countries take stock have an informed dialogue with cityzens compare progres with peers and decide wher limited resources should go in a next 4 year the main task to the finish line it is the summon the collective will and find the resource to take it . find more insight in the sustenable development goal report 2026 .
+# 2nd Lesson — 25-12-26 (SDG Report 2026)
+
+## 1. Raw Text (Mistakes in Red)
+In 2015 the world embarked on a bold plan for people planet and prosperity with less than 5 years left the sustainable development goals <span style="color:#ef4444">repoart</span> 2026 offers a <span style="color:#ef4444">clearide</span> <span style="color:#ef4444">mesure</span> progress and the <span style="color:#ef4444">ergent</span> work <span style="color:#ef4444">ahade</span> , of the 139 <span style="color:#ef4444">sdg</span> targets with trend data just the 36 <span style="color:#ef4444">persent</span> on track or making <span style="color:#ef4444">modarate</span> progress nearly half are moving too slowly or not moving at all and 15 <span style="color:#ef4444">persent</span> have <span style="color:#ef4444">sliped</span> below where we stood in 2015 , but the gains are real and this span the goals since 2015 nearly a <span style="color:#ef4444">bilion</span> people <span style="color:#ef4444">gaind</span> access to safely managed drinking water and 1.2 <span style="color:#ef4444">bilione</span> to safely <span style="color:#ef4444">majage</span> sanitation , electricity now <span style="color:#ef4444">reches</span> 92 <span style="color:#ef4444">persent</span> of the <span style="color:#ef4444">worlds</span> population , a third of it from renewable sources , developing countries are currently driving global renewable capacity <span style="color:#ef4444">groth</span> , digital connectivity is <span style="color:#ef4444">growoing</span> fast , internet use is surged from 40 <span style="color:#ef4444">persent</span> to 74 percent , and <span style="color:#ef4444">5g</span> <span style="color:#ef4444">coveragr</span> now reaches 55 percent of the <span style="color:#ef4444">worlds</span> population , for the first time <span style="color:#ef4444">on</span> <span style="color:#ef4444">histry</span> social protection covers more than half the global population , new <span style="color:#ef4444">hiv</span> infection and <span style="color:#ef4444">aids</span> <span style="color:#ef4444">releted</span> <span style="color:#ef4444">deth</span> each fallen roughly a third , disaster <span style="color:#ef4444">releted</span> <span style="color:#ef4444">deths</span> have <span style="color:#ef4444">drop</span> 65 percent in the past decades , these are not marginal gains , they are proof of political will investment , innovation and international <span style="color:#ef4444">cooparetion</span> transform <span style="color:#ef4444">lifes</span> at scale . yet the wider picture is <span style="color:#ef4444">soberinn</span> one in 10 <span style="color:#ef4444">pepole</span> still lives in <span style="color:#ef4444">extreem</span> <span style="color:#ef4444">proverty</span> , 2.1 <span style="color:#ef4444">bilion</span> face food <span style="color:#ef4444">insequrity</span> on above 2015 levels 2025 ranked as the <span style="color:#ef4444">secoend</span> <span style="color:#ef4444">of</span> the third warmest year on record . violent conflict <span style="color:#ef4444">searged</span> to its highest levels in <span style="color:#ef4444">deceades</span> , displacing 118 <span style="color:#ef4444">milion</span> people . and not one of the gender equality targets is on track , <span style="color:#ef4444">sirious</span> financing <span style="color:#ef4444">hedwings</span> are <span style="color:#ef4444">threatning</span> future <span style="color:#ef4444">sdg</span> progress . in 2025 official development assistance fell by a <span style="color:#ef4444">recoard</span> 23 percent and a further 6 percent drop is expected this year . external debt reached a <span style="color:#ef4444">recoard</span> 8.9 trillion <span style="color:#ef4444">dollers</span> , low and <span style="color:#ef4444">middel</span> <span style="color:#ef4444">coutries</span> are now <span style="color:#ef4444">pay</span> more in debts servicing than they <span style="color:#ef4444">receve</span> in new external financing . foreign direct investment has shifted <span style="color:#ef4444">towrds</span> developed <span style="color:#ef4444">ecnomies</span> with three quarters of the <span style="color:#ef4444">lest</span> developed countries seeing <span style="color:#ef4444">stagnantu</span> or declining <span style="color:#ef4444">inflowes</span> in 2025 , <span style="color:#ef4444">th</span> way <span style="color:#ef4444">forword</span> is clear , we need to build upon proven successes and address the root causes of <span style="color:#ef4444">setbackes</span> among these are <span style="color:#ef4444">deciseves</span> actions for peace and stability <span style="color:#ef4444">sustain</span> financing stronger <span style="color:#ef4444">institution</span> and structural <span style="color:#ef4444">transformetion</span> including delivering on the severe commitment to close 4 trillion <span style="color:#ef4444">doller</span> annual <span style="color:#ef4444">sdg</span> financing gap <span style="color:#ef4444">strenthning</span> food and energy and water system , expanding essential services addressing <span style="color:#ef4444">inequalityes</span> and <span style="color:#ef4444">empowring</span> women and <span style="color:#ef4444">yongpersion</span> <span style="color:#ef4444">becawes</span> no single nation can solve <span style="color:#ef4444">climet</span> change prevent pandemic <span style="color:#ef4444">of</span> <span style="color:#ef4444">dismantale</span> <span style="color:#ef4444">inequaloity</span> alone the world must defend <span style="color:#ef4444">multilaterlism</span> and refuse to let geopolitical derail cooperation and we need better data to help countries take stock have an informed dialogue with <span style="color:#ef4444">cityzens</span> compare <span style="color:#ef4444">progres</span> with peers and decide <span style="color:#ef4444">wher</span> limited resources should go in a next 4 year the main task to the finish line it is the summon the collective will and find the resource to take it . find more insight in the <span style="color:#ef4444">sustenable</span> development goal report 2026 .
+
+---
+
+## 2. Corrected Version (Fixes in Green)
+In 2015, the world embarked on a bold plan for people, planet, and prosperity. With less than 5 years left, the Sustainable Development Goals <span style="color:#22c55e">Report</span> 2026 offers a <span style="color:#22c55e">clear-eyed</span> <span style="color:#22c55e">measure</span> of progress and the <span style="color:#22c55e">urgent</span> work <span style="color:#22c55e">ahead</span>. Of the 139 <span style="color:#22c55e">SDG</span> targets with trend data, just 36 <span style="color:#22c55e">percent</span> are on track or making <span style="color:#22c55e">moderate</span> progress, nearly half are moving too slowly or not moving at all, and 15 <span style="color:#22c55e">percent</span> have <span style="color:#22c55e">slipped</span> below where we stood in 2015. But the gains are real and they span the goals. Since 2015, nearly a <span style="color:#22c55e">billion</span> people <span style="color:#22c55e">gained</span> access to safely managed drinking water and 1.2 <span style="color:#22c55e">billion</span> to safely <span style="color:#22c55e">managed</span> sanitation. Electricity now <span style="color:#22c55e">reaches</span> 92 <span style="color:#22c55e">percent</span> of the <span style="color:#22c55e">world's</span> population, a third of it from renewable sources. Developing countries are currently driving global renewable capacity <span style="color:#22c55e">growth</span>. Digital connectivity is <span style="color:#22c55e">growing</span> fast: internet use has surged from 40 <span style="color:#22c55e">percent</span> to 74 percent, and <span style="color:#22c55e">5G</span> <span style="color:#22c55e">coverage</span> now reaches 55 percent of the <span style="color:#22c55e">world's</span> population. For the first time <span style="color:#22c55e">in</span> <span style="color:#22c55e">history</span>, social protection covers more than half the global population. New <span style="color:#22c55e">HIV</span> infections and <span style="color:#22c55e">AIDS-related</span> <span style="color:#22c55e">deaths</span> have each fallen roughly a third. Disaster-<span style="color:#22c55e">related</span> <span style="color:#22c55e">deaths</span> have <span style="color:#22c55e">dropped</span> 65 percent in the past decade. These are not marginal gains; they are proof that political will, investment, innovation, and international <span style="color:#22c55e">cooperation</span> transform <span style="color:#22c55e">lives</span> at scale. Yet the wider picture is <span style="color:#22c55e">sobering</span>: one in 10 <span style="color:#22c55e">people</span> still lives in <span style="color:#22c55e">extreme</span> <span style="color:#22c55e">poverty</span>; 2.1 <span style="color:#22c55e">billion</span> face food <span style="color:#22c55e">insecurity</span>, above 2015 levels; 2025 ranked as the <span style="color:#22c55e">second</span> <span style="color:#22c55e">or</span> third warmest year on record. Violent conflict <span style="color:#22c55e">surged</span> to its highest levels in <span style="color:#22c55e">decades</span>, displacing 118 <span style="color:#22c55e">million</span> people, and not one of the gender equality targets is on track. <span style="color:#22c55e">Serious</span> financing <span style="color:#22c55e">headwinds</span> are <span style="color:#22c55e">threatening</span> future <span style="color:#22c55e">SDG</span> progress. In 2025, official development assistance fell by a <span style="color:#22c55e">record</span> 23 percent, and a further 6 percent drop is expected this year. External debt reached a <span style="color:#22c55e">record</span> 8.9 trillion <span style="color:#22c55e">dollars</span>; low- and <span style="color:#22c55e">middle</span>-income <span style="color:#22c55e">countries</span> are now <span style="color:#22c55e">paying</span> more in debt servicing than they <span style="color:#22c55e">receive</span> in new external financing. Foreign direct investment has shifted <span style="color:#22c55e">towards</span> developed <span style="color:#22c55e">economies</span>, with three quarters of the <span style="color:#22c55e">least</span> developed countries seeing <span style="color:#22c55e">stagnant</span> or declining <span style="color:#22c55e">inflows</span> in 2025. <span style="color:#22c55e">The</span> way <span style="color:#22c55e">forward</span> is clear: we need to build upon proven successes and address the root causes of <span style="color:#22c55e">setbacks</span>. Among these are <span style="color:#22c55e">decisive</span> actions for peace and stability, <span style="color:#22c55e">sustained</span> financing, stronger <span style="color:#22c55e">institutions</span>, and structural <span style="color:#22c55e">transformation</span>, including delivering on the commitment to close the 4 trillion <span style="color:#22c55e">dollar</span> annual <span style="color:#22c55e">SDG</span> financing gap, <span style="color:#22c55e">strengthening</span> food, energy, and water systems, expanding essential services, addressing <span style="color:#22c55e">inequalities</span>, and <span style="color:#22c55e">empowering</span> women and <span style="color:#22c55e">young people</span>. <span style="color:#22c55e">Because</span> no single nation can solve <span style="color:#22c55e">climate</span> change, prevent pandemics, <span style="color:#22c55e">or</span> <span style="color:#22c55e">dismantle</span> <span style="color:#22c55e">inequality</span> alone, the world must defend <span style="color:#22c55e">multilateralism</span> and refuse to let geopolitics derail cooperation. And we need better data to help countries take stock, have an informed dialogue with <span style="color:#22c55e">citizens</span>, compare <span style="color:#22c55e">progress</span> with peers, and decide <span style="color:#22c55e">where</span> limited resources should go in the next 4 years. The main task to the finish line is to summon the collective will and find the resources to take it. Find more insights in the <span style="color:#22c55e">Sustainable</span> Development Goals Report 2026.
+
+---
+
+## 3. Word Bank (Learn & Fix)
+
+| Wrong | Correct | Simple English Meaning | Spelling Trick |
+| :--- | :--- | :--- | :--- |
+| `persent` | **percent** | Out of 100 (`%`) | Has `c` (`per` + `cent`) — **Repeated 4x!** |
+| `bilion` / `bilione` | **billion** | 1,000 million | Double `l` (`bi` + `ll` + `ion`) — **Repeated 3x!** |
+| `repoart` / `recoard` | **report / record** | Written summary / Highest or best level | Both end in `-ord` / `-ort`, no `a` |
+| `mesure` | **measure** | To find the size or level of something | `mea` + `sure` (remember the `a`) |
+| `ergent` | **urgent** | Needing immediate action | Starts with `u` (`ur` + `gent`) |
+| `ahade` | **ahead** | Further forward in time or space | `a` + `head` |
+| `modarate` | **moderate** | Average; not too high or low | `mod` + `er` + `ate` (`e` in middle) |
+| `sliped` | **slipped** | Fell backward or slid down | Double `p` before `-ed` |
+| `gaind` | **gained** | Got or achieved something | Ends in `-ed`, not just `d` |
+| `reches` | **reaches** | Arrives at or gets to | `reach` + `es` |
+| `groth` | **growth** | The process of increasing | `grow` + `th` (keep the `w`) |
+| `histry` | **history** | Events of the past | `his` + `tory` (remember the `o`) |
+| `releted` | **related** | Connected to something | `re` + `late` + `d` (`a`, not `e`) |
+| `deth` / `deths` | **death / deaths** | The end of life | `dea` + `th` (has `a` inside) |
+| `cooparetion` | **cooperation** | Working together | `co` + `oper` + `ation` |
+| `soberinn` | **sobering** | Making you feel serious and thoughtful | `sober` + `ing` |
+| `pepole` | **people** | Human beings in general | `peo` + `ple` (`eo` before `p`) |
+| `extreem` | **extreme** | Very great or very severe | `ex` + `treme` (single `e`, ends in `e`) |
+| `proverty` | **poverty** | Being very poor | No `r` after `p` (`pov` + `erty`) |
+| `insequrity` | **insecurity** | Lack of safety or stability | Uses `c`, not `q` (`in` + `security`) |
+| `secoend` | **second** | Number 2 in order | `sec` + `ond` (no `e` before `n`) |
+| `searged` | **surged** | Increased suddenly and strongly | `surge` + `d` (`u`, not `ea`) |
+| `deceades` | **decades** | Periods of 10 years | `dec` + `ades` (no `e` after `c`) |
+| `milion` | **million** | 1,000,000 | Double `l` (`mi` + `ll` + `ion`) |
+| `sirious` | **serious** | Important or worrying | `ser` + `ious` (starts with `se`) |
+| `hedwings` | **headwinds** | Challenges that slow down progress | `head` + `winds` |
+| `threatning` | **threatening** | Likely to cause harm or danger | `threat` + `en` + `ing` |
+| `dollers` / `doller` | **dollars / dollar** | US currency unit | Ends in `-ar`, not `-er` |
+| `middel` | **middle** | In the center or halfway | Ends in `-dle` |
+| `coutries` | **countries** | Nations | `count` + `ries` (don't drop `n`) |
+| `receve` | **receive** | To get or be given something | `i` before `e` except after `c` (`ei`) |
+| `towrds` | **towards** | In the direction of | `to` + `wards` (keep the `a`) |
+| `ecnomies` | **economies** | Financial systems of countries | `eco` + `nomies` (keep the `o`) |
+| `lest` | **least** | Smallest amount | `l` + `east` |
+| `stagnantu` | **stagnant** | Not growing or moving | Ends in `t`, no `u` |
+| `forword` | **forward** | Moving ahead | `for` + `ward` (ends in `-ard`) |
+| `deciseves` | **decisive** | Able to produce clear results quickly | `deci` + `sive` (no plural `s`) |
+| `transformetion` | **transformation** | A big or complete change | Ends in `-ation` |
+| `strenthning` | **strengthening** | Making something stronger | `strength` + `en` + `ing` |
+| `inequalityes` | **inequalities** | Unfair differences between groups | Drop `y`, add `-ies` |
+| `empowring` | **empowering** | Giving power or confidence to someone | `em` + `power` + `ing` |
+| `becawes` | **because** | For the reason that | `be` + `cause` |
+| `climet` | **climate** | Long-term weather pattern | Ends in `-ate` |
+| `dismantale` | **dismantle** | To break down or take apart | `dis` + `mantle` (no `a` before `l`) |
+| `multilaterlism` | **multilateralism** | Countries working together globally | `multi` + `lateral` + `ism` |
+| `cityzens` | **citizens** | Legal members of a country | `cit` + `izens` (`i`, not `y`) |
+| `sustenable` | **sustainable** | Able to continue for a long time | `sustain` + `able` |
+
+---
+
+## 4. Thorough Practice Check
+
+### A. Active Recall — Fill in the Blanks (No Peeking!)
+Type the exact correct word inside the blanks:
+
+1. Internet use increased by 34 `p______` in the last decade.
+2. Nearly a `b______` people gained access to clean water.
+3. This year reached a `r______` high temperature.
+4. Low-income countries `r______` less new financing than they pay back.
+5. We need `u______` action to solve `c______` change.
+6. One in ten people still lives in extreme `p______`.
+
+> [!success]- Click to Reveal Answers
+> 1. **percent**
+> 2. **billion**
+> 3. **record**
+> 4. **receive**
+> 5. **urgent**, **climate**
+> 6. **poverty**
+
+---
+
+### B. Spot & Fix the Typos
+Rewrite this short paragraph below with **zero spelling mistakes**:
+
+> "According to the 2026 repoart, 36 persent of targets are moving with modarate speed, while 2.1 bilion pepole face food insequrity. Serious financing hedwings are threatning sustenable groth, becawes no single country can solve these problems alone."
+
+**My fixed version:**
+> 
+
+> [!success]- Click to Reveal Clean Version
+> "According to the 2026 **report**, 36 **percent** of targets are moving with **moderate** speed, while 2.1 **billion** **people** face food **insecurity**. Serious financing **headwinds** are **threatening** **sustainable** **growth**, **because** no single country can solve these problems alone."
+
+---
+
+### C. Power Sentence (Typing Muscle Memory)
+Read this once, look away, and type it **2 times** accurately:
+
+> *"The urgent report shows that 36 percent of sustainable progress faces serious headwinds despite a record billion-dollar investment to reduce poverty."*
+
+- Attempt 1: 
+- Attempt 2: 
+
+---
+
+### D. Create Your Own (EEE / Daily Life Context)
+Write **1 real sentence** each using these words:
+- **measure**: 
+- **decisive**: 
+- **strengthening**: 
+
+---
+
+### E. Spaced Review Schedule
+- [ ] **Day 1 (Today):** Completed Sections A–D
+- [ ] **Day 3:** Redo **Section B (Spot & Fix)** without looking
+- [ ] **Day 7:** Re-test the **5 hardest words** from this note
