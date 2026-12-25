@@ -53,58 +53,55 @@ In 2015, the world embarked on a bold plan for people, planet, and prosperity. W
 
 ## 3. Word Bank (Learn & Fix)
 
-| Wrong | Correct | Simple English Meaning | Spelling Trick |
-| :--- | :--- | :--- | :--- |
-| `persent` | **percent** | Out of 100 (`%`) | Has `c` (`per` + `cent`) — **Repeated 4x!** |
-| `bilion` / `bilione` | **billion** | 1,000 million | Double `l` (`bi` + `ll` + `ion`) — **Repeated 3x!** |
-| `repoart` / `recoard` | **report / record** | Written summary / Highest or best level | Both end in `-ord` / `-ort`, no `a` |
-| `mesure` | **measure** | To find the size or level of something | `mea` + `sure` (remember the `a`) |
-| `ergent` | **urgent** | Needing immediate action | Starts with `u` (`ur` + `gent`) |
-| `ahade` | **ahead** | Further forward in time or space | `a` + `head` |
-| `modarate` | **moderate** | Average; not too high or low | `mod` + `er` + `ate` (`e` in middle) |
-| `sliped` | **slipped** | Fell backward or slid down | Double `p` before `-ed` |
-| `gaind` | **gained** | Got or achieved something | Ends in `-ed`, not just `d` |
-| `reches` | **reaches** | Arrives at or gets to | `reach` + `es` |
-| `groth` | **growth** | The process of increasing | `grow` + `th` (keep the `w`) |
-| `histry` | **history** | Events of the past | `his` + `tory` (remember the `o`) |
-| `releted` | **related** | Connected to something | `re` + `late` + `d` (`a`, not `e`) |
-| `deth` / `deths` | **death / deaths** | The end of life | `dea` + `th` (has `a` inside) |
-| `cooparetion` | **cooperation** | Working together | `co` + `oper` + `ation` |
-| `soberinn` | **sobering** | Making you feel serious and thoughtful | `sober` + `ing` |
-| `pepole` | **people** | Human beings in general | `peo` + `ple` (`eo` before `p`) |
-| `extreem` | **extreme** | Very great or very severe | `ex` + `treme` (single `e`, ends in `e`) |
-| `proverty` | **poverty** | Being very poor | No `r` after `p` (`pov` + `erty`) |
-| `insequrity` | **insecurity** | Lack of safety or stability | Uses `c`, not `q` (`in` + `security`) |
-| `secoend` | **second** | Number 2 in order | `sec` + `ond` (no `e` before `n`) |
-| `searged` | **surged** | Increased suddenly and strongly | `surge` + `d` (`u`, not `ea`) |
-| `deceades` | **decades** | Periods of 10 years | `dec` + `ades` (no `e` after `c`) |
-| `milion` | **million** | 1,000,000 | Double `l` (`mi` + `ll` + `ion`) |
-| `sirious` | **serious** | Important or worrying | `ser` + `ious` (starts with `se`) |
-| `hedwings` | **headwinds** | Challenges that slow down progress | `head` + `winds` |
-| `threatning` | **threatening** | Likely to cause harm or danger | `threat` + `en` + `ing` |
-| `dollers` / `doller` | **dollars / dollar** | US currency unit | Ends in `-ar`, not `-er` |
-| `middel` | **middle** | In the center or halfway | Ends in `-dle` |
-| `coutries` | **countries** | Nations | `count` + `ries` (don't drop `n`) |
-| `receve` | **receive** | To get or be given something | `i` before `e` except after `c` (`ei`) |
-| `towrds` | **towards** | In the direction of | `to` + `wards` (keep the `a`) |
-| `ecnomies` | **economies** | Financial systems of countries | `eco` + `nomies` (keep the `o`) |
-| `lest` | **least** | Smallest amount | `l` + `east` |
-| `stagnantu` | **stagnant** | Not growing or moving | Ends in `t`, no `u` |
-| `forword` | **forward** | Moving ahead | `for` + `ward` (ends in `-ard`) |
-| `deciseves` | **decisive** | Able to produce clear results quickly | `deci` + `sive` (no plural `s`) |
-| `transformetion` | **transformation** | A big or complete change | Ends in `-ation` |
-| `strenthning` | **strengthening** | Making something stronger | `strength` + `en` + `ing` |
-| `inequalityes` | **inequalities** | Unfair differences between groups | Drop `y`, add `-ies` |
-| `empowring` | **empowering** | Giving power or confidence to someone | `em` + `power` + `ing` |
-| `becawes` | **because** | For the reason that | `be` + `cause` |
-| `climet` | **climate** | Long-term weather pattern | Ends in `-ate` |
-| `dismantale` | **dismantle** | To break down or take apart | `dis` + `mantle` (no `a` before `l`) |
-| `multilaterlism` | **multilateralism** | Countries working together globally | `multi` + `lateral` + `ism` |
-| `cityzens` | **citizens** | Legal members of a country | `cit` + `izens` (`i`, not `y`) |
-| `sustenable` | **sustainable** | Able to continue for a long time | `sustain` + `able` |
-
----
-
+| Wrong                 | Correct              | Simple English Meaning                  | Spelling Trick                                      | Example Sentence (In Context)                                      |
+| :-------------------- | :------------------- | :-------------------------------------- | :-------------------------------------------------- | :----------------------------------------------------------------- |
+| `persent`             | **percent**          | Out of 100 (`%`)                        | Has `c` (`per` + `cent`) — **Repeated 4x!**         | Just 36 **percent** of the targets are on track.                   |
+| `bilion` / `bilione`  | **billion**          | 1,000 million                           | Double `l` (`bi` + `ll` + `ion`) — **Repeated 3x!** | Nearly a **billion** people gained access to clean water.          |
+| `repoart` / `recoard` | **report / record**  | Written summary / Highest or best level | Both end in `-ord` / `-ort`, no `a`                 | The 2026 **report** shows external debt reached a **record** high. |
+| `mesure`              | **measure**          | To find the size or level of something  | `mea` + `sure` (remember the `a`)                   | The report offers a clear **measure** of global progress.          |
+| `ergent`              | **urgent**           | Needing immediate action                | Starts with `u` (`ur` + `gent`)                     | We must focus on the **urgent** work ahead.                        |
+| `ahade`               | **ahead**            | Further forward in time or space        | `a` + `head`                                        | There are still many challenges **ahead** of us.                   |
+| `modarate`            | **moderate**         | Average; not too high or low            | `mod` + `er` + `ate` (`e` in middle)                | Only a few countries are making **moderate** progress.             |
+| `sliped`              | **slipped**          | Fell backward or slid down              | Double `p` before `-ed`                             | Fifteen percent of targets have **slipped** below 2015 levels.     |
+| `gaind`               | **gained**           | Got or achieved something               | Ends in `-ed`, not just `d`                         | More people **gained** access to electricity this year.            |
+| `reches`              | **reaches**          | Arrives at or gets to                   | `reach` + `es`                                      | Electricity now **reaches** 92 percent of the population.          |
+| `groth`               | **growth**           | The process of increasing               | `grow` + `th` (keep the `w`)                        | Developing nations are driving renewable energy **growth**.        |
+| `histry`              | **history**          | Events of the past                      | `his` + `tory` (remember the `o`)                   | For the first time in **history**, coverage passed 50 percent.     |
+| `releted`             | **related**          | Connected to something                  | `re` + `late` + `d` (`a`, not `e`)                  | Disaster-**related** deaths have fallen sharply.                   |
+| `deth` / `deths`      | **death / deaths**   | The end of life                         | `dea` + `th` (has `a` inside)                       | Better warning systems prevented thousands of **deaths**.          |
+| `cooparetion`         | **cooperation**      | Working together                        | `co` + `oper` + `ation`                             | International **cooperation** can solve global problems.           |
+| `soberinn`            | **sobering**         | Making you feel serious and thoughtful  | `sober` + `ing`                                     | Yet the wider picture remains deeply **sobering**.                 |
+| `pepole`              | **people**           | Human beings in general                 | `peo` + `ple` (`eo` before `p`)                     | One in ten **people** still lives without enough food.             |
+| `extreem`             | **extreme**          | Very great or very severe               | `ex` + `treme` (single `e`, ends in `e`)            | Millions of families are trapped in **extreme** poverty.           |
+| `proverty`            | **poverty**          | Being very poor                         | No `r` after `p` (`pov` + `erty`)                   | Education is one of the best ways to fight **poverty**.            |
+| `insequrity`          | **insecurity**       | Lack of safety or stability             | Uses `c`, not `q` (`in` + `security`)               | Over 2 billion people currently face food **insecurity**.          |
+| `secoend`             | **second**           | Number 2 in order                       | `sec` + `ond` (no `e` before `n`)                   | 2025 ranked as the **second** warmest year on record.              |
+| `searged`             | **surged**           | Increased suddenly and strongly         | `surge` + `d` (`u`, not `ea`)                       | Internet use **surged** from 40 to 74 percent.                     |
+| `deceades`            | **decades**          | Periods of 10 years                     | `dec` + `ades` (no `e` after `c`)                   | Conflict reached its highest level in **decades**.                 |
+| `milion`              | **million**          | 1,000,000                               | Double `l` (`mi` + `ll` + `ion`)                    | More than 118 **million** people were displaced.                   |
+| `sirious`             | **serious**          | Important or worrying                   | `ser` + `ious` (starts with `se`)                   | Rising debt is a **serious** problem for small economies.          |
+| `hedwings`            | **headwinds**        | Challenges that slow down progress      | `head` + `winds`                                    | **Serious** financing **headwinds** are slowing down development.  |
+| `threatning`          | **threatening**      | Likely to cause harm or danger          | `threat` + `en` + `ing`                             | Funding cuts are **threatening** future progress.                  |
+| `dollers` / `doller`  | **dollars / dollar** | US currency unit                        | Ends in `-ar`, not `-er`                            | The annual gap is estimated at 4 trillion **dollars**.             |
+| `middel`              | **middle**           | In the center or halfway                | Ends in `-dle`                                      | Low- and **middle**-income nations need fair financing.            |
+| `coutries`            | **countries**        | Nations                                 | `count` + `ries` (don't drop `n`)                   | Many **countries** are investing in solar power.                   |
+| `receve`              | **receive**          | To get or be given something            | `i` before `e` except after `c` (`ei`)              | They pay more in debt than they **receive** in new aid.            |
+| `towrds`              | **towards**          | In the direction of                     | `to` + `wards` (keep the `a`)                       | Investment has shifted **towards** developed economies.            |
+| `ecnomies`            | **economies**        | Financial systems of countries          | `eco` + `nomies` (keep the `o`)                     | Developing **economies** are growing rapidly in clean tech.        |
+| `lest`                | **least**            | Smallest amount                         | `l` + `east`                                        | The **least** developed nations saw declining inflows.             |
+| `stagnantu`           | **stagnant**         | Not growing or moving                   | Ends in `t`, no `u`                                 | Growth remained **stagnant** for three straight years.             |
+| `forword`             | **forward**          | Moving ahead                            | `for` + `ward` (ends in `-ard`)                     | The way **forward** is clear if nations act together.              |
+| `deciseves`           | **decisive**         | Able to produce clear results quickly   | `deci` + `sive` (no plural `s`)                     | Leaders must take **decisive** actions for peace.                  |
+| `transformetion`      | **transformation**   | A big or complete change                | Ends in `-ation`                                    | The energy grid needs a complete structural **transformation**.    |
+| `strenthning`         | **strengthening**    | Making something stronger               | `strength` + `en` + `ing`                           | **Strengthening** food and water systems is essential.             |
+| `inequalityes`        | **inequalities**     | Unfair differences between groups       | Drop `y`, add `-ies`                                | New policies aim to reduce social **inequalities**.                |
+| `empowring`           | **empowering**       | Giving power or confidence to someone   | `em` + `power` + `ing`                              | **Empowering** women and young people benefits everyone.           |
+| `becawes`             | **because**          | For the reason that                     | `be` + `cause`                                      | Cooperation matters **because** no nation can act alone.           |
+| `climet`              | **climate**          | Long-term weather pattern               | Ends in `-ate`                                      | No single country can solve **climate** change alone.              |
+| `dismantale`          | **dismantle**        | To break down or take apart             | `dis` + `mantle` (no `a` before `l`)                | We must **dismantle** barriers that hold back progress.            |
+| `multilaterlism`      | **multilateralism**  | Countries working together globally     | `multi` + `lateral` + `ism`                         | The world must defend **multilateralism** during crises.           |
+| `cityzens`            | **citizens**         | Legal members of a country              | `cit` + `izens` (`i`, not `y`)                      | Better data helps governments talk honestly with **citizens**.     |
+| `sustenable`          | **sustainable**      | Able to continue for a long time        | `sustain` + `able`                                  | The 2026 **Sustainable** Development Goals report is out.          |
 ## 4. Thorough Practice Check
 
 ### A. Active Recall — Fill in the Blanks (No Peeking!)
