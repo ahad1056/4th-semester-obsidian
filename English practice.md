@@ -37,3 +37,7 @@
 - [x] Write one sentence using **challenge**:  ==🟢I challenge my self to improve my English within 3 month==. ✅ 2026-12-24
 - [x] Write one sentence using **lesson**: ==🟢I took a short lesson in the morning for improving my English== . ✅ 2026-12-24
 - [x] Write one sentence using **hundred pounds**: ==🟢Paula spent hundred pounds in Edinburgh  .== ✅ 2026-12-24
+
+
+# 2nd Lesson 25-12-26
+in 2015v the world embarked on a bold plan for people planet and prosperity with less than 5 years left the sustainable development goals repoart 2026 offers a clearide progress and the ergent work ahade , of the 139 sdg targets with trend data just the 36 persent on track or making modarate progress nearly half are moving too slowly or not moving at all and 15 persent have sliped below where we stood in 2015 , but the gains are real and this span the goals since 2015 nearly a bilion people gaind access to safely managed drinking water and 1.2 bilione to safely majage sanitation , electricity now reches 92 persent of the worlds population , a third of it from renewable sources , developing countries are currently driving global renewable capacity groth , digital connectivity is growoing fast , internet use is surged from 40 persent to 74 percent , and 5g 
