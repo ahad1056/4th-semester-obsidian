@@ -13,15 +13,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard.md",
-                "mode": "source",
+                "file": "Lab 2.md",
+                "mode": "preview",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Dashboard"
+              "title": "Lab 2"
             }
           },
           {
@@ -103,7 +103,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 241.45176315307617
+    "width": 241.45176315307617,
+    "collapsed": true
   },
   "right": {
     "id": "6f01bfb913ba84a3",
@@ -222,15 +223,15 @@
   },
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
+    "403 Communication system '3+1'/Communication system.md",
+    "Dashboard.md",
     "BIS.md",
     "Marp slide porikkha.md",
-    "Dashboard.md",
     "Math.md",
     "Math suggestion for exam.md",
     "MATH115 Differential and Integral Calculus Final Exam 2026.md",
     "Midterm.md",
     "Kowshik.md",
-    "403 Communication system '3+1'/Communication system.md",
     "Communication Daily Class Note.md",
     "481 Statistics and Probability '3'/statistics and probability.md",
     "Course Syllabus Statistics and Probability (EEE 481).md",
