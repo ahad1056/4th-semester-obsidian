@@ -31,7 +31,7 @@
               "type": "markdown",
               "state": {
                 "file": "English practice.md",
-                "mode": "preview",
+                "mode": "source",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
@@ -184,6 +184,16 @@
         "id": "1f7009b74519fbe6",
         "type": "leaf",
         "state": {
+          "type": "graph",
+          "state": {},
+          "icon": "lucide-git-fork",
+          "title": "Graph view"
+        }
+      },
+      {
+        "id": "d1f5156a38bdc5a6",
+        "type": "leaf",
+        "state": {
           "type": "review-queue-list-view",
           "state": {},
           "icon": "lucide-ghost",
@@ -207,10 +217,10 @@
       "obsidian-spaced-repetition:Review flashcards": false
     }
   },
-  "active": "220acb93482efd6c",
+  "active": "d1f5156a38bdc5a6",
   "lastOpenFiles": [
-    "Dashboard.md",
     "English practice.md",
+    "Dashboard.md",
     "Communication Lab.md",
     "Lab 2.md",
     "403 Communication system '3+1'/Communication system.md",
