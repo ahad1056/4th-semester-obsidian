@@ -166,28 +166,27 @@
         }
       },
       {
-        "id": "84ba580a8e4aa3d8",
-        "type": "leaf",
-        "state": {
-          "type": "git-view",
-          "state": {},
-          "icon": "git-pull-request",
-          "title": "Source Control"
-        }
-      },
-      {
         "id": "313b3929183e5a82",
         "type": "leaf",
         "state": {
           "type": "outline",
           "state": {
-            "file": "Dashboard.md",
             "followCursor": false,
             "showSearch": false,
             "searchQuery": ""
           },
           "icon": "lucide-list",
           "title": "Outline"
+        }
+      },
+      {
+        "id": "1f7009b74519fbe6",
+        "type": "leaf",
+        "state": {
+          "type": "review-queue-list-view",
+          "state": {},
+          "icon": "lucide-ghost",
+          "title": "review-queue-list-view"
         }
       }
     ],
@@ -203,11 +202,13 @@
       "command-palette:Open command palette": false,
       "bases:Create new base": false,
       "obsidian-git:Open Git source control": false,
-      "obsidian-excalidraw-plugin:New drawing": false
+      "obsidian-excalidraw-plugin:New drawing": false,
+      "obsidian-spaced-repetition:Review flashcards": false
     }
   },
-  "active": "220acb93482efd6c",
+  "active": "1f7009b74519fbe6",
   "lastOpenFiles": [
+    "English practice.md",
     "Dashboard.md",
     "Communication Lab.md",
     "Lab 2.md",
@@ -246,7 +247,6 @@
     "physics.md",
     "ANIMATIONS AND HTML/electromagnetic_wave_spectrum_visualizer_obsidian_ready.html",
     "CT3.md",
-    "461 fundamental of Mechanical engineering '3+1'/mechanical engineering.md",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "ANIMATIONS AND HTML/diffraction theory.html",
     "ANIMATIONS AND HTML/wavefront_huygens_principle_ydse_interference_visualizer.html",
