@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Lab 3.md",
+                "file": "Lab 4.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Lab 3"
+              "title": "Lab 4"
             }
           },
           {
@@ -224,6 +224,7 @@
   "active": "9ad915f745b307b8",
   "lastOpenFiles": [
     "403 Communication system '3+1'/Communication system.md",
+    "Lab 3.md",
     "Lab 2.md",
     "Dashboard.md",
     "BIS.md",
@@ -254,7 +255,6 @@
     "Lab 1.md",
     "Demodulation.md",
     "Lab 4.md",
-    "Lab 3.md",
     "CT3.md",
     "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy.md",
     "bis data - Sheet1.pdf",
