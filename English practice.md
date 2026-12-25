@@ -102,6 +102,25 @@ In 2015, the world embarked on a bold plan for people, planet, and prosperity. W
 | `multilaterlism`      | **multilateralism**  | Countries working together globally     | `multi` + `lateral` + `ism`                         | The world must defend **multilateralism** during crises.           |
 | `cityzens`            | **citizens**         | Legal members of a country              | `cit` + `izens` (`i`, not `y`)                      | Better data helps governments talk honestly with **citizens**.     |
 | `sustenable`          | **sustainable**      | Able to continue for a long time        | `sustain` + `able`                                  | The 2026 **Sustainable** Development Goals report is out.          |
+
+## 3B. Deep Speaking & Context Cards
+
+> [!abstract]- **urgent** — *needing immediate action*
+> - **Word:** We need **urgent** action to fix the water crisis.
+> - **Synonym (`critical`):** Clean energy is a **critical** issue for developing nations.
+> - **Antonym (`optional`):** Regular exercise is not **optional** if you want to stay healthy.
+
+> [!abstract]- **surged** — *increased suddenly and strongly*
+> - **Word:** Internet use **surged** from 40 to 74 percent in a decade.
+> - **Synonym (`skyrocketed`):** Solar panel demand **skyrocketed** after prices dropped.
+> - **Antonym (`declined`):** Aid funding **declined** sharply in 2025.
+
+> [!abstract]- **stagnant** — *not growing or moving*
+> - **Word:** Economic growth remained **stagnant** for three straight years.
+> - **Synonym (`static`):** Wages stayed **static** while living costs went up.
+> - **Antonym (`dynamic`):** Bangladesh has a young and **dynamic** workforce.
+
+
 ## 4. Thorough Practice Check
 
 ### A. Active Recall — Fill in the Blanks (No Peeking!)
