@@ -227,6 +227,7 @@ Write **1 real sentence** each using these words:
 - **Synonym (`static`):** Wages stayed **static** while living costs went up.
 - **Antonym (`dynamic`):** Bangladesh has a young and **dynamic** workforce.
 - **Speak (15s):** *Name one habit or skill that feels stagnant right now, and how you will make it dynamic.*
+<!--SR:!2026-12-26,1,230-->
 
 **receive** (Spell & use in context)
 ?
