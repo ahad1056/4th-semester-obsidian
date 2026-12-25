@@ -70,7 +70,7 @@ In 2015, the world embarked on a bold plan for people, planet, and prosperity. W
 | `histry`              | **history**          | Events of the past                      | `his` + `tory` (remember the `o`)                   | For the first time in **history**, coverage passed 50 percent.     |
 | `releted`             | **related**          | Connected to something                  | `re` + `late` + `d` (`a`, not `e`)                  | Disaster-**related** deaths have fallen sharply.                   |
 | `deth` / `deths`      | **death / deaths**   | The end of life                         | `dea` + `th` (has `a` inside)                       | Better warning systems prevented thousands of **deaths**.          |
-| `cooparetion`         | **cooperation**      | Working together                        | `co` + `oper` + `ation`                             | International **cooperation** can solve global problems.           |
+| `cooparetion`         | **cooperation**      | Working together                        | `co` + `opera` + `tion`                             | International **cooperation** can solve global problems.           |
 | `soberinn`            | **sobering**         | Making you feel serious and thoughtful  | `sober` + `ing`                                     | Yet the wider picture remains deeply **sobering**.                 |
 | `pepole`              | **people**           | Human beings in general                 | `peo` + `ple` (`eo` before `p`)                     | One in ten **people** still lives without enough food.             |
 | `extreem`             | **extreme**          | Very great or very severe               | `ex` + `treme` (single `e`, ends in `e`)            | Millions of families are trapped in **extreme** poverty.           |
@@ -230,6 +230,7 @@ Write **1 real sentence** each using these words:
 - **Synonym (`static`):** Wages stayed **static** while living costs went up.
 - **Antonym (`dynamic`):** Bangladesh has a young and **dynamic** workforce.
 - **Speak (15s):** *Name one habit or skill that feels stagnant right now, and how you will make it dynamic.*
+<!--SR:!2026-12-26,1,230-->
 
 **receive** (Spell & use in context)
 ?
