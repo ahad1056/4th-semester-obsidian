@@ -30,7 +30,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "BIS.md",
+                "file": "Communication Lab.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -38,7 +38,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "BIS"
+              "title": "Communication Lab"
             }
           }
         ],
@@ -208,14 +208,16 @@
   },
   "active": "220acb93482efd6c",
   "lastOpenFiles": [
-    "Marp slide porikkha.md",
+    "Lab 2.md",
+    "Communication Lab.md",
+    "403 Communication system '3+1'/Communication system.md",
     "Dashboard.md",
+    "Marp slide porikkha.md",
     "Math suggestion for exam.md",
     "Midterm.md",
     "Math.md",
     "Kowshik.md",
     "MATH115 Differential and Integral Calculus Final Exam 2026.md",
-    "403 Communication system '3+1'/Communication system.md",
     "Communication Daily Class Note.md",
     "Stat Daily Class Note-1798077552684.webp",
     "Stat Daily Class Note-1798077552682.webp",
@@ -226,11 +228,9 @@
     "Communication Daily Class Note-1798077870676.webp",
     "Lab 4.md",
     "02_Daily_Notes/2026-12-24.md",
-    "Communication Lab.md",
     "Lab 3.md",
     "Lab 1.md",
     "Demodulation.md",
-    "Lab 2.md",
     "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797999919523.webp",
     "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy-1797999873169.webp",
     "405 electrical machene 2 '3+1'/ELECTRICAL MACHENE.md",
