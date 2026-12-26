@@ -597,7 +597,6 @@
 	        (d)
 	```
 	
-<<<<<<< HEAD
 	> **Note:** In 3D crystals, combining these primary operations also produces compound operations such as **screw axes** (rotation + translation) and **glide planes** (reflection + translation).
 
 [^12]: ### [Y23 | Q2c | 3 Marks] Write the characteristics of unit cells in three-dimensional Bravais lattices.
@@ -637,6 +636,4 @@
 	  $$V = abc\sqrt{1 - \cos^2\alpha - \cos^2\beta - \cos^2\gamma + 2\cos\alpha\cos\beta\cos\gamma}$$
 	  *(This simplifies to $V = abc$ for orthogonal systems and $V = a^3$ for the cubic system.)*
 	* **Total Count Check:** $3 + 2 + 4 + 1 + 1 + 2 + 1 = \mathbf{14}$ three-dimensional Bravais lattices.
-=======
 	> **Note:** In 3D crystals, combining these primary operations also produces compound operations such as **screw axes** (rotation + translation) and **glide planes** (reflection + translation
->>>>>>> origin/main
