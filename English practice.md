@@ -311,6 +311,7 @@ Write **1 real sentence** each using these words:
 - **Synonym (`dropped`):** My focus **dropped** after working for four hours.
 - **Antonym (`climbed`):** Our university ranking **climbed** this year.
 - **Speak (15s):** *What happens when you let a daily habit slip for a week?*
+<!--SR:!2026-12-29,3,250-->
 
 **growth** (Spell & use in context)
 ?

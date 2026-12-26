@@ -24,6 +24,14 @@
     "editor:undo",
     "editor:redo",
     "editor:formatting-keyboard",
-    "graph:open"
+    "graph:open",
+    "obsidian-spaced-repetition:srs-review-flashcards-in-note"
+  ],
+  "mobileNavbarCommands": [
+    "app:show-tab-switcher",
+    "switcher:open",
+    "app:go-back",
+    "app:go-forward",
+    "obsidian-spaced-repetition:srs-review-flashcards-in-note"
   ]
 }

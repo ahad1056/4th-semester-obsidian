@@ -14,7 +14,7 @@
               "type": "markdown",
               "state": {
                 "file": "Dashboard.md",
-                "mode": "preview",
+                "mode": "source",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
@@ -170,7 +170,7 @@
         "state": {
           "type": "outline",
           "state": {
-            "file": "Dashboard.md",
+            "file": "English practice.md",
             "followCursor": false,
             "showSearch": false,
             "searchQuery": ""
@@ -190,17 +190,17 @@
         }
       },
       {
-        "id": "d1f5156a38bdc5a6",
+        "id": "a6f4ff84fe08467a",
         "type": "leaf",
         "state": {
           "type": "review-queue-list-view",
           "state": {},
-          "icon": "SpacedRepIcon",
-          "title": "Notes Review Queue"
+          "icon": "lucide-ghost",
+          "title": "review-queue-list-view"
         }
       }
     ],
-    "currentTab": 4
+    "currentTab": 3
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -216,10 +216,10 @@
       "obsidian-spaced-repetition:Review flashcards": false
     }
   },
-  "active": "7049c109541acbd1",
+  "active": "a6f4ff84fe08467a",
   "lastOpenFiles": [
-    "English practice.md",
     "Dashboard.md",
+    "English practice.md",
     "Solid State ANALYSED QUESTION.md",
     "401 Solid state Electronics '3'/solid state electronics.md",
     "4th_Semester_Master_Roadmap.md",
