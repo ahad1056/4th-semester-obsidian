@@ -366,6 +366,7 @@ Write **1 real sentence** each using these words:
 - **Synonym (`severe`):** Heavy rain caused **severe** flooding in the city.
 - **Antonym (`mild`):** The winter here is usually **mild**.
 - **Speak (15s):** *How do you handle extreme pressure before semester finals?*
+<!--SR:!2026-12-27,1,230-->
 
 **poverty** (Spell & use in context)
 ?
@@ -399,6 +400,7 @@ Write **1 real sentence** each using these words:
 - **Synonym (`generations`):** This problem has lasted for several **generations**.
 - **Antonym (`months`):** Technology changes in just a few **months** now.
 - **Speak (15s):** *How has daily life changed over the last two decades?*
+<!--SR:!2026-12-29,3,250-->
 
 **million** (Spell & use in context)
 ?

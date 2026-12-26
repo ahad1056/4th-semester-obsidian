@@ -24,5 +24,13 @@
     "editor:indent-list",
     "editor:unindent-list",
     "editor:configure-toolbar"
+  ],
+  "mobileToolbarButtons": [
+    "editor:attach-file",
+    "editor:toolbar-commands",
+    "editor:undo",
+    "editor:redo",
+    "editor:formatting-keyboard",
+    "graph:open"
   ]
 }
