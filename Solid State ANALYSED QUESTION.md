@@ -176,7 +176,7 @@
 - `[Y24,Q5b,M3.5]` On the basis of free electron theory derive an expression for the electrical conductivity of metals.
 - `[Y24,Q5c,M3.5]` What is meant by Fermi energy level? Show that the Fermi energy level at any temperature is given by...
 - `[Y24,Q6a,M2]` What is the Hall effect? Discuss its significance in the characterization of semiconductor materials.
-- `[Y24,Q6b,M2]` Define thermionic emission. Explain the role of temperature and work function in this process.
+- `[Y24,Q6b,M2]` Define thermionic emission. Explain the role of temperature and work function in this process. [^13]
 
 ### 🔹 Band Theory, Bloch Theorem & Brillouin Zones
 - `[Y18,Q8a,M2.75]` State and explain Bloch theorem.
@@ -637,3 +637,105 @@
 	  *(This simplifies to $V = abc$ for orthogonal systems and $V = a^3$ for the cubic system.)*
 	* **Total Count Check:** $3 + 2 + 4 + 1 + 1 + 2 + 1 = \mathbf{14}$ three-dimensional Bravais lattices.
 	> **Note:** In 3D crystals, combining these primary operations also produces compound operations such as **screw axes** (rotation + translation) and **glide planes** (reflection + translation
+
+[^13]: ---
+	tags:
+	  - Module-3
+	  - Free-Electron-Theory
+	  - Thermionic-Emission
+	year: 2024
+	question: Q6b
+	marks: 2
+	estimated_time: 8 mins
+	---
+	
+	### [Y24, Q6b, M2] Define thermionic emission. Explain the role of temperature and work function in this process.
+	
+	> [!info] Exam Metadata
+	> **Topic:** Thermionic Emission | **Year:** 2024 | **Q. No:** 6b | **Marks:** 2 | **Target Time:** ~8 mins
+	
+	---
+	
+	#### 1. Definition of Thermionic Emission
+	**Thermionic emission** is the physical process in which **free electrons** are emitted from the surface of a heated metal (or semiconductor) when they gain sufficient **thermal energy** to overcome the surface **potential barrier**.
+	
+	- At room temperature, free electrons inside a metal cannot escape because they are held back by the attractive force of positive metal ions (the **potential barrier**).
+	- When the metal is heated to a high temperature, some electrons acquire kinetic energy greater than the barrier height and escape into the surrounding vacuum.
+	
+	---
+	
+	#### 2. Richardson–Dushman Equation
+	The emitted current density ($J$) in thermionic emission is governed by the **Richardson–Dushman equation**:
+	
+	$$J = A T^2 e^{-\frac{\phi}{k_B T}}$$
+	
+	Where:
+	- $J$ = thermionic emission current density ($\text{A/m}^2$)
+	- $A$ = Richardson's constant ($\approx 1.2 \times 10^6\ \text{A m}^{-2}\text{K}^{-2}$)
+	- $T$ = absolute temperature of the metal ($\text{K}$)
+	- $\phi$ = **work function** of the metal ($\text{eV}$ or $\text{J}$)
+	- $k_B$ = Boltzmann constant ($1.38 \times 10^{-23}\ \text{J/K}$)
+	
+	---
+	
+	#### 3. Visual Representation (Energy Band / Potential Barrier Diagram)
+	
+	<svg width="480" height="240" viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+	  <!-- Background -->
+	  <rect width="480" height="240" fill="#1e1e2e" rx="8"/>
+	  
+	  <!-- Axes -->
+	  <line x1="60" y1="210" x2="440" y2="210" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <line x1="60" y1="210" x2="60" y2="25" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="415" y="228" fill="#cdd6f4" font-size="12" font-family="sans-serif">Distance (x)</text>
+	  <text x="15" y="40" fill="#cdd6f4" font-size="12" font-family="sans-serif">Energy</text>
+	  <text x="22" y="54" fill="#cdd6f4" font-size="12" font-family="sans-serif">(E)</text>
+	
+	  <!-- Metal Surface Boundary -->
+	  <line x1="250" y1="30" x2="250" y2="210" stroke="#6c7086" stroke-width="1.5" stroke-dasharray="5,4"/>
+	  <text x="120" y="228" fill="#a6adc8" font-size="12" font-family="sans-serif">Inside Metal</text>
+	  <text x="315" y="228" fill="#a6adc8" font-size="12" font-family="sans-serif">Vacuum (Outside)</text>
+	
+	  <!-- Filled Electron Sea (Conduction Band below E_F) -->
+	  <rect x="61" y="130" width="189" height="80" fill="#313244" opacity="0.9"/>
+	  <text x="105" y="175" fill="#89b4fa" font-size="11" font-family="sans-serif">Free Electrons (E &lt; E_F)</text>
+	
+	  <!-- Fermi Level E_F -->
+	  <line x1="60" y1="130" x2="250" y2="130" stroke="#89b4fa" stroke-width="2"/>
+	  <text x="70" y="122" fill="#89b4fa" font-size="12" font-weight="bold" font-family="sans-serif">Fermi Level (E_F)</text>
+	
+	  <!-- Vacuum / Potential Barrier Level E_vac -->
+	  <line x1="250" y1="65" x2="430" y2="65" stroke="#f38ba8" stroke-width="2.5"/>
+	  <line x1="250" y1="65" x2="250" y2="210" stroke="#f38ba8" stroke-width="2"/>
+	  <text x="280" y="55" fill="#f38ba8" font-size="12" font-weight="bold" font-family="sans-serif">Vacuum Level (Potential Barrier)</text>
+	
+	  <!-- Work Function Arrow (phi) -->
+	  <line x1="230" y1="68" x2="230" y2="127" stroke="#f9e2af" stroke-width="2"/>
+	  <polygon points="226,72 230,65 234,72" fill="#f9e2af"/>
+	  <polygon points="226,123 230,130 234,123" fill="#f9e2af"/>
+	  <text x="195" y="102" fill="#f9e2af" font-size="13" font-weight="bold" font-family="sans-serif">φ</text>
+	
+	  <!-- Thermally Excited Electron Escaping -->
+	  <circle cx="170" cy="145" r="5" fill="#a6e3a1"/>
+	  <path d="M 170 140 Q 210 45 310 50" fill="none" stroke="#a6e3a1" stroke-width="2" stroke-dasharray="4,2"/>
+	  <polygon points="306,45 314,50 306,54" fill="#a6e3a1"/>
+	  <circle cx="322" cy="50" r="5" fill="#a6e3a1"/>
+	  <text x="332" y="53" fill="#a6e3a1" font-size="11" font-family="sans-serif">Escaped Electron</text>
+	  <text x="108" y="88" fill="#a6e3a1" font-size="10" font-family="sans-serif">Thermal Energy (k_B T)</text>
+	</svg>
+	
+	---
+	
+	#### 4. Role of Temperature ($T$) and Work Function ($\phi$)
+	
+	> [!tip] Memorization Pattern
+	> Use the same **Definition → Effect on $J$ → Physical Reason** structure for both factors.
+	
+	1. **Role of Temperature ($T$):**
+	   - **Effect on $J$:** Thermionic emission current density **increases rapidly (exponentially)** with an increase in **temperature ($T$)**.
+	   - **Physical Reason:** As $T$ increases, electrons gain more **thermal kinetic energy** ($\sim k_B T$), which raises the probability of electrons crossing the surface potential barrier (since $e^{-\frac{\phi}{k_B T}}$ increases sharply and $T^2$ increases).
+	
+	2. **Role of Work Function ($\phi$):**
+	   - **Definition:** The **work function ($\phi$)** is the **minimum energy** required for an electron at the Fermi level ($E_F$) to escape from the metal surface into vacuum.
+	   - **Effect on $J$:** Thermionic emission current density **decreases exponentially** with an increase in **work function ($\phi$)**.
+	   - **Physical Reason:** A higher $\phi$ creates a **taller potential barrier**, making it harder for electrons to escape; therefore, materials with a **low work function** (e.g., thorium, oxide-coated tungsten) are preferred as thermionic emitters.
