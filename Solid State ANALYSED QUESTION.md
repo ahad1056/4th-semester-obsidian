@@ -163,18 +163,18 @@
 - `[Y21,Q8a,M2]` Why do metals have high electrical conductivity?
 - `[Y21,Q8b,M2]` Obtain an expression for effective mass of an electron in a metal.
 - `[Y22,Q4c,M3]` Describe the Fermi-Dirac distribution function for a particular quantum state at absolute zero temperature.
-- `[Y22,Q5a,M2]` Write a short note on Drude-Lorentz theory.
-- `[Y22,Q5c,M3]` Show the energy band diagram of a conductor solid. Deduce the expression for drift current in a good conductor.
-- `[Y23,Q5b,M2]` Explain the free electron theory of metals and its key assumptions.
-- `[Y23,Q5c,M3]` Derive an expression for the electrical conductivity of metals based on the Drude model.
+- `[Y22,Q5a,M2]` Write a short note on Drude-Lorentz theory.[^25]
+- `[Y22,Q5c,M3]` Show the energy band diagram of a conductor solid. Deduce the expression for drift current in a good conductor.[^24]
+- `[Y23,Q5b,M2]` Explain the free electron theory of metals and its key assumptions.[^23]
+- `[Y23,Q5c,M3]` Derive an expression for the electrical conductivity of metals based on the Drude model.[^22]
 - `[Y23,Q5d,M2]` What is Fermi energy? Show that the Fermi energy at absolute zero is given by: 𝐸𝐹 = (ℏ²/2𝑚) (3𝜋²𝑛)²/³
-- `[Y23,Q6b,M2]` Deduce the expression for drift current in intrinsic semiconductor solid.
-- `[Y23,Q6c,M3]` What is the significance of Hall effect? Deduce the expression for Hall voltage.
-- `[Y23,Q6d,M2]` At room temperature, copper has free electron density of 8.4 × 10²⁸ per m³. Find electron drift velocity in a copper conductor having a cross-section of 10⁻⁶ m² and carrying a current of 5.4 A.
-- `[Y24,Q1b,M2]` At absolute zero temperature, how does the Fermi-Dirac distribution function describe the occupation of energy states? Provide a concise explanation.
-- `[Y24,Q5a,M2]` What are the assumptions of free electron theory of Drude-Lorentz?
-- `[Y24,Q5b,M3.5]` On the basis of free electron theory derive an expression for the electrical conductivity of metals.
-- `[Y24,Q5c,M3.5]` What is meant by Fermi energy level? Show that the Fermi energy level at any temperature is given by...
+- `[Y23,Q6b,M2]` Deduce the expression for drift current in intrinsic semiconductor solid. [^21]
+- `[Y23,Q6c,M3]` What is the significance of Hall effect? Deduce the expression for Hall voltage.[^20]
+- `[Y23,Q6d,M2]` At room temperature, copper has free electron density of 8.4 × 10²⁸ per m³. Find electron drift velocity in a copper conductor having a cross-section of 10⁻⁶ m² and carrying a current of 5.4 A.[^19]
+- `[Y24,Q1b,M2]` At absolute zero temperature, how does the Fermi-Dirac distribution function describe the occupation of energy states? Provide a concise explanation.[^18]
+- `[Y24,Q5a,M2]` What are the assumptions of free electron theory of Drude-Lorentz? [^17]
+- `[Y24,Q5b,M3.5]` On the basis of free electron theory derive an expression for the electrical conductivity of metals. [^16]
+- `[Y24,Q5c,M3.5]` What is meant by Fermi energy level? Show that the Fermi energy level at any temperature is given by...[^15]
 - `[Y24,Q6a,M2]` What is the Hall effect? Discuss its significance in the characterization of semiconductor materials. [^14]
 - `[Y24,Q6b,M2]` Define thermionic emission. Explain the role of temperature and work function in this process. [^13]
 
@@ -829,3 +829,808 @@
 	3. **Carrier Mobility ($\mu$):** Combining the Hall coefficient ($R_H$) with electrical conductivity ($\sigma$) gives the drift mobility:
 	   $$\mu = \sigma |R_H|$$
 	4. **Electrical Conductivity ($\sigma$) & Resistivity ($\rho$):** Along with carrier density and mobility, it helps verify the overall conducting behavior and purity (doping level) of the semiconductor sample.
+
+
+
+
+[^15]: ### [Y24, Q5c, M3.5] What is meant by Fermi energy level? Show that the Fermi energy level at any temperature is given by:
+	$$E_F(T) = E_F(0)\left[1 - \frac{\pi^2}{12}\left(\frac{k_B T}{E_F(0)}\right)^2\right]$$
+	
+	> [!tip] Memorization Flow
+	> **Definition (1 sentence)** → **Graph ($T=0$ vs $T>0$)** → **Number Density $n = \int g(E)f(E)\,dE$** → **Evaluate at $T=0$** → **Sommerfeld Expansion at $T>0$** → **Equate $n$ → Cancel $C$ → Binomial Expansion**
+	
+	---
+	
+	#### 1. Definition of Fermi Energy Level
+	The **Fermi energy level ($E_F$)** is the **highest energy state** occupied by electrons in a solid at **absolute zero temperature ($T = 0\text{ K}$)**.
+	
+	- At any finite temperature ($T > 0\text{ K}$), it is defined as the energy level at which the **probability of occupation** by an electron is exactly **$50\%$** (i.e., $f(E_F) = \frac{1}{2}$).
+	
+	<svg width="460" height="215" viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="215" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Axes -->
+	  <line x1="65" y1="180" x2="425" y2="180" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <line x1="65" y1="180" x2="65" y2="25" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="380" y="198" fill="#cdd6f4" font-size="12" font-family="sans-serif">Energy (E)</text>
+	  <text x="20" y="38" fill="#cdd6f4" font-size="12" font-family="sans-serif">f(E)</text>
+	
+	  <!-- Y-axis ticks -->
+	  <text x="40" y="54" fill="#a6adc8" font-size="11" font-family="sans-serif">1.0</text>
+	  <line x1="60" y1="50" x2="65" y2="50" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="40" y="119" fill="#a6adc8" font-size="11" font-family="sans-serif">0.5</text>
+	  <line x1="60" y1="115" x2="245" y2="115" stroke="#6c7086" stroke-width="1" stroke-dasharray="4,4"/>
+	  <text x="48" y="184" fill="#a6adc8" font-size="11" font-family="sans-serif">0</text>
+	
+	  <!-- E_F vertical line -->
+	  <line x1="245" y1="115" x2="245" y2="180" stroke="#6c7086" stroke-width="1" stroke-dasharray="4,4"/>
+	  <text x="236" y="198" fill="#f9e2af" font-size="12" font-weight="bold" font-family="sans-serif">E_F</text>
+	
+	  <!-- T = 0 K Step Function -->
+	  <polyline points="65,50 245,50 245,180 410,180" fill="none" stroke="#89b4fa" stroke-width="2.5"/>
+	  <text x="95" y="40" fill="#89b4fa" font-size="11" font-weight="bold" font-family="sans-serif">T = 0 K</text>
+	
+	  <!-- T > 0 K Smooth Curve -->
+	  <path d="M 65 50 L 165 50 C 215 50, 225 115, 245 115 C 265 115, 275 180, 325 180 L 410 180" fill="none" stroke="#f38ba8" stroke-width="2.5"/>
+	  <text x="275" y="102" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">T &gt; 0 K</text>
+	
+	  <!-- Crossover Dot at (E_F, 0.5) -->
+	  <circle cx="245" cy="115" r="4" fill="#f9e2af"/>
+	</svg>
+	
+	---
+	
+	#### 2. Derivation of Fermi Energy at Any Temperature $T$
+	
+	##### Step 1: Total Electron Concentration
+	The number of free electrons per unit volume ($n$) is given by:
+	
+	$$n = \int_0^\infty g(E)\, f(E)\, dE$$
+	
+	Where:
+	- **Density of states:** $g(E) = C E^{1/2}$, with constant $C = \frac{1}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}$
+	- **Fermi–Dirac distribution function:** $f(E) = \frac{1}{e^{(E - E_F)/(k_B T)} + 1}$
+	
+	---
+	
+	##### Step 2: Case 1 — At Absolute Zero ($T = 0\text{ K}$)
+	At $T = 0\text{ K}$, $f(E) = 1$ for $E < E_F(0)$ and $f(E) = 0$ for $E > E_F(0)$. Therefore:
+	
+	$$n = \int_0^{E_F(0)} C E^{1/2}\, dE = \frac{2}{3} C \left[E_F(0)\right]^{3/2} \qquad \text{--- (1)}$$
+	
+	---
+	
+	##### Step 3: Case 2 — At Any Finite Temperature ($T > 0\text{ K}$)
+	For metals, $k_B T \ll E_F$. Using the **Sommerfeld expansion** to evaluate the Fermi–Dirac integral:
+	
+	$$\int_0^\infty g(E)\, f(E)\, dE \approx \int_0^{E_F} g(E)\, dE + \frac{\pi^2}{6}(k_B T)^2 g'(E_F)$$
+	
+	Here:
+	- $\displaystyle \int_0^{E_F} C E^{1/2}\, dE = \frac{2}{3} C E_F^{3/2}$
+	- $\displaystyle g'(E) = \frac{d}{dE}\left(C E^{1/2}\right) = \frac{1}{2} C E^{-1/2} \implies g'(E_F) = \frac{1}{2} C E_F^{-1/2}$
+	
+	Substituting these into the integral gives:
+	
+	$$n = \frac{2}{3} C E_F^{3/2} + \frac{\pi^2}{6}(k_B T)^2 \left(\frac{1}{2} C E_F^{-1/2}\right)$$
+	
+	$$n = \frac{2}{3} C E_F^{3/2} + \frac{\pi^2}{12} C (k_B T)^2 E_F^{-1/2} \qquad \text{--- (2)}$$
+	
+	---
+	
+	##### Step 4: Equating Equations (1) and (2)
+	Since the total electron concentration $n$ is independent of temperature:
+	
+	$$\frac{2}{3} C \left[E_F(0)\right]^{3/2} = \frac{2}{3} C E_F^{3/2} + \frac{\pi^2}{12} C (k_B T)^2 E_F^{-1/2}$$
+	
+	Dividing both sides by $\frac{2}{3} C$:
+	
+	$$\left[E_F(0)\right]^{3/2} = E_F^{3/2} + \frac{\pi^2}{8} (k_B T)^2 E_F^{-1/2}$$
+	
+	Rearranging for $E_F^{3/2}$:
+	
+	$$E_F^{3/2} = \left[E_F(0)\right]^{3/2} - \frac{\pi^2}{8} (k_B T)^2 E_F^{-1/2}$$
+	
+	Factoring out $\left[E_F(0)\right]^{3/2}$:
+	
+	$$E_F^{3/2} = \left[E_F(0)\right]^{3/2}\left[1 - \frac{\pi^2}{8} \frac{(k_B T)^2}{E_F^{1/2}\left[E_F(0)\right]^{3/2}}\right]$$
+	
+	---
+	
+	##### Step 5: Approximation & Binomial Expansion
+	Since the temperature correction is very small ($k_B T \ll E_F(0)$), we substitute $E_F \approx E_F(0)$ inside the small second term:
+	
+	$$E_F^{3/2} \approx \left[E_F(0)\right]^{3/2}\left[1 - \frac{\pi^2}{8}\left(\frac{k_B T}{E_F(0)}\right)^2\right]$$
+	
+	Raising both sides to the power $\frac{2}{3}$:
+	
+	$$E_F(T) = E_F(0)\left[1 - \frac{\pi^2}{8}\left(\frac{k_B T}{E_F(0)}\right)^2\right]^{2/3}$$
+	
+	Applying the binomial approximation $(1 - x)^n \approx 1 - nx$ for $x \ll 1$:
+	
+	$$E_F(T) = E_F(0)\left[1 - \frac{2}{3}\cdot\frac{\pi^2}{8}\left(\frac{k_B T}{E_F(0)}\right)^2\right]$$
+	
+	$$\boxed{E_F(T) = E_F(0)\left[1 - \frac{\pi^2}{12}\left(\frac{k_B T}{E_F(0)}\right)^2\right]}$$
+	
+	*(Proved)*
+
+[^16]: ### [Y24, Q5b, M3.5] On the basis of free electron theory derive an expression for the electrical conductivity of metals.
+	
+	> [!tip] Memorization Flow
+	> **No-Field State (Random Motion)** → **Apply Electric Field $E$ (Force & Acceleration)** → **Diagram** → **Drift Velocity ($v_d = -\frac{e\tau}{m}E$)** → **Current Density ($J = -n e v_d$)** → **Compare with Ohm's Law ($J = \sigma E$)** → **Final Result ($\sigma = \frac{ne^2\tau}{m}$)**
+	
+	---
+	
+	#### 1. Basic Concept
+	According to the **classical free electron theory**, a metal consists of a fixed lattice of positive ion cores surrounded by a sea of **free (valence) electrons**.
+	- In the **absence of an electric field** ($E = 0$), free electrons move randomly in all directions due to thermal energy and undergo frequent elastic collisions with the positive ion cores. Thus, their **average velocity is zero** ($\langle \vec{u} \rangle = 0$), and no net current flows.
+	- When an **external electric field ($\vec{E}$)** is applied, each free electron experiences a constant electrostatic force in the direction opposite to $\vec{E}$, acquiring a net average velocity called the **drift velocity ($\vec{v}_d$)**.
+	
+	---
+	
+	#### 2. Diagram: Electron Drift Under an Electric Field
+	
+	<svg width="460" height="190" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="190" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Electric Field E Arrow -->
+	  <line x1="120" y1="30" x2="340" y2="30" stroke="#f9e2af" stroke-width="2"/>
+	  <polygon points="336,26 346,30 336,34" fill="#f9e2af"/>
+	  <text x="190" y="21" fill="#f9e2af" font-size="12" font-weight="bold" font-family="sans-serif">Electric Field (E)</text>
+	
+	  <!-- Metal Conductor Box -->
+	  <rect x="40" y="50" width="380" height="95" fill="#313244" stroke="#cdd6f4" stroke-width="1.5" rx="6"/>
+	
+	  <!-- Positive Ion Cores -->
+	  <circle cx="100" cy="80" r="8" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="96" y="84" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	
+	  <circle cx="200" cy="118" r="8" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="196" y="122" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	
+	  <circle cx="300" cy="78" r="8" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="296" y="82" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	
+	  <circle cx="370" cy="115" r="8" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="366" y="119" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	
+	  <!-- Zig-zag Electron Path (Drifting Left against E) -->
+	  <polyline points="385,90 308,82 260,125 207,112 150,70 108,84 65,105" fill="none" stroke="#89b4fa" stroke-width="2" stroke-dasharray="5,3"/>
+	  <circle cx="385" cy="90" r="5" fill="#f38ba8"/>
+	  <text x="380" y="79" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">e⁻</text>
+	  <polygon points="71,100 61,107 73,108" fill="#89b4fa"/>
+	
+	  <!-- Drift Velocity Arrow -->
+	  <line x1="290" y1="168" x2="170" y2="168" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="174,164 164,168 174,172" fill="#89b4fa"/>
+	  <text x="180" y="183" fill="#89b4fa" font-size="12" font-weight="bold" font-family="sans-serif">Drift Velocity (v_d)</text>
+	
+	  <!-- Force Label -->
+	  <text x="305" y="169" fill="#f38ba8" font-size="11" font-family="sans-serif">F = -eE</text>
+	</svg>
+	
+	---
+	
+	#### 3. Step-by-Step Derivation
+	
+	##### Step 1: Force and Acceleration
+	When an electric field $\vec{E}$ is applied to a metal, a free electron of charge $-e$ and mass $m$ experiences a force:
+	
+	$$\vec{F} = -e\vec{E}$$
+	
+	By Newton's second law of motion ($\vec{F} = m\vec{a}$), the acceleration $\vec{a}$ imparted to the electron is:
+	
+	$$\vec{a} = \frac{\vec{F}}{m} = -\frac{e\vec{E}}{m} \qquad \text{--- (1)}$$
+	
+	---
+	
+	##### Step 2: Drift Velocity ($v_d$)
+	Suppose an electron starts after a collision with a random thermal velocity $\vec{u}_i$. If $\tau_i$ is the time elapsed before its next collision (the **free time**), its velocity just before the next collision is:
+	
+	$$\vec{v}_i = \vec{u}_i + \vec{a}\tau_i$$
+	
+	Taking the average over all $N$ free electrons in the metal:
+	
+	$$\vec{v}_d = \langle \vec{v}_i \rangle = \langle \vec{u}_i \rangle + \vec{a}\langle \tau_i \rangle$$
+	
+	- Since the thermal motion is completely random, $\langle \vec{u}_i \rangle = 0$.
+	- The average time between two successive collisions is defined as the **relaxation time ($\tau = \langle \tau_i \rangle$)**.
+	
+	Therefore, substituting $\vec{a}$ from equation (1):
+	
+	$$\vec{v}_d = \vec{a}\tau = -\frac{e\tau}{m}\vec{E} \qquad \text{--- (2)}$$
+	
+	*(The negative sign indicates that the electron drifts in the direction opposite to $\vec{E}$.)*
+	
+	---
+	
+	##### Step 3: Current Density ($J$)
+	Let $n$ be the number of free electrons per unit volume (**electron density**). If $A$ is the cross-sectional area of the conductor, the number of electrons crossing a section in time $\Delta t$ is:
+	
+	$$\text{Number of electrons} = n A v_d \Delta t$$
+	
+	Since each electron carries charge $-e$, the total charge $\Delta Q$ passing through the area in time $\Delta t$ is:
+	
+	$$\Delta Q = -n e A v_d \Delta t$$
+	
+	Therefore, the electric current $I$ is:
+	
+	$$I = \frac{\Delta Q}{\Delta t} = -n e A v_d$$
+	
+	The **current density ($J$)** is the current per unit cross-sectional area:
+	
+	$$\vec{J} = \frac{I}{A} = -n e \vec{v}_d \qquad \text{--- (3)}$$
+	
+	---
+	
+	##### Step 4: Electrical Conductivity ($\sigma$)
+	Substituting the expression for $\vec{v}_d$ from equation (2) into equation (3):
+	
+	$$\vec{J} = -n e \left(-\frac{e\tau}{m}\vec{E}\right)$$
+	
+	$$\vec{J} = \frac{n e^2 \tau}{m}\vec{E} \qquad \text{--- (4)}$$
+	
+	According to the microscopic form of **Ohm's law**:
+	
+	$$\vec{J} = \sigma \vec{E} \qquad \text{--- (5)}$$
+	
+	Comparing equations (4) and (5), the **electrical conductivity ($\sigma$)** of a metal is:
+	
+	$$\boxed{\sigma = \frac{n e^2 \tau}{m}}$$
+	
+	---
+	
+	#### 4. Alternative Forms (In Terms of $\mu$ and $\lambda$)
+	1. **In terms of electron mobility ($\mu$):** Since mobility is defined as $\mu = \frac{|v_d|}{E} = \frac{e\tau}{m}$:
+	   $$\sigma = n e \mu$$
+	2. **In terms of mean free path ($\lambda$):** If $\bar{c}$ (or $v_{\text{th}}$) is the average thermal velocity of electrons, then $\tau = \frac{\lambda}{\bar{c}}$, giving:
+	   $$\sigma = \frac{n e^2 \lambda}{m \bar{c}}$$
+
+[^17]: ### [Y24, Q5a, M2] What are the assumptions of free electron theory of Drude-Lorentz?
+	
+	> [!tip] Memorization Flow
+	> **Free Electron Sea** → **Elastic Collisions** → **Neglected Interactions (e⁻–e⁻ & e⁻–ion)** → **Constant Potential** → **Maxwell–Boltzmann Statistics** → **Relaxation Time ($\tau$) & Zero Average Velocity**
+	
+	According to the **Drude–Lorentz classical free electron theory**, a metal is treated as a fixed lattice of positive ion cores immersed in a sea of free valence electrons. Its fundamental assumptions are:
+	
+	1. **Free Electron Gas:** The **valence electrons** of metal atoms are loosely bound and detach easily from their parent atoms. They move freely and randomly throughout the entire volume of the metal, behaving like molecules of an ideal gas (called an **electron gas**).
+	2. **Elastic Collisions:** The free electrons move in straight lines between collisions and frequently collide with the fixed **positive ion cores** (lattice ions). These collisions are **perfectly elastic**, meaning the total kinetic energy is conserved, and the electrons lose memory of their previous velocity after each collision.
+	3. **Neglected Mutual Interactions:**
+	   - The **electrostatic repulsion** between free electrons (**electron–electron interaction**) is assumed to be **negligible**.
+	   - The **attractive force** between the free electrons and the positive ion cores (**electron–ion interaction**) is also neglected between collisions.
+	4. **Uniform (Constant) Potential:** The potential energy inside the metal is assumed to be **constant** (usually taken as zero) everywhere, while a high potential barrier exists at the metal surface that prevents electrons from escaping at room temperature.
+	5. **Maxwell–Boltzmann Statistics:** The free electrons obey classical **Maxwell–Boltzmann (M–B) statistics**, and their average thermal kinetic energy is given by:
+	   $$\frac{1}{2} m \bar{c}^2 = \frac{3}{2} k_B T$$
+	6. **Zero Net Velocity Without Field:** In the absence of an external electric field, the random thermal motion causes the **average velocity of the electrons to be zero** ($\langle \vec{u} \rangle = 0$). In the presence of an electric field $\vec{E}$, electrons acquire a small net **drift velocity ($\vec{v}_d$)** in the direction opposite to $\vec{E}$.
+	7. **Mean Free Time / Relaxation Time ($\tau$):** The average time interval between two successive collisions is assumed to be a constant called the **relaxation time ($\tau$)**, which is independent of the electron's position and velocity.
+
+[^18]: ### [Y24, Q1b, M2] At absolute zero temperature, how does the Fermi-Dirac distribution function describe the occupation of energy states? Provide a concise explanation.
+	
+	> [!tip] Memorization Flow
+	> **F–D Formula** → **Substitute $T \to 0\text{ K}$** → **Two Cases ($E < E_F \implies 1$, $E > E_F \implies 0$)** → **Step-Function Graph** → **Physical Meaning (Fermi Energy)**
+	
+	#### 1. The Fermi–Dirac Distribution Function
+	The **Fermi–Dirac distribution function** $f(E)$ gives the probability that a quantum energy state of energy $E$ is occupied by an electron in thermal equilibrium at absolute temperature $T$:
+	
+	$$f(E) = \frac{1}{e^{\frac{E - E_F}{k_B T}} + 1}$$
+	
+	Where:
+	- $E_F$ = **Fermi energy**
+	- $k_B$ = Boltzmann constant
+	- $T$ = absolute temperature ($\text{K}$)
+	
+	---
+	
+	#### 2. Behavior at Absolute Zero ($T = 0\text{ K}$)
+	As $T \to 0\text{ K}$, the exponent $\frac{E - E_F}{k_B T}$ becomes either $-\infty$ or $+\infty$ depending on whether $E$ is less than or greater than $E_F$. This divides the energy states into two sharp regimes:
+	
+	1. **Case 1: For $E < E_F$ (States below Fermi energy)**
+	   - Since $E - E_F < 0$, we have $\frac{E - E_F}{k_B T} \to -\infty$.
+	   - Thus, $e^{-\infty} = 0$, which gives:
+	     $$f(E) = \frac{1}{0 + 1} = 1$$
+	   - **Physical meaning:** **100% probability of occupation** — every energy state below $E_F$ is **completely filled** with electrons.
+	
+	2. **Case 2: For $E > E_F$ (States above Fermi energy)**
+	   - Since $E - E_F > 0$, we have $\frac{E - E_F}{k_B T} \to +\infty$.
+	   - Thus, $e^{+\infty} = \infty$, which gives:
+	     $$f(E) = \frac{1}{\infty + 1} = 0$$
+	   - **Physical meaning:** **0% probability of occupation** — every energy state above $E_F$ is **completely empty**.
+	
+	---
+	
+	#### 3. Graph: Step Function at $T = 0\text{ K}$
+	
+	<svg width="460" height="205" viewBox="0 0 460 205" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="205" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Filled region under curve for E < E_F -->
+	  <rect x="65" y="45" width="180" height="125" fill="#89b4fa" opacity="0.2"/>
+	  <text x="108" y="108" fill="#89b4fa" font-size="11" font-weight="bold" font-family="sans-serif">Completely Filled</text>
+	  <text x="128" y="124" fill="#89b4fa" font-size="11" font-family="sans-serif">(f(E) = 1)</text>
+	
+	  <!-- Empty region label -->
+	  <text x="282" y="108" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">Completely Empty</text>
+	  <text x="308" y="124" fill="#f38ba8" font-size="11" font-family="sans-serif">(f(E) = 0)</text>
+	
+	  <!-- Axes -->
+	  <line x1="65" y1="170" x2="425" y2="170" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <line x1="65" y1="170" x2="65" y2="22" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="378" y="190" fill="#cdd6f4" font-size="12" font-family="sans-serif">Energy (E)</text>
+	  <text x="22" y="34" fill="#cdd6f4" font-size="12" font-family="sans-serif">f(E)</text>
+	
+	  <!-- Y-axis ticks -->
+	  <text x="45" y="49" fill="#a6adc8" font-size="11" font-family="sans-serif">1</text>
+	  <line x1="60" y1="45" x2="65" y2="45" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="45" y="174" fill="#a6adc8" font-size="11" font-family="sans-serif">0</text>
+	
+	  <!-- Step Function Curve -->
+	  <polyline points="65,45 245,45 245,170 410,170" fill="none" stroke="#89b4fa" stroke-width="3"/>
+	
+	  <!-- Fermi Energy Label -->
+	  <text x="236" y="190" fill="#f9e2af" font-size="12" font-weight="bold" font-family="sans-serif">E_F</text>
+	  <text x="195" y="32" fill="#f9e2af" font-size="11" font-weight="bold" font-family="sans-serif">T = 0 K (Step Function)</text>
+	</svg>
+	
+	---
+	
+	#### 4. Physical Significance
+	At $T = 0\text{ K}$, $f(E)$ acts as a **sharp step function** that drops abruptly from $1$ to $0$ at $E = E_F$. In accordance with the **Pauli exclusion principle**, electrons pack into the lowest available energy states one by one up to the maximum occupied energy level, which is defined as the **Fermi energy ($E_F$)**.
+
+[^19]: ### [Y23, Q6d, M2] At room temperature, copper has free electron density of $8.4 \times 10^{28}$ per $\text{m}^3$. Find electron drift velocity in a copper conductor having a cross-section of $10^{-6}\text{ m}^2$ and carrying a current of $5.4\text{ A}$.
+	
+	> [!tip] Memorization Flow
+	> **List Given Data ($n, A, I, e$)** → **Formula ($I = n e A v_d$)** → **Rearrange for $v_d$** → **Substitute & Compute** → **Final Answer with Units ($\text{m/s}$ and $\text{mm/s}$)**
+	
+	---
+	
+	#### 1. Given Data
+	- Free electron density, $n = 8.4 \times 10^{28}\text{ m}^{-3}$
+	- Cross-sectional area, $A = 10^{-6}\text{ m}^2$
+	- Electric current, $I = 5.4\text{ A}$
+	- Charge of an electron, $e = 1.6 \times 10^{-19}\text{ C}$
+	- Drift velocity, $v_d = \text{?}$
+	
+	---
+	
+	#### 2. Formula
+	The relationship between electric current ($I$) and drift velocity ($v_d$) is:
+	
+	$$I = n e A v_d$$
+	
+	Rearranging for drift velocity ($v_d$):
+	
+	$$v_d = \frac{I}{n e A}$$
+	
+	---
+	
+	#### 3. Calculation
+	Substituting the given values into the formula:
+	
+	$$v_d = \frac{5.4}{(8.4 \times 10^{28}) \times (1.6 \times 10^{-19}) \times (10^{-6})}$$
+	
+	Simplifying the denominator:
+	
+	$$n e A = (8.4 \times 1.6) \times 10^{28 - 19 - 6} = 13.44 \times 10^{3}\text{ C/m}$$
+	
+	Therefore:
+	
+	$$v_d = \frac{5.4}{13.44 \times 10^{3}} = 0.4018 \times 10^{-3}\text{ m/s}$$
+	
+	$$\boxed{v_d \approx 4.02 \times 10^{-4}\text{ m/s}} \quad (\text{or } 0.402\text{ mm/s})$$
+	
+	---
+	
+	#### 4. Answer
+	The drift velocity of the free electrons in the copper conductor is **$4.02 \times 10^{-4}\text{ m/s}$** (or **$0.402\text{ mm/s}$**).
+
+[^20]: ### [Y23, Q6c, M3] What is the significance of Hall effect? Deduce the expression for Hall voltage.
+	
+	> [!tip] Memorization Flow
+	> **Significance (Type → Concentration → Mobility → Conductivity)** → **Setup & Diagram ($I$ along $x$, $B$ along $z$)** → **Equilibrium ($F_E = F_B \implies E_H = v_d B$)** → **Substitute $v_d = \frac{J}{nq}$** → **Use $V_H = E_H w$ and $J = \frac{I}{wt}$** → **Final Result ($V_H = \frac{IB}{nqt}$)**
+	
+	---
+	
+	#### 1. Significance of the Hall Effect
+	The Hall effect is a powerful tool for characterizing conductors and semiconductors because it directly determines:
+	
+	1. **Type of Semiconductor:** The **sign of the Hall coefficient ($R_H$)** identifies the majority charge carriers.
+	   - Negative $R_H$ $\implies$ **n-type** semiconductor (electrons dominate).
+	   - Positive $R_H$ $\implies$ **p-type** semiconductor (holes dominate).
+	2. **Carrier Concentration ($n$ or $p$):** From the magnitude of $R_H$, the density of charge carriers can be calculated using:
+	   $$n = \frac{1}{q |R_H|}$$
+	3. **Carrier Mobility ($\mu$):** Combining the Hall coefficient ($R_H$) with electrical conductivity ($\sigma$) gives the drift mobility:
+	   $$\mu = \sigma |R_H|$$
+	4. **Electrical Conductivity ($\sigma$) & Resistivity ($\rho$):** Along with carrier density and mobility, it helps verify the overall conducting behavior and doping level of the material.
+	
+	---
+	
+	#### 2. Diagram of the Hall Effect Setup
+	
+	<svg width="460" height="225" viewBox="0 0 460 225" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="225" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Axes reference -->
+	  <line x1="35" y1="185" x2="75" y2="185" stroke="#a6adc8" stroke-width="1.5"/>
+	  <polygon points="73,182 80,185 73,188" fill="#a6adc8"/>
+	  <text x="83" y="189" fill="#a6adc8" font-size="11" font-family="sans-serif">x (I)</text>
+	
+	  <line x1="35" y1="185" x2="35" y2="145" stroke="#a6adc8" stroke-width="1.5"/>
+	  <polygon points="32,147 35,140 38,147" fill="#a6adc8"/>
+	  <text x="27" y="135" fill="#a6adc8" font-size="11" font-family="sans-serif">z (B)</text>
+	
+	  <line x1="35" y1="185" x2="18" y2="200" stroke="#a6adc8" stroke-width="1.5"/>
+	  <text x="6" y="210" fill="#a6adc8" font-size="11" font-family="sans-serif">y</text>
+	
+	  <!-- Magnetic Field Arrows (B along +z) -->
+	  <line x1="180" y1="30" x2="180" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="176,35 180,27 184,35" fill="#89b4fa"/>
+	  <line x1="230" y1="30" x2="230" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="226,35 230,27 234,35" fill="#89b4fa"/>
+	  <line x1="280" y1="30" x2="280" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="276,35 280,27 284,35" fill="#89b4fa"/>
+	  <text x="295" y="45" fill="#89b4fa" font-size="13" font-weight="bold" font-family="sans-serif">Magnetic Field (B)</text>
+	
+	  <!-- 3D Slab -->
+	  <polygon points="130,80 330,80 365,115 165,115" fill="#45475a" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <rect x="165" y="115" width="200" height="45" fill="#313244" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <polygon points="130,80 165,115 165,160 130,125" fill="#585b70" stroke="#cdd6f4" stroke-width="1.5"/>
+	
+	  <!-- Current I -->
+	  <line x1="85" y1="115" x2="138" y2="115" stroke="#f9e2af" stroke-width="2.5"/>
+	  <polygon points="134,110 144,115 134,120" fill="#f9e2af"/>
+	  <text x="72" y="110" fill="#f9e2af" font-size="13" font-weight="bold" font-family="sans-serif">I</text>
+	
+	  <line x1="365" y1="138" x2="415" y2="138" stroke="#f9e2af" stroke-width="2.5"/>
+	  <polygon points="411,133 421,138 411,143" fill="#f9e2af"/>
+	  <text x="425" y="142" fill="#f9e2af" font-size="13" font-weight="bold" font-family="sans-serif">I</text>
+	
+	  <!-- Charge Accumulation -->
+	  <text x="200" y="143" fill="#f38ba8" font-size="15" font-weight="bold" font-family="sans-serif">-   -   -   -   -</text>
+	  <text x="195" y="96" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+   +   +   +   +</text>
+	
+	  <!-- Dimensions w (width) and t (thickness) -->
+	  <text x="372" y="142" fill="#cdd6f4" font-size="11" font-family="sans-serif">t</text>
+	  <text x="128" y="102" fill="#cdd6f4" font-size="11" font-family="sans-serif">w</text>
+	
+	  <!-- Hall Voltage V_H -->
+	  <line x1="265" y1="80" x2="265" y2="62" stroke="#fab387" stroke-width="1.5"/>
+	  <line x1="265" y1="160" x2="265" y2="188" stroke="#fab387" stroke-width="1.5"/>
+	  <line x1="265" y1="188" x2="360" y2="188" stroke="#fab387" stroke-width="1.5"/>
+	  <text x="278" y="206" fill="#fab387" font-size="12" font-weight="bold" font-family="sans-serif">Hall Voltage (V_H)</text>
+	</svg>
+	
+	---
+	
+	#### 3. Deduction of the Expression for Hall Voltage ($V_H$)
+	
+	Consider a rectangular conducting (or semiconducting) slab of **width $w$** (along the $y$-axis) and **thickness $t$** (along the $z$-axis):
+	- An electric current $I$ flows along the **$x$-axis** due to charge carriers of charge $q$, concentration $n$, and drift velocity $v_d$.
+	- A uniform magnetic field $B$ is applied perpendicularly along the **$z$-axis**.
+	
+	##### Step 1: Magnetic Force on Charge Carriers
+	Because the charge carriers move perpendicular to the magnetic field, each carrier experiences a magnetic Lorentz force along the $y$-axis:
+	
+	$$F_B = q v_d B$$
+	
+	This force deflects the charge carriers toward one side face of the slab, causing opposite charges to accumulate on the two parallel faces (along the $y$-direction).
+	
+	##### Step 2: Electric Force Due to Hall Field
+	The separation of charges sets up a transverse electric field across the width $w$, called the **Hall field ($E_H$)**. It exerts an opposing electrostatic force on each charge carrier:
+	
+	$$F_E = q E_H$$
+	
+	##### Step 3: Dynamic Equilibrium Condition
+	As charge accumulation continues, $E_H$ increases until the electrostatic force exactly balances the magnetic force. At steady state (no further transverse deflection):
+	
+	$$F_E = F_B$$
+	
+	$$q E_H = q v_d B$$
+	
+	$$E_H = v_d B \qquad \text{--- (1)}$$
+	
+	##### Step 4: Expressing Drift Velocity in Terms of Current Density
+	The current density ($J$) along the $x$-axis is related to the drift velocity ($v_d$) by:
+	
+	$$J = n q v_d \implies v_d = \frac{J}{n q}$$
+	
+	Substituting $v_d$ into equation (1):
+	
+	$$E_H = \frac{J B}{n q} \qquad \text{--- (2)}$$
+	
+	##### Step 5: Obtaining Hall Voltage ($V_H$)
+	Since the Hall field is uniform across the width $w$ of the slab, the **Hall voltage ($V_H$)** is:
+	
+	$$V_H = E_H \cdot w$$
+	
+	Substituting $E_H$ from equation (2):
+	
+	$$V_H = \frac{J B w}{n q}$$
+	
+	The cross-sectional area perpendicular to the current $I$ is $A = w t$, so the current density is $J = \frac{I}{A} = \frac{I}{w t}$. Substituting $J$ gives:
+	
+	$$V_H = \frac{I}{w t} \cdot \frac{B w}{n q}$$
+	
+	Canceling $w$ from the numerator and denominator yields the expression for **Hall voltage**:
+	
+	$$\boxed{V_H = \frac{I B}{n q t}}$$
+	
+	*(In terms of the Hall coefficient $R_H = \frac{1}{nq}$, this can also be written as $V_H = \frac{R_H I B}{t}$.)*
+
+[^21]: ### [Y23, Q6b, M2] Deduce the expression for drift current in intrinsic semiconductor solid.
+	
+	> [!tip] Memorization Flow
+	> **Two Carriers ($e^-$ & $h^+$)** → **Diagram** → **Electron Drift Current Density ($J_n$)** → **Hole Drift Current Density ($J_p$)** → **Total Drift Current Density ($J = J_n + J_p$)** → **Intrinsic Condition ($n = p = n_i$)** → **Total Drift Current ($I = J A$)**
+	
+	---
+	
+	#### 1. Basic Concept
+	In an **intrinsic (pure) semiconductor**, electrical conduction occurs due to **two types of charge carriers**: free **electrons** in the conduction band and **holes** in the valence band.
+	- When an external **electric field ($E$)** is applied, electrons drift in the direction **opposite** to $E$, while holes drift **along** the direction of $E$.
+	- Because both carry opposite charges moving in opposite directions, their **conventional currents add up** in the same direction.
+	
+	<svg width="460" height="175" viewBox="0 0 460 175" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="175" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Electric Field E -->
+	  <line x1="120" y1="28" x2="340" y2="28" stroke="#f9e2af" stroke-width="2"/>
+	  <polygon points="336,24 346,28 336,32" fill="#f9e2af"/>
+	  <text x="188" y="20" fill="#f9e2af" font-size="12" font-weight="bold" font-family="sans-serif">Electric Field (E)</text>
+	
+	  <!-- Semiconductor Block -->
+	  <rect x="45" y="45" width="370" height="90" fill="#313244" stroke="#cdd6f4" stroke-width="1.5" rx="6"/>
+	
+	  <!-- Electron drifting left -->
+	  <circle cx="290" cy="75" r="9" fill="#89b4fa"/>
+	  <text x="286" y="79" fill="#1e1e2e" font-size="12" font-weight="bold" font-family="sans-serif">-</text>
+	  <line x1="276" y1="75" x2="180" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="184,71 174,75 184,79" fill="#89b4fa"/>
+	  <text x="115" y="79" fill="#89b4fa" font-size="11" font-weight="bold" font-family="sans-serif">v_e (e⁻)</text>
+	
+	  <!-- Hole drifting right -->
+	  <circle cx="170" cy="110" r="9" fill="#f38ba8"/>
+	  <text x="166" y="114" fill="#1e1e2e" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	  <line x1="184" y1="110" x2="280" y2="110" stroke="#f38ba8" stroke-width="2"/>
+	  <polygon points="276,106 286,110 276,114" fill="#f38ba8"/>
+	  <text x="295" y="114" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">v_h (h⁺)</text>
+	
+	  <!-- Net Current Direction -->
+	  <line x1="160" y1="156" x2="300" y2="156" stroke="#a6e3a1" stroke-width="2"/>
+	  <polygon points="296,152 306,156 296,160" fill="#a6e3a1"/>
+	  <text x="165" y="169" fill="#a6e3a1" font-size="11" font-weight="bold" font-family="sans-serif">Total Current (I = I_n + I_p)</text>
+	</svg>
+	
+	---
+	
+	#### 2. Step-by-Step Derivation
+	
+	Let an electric field $E$ be applied across an intrinsic semiconductor of cross-sectional area $A$, where:
+	- $n, p$ = concentrations of free electrons and holes, respectively
+	- $v_e, v_h$ = drift velocities of electrons and holes
+	- $\mu_e, \mu_h$ = drift mobilities of electrons and holes
+	- $e$ = magnitude of electronic charge
+	
+	##### Step 1: Drift Current Density Due to Electrons ($J_n$)
+	The drift velocity of electrons is $v_e = \mu_e E$. Therefore, the electron drift current density is:
+	
+	$$J_n = n e v_e = n e \mu_e E \qquad \text{--- (1)}$$
+	
+	##### Step 2: Drift Current Density Due to Holes ($J_p$)
+	The drift velocity of holes is $v_h = \mu_h E$. Therefore, the hole drift current density is:
+	
+	$$J_p = p e v_h = p e \mu_h E \qquad \text{--- (2)}$$
+	
+	##### Step 3: Total Drift Current Density ($J$)
+	Since both conventional current components flow in the same direction (along $E$), the total drift current density is their sum:
+	
+	$$J = J_n + J_p = e (n \mu_e + p \mu_h) E \qquad \text{--- (3)}$$
+	
+	##### Step 4: Applying the Intrinsic Semiconductor Condition
+	In an **intrinsic semiconductor**, electrons and holes are generated in equal pairs, so their concentrations are equal to the **intrinsic carrier concentration ($n_i$)**:
+	
+	$$n = p = n_i$$
+	
+	Substituting this into equation (3) gives:
+	
+	$$J = n_i e (\mu_e + \mu_h) E \qquad \text{--- (4)}$$
+	
+	*(Comparing with Ohm's law $J = \sigma_i E$, the intrinsic conductivity is $\sigma_i = n_i e (\mu_e + \mu_h)$.)*
+	
+	##### Step 5: Total Drift Current ($I$)
+	For a semiconductor bar of cross-sectional area $A$, the total **drift current ($I$)** is:
+	
+	$$I = J \cdot A = n_i e A (\mu_e + \mu_h) E$$
+	
+	$$\boxed{I = \sigma_i A E = n_i e A (\mu_e + \mu_h) E}$$
+
+[^22]: 
+
+[^23]: ### [Y23, Q5b, M2] Explain the free electron theory of metals and its key assumptions.
+	
+	> [!tip] Memorization Flow
+	> **Core Idea (Valence $e^-$ = Electron Gas)** → **Visual (Ion Cores + Free Electrons)** → **5–6 Key Assumptions (same wording as Y24 Q5a)** → **One-line Significance**
+	
+	#### 1. Overview of the Free Electron Theory
+	The **free electron theory of metals** (originally proposed by **Drude** and refined by **Lorentz**) explains the electrical and thermal properties of metals by treating the **valence electrons** as a cloud of free particles moving throughout the metal lattice, similar to molecules of an ideal gas inside a container.
+	
+	<svg width="460" height="150" viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="150" fill="#1e1e2e" rx="8"/>
+	  <!-- Metal Lattice Box -->
+	  <rect x="45" y="25" width="370" height="95" fill="#313244" stroke="#cdd6f4" stroke-width="1.5" rx="6"/>
+	  <!-- Positive Ion Cores -->
+	  <circle cx="105" cy="55" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="100" y="60" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="195" cy="55" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="190" y="60" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="285" cy="55" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="280" y="60" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="365" cy="55" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="360" y="60" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	
+	  <circle cx="105" cy="95" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="100" y="100" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="195" cy="95" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="190" y="100" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="285" cy="95" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="280" y="100" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="365" cy="95" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="360" y="100" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	
+	  <!-- Free Electrons moving randomly -->
+	  <circle cx="150" cy="48" r="4" fill="#89b4fa"/>
+	  <line x1="150" y1="48" x2="170" y2="38" stroke="#89b4fa" stroke-width="1.2"/>
+	  <circle cx="240" cy="78" r="4" fill="#89b4fa"/>
+	  <line x1="240" y1="78" x2="225" y2="62" stroke="#89b4fa" stroke-width="1.2"/>
+	  <circle cx="325" cy="45" r="4" fill="#89b4fa"/>
+	  <line x1="325" y1="45" x2="345" y2="60" stroke="#89b4fa" stroke-width="1.2"/>
+	  <circle cx="145" cy="90" r="4" fill="#89b4fa"/>
+	  <line x1="145" y1="90" x2="165" y2="105" stroke="#89b4fa" stroke-width="1.2"/>
+	  <circle cx="330" cy="98" r="4" fill="#89b4fa"/>
+	  <line x1="330" y1="98" x2="310" y2="85" stroke="#89b4fa" stroke-width="1.2"/>
+	
+	  <!-- Legend -->
+	  <circle cx="115" cy="136" r="5" fill="#585b70" stroke="#a6e3a1" stroke-width="1.2"/>
+	  <text x="126" y="140" fill="#cdd6f4" font-size="11" font-family="sans-serif">Fixed Positive Ion Core</text>
+	  <circle cx="285" cy="136" r="4" fill="#89b4fa"/>
+	  <text x="295" y="140" fill="#cdd6f4" font-size="11" font-family="sans-serif">Free Electron (Gas)</text>
+	</svg>
+	
+	---
+	
+	#### 2. Key Assumptions
+	1. **Free Electron Gas:** The **valence electrons** of metal atoms detach easily from their parent atoms and move freely and randomly throughout the entire volume of the metal, behaving like molecules of an ideal gas (**electron gas**).
+	2. **Elastic Collisions:** The free electrons move in straight lines between collisions and frequently collide with the fixed **positive ion cores**. These collisions are **perfectly elastic**, so kinetic energy is conserved and electrons lose memory of their previous velocity after each collision.
+	3. **Neglected Mutual Interactions:** Both the electrostatic repulsion between free electrons (**electron–electron interaction**) and the attractive force between electrons and positive ions (**electron–ion interaction**) are neglected between collisions.
+	4. **Uniform (Constant) Potential:** The potential energy inside the metal is assumed to be **constant** (usually zero) everywhere, while a high potential barrier at the surface prevents electrons from escaping at room temperature.
+	5. **Maxwell–Boltzmann Statistics:** The free electrons obey classical **Maxwell–Boltzmann (M–B) statistics**, with average thermal kinetic energy:
+	   $$\frac{1}{2} m \bar{c}^2 = \frac{3}{2} k_B T$$
+	6. **Relaxation Time ($\tau$) & Drift Velocity:** Without an external electric field, random motion gives **zero average velocity** ($\langle \vec{u} \rangle = 0$). Under an electric field $\vec{E}$, electrons acquire a small net **drift velocity ($\vec{v}_d$)** with a constant average time between successive collisions called the **relaxation time ($\tau$)**.
+	
+	---
+	
+	#### 3. Significance
+	This theory successfully explains **Ohm's law**, high **electrical and thermal conductivity** of metals, and the **Wiedemann–Franz law** (constant ratio of thermal to electrical conductivity at a given temperature).
+
+[^24]: ### [Y22, Q5c, M3] Show the energy band diagram of a conductor solid. Deduce the expression for drift current in a good conductor.
+	
+	> [!tip] Memorization Flow
+	> **Energy Band Diagram (Overlapping VB & CB, $E_g = 0$)** → **Explanation (Abundant Free Electrons)** → **Force & Acceleration ($F = -eE$)** → **Drift Velocity ($v_d = -\frac{e\tau}{m}E$)** → **Charge Crossing in $\Delta t$ ($\Delta Q = -n e A v_d \Delta t$)** → **Drift Current ($I = n e A v_d = \frac{n e^2 \tau A}{m} E$)**
+	
+	---
+	
+	#### 1. Energy Band Diagram of a Conductor (Metal)
+	In a **conductor (metal)**, the **valence band (VB)** and the **conduction band (CB)** **overlap** each other, so there is **no forbidden energy gap** ($E_g = 0\text{ eV}$).
+	
+	- Alternatively, in some metals (like alkali metals), the conduction band is **partially filled** with electrons.
+	- Because no energy is required to lift electrons into the conduction band, a very large number of free electrons are always available for conduction even at room temperature (and down to $0\text{ K}$).
+	
+	<svg width="460" height="210" viewBox="0 0 460 210" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="210" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Energy Axis -->
+	  <line x1="65" y1="185" x2="65" y2="25" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <polygon points="61,29 65,20 69,29" fill="#cdd6f4"/>
+	  <text x="15" y="40" fill="#cdd6f4" font-size="12" font-family="sans-serif">Energy</text>
+	  <text x="23" y="54" fill="#cdd6f4" font-size="12" font-family="sans-serif">(E)</text>
+	
+	  <!-- Conduction Band (CB) - Upper Box -->
+	  <rect x="125" y="40" width="220" height="80" fill="#89b4fa" fill-opacity="0.2" stroke="#89b4fa" stroke-width="1.8"/>
+	  <text x="165" y="65" fill="#89b4fa" font-size="12" font-weight="bold" font-family="sans-serif">Conduction Band (CB)</text>
+	  <text x="180" y="81" fill="#a6adc8" font-size="10" font-family="sans-serif">(Empty / Available States)</text>
+	
+	  <!-- Valence Band (VB) - Lower Box (Overlapping CB) -->
+	  <rect x="125" y="95" width="220" height="75" fill="#a6e3a1" fill-opacity="0.25" stroke="#a6e3a1" stroke-width="1.8"/>
+	  <text x="172" y="148" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">Valence Band (VB)</text>
+	  <text x="195" y="162" fill="#a6adc8" font-size="10" font-family="sans-serif">(Filled with Electrons)</text>
+	
+	  <!-- Overlapping Region Highlight -->
+	  <rect x="125" y="95" width="220" height="25" fill="#f9e2af" fill-opacity="0.28"/>
+	  <text x="162" y="112" fill="#f9e2af" font-size="11" font-weight="bold" font-family="sans-serif">Overlapping Region (E_g = 0)</text>
+	
+	  <!-- Fermi Level Line -->
+	  <line x1="105" y1="95" x2="360" y2="95" stroke="#f38ba8" stroke-width="2" stroke-dasharray="6,4"/>
+	  <text x="366" y="99" fill="#f38ba8" font-size="12" font-weight="bold" font-family="sans-serif">E_F</text>
+	
+	  <!-- E_g = 0 annotation -->
+	  <text x="178" y="195" fill="#cdd6f4" font-size="12" font-weight="bold" font-family="sans-serif">Conductor (Metal): No Band Gap</text>
+	</svg>
+	
+	---
+	
+	#### 2. Deduction of Drift Current in a Good Conductor
+	
+	Consider a good conductor (metal) of **cross-sectional area $A$** and **length $L$** containing **$n$ free electrons per unit volume**, each of mass $m$ and charge $-e$.
+	
+	##### Step 1: Force and Acceleration Under an Electric Field
+	When a uniform electric field $\vec{E}$ is applied across the conductor, each free electron experiences an electrostatic force:
+	
+	$$\vec{F} = -e\vec{E}$$
+	
+	By Newton's second law ($\vec{F} = m\vec{a}$), the acceleration $\vec{a}$ of each electron is:
+	
+	$$\vec{a} = \frac{\vec{F}}{m} = -\frac{e\vec{E}}{m} \qquad \text{--- (1)}$$
+	
+	##### Step 2: Drift Velocity ($v_d$)
+	In the absence of an electric field, the random thermal motion of electrons gives zero average velocity ($\langle \vec{u} \rangle = 0$). If $\tau$ is the **relaxation time** (average time between two successive collisions with lattice ions), the average **drift velocity** acquired under the field is:
+	
+	$$\vec{v}_d = \langle \vec{u} \rangle + \vec{a}\tau = -\frac{e\tau}{m}\vec{E} \qquad \text{--- (2)}$$
+	
+	*(The negative sign shows that electrons drift opposite to the direction of $\vec{E}$.)*
+	
+	##### Step 3: Total Charge Passing Through Cross-Section $A$
+	In a small time interval $\Delta t$, all free electrons within a cylindrical volume of length $v_d \Delta t$ and area $A$ will cross a given cross-section of the conductor:
+	
+	$$\text{Volume} = A v_d \Delta t$$
+	
+	$$\text{Number of electrons} = n A v_d \Delta t$$
+	
+	Since each electron carries charge of magnitude $e$, the total charge $\Delta Q$ crossing the area in time $\Delta t$ is:
+	
+	$$\Delta Q = n e A v_d \Delta t$$
+	
+	##### Step 4: Expression for Drift Current ($I$)
+	By definition, electric current is the rate of flow of charge ($I = \frac{\Delta Q}{\Delta t}$):
+	
+	$$I = \frac{n e A v_d \Delta t}{\Delta t} = n e A v_d \qquad \text{--- (3)}$$
+	
+	Substituting the magnitude of drift velocity $v_d = \frac{e\tau}{m} E$ from equation (2) into equation (3):
+	
+	$$I = n e A \left(\frac{e\tau}{m} E\right)$$
+	
+	$$\boxed{I = \frac{n e^2 \tau A}{m} E}$$
+	
+	*(In terms of electrical conductivity $\sigma = \frac{ne^2\tau}{m}$ or mobility $\mu = \frac{e\tau}{m}$, the drift current can also be written as $I = \sigma A E = n e \mu A E$.)*
+
+[^25]: ### [Y22, Q5a, M2] Write a short note on Drude-Lorentz theory.
+	
+	> [!tip] Memorization Flow
+	> **Introduction (Drude 1900 + Lorentz)** → **Core Concept (Free Electron Gas)** → **4 Key Assumptions (same as Q5a/Q5b)** → **Achievements (Ohm's Law, Conductivity, W–F Law)** → **Limitations (Specific Heat, Temp Dependence)**
+	
+	#### 1. Introduction
+	The **Drude–Lorentz theory** (or **classical free electron theory**) was originally proposed by **Paul Drude** in **1900** and later refined by **H. A. Lorentz**. It explains the electrical and thermal properties of metals by treating the **valence electrons** as a cloud of free particles moving throughout the metal lattice, analogous to molecules of an ideal gas inside a container.
+	
+	---
+	
+	#### 2. Key Assumptions
+	1. **Free Electron Gas:** The **valence electrons** detach easily from their parent atoms and move freely and randomly throughout the entire volume of the metal, behaving like molecules of an ideal gas (**electron gas**).
+	2. **Elastic Collisions:** Free electrons move in straight lines between collisions and frequently collide with the fixed **positive ion cores**. These collisions are **perfectly elastic**, and electrons lose memory of their previous velocity after each collision.
+	3. **Neglected Mutual Interactions:** Both the **electron–electron repulsion** and the **electron–ion attraction** are neglected between collisions.
+	4. **Constant Potential & M–B Statistics:** The potential energy inside the metal is assumed to be **constant**, and the free electrons obey classical **Maxwell–Boltzmann (M–B) statistics** with average kinetic energy $\frac{1}{2} m \bar{c}^2 = \frac{3}{2} k_B T$.
+	
+	---
+	
+	#### 3. Key Results & Achievements
+	Using the concept of **relaxation time ($\tau$)**, the theory gives:
+	
+	$$\sigma = \frac{n e^2 \tau}{m}$$
+	
+	It successfully explains:
+	- **Ohm's Law** ($J = \sigma E$).
+	- High **electrical and thermal conductivity** of metals.
+	- The **Wiedemann–Franz law**, which states that the ratio of thermal conductivity ($K$) to electrical conductivity ($\sigma$) is proportional to absolute temperature ($T$).
+	
+	---
+	
+	#### 4. Major Limitations
+	Despite its early success, the theory fails to explain:
+	- The **electronic specific heat** of metals (it predicts a much larger value than observed experimentally).
+	- The correct **temperature dependence** of electrical conductivity ($\sigma \propto T^{-1/2}$ predicted vs. $\sigma \propto T^{-1}$ observed).
+	- The exact value of **magnetic susceptibility** (paramagnetism) and the behavior of **semiconductors and insulators**.
