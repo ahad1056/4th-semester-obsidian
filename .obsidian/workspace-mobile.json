@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard.md",
+                "file": "English practice.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Dashboard"
+              "title": "English practice"
             }
           },
           {
@@ -216,7 +216,7 @@
       "obsidian-spaced-repetition:Review flashcards": false
     }
   },
-  "active": "a6f4ff84fe08467a",
+  "active": "7049c109541acbd1",
   "lastOpenFiles": [
     "Dashboard.md",
     "English practice.md",

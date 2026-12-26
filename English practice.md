@@ -278,6 +278,7 @@ Write **1 real sentence** each using these words:
 - **Synonym (`document` / `peak`):** The official **document** showed a new **peak** in sales.
 - **Antonym (`rumor` / `low`):** Prices dropped to a five-year **low**.
 - **Speak (15s):** *Have you read any news report recently that surprised you?*
+<!--SR:!2026-12-27,1,230-->
 
 **measure** (Spell & use in context)
 ?
