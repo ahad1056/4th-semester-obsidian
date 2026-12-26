@@ -173,7 +173,7 @@
 - `[Y23,Q6d,M2]` At room temperature, copper has free electron density of 8.4 × 10²⁸ per m³. Find electron drift velocity in a copper conductor having a cross-section of 10⁻⁶ m² and carrying a current of 5.4 A.
 - `[Y24,Q1b,M2]` At absolute zero temperature, how does the Fermi-Dirac distribution function describe the occupation of energy states? Provide a concise explanation.
 - `[Y24,Q5a,M2]` What are the assumptions of free electron theory of Drude-Lorentz?
-- `[Y24,Q5b,M3.5]` On the basis of free electron theory derive an expression for the electrical conductivity of metals.
+- `[Y24,Q5b,M3.5]` On the basis of free electron theory derive an expression for the electrical conductivity of metals. [^16]
 - `[Y24,Q5c,M3.5]` What is meant by Fermi energy level? Show that the Fermi energy level at any temperature is given by...[^15]
 - `[Y24,Q6a,M2]` What is the Hall effect? Discuss its significance in the characterization of semiconductor materials. [^14]
 - `[Y24,Q6b,M2]` Define thermionic emission. Explain the role of temperature and work function in this process. [^13]
@@ -952,3 +952,135 @@
 	$$\boxed{E_F(T) = E_F(0)\left[1 - \frac{\pi^2}{12}\left(\frac{k_B T}{E_F(0)}\right)^2\right]}$$
 	
 	*(Proved)*
+
+[^16]: ### [Y24, Q5b, M3.5] On the basis of free electron theory derive an expression for the electrical conductivity of metals.
+	
+	> [!tip] Memorization Flow
+	> **No-Field State (Random Motion)** → **Apply Electric Field $E$ (Force & Acceleration)** → **Diagram** → **Drift Velocity ($v_d = -\frac{e\tau}{m}E$)** → **Current Density ($J = -n e v_d$)** → **Compare with Ohm's Law ($J = \sigma E$)** → **Final Result ($\sigma = \frac{ne^2\tau}{m}$)**
+	
+	---
+	
+	#### 1. Basic Concept
+	According to the **classical free electron theory**, a metal consists of a fixed lattice of positive ion cores surrounded by a sea of **free (valence) electrons**.
+	- In the **absence of an electric field** ($E = 0$), free electrons move randomly in all directions due to thermal energy and undergo frequent elastic collisions with the positive ion cores. Thus, their **average velocity is zero** ($\langle \vec{u} \rangle = 0$), and no net current flows.
+	- When an **external electric field ($\vec{E}$)** is applied, each free electron experiences a constant electrostatic force in the direction opposite to $\vec{E}$, acquiring a net average velocity called the **drift velocity ($\vec{v}_d$)**.
+	
+	---
+	
+	#### 2. Diagram: Electron Drift Under an Electric Field
+	
+	<svg width="460" height="190" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="190" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Electric Field E Arrow -->
+	  <line x1="120" y1="30" x2="340" y2="30" stroke="#f9e2af" stroke-width="2"/>
+	  <polygon points="336,26 346,30 336,34" fill="#f9e2af"/>
+	  <text x="190" y="21" fill="#f9e2af" font-size="12" font-weight="bold" font-family="sans-serif">Electric Field (E)</text>
+	
+	  <!-- Metal Conductor Box -->
+	  <rect x="40" y="50" width="380" height="95" fill="#313244" stroke="#cdd6f4" stroke-width="1.5" rx="6"/>
+	
+	  <!-- Positive Ion Cores -->
+	  <circle cx="100" cy="80" r="8" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="96" y="84" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	
+	  <circle cx="200" cy="118" r="8" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="196" y="122" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	
+	  <circle cx="300" cy="78" r="8" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="296" y="82" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	
+	  <circle cx="370" cy="115" r="8" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="366" y="119" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	
+	  <!-- Zig-zag Electron Path (Drifting Left against E) -->
+	  <polyline points="385,90 308,82 260,125 207,112 150,70 108,84 65,105" fill="none" stroke="#89b4fa" stroke-width="2" stroke-dasharray="5,3"/>
+	  <circle cx="385" cy="90" r="5" fill="#f38ba8"/>
+	  <text x="380" y="79" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">e⁻</text>
+	  <polygon points="71,100 61,107 73,108" fill="#89b4fa"/>
+	
+	  <!-- Drift Velocity Arrow -->
+	  <line x1="290" y1="168" x2="170" y2="168" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="174,164 164,168 174,172" fill="#89b4fa"/>
+	  <text x="180" y="183" fill="#89b4fa" font-size="12" font-weight="bold" font-family="sans-serif">Drift Velocity (v_d)</text>
+	
+	  <!-- Force Label -->
+	  <text x="305" y="169" fill="#f38ba8" font-size="11" font-family="sans-serif">F = -eE</text>
+	</svg>
+	
+	---
+	
+	#### 3. Step-by-Step Derivation
+	
+	##### Step 1: Force and Acceleration
+	When an electric field $\vec{E}$ is applied to a metal, a free electron of charge $-e$ and mass $m$ experiences a force:
+	
+	$$\vec{F} = -e\vec{E}$$
+	
+	By Newton's second law of motion ($\vec{F} = m\vec{a}$), the acceleration $\vec{a}$ imparted to the electron is:
+	
+	$$\vec{a} = \frac{\vec{F}}{m} = -\frac{e\vec{E}}{m} \qquad \text{--- (1)}$$
+	
+	---
+	
+	##### Step 2: Drift Velocity ($v_d$)
+	Suppose an electron starts after a collision with a random thermal velocity $\vec{u}_i$. If $\tau_i$ is the time elapsed before its next collision (the **free time**), its velocity just before the next collision is:
+	
+	$$\vec{v}_i = \vec{u}_i + \vec{a}\tau_i$$
+	
+	Taking the average over all $N$ free electrons in the metal:
+	
+	$$\vec{v}_d = \langle \vec{v}_i \rangle = \langle \vec{u}_i \rangle + \vec{a}\langle \tau_i \rangle$$
+	
+	- Since the thermal motion is completely random, $\langle \vec{u}_i \rangle = 0$.
+	- The average time between two successive collisions is defined as the **relaxation time ($\tau = \langle \tau_i \rangle$)**.
+	
+	Therefore, substituting $\vec{a}$ from equation (1):
+	
+	$$\vec{v}_d = \vec{a}\tau = -\frac{e\tau}{m}\vec{E} \qquad \text{--- (2)}$$
+	
+	*(The negative sign indicates that the electron drifts in the direction opposite to $\vec{E}$.)*
+	
+	---
+	
+	##### Step 3: Current Density ($J$)
+	Let $n$ be the number of free electrons per unit volume (**electron density**). If $A$ is the cross-sectional area of the conductor, the number of electrons crossing a section in time $\Delta t$ is:
+	
+	$$\text{Number of electrons} = n A v_d \Delta t$$
+	
+	Since each electron carries charge $-e$, the total charge $\Delta Q$ passing through the area in time $\Delta t$ is:
+	
+	$$\Delta Q = -n e A v_d \Delta t$$
+	
+	Therefore, the electric current $I$ is:
+	
+	$$I = \frac{\Delta Q}{\Delta t} = -n e A v_d$$
+	
+	The **current density ($J$)** is the current per unit cross-sectional area:
+	
+	$$\vec{J} = \frac{I}{A} = -n e \vec{v}_d \qquad \text{--- (3)}$$
+	
+	---
+	
+	##### Step 4: Electrical Conductivity ($\sigma$)
+	Substituting the expression for $\vec{v}_d$ from equation (2) into equation (3):
+	
+	$$\vec{J} = -n e \left(-\frac{e\tau}{m}\vec{E}\right)$$
+	
+	$$\vec{J} = \frac{n e^2 \tau}{m}\vec{E} \qquad \text{--- (4)}$$
+	
+	According to the microscopic form of **Ohm's law**:
+	
+	$$\vec{J} = \sigma \vec{E} \qquad \text{--- (5)}$$
+	
+	Comparing equations (4) and (5), the **electrical conductivity ($\sigma$)** of a metal is:
+	
+	$$\boxed{\sigma = \frac{n e^2 \tau}{m}}$$
+	
+	---
+	
+	#### 4. Alternative Forms (In Terms of $\mu$ and $\lambda$)
+	1. **In terms of electron mobility ($\mu$):** Since mobility is defined as $\mu = \frac{|v_d|}{E} = \frac{e\tau}{m}$:
+	   $$\sigma = n e \mu$$
+	2. **In terms of mean free path ($\lambda$):** If $\bar{c}$ (or $v_{\text{th}}$) is the average thermal velocity of electrons, then $\tau = \frac{\lambda}{\bar{c}}$, giving:
+	   $$\sigma = \frac{n e^2 \lambda}{m \bar{c}}$$
