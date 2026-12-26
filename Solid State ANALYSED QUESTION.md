@@ -159,10 +159,10 @@
 - `[Y20,Q7c,M3]` Explain the Sommerfeld's theory of electrical conductivity.
 - `[Y21,Q6a,M2]` What are the assumptions of free electron theory of Drude-Lorentz?
 - `[Y21,Q6b,M3.5]` On the basis of free electron theory derive an expression for the electrical conductivity of metals.
-- `[Y21,Q6c,M3.5]` What is meant by fermi energy level? Show that the fermi energy level at any temperature is given by: 𝐸𝐹 = 𝐸𝐹(0)[1 − (𝜋²/12) (𝑘𝑇/𝐸𝐹(0))²]
-- `[Y21,Q8a,M2]` Why do metals have high electrical conductivity?
-- `[Y21,Q8b,M2]` Obtain an expression for effective mass of an electron in a metal.
-- `[Y22,Q4c,M3]` Describe the Fermi-Dirac distribution function for a particular quantum state at absolute zero temperature.
+- `[Y21,Q6c,M3.5]` What is meant by fermi energy level? Show that the fermi energy level at any temperature is given by: 𝐸𝐹 = 𝐸𝐹(0)[1 − (𝜋²/12) (𝑘𝑇/𝐸𝐹(0))²] [^29]
+- `[Y21,Q8a,M2]` Why do metals have high electrical conductivity?[^28]
+- `[Y21,Q8b,M2]` Obtain an expression for effective mass of an electron in a metal.[^27]
+- `[Y22,Q4c,M3]` Describe the Fermi-Dirac distribution function for a particular quantum state at absolute zero temperature. [^26]
 - `[Y22,Q5a,M2]` Write a short note on Drude-Lorentz theory.[^25]
 - `[Y22,Q5c,M3]` Show the energy band diagram of a conductor solid. Deduce the expression for drift current in a good conductor.[^24]
 - `[Y23,Q5b,M2]` Explain the free electron theory of metals and its key assumptions.[^23]
@@ -1634,3 +1634,308 @@
 	- The **electronic specific heat** of metals (it predicts a much larger value than observed experimentally).
 	- The correct **temperature dependence** of electrical conductivity ($\sigma \propto T^{-1/2}$ predicted vs. $\sigma \propto T^{-1}$ observed).
 	- The exact value of **magnetic susceptibility** (paramagnetism) and the behavior of **semiconductors and insulators**.
+
+[^26]: ### [Y22, Q4c, M3] Describe the Fermi-Dirac distribution function for a particular quantum state at absolute zero temperature.
+	
+	> [!tip] Memorization Flow
+	> **Definition & F–D Formula** → **Why F–D Applies (Fermions & Pauli Exclusion)** → **Limit as $T \to 0\text{ K}$ (3 Cases: $E < E_F$, $E > E_F$, $E = E_F$)** → **Step-Function Graph ($T=0$ vs $T>0$)** → **Physical Significance**
+	
+	#### 1. The Fermi–Dirac Distribution Function
+	The **Fermi–Dirac distribution function** $f(E)$ gives the probability that a particular quantum energy state of energy $E$ is occupied by an electron in thermal equilibrium at absolute temperature $T$:
+	
+	$$f(E) = \frac{1}{e^{\frac{E - E_F}{k_B T}} + 1}$$
+	
+	Where:
+	- $E$ = energy of the particular quantum state
+	- $E_F$ = **Fermi energy** (the highest occupied energy level at $T = 0\text{ K}$)
+	- $k_B$ = Boltzmann constant ($1.38 \times 10^{-23}\ \text{J/K}$)
+	- $T$ = absolute temperature ($\text{K}$)
+	
+	Since electrons are **fermions** (spin-$\frac{1}{2}$ particles) obeying the **Pauli exclusion principle**, no two electrons can occupy the exact same quantum state. Therefore, $f(E)$ always lies between $0$ and $1$:
+	
+	$$0 \le f(E) \le 1$$
+	
+	---
+	
+	#### 2. Behavior for a Quantum State at Absolute Zero ($T = 0\text{ K}$)
+	As the temperature approaches absolute zero ($T \to 0\text{ K}$), the denominator $k_B T \to 0$. Consequently, the exponent $\frac{E - E_F}{k_B T}$ becomes either $-\infty$ or $+\infty$, dividing all quantum states into three cases:
+	
+	1. **Case 1: For $E < E_F$ (States below Fermi energy)**
+	   - Since $E - E_F < 0$, we have $\frac{E - E_F}{k_B T} \to -\infty$.
+	   - Thus, $e^{-\infty} = 0$, which gives:
+	     $$f(E) = \frac{1}{0 + 1} = 1$$
+	   - **Physical meaning:** **100% probability of occupation** — every quantum state below $E_F$ is **completely filled** with electrons.
+	
+	2. **Case 2: For $E > E_F$ (States above Fermi energy)**
+	   - Since $E - E_F > 0$, we have $\frac{E - E_F}{k_B T} \to +\infty$.
+	   - Thus, $e^{+\infty} = \infty$, which gives:
+	     $$f(E) = \frac{1}{\infty + 1} = 0$$
+	   - **Physical meaning:** **0% probability of occupation** — every quantum state above $E_F$ is **completely empty**.
+	
+	3. **Case 3: At $E = E_F$ (Exactly at the Fermi energy)**
+	   - At $T = 0\text{ K}$, $f(E)$ undergoes an **abrupt step discontinuity** from $1$ to $0$.
+	   - At any infinitesimally small finite temperature ($T > 0\text{ K}$), $e^{(E_F - E_F)/(k_B T)} = e^0 = 1$, which gives:
+	     $$f(E_F) = \frac{1}{1 + 1} = \frac{1}{2} \quad (50\%)$$
+	
+	---
+	
+	#### 3. Graphical Representation
+	
+	<svg width="460" height="215" viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="215" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Filled region for E < E_F -->
+	  <rect x="65" y="45" width="180" height="130" fill="#89b4fa" opacity="0.18"/>
+	  <text x="102" y="108" fill="#89b4fa" font-size="11" font-weight="bold" font-family="sans-serif">Completely Filled</text>
+	  <text x="122" y="124" fill="#89b4fa" font-size="11" font-family="sans-serif">(f(E) = 1)</text>
+	
+	  <!-- Empty region label -->
+	  <text x="282" y="108" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">Completely Empty</text>
+	  <text x="308" y="124" fill="#f38ba8" font-size="11" font-family="sans-serif">(f(E) = 0)</text>
+	
+	  <!-- Axes -->
+	  <line x1="65" y1="175" x2="425" y2="175" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <line x1="65" y1="175" x2="65" y2="22" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="375" y="195" fill="#cdd6f4" font-size="12" font-family="sans-serif">Energy (E)</text>
+	  <text x="20" y="34" fill="#cdd6f4" font-size="12" font-family="sans-serif">f(E)</text>
+	
+	  <!-- Y-axis ticks -->
+	  <text x="45" y="49" fill="#a6adc8" font-size="11" font-family="sans-serif">1</text>
+	  <line x1="60" y1="45" x2="65" y2="45" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="38" y="114" fill="#a6adc8" font-size="11" font-family="sans-serif">0.5</text>
+	  <line x1="60" y1="110" x2="245" y2="110" stroke="#6c7086" stroke-width="1" stroke-dasharray="4,4"/>
+	  <text x="45" y="179" fill="#a6adc8" font-size="11" font-family="sans-serif">0</text>
+	
+	  <!-- T = 0 K Step Function -->
+	  <polyline points="65,45 245,45 245,175 410,175" fill="none" stroke="#89b4fa" stroke-width="3"/>
+	  <text x="160" y="33" fill="#89b4fa" font-size="11" font-weight="bold" font-family="sans-serif">T = 0 K (Step Function)</text>
+	
+	  <!-- T > 0 K dashed curve for comparison -->
+	  <path d="M 65 45 L 175 45 C 218 45, 228 110, 245 110 C 262 110, 272 175, 315 175 L 410 175" fill="none" stroke="#f9e2af" stroke-width="1.8" stroke-dasharray="5,3"/>
+	  <text x="275" y="72" fill="#f9e2af" font-size="10" font-family="sans-serif">T &gt; 0 K (for comparison)</text>
+	
+	  <!-- Dot at (E_F, 0.5) -->
+	  <circle cx="245" cy="110" r="3.5" fill="#f9e2af"/>
+	
+	  <!-- Fermi Energy Label -->
+	  <text x="236" y="195" fill="#f9e2af" font-size="12" font-weight="bold" font-family="sans-serif">E_F</text>
+	</svg>
+	
+	---
+	
+	#### 4. Physical Significance
+	At $T = 0\text{ K}$, $f(E)$ acts as a **sharp step function** dropping abruptly from $1$ to $0$ at $E = E_F$:
+	- Because thermal energy ($k_B T$) is zero, no electron can be thermally excited to higher energy states.
+	- In accordance with the **Pauli exclusion principle**, electrons fill the lowest available quantum states one by one until all electrons are accommodated.
+	- The boundary separating the completely occupied states from the completely empty states is the **Fermi energy ($E_F$)**.
+
+[^27]: ### [Y21, Q8b, M2] Obtain an expression for effective mass of an electron in a metal.
+	
+	> [!tip] Memorization Flow
+	> **Definition ($m^*$)** → **Group Velocity ($v_g = \frac{1}{\hbar}\frac{dE}{dk}$)** → **Acceleration ($a = \frac{1}{\hbar}\frac{d^2E}{dk^2}\frac{dk}{dt}$)** → **Work–Energy Relation ($\frac{dE}{dt} = F v_g \implies \frac{dk}{dt} = \frac{F}{\hbar}$)** → **Substitute into $a$** → **Compare with $F = m^* a$ → Final Result**
+	
+	---
+	
+	#### 1. Concept of Effective Mass ($m^*$)
+	When an electron moves inside a crystal lattice under an external force $F$, it also experiences internal **periodic lattice forces**. To account for these lattice forces while still using Newton's second law, we replace the free-electron mass $m$ with an **effective mass ($m^*$)** such that:
+	
+	$$F = m^* a \qquad \text{--- (1)}$$
+	
+	---
+	
+	#### 2. Step-by-Step Derivation
+	
+	##### Step 1: Group Velocity of the Electron Wave Packet
+	According to quantum mechanics, an electron in a metal behaves like a wave packet of energy $E$ and wave vector $k$. Its velocity is equal to the **group velocity ($v_g$)** of the wave packet:
+	
+	$$v_g = \frac{d\omega}{dk}$$
+	
+	Using the Einstein–de Broglie relation $E = \hbar\omega$ (so $\omega = \frac{E}{\hbar}$):
+	
+	$$v_g = \frac{1}{\hbar}\frac{dE}{dk} \qquad \text{--- (2)}$$
+	
+	---
+	
+	##### Step 2: Acceleration of the Electron
+	Differentiating equation (2) with respect to time $t$ gives the acceleration $a$ of the electron:
+	
+	$$a = \frac{dv_g}{dt} = \frac{1}{\hbar}\frac{d}{dt}\left(\frac{dE}{dk}\right)$$
+	
+	Applying the chain rule:
+	
+	$$a = \frac{1}{\hbar}\frac{d^2E}{dk^2}\frac{dk}{dt} \qquad \text{--- (3)}$$
+	
+	---
+	
+	##### Step 3: Relation Between External Force ($F$) and $\frac{dk}{dt}$
+	If an external force $F$ acts on the electron and displaces it by a distance $dx$ in time $dt$, the work done equals the gain in energy $dE$:
+	
+	$$dE = F\,dx = F v_g\,dt$$
+	
+	Dividing both sides by $dt$:
+	
+	$$\frac{dE}{dt} = F v_g$$
+	
+	Applying the chain rule $\frac{dE}{dt} = \frac{dE}{dk}\frac{dk}{dt}$ and substituting $v_g = \frac{1}{\hbar}\frac{dE}{dk}$ from equation (2):
+	
+	$$\frac{dE}{dk}\frac{dk}{dt} = F\left(\frac{1}{\hbar}\frac{dE}{dk}\right)$$
+	
+	Canceling $\frac{dE}{dk}$ from both sides:
+	
+	$$\frac{dk}{dt} = \frac{F}{\hbar} \qquad \text{--- (4)}$$
+	
+	---
+	
+	##### Step 4: Expression for Effective Mass ($m^*$)
+	Substituting $\frac{dk}{dt} = \frac{F}{\hbar}$ from equation (4) into equation (3):
+	
+	$$a = \frac{1}{\hbar^2}\frac{d^2E}{dk^2} F$$
+	
+	Rearranging for $F$:
+	
+	$$F = \left[\hbar^2 \left(\frac{d^2E}{dk^2}\right)^{-1}\right] a \qquad \text{--- (5)}$$
+	
+	Comparing equation (5) with Newton's second law $F = m^* a$ (equation 1), the **effective mass ($m^*$)** of an electron in a metal is:
+	
+	$$\boxed{m^* = \frac{\hbar^2}{\dfrac{d^2E}{dk^2}} = \hbar^2 \left(\frac{d^2E}{dk^2}\right)^{-1}}$$
+	
+	*(Physical note: For a completely free electron, $E = \frac{\hbar^2 k^2}{2m}$, so $\frac{d^2E}{dk^2} = \frac{\hbar^2}{m}$ and $m^* = m$.)*
+
+[^28]: ### [Y21, Q8a, M2] Why do metals have high electrical conductivity?
+	
+	> [!tip] Memorization Flow
+	> **Core Formula ($\sigma = \frac{ne^2\tau}{m} = ne\mu$)** → **4 Reasons (High $n$ → Zero Band Gap $E_g = 0$ → Low Ionization / Free Electron Sea → High Mobility $\mu$ & Long $\tau$)**
+	
+	According to the free electron theory, the electrical conductivity ($\sigma$) of a solid is given by:
+	
+	$$\sigma = \frac{n e^2 \tau}{m} = n e \mu$$
+	
+	Where $n$ is the free electron density, $e$ is the electronic charge, $\tau$ is the relaxation time, $m$ is the electron mass, and $\mu = \frac{e\tau}{m}$ is the electron mobility.
+	
+	Metals exhibit very high electrical conductivity (typically $10^6$ to $10^8\ \text{S/m}$) due to the following reasons:
+	
+	1. **Very High Free Electron Density ($n$):** Metal atoms have loosely bound **valence electrons** (due to low ionization energy) that detach easily and form a dense "sea" of free electrons. Typically, $n \approx 10^{28}\text{–}10^{29}\ \text{m}^{-3}$, which is orders of magnitude higher than in semiconductors or insulators.
+	2. **Absence of a Forbidden Energy Gap ($E_g = 0$):** In metals, the **valence band (VB)** and **conduction band (CB)** **overlap** (or the conduction band is partially filled). Therefore, no extra energy is needed to excite electrons into the conduction band; free electrons are always available even at low temperatures.
+	3. **High Electron Mobility ($\mu$) and Long Mean Free Path:** Because the free electrons are delocalized across the entire periodic crystal lattice, they move smoothly with relatively **long relaxation times ($\tau$)** between collisions with lattice ions or impurities.
+	4. **Immediate Response to an Electric Field:** Even a very small applied electric field ($\vec{E}$) produces a net **drift velocity ($\vec{v}_d = -\frac{e\tau}{m}\vec{E}$)** across the huge population of free electrons, resulting in a large electric current density ($\vec{J} = \sigma \vec{E}$).
+	5. 
+
+[^29]: ### [Y21, Q6c, M3.5] What is meant by fermi energy level? Show that the fermi energy level at any temperature is given by:
+	$$E_F = E_F(0)\left[1 - \frac{\pi^2}{12}\left(\frac{kT}{E_F(0)}\right)^2\right]$$
+	
+	> [!tip] Memorization Flow
+	> **Definition (1 sentence)** → **Graph ($T=0$ vs $T>0$)** → **Number Density $n = \int g(E)f(E)\,dE$** → **Evaluate at $T=0$** → **Sommerfeld Expansion at $T>0$** → **Equate $n$ → Cancel $C$ → Binomial Expansion**
+	
+	---
+	
+	#### 1. Definition of Fermi Energy Level
+	The **Fermi energy level ($E_F$)** is the **highest energy state** occupied by electrons in a solid at **absolute zero temperature ($T = 0\text{ K}$)**.
+	
+	- At any finite temperature ($T > 0\text{ K}$), it is defined as the energy level at which the **probability of occupation** by an electron is exactly **$50\%$** (i.e., $f(E_F) = \frac{1}{2}$).
+	
+	<svg width="460" height="215" viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="215" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Axes -->
+	  <line x1="65" y1="180" x2="425" y2="180" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <line x1="65" y1="180" x2="65" y2="25" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="380" y="198" fill="#cdd6f4" font-size="12" font-family="sans-serif">Energy (E)</text>
+	  <text x="20" y="38" fill="#cdd6f4" font-size="12" font-family="sans-serif">f(E)</text>
+	
+	  <!-- Y-axis ticks -->
+	  <text x="40" y="54" fill="#a6adc8" font-size="11" font-family="sans-serif">1.0</text>
+	  <line x1="60" y1="50" x2="65" y2="50" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="40" y="119" fill="#a6adc8" font-size="11" font-family="sans-serif">0.5</text>
+	  <line x1="60" y1="115" x2="245" y2="115" stroke="#6c7086" stroke-width="1" stroke-dasharray="4,4"/>
+	  <text x="48" y="184" fill="#a6adc8" font-size="11" font-family="sans-serif">0</text>
+	
+	  <!-- E_F vertical line -->
+	  <line x1="245" y1="115" x2="245" y2="180" stroke="#6c7086" stroke-width="1" stroke-dasharray="4,4"/>
+	  <text x="236" y="198" fill="#f9e2af" font-size="12" font-weight="bold" font-family="sans-serif">E_F</text>
+	
+	  <!-- T = 0 K Step Function -->
+	  <polyline points="65,50 245,50 245,180 410,180" fill="none" stroke="#89b4fa" stroke-width="2.5"/>
+	  <text x="95" y="40" fill="#89b4fa" font-size="11" font-weight="bold" font-family="sans-serif">T = 0 K</text>
+	
+	  <!-- T > 0 K Smooth Curve -->
+	  <path d="M 65 50 L 165 50 C 215 50, 225 115, 245 115 C 265 115, 275 180, 325 180 L 410 180" fill="none" stroke="#f38ba8" stroke-width="2.5"/>
+	  <text x="275" y="102" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">T &gt; 0 K</text>
+	
+	  <!-- Crossover Dot at (E_F, 0.5) -->
+	  <circle cx="245" cy="115" r="4" fill="#f9e2af"/>
+	</svg>
+	
+	---
+	
+	#### 2. Derivation of Fermi Energy at Any Temperature $T$
+	
+	##### Step 1: Total Electron Concentration
+	The number of free electrons per unit volume ($n$) is given by:
+	
+	$$n = \int_0^\infty g(E)\, f(E)\, dE$$
+	
+	Where:
+	- **Density of states:** $g(E) = C E^{1/2}$, with constant $C = \frac{1}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}$
+	- **Fermi–Dirac distribution function:** $f(E) = \frac{1}{e^{(E - E_F)/(kT)} + 1}$
+	
+	---
+	
+	##### Step 2: Case 1 — At Absolute Zero ($T = 0\text{ K}$)
+	At $T = 0\text{ K}$, $f(E) = 1$ for $E < E_F(0)$ and $f(E) = 0$ for $E > E_F(0)$. Therefore:
+	
+	$$n = \int_0^{E_F(0)} C E^{1/2}\, dE = \frac{2}{3} C \left[E_F(0)\right]^{3/2} \qquad \text{--- (1)}$$
+	
+	---
+	
+	##### Step 3: Case 2 — At Any Finite Temperature ($T > 0\text{ K}$)
+	For metals, $kT \ll E_F$. Using the **Sommerfeld expansion** to evaluate the Fermi–Dirac integral:
+	
+	$$\int_0^\infty g(E)\, f(E)\, dE \approx \int_0^{E_F} g(E)\, dE + \frac{\pi^2}{6}(kT)^2 g'(E_F)$$
+	
+	Here:
+	- $\displaystyle \int_0^{E_F} C E^{1/2}\, dE = \frac{2}{3} C E_F^{3/2}$
+	- $\displaystyle g'(E) = \frac{d}{dE}\left(C E^{1/2}\right) = \frac{1}{2} C E^{-1/2} \implies g'(E_F) = \frac{1}{2} C E_F^{-1/2}$
+	
+	Substituting these into the integral gives:
+	
+	$$n = \frac{2}{3} C E_F^{3/2} + \frac{\pi^2}{6}(kT)^2 \left(\frac{1}{2} C E_F^{-1/2}\right)$$
+	
+	$$n = \frac{2}{3} C E_F^{3/2} + \frac{\pi^2}{12} C (kT)^2 E_F^{-1/2} \qquad \text{--- (2)}$$
+	
+	---
+	
+	##### Step 4: Equating Equations (1) and (2)
+	Since the total electron concentration $n$ is independent of temperature:
+	
+	$$\frac{2}{3} C \left[E_F(0)\right]^{3/2} = \frac{2}{3} C E_F^{3/2} + \frac{\pi^2}{12} C (kT)^2 E_F^{-1/2}$$
+	
+	Dividing both sides by $\frac{2}{3} C$:
+	
+	$$\left[E_F(0)\right]^{3/2} = E_F^{3/2} + \frac{\pi^2}{8} (kT)^2 E_F^{-1/2}$$
+	
+	Rearranging for $E_F^{3/2}$:
+	
+	$$E_F^{3/2} = \left[E_F(0)\right]^{3/2} - \frac{\pi^2}{8} (kT)^2 E_F^{-1/2}$$
+	
+	Factoring out $\left[E_F(0)\right]^{3/2}$:
+	
+	$$E_F^{3/2} = \left[E_F(0)\right]^{3/2}\left[1 - \frac{\pi^2}{8} \frac{(kT)^2}{E_F^{1/2}\left[E_F(0)\right]^{3/2}}\right]$$
+	
+	---
+	
+	##### Step 5: Approximation & Binomial Expansion
+	Since the temperature correction is very small ($kT \ll E_F(0)$), we substitute $E_F \approx E_F(0)$ inside the small second term:
+	
+	$$E_F^{3/2} \approx \left[E_F(0)\right]^{3/2}\left[1 - \frac{\pi^2}{8}\left(\frac{kT}{E_F(0)}\right)^2\right]$$
+	
+	Raising both sides to the power $\frac{2}{3}$:
+	
+	$$E_F = E_F(0)\left[1 - \frac{\pi^2}{8}\left(\frac{kT}{E_F(0)}\right)^2\right]^{2/3}$$
+	
+	Applying the binomial approximation $(1 - x)^n \approx 1 - nx$ for $x \ll 1$:
+	
+	$$E_F = E_F(0)\left[1 - \frac{2}{3}\cdot\frac{\pi^2}{8}\left(\frac{kT}{E_F(0)}\right)^2\right]$$
+	
+	$$\boxed{E_F = E_F(0)\left[1 - \frac{\pi^2}{12}\left(\frac{kT}{E_F(0)}\right)^2\right]}$$
+	
+	*(Proved)*
