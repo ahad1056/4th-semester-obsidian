@@ -175,8 +175,8 @@
 - `[Y24,Q5a,M2]` What are the assumptions of free electron theory of Drude-Lorentz?
 - `[Y24,Q5b,M3.5]` On the basis of free electron theory derive an expression for the electrical conductivity of metals.
 - `[Y24,Q5c,M3.5]` What is meant by Fermi energy level? Show that the Fermi energy level at any temperature is given by...
-- `[Y24,Q6a,M2]` What is the Hall effect? Discuss its significance in the characterization of semiconductor materials.
-- `[Y24,Q6b,M2]` Define thermionic emission. Explain the role of temperature and work function in this process.
+- `[Y24,Q6a,M2]` What is the Hall effect? Discuss its significance in the characterization of semiconductor materials. [^14]
+- `[Y24,Q6b,M2]` Define thermionic emission. Explain the role of temperature and work function in this process. [^13]
 
 ### 🔹 Band Theory, Bloch Theorem & Brillouin Zones
 - `[Y18,Q8a,M2.75]` State and explain Bloch theorem.
@@ -597,7 +597,6 @@
 	        (d)
 	```
 	
-<<<<<<< HEAD
 	> **Note:** In 3D crystals, combining these primary operations also produces compound operations such as **screw axes** (rotation + translation) and **glide planes** (reflection + translation).
 
 [^12]: ### [Y23 | Q2c | 3 Marks] Write the characteristics of unit cells in three-dimensional Bravais lattices.
@@ -637,6 +636,196 @@
 	  $$V = abc\sqrt{1 - \cos^2\alpha - \cos^2\beta - \cos^2\gamma + 2\cos\alpha\cos\beta\cos\gamma}$$
 	  *(This simplifies to $V = abc$ for orthogonal systems and $V = a^3$ for the cubic system.)*
 	* **Total Count Check:** $3 + 2 + 4 + 1 + 1 + 2 + 1 = \mathbf{14}$ three-dimensional Bravais lattices.
-=======
 	> **Note:** In 3D crystals, combining these primary operations also produces compound operations such as **screw axes** (rotation + translation) and **glide planes** (reflection + translation
->>>>>>> origin/main
+
+[^13]: ---
+	tags:
+	  - Module-3
+	  - Free-Electron-Theory
+	  - Thermionic-Emission
+	year: 2024
+	question: Q6b
+	marks: 2
+	estimated_time: 8 mins
+	---
+	
+	### [Y24, Q6b, M2] Define thermionic emission. Explain the role of temperature and work function in this process.
+	
+	> [!info] Exam Metadata
+	> **Topic:** Thermionic Emission | **Year:** 2024 | **Q. No:** 6b | **Marks:** 2 | **Target Time:** ~8 mins
+	
+	---
+	
+	#### 1. Definition of Thermionic Emission
+	**Thermionic emission** is the physical process in which **free electrons** are emitted from the surface of a heated metal (or semiconductor) when they gain sufficient **thermal energy** to overcome the surface **potential barrier**.
+	
+	- At room temperature, free electrons inside a metal cannot escape because they are held back by the attractive force of positive metal ions (the **potential barrier**).
+	- When the metal is heated to a high temperature, some electrons acquire kinetic energy greater than the barrier height and escape into the surrounding vacuum.
+	
+	---
+	
+	#### 2. Richardson–Dushman Equation
+	The emitted current density ($J$) in thermionic emission is governed by the **Richardson–Dushman equation**:
+	
+	$$J = A T^2 e^{-\frac{\phi}{k_B T}}$$
+	
+	Where:
+	- $J$ = thermionic emission current density ($\text{A/m}^2$)
+	- $A$ = Richardson's constant ($\approx 1.2 \times 10^6\ \text{A m}^{-2}\text{K}^{-2}$)
+	- $T$ = absolute temperature of the metal ($\text{K}$)
+	- $\phi$ = **work function** of the metal ($\text{eV}$ or $\text{J}$)
+	- $k_B$ = Boltzmann constant ($1.38 \times 10^{-23}\ \text{J/K}$)
+	
+	---
+	
+	#### 3. Visual Representation (Energy Band / Potential Barrier Diagram)
+	
+	<svg width="480" height="240" viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+	  <!-- Background -->
+	  <rect width="480" height="240" fill="#1e1e2e" rx="8"/>
+	  
+	  <!-- Axes -->
+	  <line x1="60" y1="210" x2="440" y2="210" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <line x1="60" y1="210" x2="60" y2="25" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="415" y="228" fill="#cdd6f4" font-size="12" font-family="sans-serif">Distance (x)</text>
+	  <text x="15" y="40" fill="#cdd6f4" font-size="12" font-family="sans-serif">Energy</text>
+	  <text x="22" y="54" fill="#cdd6f4" font-size="12" font-family="sans-serif">(E)</text>
+	
+	  <!-- Metal Surface Boundary -->
+	  <line x1="250" y1="30" x2="250" y2="210" stroke="#6c7086" stroke-width="1.5" stroke-dasharray="5,4"/>
+	  <text x="120" y="228" fill="#a6adc8" font-size="12" font-family="sans-serif">Inside Metal</text>
+	  <text x="315" y="228" fill="#a6adc8" font-size="12" font-family="sans-serif">Vacuum (Outside)</text>
+	
+	  <!-- Filled Electron Sea (Conduction Band below E_F) -->
+	  <rect x="61" y="130" width="189" height="80" fill="#313244" opacity="0.9"/>
+	  <text x="105" y="175" fill="#89b4fa" font-size="11" font-family="sans-serif">Free Electrons (E &lt; E_F)</text>
+	
+	  <!-- Fermi Level E_F -->
+	  <line x1="60" y1="130" x2="250" y2="130" stroke="#89b4fa" stroke-width="2"/>
+	  <text x="70" y="122" fill="#89b4fa" font-size="12" font-weight="bold" font-family="sans-serif">Fermi Level (E_F)</text>
+	
+	  <!-- Vacuum / Potential Barrier Level E_vac -->
+	  <line x1="250" y1="65" x2="430" y2="65" stroke="#f38ba8" stroke-width="2.5"/>
+	  <line x1="250" y1="65" x2="250" y2="210" stroke="#f38ba8" stroke-width="2"/>
+	  <text x="280" y="55" fill="#f38ba8" font-size="12" font-weight="bold" font-family="sans-serif">Vacuum Level (Potential Barrier)</text>
+	
+	  <!-- Work Function Arrow (phi) -->
+	  <line x1="230" y1="68" x2="230" y2="127" stroke="#f9e2af" stroke-width="2"/>
+	  <polygon points="226,72 230,65 234,72" fill="#f9e2af"/>
+	  <polygon points="226,123 230,130 234,123" fill="#f9e2af"/>
+	  <text x="195" y="102" fill="#f9e2af" font-size="13" font-weight="bold" font-family="sans-serif">φ</text>
+	
+	  <!-- Thermally Excited Electron Escaping -->
+	  <circle cx="170" cy="145" r="5" fill="#a6e3a1"/>
+	  <path d="M 170 140 Q 210 45 310 50" fill="none" stroke="#a6e3a1" stroke-width="2" stroke-dasharray="4,2"/>
+	  <polygon points="306,45 314,50 306,54" fill="#a6e3a1"/>
+	  <circle cx="322" cy="50" r="5" fill="#a6e3a1"/>
+	  <text x="332" y="53" fill="#a6e3a1" font-size="11" font-family="sans-serif">Escaped Electron</text>
+	  <text x="108" y="88" fill="#a6e3a1" font-size="10" font-family="sans-serif">Thermal Energy (k_B T)</text>
+	</svg>
+	
+	---
+	
+	#### 4. Role of Temperature ($T$) and Work Function ($\phi$)
+	
+	> [!tip] Memorization Pattern
+	> Use the same **Definition → Effect on $J$ → Physical Reason** structure for both factors.
+	
+	1. **Role of Temperature ($T$):**
+	   - **Effect on $J$:** Thermionic emission current density **increases rapidly (exponentially)** with an increase in **temperature ($T$)**.
+	   - **Physical Reason:** As $T$ increases, electrons gain more **thermal kinetic energy** ($\sim k_B T$), which raises the probability of electrons crossing the surface potential barrier (since $e^{-\frac{\phi}{k_B T}}$ increases sharply and $T^2$ increases).
+	
+	2. **Role of Work Function ($\phi$):**
+	   - **Definition:** The **work function ($\phi$)** is the **minimum energy** required for an electron at the Fermi level ($E_F$) to escape from the metal surface into vacuum.
+	   - **Effect on $J$:** Thermionic emission current density **decreases exponentially** with an increase in **work function ($\phi$)**.
+	   - **Physical Reason:** A higher $\phi$ creates a **taller potential barrier**, making it harder for electrons to escape; therefore, materials with a **low work function** (e.g., thorium, oxide-coated tungsten) are preferred as thermionic emitters.
+
+[^14]: ### [Y24, Q6a, M2] What is the Hall effect? Discuss its significance in the characterization of semiconductor materials.
+	
+	> [!tip] Memorization Flow
+	> **Definition (1 sentence)** → **Formula ($V_H$ & $R_H$)** → **Diagram** → **4 Key Significances (Type → Concentration → Mobility → Conductivity)**
+	
+	#### 1. Definition of the Hall Effect
+	When a **current-carrying conductor or semiconductor** is placed in a **perpendicular magnetic field**, a transverse **potential difference (Hall voltage, $V_H$)** is developed across the sample in a direction perpendicular to both the current and the magnetic field. This phenomenon is known as the **Hall effect**.
+	
+	- If a current $I$ flows along the $x$-axis and a magnetic field $B$ is applied along the $z$-axis, the Lorentz force deflects the charge carriers along the $y$-axis.
+	- As charges accumulate on opposite faces, a transverse electric field (**Hall field, $E_H$**) builds up until the electric force balances the magnetic force.
+	
+	The **Hall voltage ($V_H$)** and **Hall coefficient ($R_H$)** are given by:
+	
+	$$V_H = \frac{I B}{n q t} \qquad \text{and} \qquad R_H = \frac{E_H}{J_x B_z} = \frac{1}{n q}$$
+	
+	*(where $n$ = carrier concentration, $q$ = charge of the carrier, $t$ = thickness of the sample, $J_x$ = current density).*
+	
+	---
+	
+	#### 2. Diagram
+	
+	<svg width="460" height="220" viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="220" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Axes (small reference) -->
+	  <line x1="35" y1="185" x2="75" y2="185" stroke="#a6adc8" stroke-width="1.5"/>
+	  <polygon points="73,182 80,185 73,188" fill="#a6adc8"/>
+	  <text x="83" y="189" fill="#a6adc8" font-size="11" font-family="sans-serif">x (I)</text>
+	
+	  <line x1="35" y1="185" x2="35" y2="145" stroke="#a6adc8" stroke-width="1.5"/>
+	  <polygon points="32,147 35,140 38,147" fill="#a6adc8"/>
+	  <text x="27" y="135" fill="#a6adc8" font-size="11" font-family="sans-serif">z (B)</text>
+	
+	  <line x1="35" y1="185" x2="18" y2="200" stroke="#a6adc8" stroke-width="1.5"/>
+	  <text x="6" y="210" fill="#a6adc8" font-size="11" font-family="sans-serif">y</text>
+	
+	  <!-- Magnetic Field Arrows (B along +z) -->
+	  <line x1="180" y1="30" x2="180" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="176,35 180,27 184,35" fill="#89b4fa"/>
+	  <line x1="230" y1="30" x2="230" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="226,35 230,27 234,35" fill="#89b4fa"/>
+	  <line x1="280" y1="30" x2="280" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="276,35 280,27 284,35" fill="#89b4fa"/>
+	  <text x="295" y="45" fill="#89b4fa" font-size="13" font-weight="bold" font-family="sans-serif">Magnetic Field (B)</text>
+	
+	  <!-- 3D Semiconductor Slab -->
+	  <!-- Back-top edge to front -->
+	  <polygon points="130,80 330,80 365,115 165,115" fill="#45475a" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <!-- Front face -->
+	  <rect x="165" y="115" width="200" height="45" fill="#313244" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <!-- Left side face -->
+	  <polygon points="130,80 165,115 165,160 130,125" fill="#585b70" stroke="#cdd6f4" stroke-width="1.5"/>
+	
+	  <!-- Current I Arrow (along +x) -->
+	  <line x1="85" y1="115" x2="138" y2="115" stroke="#f9e2af" stroke-width="2.5"/>
+	  <polygon points="134,110 144,115 134,120" fill="#f9e2af"/>
+	  <text x="72" y="110" fill="#f9e2af" font-size="13" font-weight="bold" font-family="sans-serif">I</text>
+	
+	  <line x1="365" y1="138" x2="415" y2="138" stroke="#f9e2af" stroke-width="2.5"/>
+	  <polygon points="411,133 421,138 411,143" fill="#f9e2af"/>
+	  <text x="425" y="142" fill="#f9e2af" font-size="13" font-weight="bold" font-family="sans-serif">I</text>
+	
+	  <!-- Charge Accumulation (n-type example: - on front face, + on back) -->
+	  <text x="200" y="143" fill="#f38ba8" font-size="15" font-weight="bold" font-family="sans-serif">-   -   -   -   -</text>
+	  <text x="195" y="96" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+   +   +   +   +</text>
+	
+	  <!-- Hall Voltage V_H indicator -->
+	  <line x1="265" y1="80" x2="265" y2="62" stroke="#fab387" stroke-width="1.5"/>
+	  <line x1="265" y1="160" x2="265" y2="185" stroke="#fab387" stroke-width="1.5"/>
+	  <line x1="265" y1="185" x2="360" y2="185" stroke="#fab387" stroke-width="1.5"/>
+	  <text x="285" y="203" fill="#fab387" font-size="12" font-weight="bold" font-family="sans-serif">Hall Voltage (V_H)</text>
+	
+	  <!-- Thickness t label -->
+	  <text x="372" y="142" fill="#cdd6f4" font-size="11" font-family="sans-serif">t</text>
+	</svg>
+	
+	---
+	
+	#### 3. Significance in Characterizing Semiconductors
+	The Hall effect is a powerful tool for characterizing semiconductors because it directly determines:
+	
+	1. **Type of Semiconductor:** The **sign of the Hall coefficient ($R_H$)** identifies the majority charge carriers.
+	   - Negative $R_H$ $\implies$ **n-type** semiconductor (electrons dominate).
+	   - Positive $R_H$ $\implies$ **p-type** semiconductor (holes dominate).
+	2. **Carrier Concentration ($n$ or $p$):** From the magnitude of $R_H$, the density of charge carriers can be calculated using:
+	   $$n = \frac{1}{q |R_H|}$$
+	3. **Carrier Mobility ($\mu$):** Combining the Hall coefficient ($R_H$) with electrical conductivity ($\sigma$) gives the drift mobility:
+	   $$\mu = \sigma |R_H|$$
+	4. **Electrical Conductivity ($\sigma$) & Resistivity ($\rho$):** Along with carrier density and mobility, it helps verify the overall conducting behavior and purity (doping level) of the semiconductor sample.

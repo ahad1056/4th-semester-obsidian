@@ -4,44 +4,62 @@
     "type": "split",
     "children": [
       {
-        "id": "df2c5beaf8786358",
+        "id": "a1e60242404222e4",
         "type": "tabs",
         "children": [
           {
-            "id": "9ad915f745b307b8",
+            "id": "631464946a917a17",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "English practice.md",
-                "mode": "preview",
+                "file": "401 Solid state Electronics '3'/Course Syllabus Solid State Electronics (0714-401).md",
+                "mode": "source",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "English practice"
+              "title": "Course Syllabus Solid State Electronics (0714-401)"
             }
           },
           {
-            "id": "f32223b84a0af96a",
+            "id": "5b895bd5c8595924",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Lab 2.md",
-                "mode": "preview",
+                "file": "Solid State ANALYSED QUESTION.md",
+                "mode": "source",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Lab 2"
+              "title": "Solid State ANALYSED QUESTION"
+            }
+          },
+          {
+            "id": "84272465ae2dc197",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Solid State Daily Class Note.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Solid State Daily Class Note"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -228,17 +246,21 @@
       "bases:Create new base": false,
       "obsidian-git:Open Git source control": false,
       "obsidian-excalidraw-plugin:New drawing": false,
-      "marp-slides:Show Slide Preview": false,
       "obsidian-spaced-repetition:Review flashcards": false
     }
   },
-  "active": "9ad915f745b307b8",
+  "active": "5b895bd5c8595924",
   "lastOpenFiles": [
+    "Solid State Daily Class Note.md",
+    "401 Solid state Electronics '3'/solid state electronics.md",
+    "Solid State ANALYSED QUESTION.md",
+    "401 Solid state Electronics '3'/Course Syllabus Solid State Electronics (0714-401).md",
     "Dashboard.md",
+    "Lab 2.md",
+    "Lab 4.md",
     "English practice.md",
     "403 Communication system '3+1'/Communication system.md",
     "Lab 3.md",
-    "Lab 2.md",
     "BIS.md",
     "Marp slide porikkha.md",
     "Math.md",
@@ -265,13 +287,8 @@
     "Communication Lab.md",
     "Lab 1.md",
     "Demodulation.md",
-    "Lab 4.md",
-    "CT3.md",
-    "Experimental Validation of a  Howland Current Pump for Bioimpedance Spectroscopy.md",
     "bis data - Sheet1.pdf",
     "cole_cole_plot_paper.pdf",
-    "physics.md",
-    "a..md",
     "ANIMATIONS AND HTML/electromagnetic_wave_spectrum_visualizer_obsidian_ready.html",
     "ANIMATIONS AND HTML/miller_indices_3d_visualizer.html",
     "ANIMATIONS AND HTML/diffraction theory.html",
