@@ -21,10 +21,17 @@
             "id": "631464946a917a17",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Dashboard.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "Dashboard"
             }
           }
         ],
@@ -215,15 +222,14 @@
       "bases:Create new base": false,
       "obsidian-git:Open Git source control": false,
       "obsidian-excalidraw-plugin:New drawing": false,
-      "marp-slides:Show Slide Preview": false,
       "obsidian-spaced-repetition:Review flashcards": false
     }
   },
-  "active": "631464946a917a17",
+  "active": "7615d9893ebac7ff",
   "lastOpenFiles": [
+    "Dashboard.md",
     "Lab 2.md",
     "Lab 4.md",
-    "Dashboard.md",
     "English practice.md",
     "403 Communication system '3+1'/Communication system.md",
     "Lab 3.md",

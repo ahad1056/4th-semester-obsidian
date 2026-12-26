@@ -265,3 +265,244 @@ Write **1 real sentence** each using these words:
 - **Antonym (`hesitant`):** I used to be **hesitant** when speaking English.
 - **Speak (15s):** *Tell me about one decisive choice you made in university life.*
 <!--SR:!2026-12-27,1,230-->
+
+#flashcards/IELTS/Lesson2-Extra
+
+**report / record** (Spell both & use in context)
+?
+- **Error Pattern:** Extra `a` (`repoart` / `recoard`) — *drop the `a`!*
+- **Spelling Trick:** End in `-ort` and `-ord`
+- **Meaning:** Written summary / Highest or best level
+- **Collocation:** `annual report`, `record high`
+- **Word:** The 2026 **report** shows debt hit a **record** high.
+- **Synonym (`document` / `peak`):** The official **document** showed a new **peak** in sales.
+- **Antonym (`rumor` / `low`):** Prices dropped to a five-year **low**.
+- **Speak (15s):** *Have you read any news report recently that surprised you?*
+
+**measure** (Spell & use in context)
+?
+- **Error Pattern:** Missing vowel (`mesure`)
+- **Spelling Trick:** `mea` + `sure` (remember the `a`)
+- **Meaning:** To find the size, amount, or level of something
+- **Collocation:** `clear measure of`, `measure progress`
+- **Word:** The report offers a clear **measure** of global progress.
+- **Synonym (`evaluate`):** Exams **evaluate** how well students understand concepts.
+- **Antonym (`guess`):** Don't just **guess** the voltage; test it properly.
+- **Speak (15s):** *How do you measure your own English improvement?*
+
+**moderate** (Meaning, Synonym, Antonym & Speak)
+?
+- **Error Pattern:** Wrong middle vowel (`modarate`)
+- **Spelling Trick:** `mode` + `rate` (`e` in the middle)
+- **Meaning:** Average; not too high or too low
+- **Collocation:** `moderate progress`, `moderate speed`
+- **Word:** Only a few countries are making **moderate** progress.
+- **Synonym (`reasonable`):** That phone is sold at a **reasonable** price.
+- **Antonym (`extreme`):** We saw **extreme** weather conditions this summer.
+- **Speak (15s):** *Do you prefer moderate study hours every day or long sessions before exams?*
+
+**slipped** (Spell & use in context)
+?
+- **Error Pattern:** Single consonant (`sliped`)
+- **Spelling Trick:** Double `p` before `-ed` (`slipped`)
+- **Meaning:** Fell backward or moved down slowly
+- **Collocation:** `slipped below`, `slipped behind`
+- **Word:** Fifteen percent of targets have **slipped** below 2015 levels.
+- **Synonym (`dropped`):** My focus **dropped** after working for four hours.
+- **Antonym (`climbed`):** Our university ranking **climbed** this year.
+- **Speak (15s):** *What happens when you let a daily habit slip for a week?*
+
+**growth** (Spell & use in context)
+?
+- **Error Pattern:** Dropped letter (`groth`)
+- **Spelling Trick:** `grow` + `th` (keep the `w`)
+- **Meaning:** The process of increasing in size or amount
+- **Collocation:** `economic growth`, `energy growth`
+- **Word:** Developing nations are driving renewable energy **growth**.
+- **Synonym (`expansion`):** Rapid **expansion** of 5G changed internet speeds.
+- **Antonym (`decline`):** There was a sharp **decline** in printing books.
+- **Speak (15s):** *Where do you see the biggest tech growth in Bangladesh?*
+
+**history** (Spell & use in context)
+?
+- **Error Pattern:** Dropped vowel (`histry`)
+- **Spelling Trick:** `his` + `tory` (remember the `o`)
+- **Meaning:** Events that happened in the past
+- **Collocation:** `first time in history`, `throughout history`
+- **Word:** For the first time in **history**, coverage passed 50 percent.
+- **Synonym (`past`):** We can learn useful lessons from the **past**.
+- **Antonym (`future`):** AI will shape the **future** of engineering.
+- **Speak (15s):** *What moment in science history inspires you most?*
+
+**cooperation** (Meaning, Synonym, Antonym & Speak)
+?
+- **Error Pattern:** Swapped vowels (`cooparetion`)
+- **Spelling Trick:** `co` + `opera` + `tion`
+- **Meaning:** Working together toward a shared goal
+- **Collocation:** `international cooperation`, `close cooperation`
+- **Word:** International **cooperation** can solve global problems.
+- **Synonym (`collaboration`):** Effective **collaboration** makes group projects easier.
+- **Antonym (`conflict`):** Poor communication often creates **conflict** in teams.
+- **Speak (15s):** *Why is cooperation important during university lab work?*
+
+**sobering** (Meaning, Synonym, Antonym & Speak)
+?
+- **Error Pattern:** Missing ending (`soberinn`)
+- **Spelling Trick:** `sober` + `ing`
+- **Meaning:** Making you feel serious, realistic, and thoughtful
+- **Collocation:** `sobering reality`, `sobering picture`
+- **Word:** Yet the wider picture remains deeply **sobering**.
+- **Synonym (`serious`):** Climate change is a **serious** global issue.
+- **Antonym (`cheerful`):** His speech ended on a **cheerful** note.
+- **Speak (15s):** *What is one sobering fact about the modern job market?*
+
+**extreme** (Meaning, Synonym, Antonym & Speak)
+?
+- **Error Pattern:** Double `e` mistake (`extreem`)
+- **Spelling Trick:** `ex` + `treme` (single `e` inside, ends in `e`)
+- **Meaning:** Very great, intense, or severe
+- **Collocation:** `extreme poverty`, `extreme heat`
+- **Word:** Millions of families are trapped in **extreme** poverty.
+- **Synonym (`severe`):** Heavy rain caused **severe** flooding in the city.
+- **Antonym (`mild`):** The winter here is usually **mild**.
+- **Speak (15s):** *How do you handle extreme pressure before semester finals?*
+
+**poverty** (Spell & use in context)
+?
+- **Error Pattern:** Extra `r` (`proverty`)
+- **Spelling Trick:** No `r` after `p` (`pov` + `erty`)
+- **Meaning:** The state of being very poor
+- **Collocation:** `extreme poverty`, `reduce poverty`
+- **Word:** Education is one of the best ways to fight **poverty**.
+- **Synonym (`hardship`):** Many families face financial **hardship** due to inflation.
+- **Antonym (`prosperity`):** Innovation brings long-term **prosperity** to a nation.
+- **Speak (15s):** *Can technology help reduce poverty in rural areas?*
+
+**insecurity** (Meaning, Synonym, Antonym & Speak)
+?
+- **Error Pattern:** `q` instead of `c` (`insequrity`)
+- **Spelling Trick:** `in` + `security` (always `c`)
+- **Meaning:** Lack of safety, stability, or confidence
+- **Collocation:** `food insecurity`, `job insecurity`
+- **Word:** Over 2 billion people currently face food **insecurity**.
+- **Synonym (`uncertainty`):** Economic **uncertainty** makes planning harder.
+- **Antonym (`stability`):** Financial **stability** reduces daily stress.
+- **Speak (15s):** *What causes job insecurity for fresh graduates?*
+
+**decades** (Spell & use in context)
+?
+- **Error Pattern:** Extra `e` (`deceades`)
+- **Spelling Trick:** `dec` + `ades` (no `e` after `c`)
+- **Meaning:** Periods of 10 years
+- **Collocation:** `in recent decades`, `for decades`
+- **Word:** Conflict reached its highest level in **decades**.
+- **Synonym (`generations`):** This problem has lasted for several **generations**.
+- **Antonym (`months`):** Technology changes in just a few **months** now.
+- **Speak (15s):** *How has daily life changed over the last two decades?*
+
+**million** (Spell & use in context)
+?
+- **Error Pattern:** Single consonant (`milion`)
+- **Spelling Trick:** Double `l` (`mi` + `ll` + `ion`)
+- **Meaning:** 1,000,000
+- **Collocation:** `millions of people`, `over a million`
+- **Word:** More than 118 **million** people were displaced.
+- **Synonym (`countless`):** **Countless** students use free online courses.
+- **Antonym (`dozens`):** Only a few **dozens** of seats were available.
+- **Speak (15s):** *Why do apps with millions of users still need constant updates?*
+
+**headwinds** (Meaning, Synonym, Antonym & Speak)
+?
+- **Error Pattern:** Hearing confusion (`hedwings`)
+- **Spelling Trick:** `head` + `winds` (wind blowing against your face)
+- **Meaning:** Challenges or obstacles that slow down progress
+- **Collocation:** `face headwinds`, `financing headwinds`
+- **Word:** Serious financing **headwinds** are slowing down development.
+- **Synonym (`obstacles`):** High costs remain major **obstacles** for startups.
+- **Antonym (`tailwinds`):** Strong demand acted as **tailwinds** for solar companies.
+- **Speak (15s):** *What headwinds do students face when preparing for IELTS at home?*
+
+**threatening** (Spell & use in context)
+?
+- **Error Pattern:** Dropped vowel (`threatning`)
+- **Spelling Trick:** `threat` + `en` + `ing` (keep the `e`)
+- **Meaning:** Likely to cause harm, danger, or loss
+- **Collocation:** `threatening progress`, `threatening survival`
+- **Word:** Funding cuts are **threatening** future progress.
+- **Synonym (`endangering`):** Plastic waste is **endangering** marine life.
+- **Antonym (`protecting`):** Trees play a key role in **protecting** the environment.
+- **Speak (15s):** *Is AI threatening traditional jobs or creating new ones?*
+
+**economies** (Spell & use in context)
+?
+- **Error Pattern:** Dropped vowel (`ecnomies`)
+- **Spelling Trick:** `eco` + `nomies` (keep the `o`)
+- **Meaning:** Financial systems of countries or regions
+- **Collocation:** `developed economies`, `emerging economies`
+- **Word:** Developing **economies** are growing rapidly in clean tech.
+- **Synonym (`markets`):** Global **markets** react quickly to interest rate news.
+- **Antonym (`recessions`):** Strong exports help prevent deep **recessions**.
+- **Speak (15s):** *How does electricity supply affect growing economies?*
+
+**forward** (Spell & use in context)
+?
+- **Error Pattern:** Wrong vowel (`forword`)
+- **Spelling Trick:** `for` + `ward` (ends in `-ard`, not `-ord`)
+- **Meaning:** Moving ahead toward the future
+- **Collocation:** `way forward`, `move forward`
+- **Word:** The way **forward** is clear if nations act together.
+- **Synonym (`ahead`):** There is exciting work **ahead** of us.
+- **Antonym (`backward`):** Quitting now would be a step **backward**.
+- **Speak (15s):** *What is the best way forward to improve your typing speed?*
+
+**transformation** (Meaning, Synonym, Antonym & Speak)
+?
+- **Error Pattern:** Wrong ending vowel (`transformetion`)
+- **Spelling Trick:** `transform` + `ation`
+- **Meaning:** A big, deep, or complete change
+- **Collocation:** `structural transformation`, `digital transformation`
+- **Word:** The energy grid needs a complete structural **transformation**.
+- **Synonym (`overhaul`):** The old power plant needs a full **overhaul**.
+- **Antonym (`stagnation`):** Lack of innovation leads to **stagnation**.
+- **Speak (15s):** *Describe one digital transformation in your university.*
+
+**strengthening** (Spell & use in context)
+?
+- **Error Pattern:** Dropped letters (`strenthning`)
+- **Spelling Trick:** `strength` + `en` + `ing` (don't drop `g` or `e`)
+- **Meaning:** Making something stronger or more effective
+- **Collocation:** `strengthening systems`, `strengthening skills`
+- **Word:** **Strengthening** food and water systems is essential.
+- **Synonym (`reinforcing`):** Regular practice is **reinforcing** my spelling skills.
+- **Antonym (`weakening`):** Bad sleep habits are **weakening** my focus.
+- **Speak (15s):** *What daily habit is strengthening your English right now?*
+
+**inequalities** (Meaning, Synonym, Antonym & Speak)
+?
+- **Error Pattern:** Wrong plural (`inequalityes`)
+- **Spelling Trick:** Drop `y`, add `-ies` (`inequalit` + `ies`)
+- **Meaning:** Unfair differences in wealth, rights, or opportunities
+- **Collocation:** `address inequalities`, `social inequalities`
+- **Word:** New policies aim to reduce social **inequalities**.
+- **Synonym (`disparities`):** There are clear income **disparities** between cities and villages.
+- **Antonym (`equality`):** Good education promotes **equality** for everyone.
+- **Speak (15s):** *Can online education help reduce inequalities in learning?*
+
+**empowering** (Meaning, Synonym, Antonym & Speak)
+?
+- **Error Pattern:** Dropped vowel (`empowring`)
+- **Spelling Trick:** `em` + `power` + `ing` (keep the `e`)
+- **Meaning:** Giving power, tools, or confidence to someone
+- **Collocation:** `empowering women`, `empowering youth`
+- **Word:** **Empowering** women and young people benefits everyone.
+- **Synonym (`enabling`):** Free tools are **enabling** students to learn faster.
+- **Antonym (`restricting`):** Strict rules are **restricting** creativity.
+- **Speak (15s):** *How is AI empowering students like you?*
+
+**climate / dismantle / multilateralism** (Tricky Spellings Trio)
+?
+- **Error Patterns:** `climet` (ends in `-ate`) | `dismantale` (no `a` before `l`) | `multilaterlism` (keep the `a` in `lateral`)
+- **climate:** No single country can solve **climate** change alone. *(Syn: weather pattern)*
+- **dismantle:** We must **dismantle** barriers that hold back progress. *(Syn: tear down / Ant: build)*
+- **multilateralism:** The world must defend **multilateralism** during crises. *(Meaning: countries cooperating together globally)*
+- **Speak (15s):** *Why can no single country solve climate change alone?*
