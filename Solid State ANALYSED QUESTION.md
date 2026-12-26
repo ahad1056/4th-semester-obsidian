@@ -168,10 +168,10 @@
 - `[Y23,Q5b,M2]` Explain the free electron theory of metals and its key assumptions.
 - `[Y23,Q5c,M3]` Derive an expression for the electrical conductivity of metals based on the Drude model.
 - `[Y23,Q5d,M2]` What is Fermi energy? Show that the Fermi energy at absolute zero is given by: 𝐸𝐹 = (ℏ²/2𝑚) (3𝜋²𝑛)²/³
-- `[Y23,Q6b,M2]` Deduce the expression for drift current in intrinsic semiconductor solid.
-- `[Y23,Q6c,M3]` What is the significance of Hall effect? Deduce the expression for Hall voltage.
-- `[Y23,Q6d,M2]` At room temperature, copper has free electron density of 8.4 × 10²⁸ per m³. Find electron drift velocity in a copper conductor having a cross-section of 10⁻⁶ m² and carrying a current of 5.4 A.
-- `[Y24,Q1b,M2]` At absolute zero temperature, how does the Fermi-Dirac distribution function describe the occupation of energy states? Provide a concise explanation.
+- `[Y23,Q6b,M2]` Deduce the expression for drift current in intrinsic semiconductor solid. [^21]
+- `[Y23,Q6c,M3]` What is the significance of Hall effect? Deduce the expression for Hall voltage.[^20]
+- `[Y23,Q6d,M2]` At room temperature, copper has free electron density of 8.4 × 10²⁸ per m³. Find electron drift velocity in a copper conductor having a cross-section of 10⁻⁶ m² and carrying a current of 5.4 A.[^19]
+- `[Y24,Q1b,M2]` At absolute zero temperature, how does the Fermi-Dirac distribution function describe the occupation of energy states? Provide a concise explanation.[^18]
 - `[Y24,Q5a,M2]` What are the assumptions of free electron theory of Drude-Lorentz? [^17]
 - `[Y24,Q5b,M3.5]` On the basis of free electron theory derive an expression for the electrical conductivity of metals. [^16]
 - `[Y24,Q5c,M3.5]` What is meant by Fermi energy level? Show that the Fermi energy level at any temperature is given by...[^15]
@@ -1102,3 +1102,341 @@
 	   $$\frac{1}{2} m \bar{c}^2 = \frac{3}{2} k_B T$$
 	6. **Zero Net Velocity Without Field:** In the absence of an external electric field, the random thermal motion causes the **average velocity of the electrons to be zero** ($\langle \vec{u} \rangle = 0$). In the presence of an electric field $\vec{E}$, electrons acquire a small net **drift velocity ($\vec{v}_d$)** in the direction opposite to $\vec{E}$.
 	7. **Mean Free Time / Relaxation Time ($\tau$):** The average time interval between two successive collisions is assumed to be a constant called the **relaxation time ($\tau$)**, which is independent of the electron's position and velocity.
+
+[^18]: ### [Y24, Q1b, M2] At absolute zero temperature, how does the Fermi-Dirac distribution function describe the occupation of energy states? Provide a concise explanation.
+	
+	> [!tip] Memorization Flow
+	> **F–D Formula** → **Substitute $T \to 0\text{ K}$** → **Two Cases ($E < E_F \implies 1$, $E > E_F \implies 0$)** → **Step-Function Graph** → **Physical Meaning (Fermi Energy)**
+	
+	#### 1. The Fermi–Dirac Distribution Function
+	The **Fermi–Dirac distribution function** $f(E)$ gives the probability that a quantum energy state of energy $E$ is occupied by an electron in thermal equilibrium at absolute temperature $T$:
+	
+	$$f(E) = \frac{1}{e^{\frac{E - E_F}{k_B T}} + 1}$$
+	
+	Where:
+	- $E_F$ = **Fermi energy**
+	- $k_B$ = Boltzmann constant
+	- $T$ = absolute temperature ($\text{K}$)
+	
+	---
+	
+	#### 2. Behavior at Absolute Zero ($T = 0\text{ K}$)
+	As $T \to 0\text{ K}$, the exponent $\frac{E - E_F}{k_B T}$ becomes either $-\infty$ or $+\infty$ depending on whether $E$ is less than or greater than $E_F$. This divides the energy states into two sharp regimes:
+	
+	1. **Case 1: For $E < E_F$ (States below Fermi energy)**
+	   - Since $E - E_F < 0$, we have $\frac{E - E_F}{k_B T} \to -\infty$.
+	   - Thus, $e^{-\infty} = 0$, which gives:
+	     $$f(E) = \frac{1}{0 + 1} = 1$$
+	   - **Physical meaning:** **100% probability of occupation** — every energy state below $E_F$ is **completely filled** with electrons.
+	
+	2. **Case 2: For $E > E_F$ (States above Fermi energy)**
+	   - Since $E - E_F > 0$, we have $\frac{E - E_F}{k_B T} \to +\infty$.
+	   - Thus, $e^{+\infty} = \infty$, which gives:
+	     $$f(E) = \frac{1}{\infty + 1} = 0$$
+	   - **Physical meaning:** **0% probability of occupation** — every energy state above $E_F$ is **completely empty**.
+	
+	---
+	
+	#### 3. Graph: Step Function at $T = 0\text{ K}$
+	
+	<svg width="460" height="205" viewBox="0 0 460 205" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="205" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Filled region under curve for E < E_F -->
+	  <rect x="65" y="45" width="180" height="125" fill="#89b4fa" opacity="0.2"/>
+	  <text x="108" y="108" fill="#89b4fa" font-size="11" font-weight="bold" font-family="sans-serif">Completely Filled</text>
+	  <text x="128" y="124" fill="#89b4fa" font-size="11" font-family="sans-serif">(f(E) = 1)</text>
+	
+	  <!-- Empty region label -->
+	  <text x="282" y="108" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">Completely Empty</text>
+	  <text x="308" y="124" fill="#f38ba8" font-size="11" font-family="sans-serif">(f(E) = 0)</text>
+	
+	  <!-- Axes -->
+	  <line x1="65" y1="170" x2="425" y2="170" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <line x1="65" y1="170" x2="65" y2="22" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="378" y="190" fill="#cdd6f4" font-size="12" font-family="sans-serif">Energy (E)</text>
+	  <text x="22" y="34" fill="#cdd6f4" font-size="12" font-family="sans-serif">f(E)</text>
+	
+	  <!-- Y-axis ticks -->
+	  <text x="45" y="49" fill="#a6adc8" font-size="11" font-family="sans-serif">1</text>
+	  <line x1="60" y1="45" x2="65" y2="45" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="45" y="174" fill="#a6adc8" font-size="11" font-family="sans-serif">0</text>
+	
+	  <!-- Step Function Curve -->
+	  <polyline points="65,45 245,45 245,170 410,170" fill="none" stroke="#89b4fa" stroke-width="3"/>
+	
+	  <!-- Fermi Energy Label -->
+	  <text x="236" y="190" fill="#f9e2af" font-size="12" font-weight="bold" font-family="sans-serif">E_F</text>
+	  <text x="195" y="32" fill="#f9e2af" font-size="11" font-weight="bold" font-family="sans-serif">T = 0 K (Step Function)</text>
+	</svg>
+	
+	---
+	
+	#### 4. Physical Significance
+	At $T = 0\text{ K}$, $f(E)$ acts as a **sharp step function** that drops abruptly from $1$ to $0$ at $E = E_F$. In accordance with the **Pauli exclusion principle**, electrons pack into the lowest available energy states one by one up to the maximum occupied energy level, which is defined as the **Fermi energy ($E_F$)**.
+
+[^19]: ### [Y23, Q6d, M2] At room temperature, copper has free electron density of $8.4 \times 10^{28}$ per $\text{m}^3$. Find electron drift velocity in a copper conductor having a cross-section of $10^{-6}\text{ m}^2$ and carrying a current of $5.4\text{ A}$.
+	
+	> [!tip] Memorization Flow
+	> **List Given Data ($n, A, I, e$)** → **Formula ($I = n e A v_d$)** → **Rearrange for $v_d$** → **Substitute & Compute** → **Final Answer with Units ($\text{m/s}$ and $\text{mm/s}$)**
+	
+	---
+	
+	#### 1. Given Data
+	- Free electron density, $n = 8.4 \times 10^{28}\text{ m}^{-3}$
+	- Cross-sectional area, $A = 10^{-6}\text{ m}^2$
+	- Electric current, $I = 5.4\text{ A}$
+	- Charge of an electron, $e = 1.6 \times 10^{-19}\text{ C}$
+	- Drift velocity, $v_d = \text{?}$
+	
+	---
+	
+	#### 2. Formula
+	The relationship between electric current ($I$) and drift velocity ($v_d$) is:
+	
+	$$I = n e A v_d$$
+	
+	Rearranging for drift velocity ($v_d$):
+	
+	$$v_d = \frac{I}{n e A}$$
+	
+	---
+	
+	#### 3. Calculation
+	Substituting the given values into the formula:
+	
+	$$v_d = \frac{5.4}{(8.4 \times 10^{28}) \times (1.6 \times 10^{-19}) \times (10^{-6})}$$
+	
+	Simplifying the denominator:
+	
+	$$n e A = (8.4 \times 1.6) \times 10^{28 - 19 - 6} = 13.44 \times 10^{3}\text{ C/m}$$
+	
+	Therefore:
+	
+	$$v_d = \frac{5.4}{13.44 \times 10^{3}} = 0.4018 \times 10^{-3}\text{ m/s}$$
+	
+	$$\boxed{v_d \approx 4.02 \times 10^{-4}\text{ m/s}} \quad (\text{or } 0.402\text{ mm/s})$$
+	
+	---
+	
+	#### 4. Answer
+	The drift velocity of the free electrons in the copper conductor is **$4.02 \times 10^{-4}\text{ m/s}$** (or **$0.402\text{ mm/s}$**).
+
+[^20]: ### [Y23, Q6c, M3] What is the significance of Hall effect? Deduce the expression for Hall voltage.
+	
+	> [!tip] Memorization Flow
+	> **Significance (Type → Concentration → Mobility → Conductivity)** → **Setup & Diagram ($I$ along $x$, $B$ along $z$)** → **Equilibrium ($F_E = F_B \implies E_H = v_d B$)** → **Substitute $v_d = \frac{J}{nq}$** → **Use $V_H = E_H w$ and $J = \frac{I}{wt}$** → **Final Result ($V_H = \frac{IB}{nqt}$)**
+	
+	---
+	
+	#### 1. Significance of the Hall Effect
+	The Hall effect is a powerful tool for characterizing conductors and semiconductors because it directly determines:
+	
+	1. **Type of Semiconductor:** The **sign of the Hall coefficient ($R_H$)** identifies the majority charge carriers.
+	   - Negative $R_H$ $\implies$ **n-type** semiconductor (electrons dominate).
+	   - Positive $R_H$ $\implies$ **p-type** semiconductor (holes dominate).
+	2. **Carrier Concentration ($n$ or $p$):** From the magnitude of $R_H$, the density of charge carriers can be calculated using:
+	   $$n = \frac{1}{q |R_H|}$$
+	3. **Carrier Mobility ($\mu$):** Combining the Hall coefficient ($R_H$) with electrical conductivity ($\sigma$) gives the drift mobility:
+	   $$\mu = \sigma |R_H|$$
+	4. **Electrical Conductivity ($\sigma$) & Resistivity ($\rho$):** Along with carrier density and mobility, it helps verify the overall conducting behavior and doping level of the material.
+	
+	---
+	
+	#### 2. Diagram of the Hall Effect Setup
+	
+	<svg width="460" height="225" viewBox="0 0 460 225" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="225" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Axes reference -->
+	  <line x1="35" y1="185" x2="75" y2="185" stroke="#a6adc8" stroke-width="1.5"/>
+	  <polygon points="73,182 80,185 73,188" fill="#a6adc8"/>
+	  <text x="83" y="189" fill="#a6adc8" font-size="11" font-family="sans-serif">x (I)</text>
+	
+	  <line x1="35" y1="185" x2="35" y2="145" stroke="#a6adc8" stroke-width="1.5"/>
+	  <polygon points="32,147 35,140 38,147" fill="#a6adc8"/>
+	  <text x="27" y="135" fill="#a6adc8" font-size="11" font-family="sans-serif">z (B)</text>
+	
+	  <line x1="35" y1="185" x2="18" y2="200" stroke="#a6adc8" stroke-width="1.5"/>
+	  <text x="6" y="210" fill="#a6adc8" font-size="11" font-family="sans-serif">y</text>
+	
+	  <!-- Magnetic Field Arrows (B along +z) -->
+	  <line x1="180" y1="30" x2="180" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="176,35 180,27 184,35" fill="#89b4fa"/>
+	  <line x1="230" y1="30" x2="230" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="226,35 230,27 234,35" fill="#89b4fa"/>
+	  <line x1="280" y1="30" x2="280" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="276,35 280,27 284,35" fill="#89b4fa"/>
+	  <text x="295" y="45" fill="#89b4fa" font-size="13" font-weight="bold" font-family="sans-serif">Magnetic Field (B)</text>
+	
+	  <!-- 3D Slab -->
+	  <polygon points="130,80 330,80 365,115 165,115" fill="#45475a" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <rect x="165" y="115" width="200" height="45" fill="#313244" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <polygon points="130,80 165,115 165,160 130,125" fill="#585b70" stroke="#cdd6f4" stroke-width="1.5"/>
+	
+	  <!-- Current I -->
+	  <line x1="85" y1="115" x2="138" y2="115" stroke="#f9e2af" stroke-width="2.5"/>
+	  <polygon points="134,110 144,115 134,120" fill="#f9e2af"/>
+	  <text x="72" y="110" fill="#f9e2af" font-size="13" font-weight="bold" font-family="sans-serif">I</text>
+	
+	  <line x1="365" y1="138" x2="415" y2="138" stroke="#f9e2af" stroke-width="2.5"/>
+	  <polygon points="411,133 421,138 411,143" fill="#f9e2af"/>
+	  <text x="425" y="142" fill="#f9e2af" font-size="13" font-weight="bold" font-family="sans-serif">I</text>
+	
+	  <!-- Charge Accumulation -->
+	  <text x="200" y="143" fill="#f38ba8" font-size="15" font-weight="bold" font-family="sans-serif">-   -   -   -   -</text>
+	  <text x="195" y="96" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+   +   +   +   +</text>
+	
+	  <!-- Dimensions w (width) and t (thickness) -->
+	  <text x="372" y="142" fill="#cdd6f4" font-size="11" font-family="sans-serif">t</text>
+	  <text x="128" y="102" fill="#cdd6f4" font-size="11" font-family="sans-serif">w</text>
+	
+	  <!-- Hall Voltage V_H -->
+	  <line x1="265" y1="80" x2="265" y2="62" stroke="#fab387" stroke-width="1.5"/>
+	  <line x1="265" y1="160" x2="265" y2="188" stroke="#fab387" stroke-width="1.5"/>
+	  <line x1="265" y1="188" x2="360" y2="188" stroke="#fab387" stroke-width="1.5"/>
+	  <text x="278" y="206" fill="#fab387" font-size="12" font-weight="bold" font-family="sans-serif">Hall Voltage (V_H)</text>
+	</svg>
+	
+	---
+	
+	#### 3. Deduction of the Expression for Hall Voltage ($V_H$)
+	
+	Consider a rectangular conducting (or semiconducting) slab of **width $w$** (along the $y$-axis) and **thickness $t$** (along the $z$-axis):
+	- An electric current $I$ flows along the **$x$-axis** due to charge carriers of charge $q$, concentration $n$, and drift velocity $v_d$.
+	- A uniform magnetic field $B$ is applied perpendicularly along the **$z$-axis**.
+	
+	##### Step 1: Magnetic Force on Charge Carriers
+	Because the charge carriers move perpendicular to the magnetic field, each carrier experiences a magnetic Lorentz force along the $y$-axis:
+	
+	$$F_B = q v_d B$$
+	
+	This force deflects the charge carriers toward one side face of the slab, causing opposite charges to accumulate on the two parallel faces (along the $y$-direction).
+	
+	##### Step 2: Electric Force Due to Hall Field
+	The separation of charges sets up a transverse electric field across the width $w$, called the **Hall field ($E_H$)**. It exerts an opposing electrostatic force on each charge carrier:
+	
+	$$F_E = q E_H$$
+	
+	##### Step 3: Dynamic Equilibrium Condition
+	As charge accumulation continues, $E_H$ increases until the electrostatic force exactly balances the magnetic force. At steady state (no further transverse deflection):
+	
+	$$F_E = F_B$$
+	
+	$$q E_H = q v_d B$$
+	
+	$$E_H = v_d B \qquad \text{--- (1)}$$
+	
+	##### Step 4: Expressing Drift Velocity in Terms of Current Density
+	The current density ($J$) along the $x$-axis is related to the drift velocity ($v_d$) by:
+	
+	$$J = n q v_d \implies v_d = \frac{J}{n q}$$
+	
+	Substituting $v_d$ into equation (1):
+	
+	$$E_H = \frac{J B}{n q} \qquad \text{--- (2)}$$
+	
+	##### Step 5: Obtaining Hall Voltage ($V_H$)
+	Since the Hall field is uniform across the width $w$ of the slab, the **Hall voltage ($V_H$)** is:
+	
+	$$V_H = E_H \cdot w$$
+	
+	Substituting $E_H$ from equation (2):
+	
+	$$V_H = \frac{J B w}{n q}$$
+	
+	The cross-sectional area perpendicular to the current $I$ is $A = w t$, so the current density is $J = \frac{I}{A} = \frac{I}{w t}$. Substituting $J$ gives:
+	
+	$$V_H = \frac{I}{w t} \cdot \frac{B w}{n q}$$
+	
+	Canceling $w$ from the numerator and denominator yields the expression for **Hall voltage**:
+	
+	$$\boxed{V_H = \frac{I B}{n q t}}$$
+	
+	*(In terms of the Hall coefficient $R_H = \frac{1}{nq}$, this can also be written as $V_H = \frac{R_H I B}{t}$.)*
+
+[^21]: ### [Y23, Q6b, M2] Deduce the expression for drift current in intrinsic semiconductor solid.
+	
+	> [!tip] Memorization Flow
+	> **Two Carriers ($e^-$ & $h^+$)** → **Diagram** → **Electron Drift Current Density ($J_n$)** → **Hole Drift Current Density ($J_p$)** → **Total Drift Current Density ($J = J_n + J_p$)** → **Intrinsic Condition ($n = p = n_i$)** → **Total Drift Current ($I = J A$)**
+	
+	---
+	
+	#### 1. Basic Concept
+	In an **intrinsic (pure) semiconductor**, electrical conduction occurs due to **two types of charge carriers**: free **electrons** in the conduction band and **holes** in the valence band.
+	- When an external **electric field ($E$)** is applied, electrons drift in the direction **opposite** to $E$, while holes drift **along** the direction of $E$.
+	- Because both carry opposite charges moving in opposite directions, their **conventional currents add up** in the same direction.
+	
+	<svg width="460" height="175" viewBox="0 0 460 175" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="175" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Electric Field E -->
+	  <line x1="120" y1="28" x2="340" y2="28" stroke="#f9e2af" stroke-width="2"/>
+	  <polygon points="336,24 346,28 336,32" fill="#f9e2af"/>
+	  <text x="188" y="20" fill="#f9e2af" font-size="12" font-weight="bold" font-family="sans-serif">Electric Field (E)</text>
+	
+	  <!-- Semiconductor Block -->
+	  <rect x="45" y="45" width="370" height="90" fill="#313244" stroke="#cdd6f4" stroke-width="1.5" rx="6"/>
+	
+	  <!-- Electron drifting left -->
+	  <circle cx="290" cy="75" r="9" fill="#89b4fa"/>
+	  <text x="286" y="79" fill="#1e1e2e" font-size="12" font-weight="bold" font-family="sans-serif">-</text>
+	  <line x1="276" y1="75" x2="180" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="184,71 174,75 184,79" fill="#89b4fa"/>
+	  <text x="115" y="79" fill="#89b4fa" font-size="11" font-weight="bold" font-family="sans-serif">v_e (e⁻)</text>
+	
+	  <!-- Hole drifting right -->
+	  <circle cx="170" cy="110" r="9" fill="#f38ba8"/>
+	  <text x="166" y="114" fill="#1e1e2e" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	  <line x1="184" y1="110" x2="280" y2="110" stroke="#f38ba8" stroke-width="2"/>
+	  <polygon points="276,106 286,110 276,114" fill="#f38ba8"/>
+	  <text x="295" y="114" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">v_h (h⁺)</text>
+	
+	  <!-- Net Current Direction -->
+	  <line x1="160" y1="156" x2="300" y2="156" stroke="#a6e3a1" stroke-width="2"/>
+	  <polygon points="296,152 306,156 296,160" fill="#a6e3a1"/>
+	  <text x="165" y="169" fill="#a6e3a1" font-size="11" font-weight="bold" font-family="sans-serif">Total Current (I = I_n + I_p)</text>
+	</svg>
+	
+	---
+	
+	#### 2. Step-by-Step Derivation
+	
+	Let an electric field $E$ be applied across an intrinsic semiconductor of cross-sectional area $A$, where:
+	- $n, p$ = concentrations of free electrons and holes, respectively
+	- $v_e, v_h$ = drift velocities of electrons and holes
+	- $\mu_e, \mu_h$ = drift mobilities of electrons and holes
+	- $e$ = magnitude of electronic charge
+	
+	##### Step 1: Drift Current Density Due to Electrons ($J_n$)
+	The drift velocity of electrons is $v_e = \mu_e E$. Therefore, the electron drift current density is:
+	
+	$$J_n = n e v_e = n e \mu_e E \qquad \text{--- (1)}$$
+	
+	##### Step 2: Drift Current Density Due to Holes ($J_p$)
+	The drift velocity of holes is $v_h = \mu_h E$. Therefore, the hole drift current density is:
+	
+	$$J_p = p e v_h = p e \mu_h E \qquad \text{--- (2)}$$
+	
+	##### Step 3: Total Drift Current Density ($J$)
+	Since both conventional current components flow in the same direction (along $E$), the total drift current density is their sum:
+	
+	$$J = J_n + J_p = e (n \mu_e + p \mu_h) E \qquad \text{--- (3)}$$
+	
+	##### Step 4: Applying the Intrinsic Semiconductor Condition
+	In an **intrinsic semiconductor**, electrons and holes are generated in equal pairs, so their concentrations are equal to the **intrinsic carrier concentration ($n_i$)**:
+	
+	$$n = p = n_i$$
+	
+	Substituting this into equation (3) gives:
+	
+	$$J = n_i e (\mu_e + \mu_h) E \qquad \text{--- (4)}$$
+	
+	*(Comparing with Ohm's law $J = \sigma_i E$, the intrinsic conductivity is $\sigma_i = n_i e (\mu_e + \mu_h)$.)*
+	
+	##### Step 5: Total Drift Current ($I$)
+	For a semiconductor bar of cross-sectional area $A$, the total **drift current ($I$)** is:
+	
+	$$I = J \cdot A = n_i e A (\mu_e + \mu_h) E$$
+	
+	$$\boxed{I = \sigma_i A E = n_i e A (\mu_e + \mu_h) E}$$
