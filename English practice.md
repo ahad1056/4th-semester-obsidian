@@ -37,7 +37,7 @@
 - [x] Write one sentence using **challenge**:  ==🟢I challenge my self to improve my English within 3 month==. ✅ 2026-12-24
 - [x] Write one sentence using **lesson**: ==🟢I took a short lesson in the morning for improving my English== . ✅ 2026-12-24
 - [x] Write one sentence using **hundred pounds**: ==🟢Paula spent hundred pounds in Edinburgh  .== ✅ 2026-12-24
-<!--SR:!2000-01-01,1,250!2000-01-01,1,250!2000-01-01,1,250!2026-12-29,4,270-->
+<!--SR:!2000-01-01,1,250!2000-01-01,1,250!2026-12-30,4,270!2026-12-29,4,270-->
 
 
 # 2nd Lesson — 25-12-26 (SDG Report 2026)
@@ -209,6 +209,7 @@ Write **1 real sentence** each using these words:
 - **Synonym (`critical`):** Clean energy is a **critical** issue for developing nations.
 - **Antonym (`optional`):** Regular exercise is not **optional** if you want to stay healthy.
 - **Speak (15s):** *What is one urgent task you need to finish this week?*
+<!--SR:!2026-12-27,1,230-->
 
 **surged** (Meaning, Synonym, Antonym & Speak)
 ?
@@ -219,7 +220,7 @@ Write **1 real sentence** each using these words:
 - **Synonym (`skyrocketed`):** Solar panel demand **skyrocketed** after prices dropped.
 - **Antonym (`declined`):** Aid funding **declined** sharply in 2025.
 - **Speak (15s):** *Describe one tech trend that has surged in Bangladesh recently.*
-<!--SR:!2026-12-26,1,230-->
+<!--SR:!2026-12-27,1,210-->
 
 **stagnant** (Meaning, Synonym, Antonym & Speak)
 ?
@@ -261,3 +262,4 @@ Write **1 real sentence** each using these words:
 - **Synonym (`firm`):** You need to be **firm** about your daily study schedule.
 - **Antonym (`hesitant`):** I used to be **hesitant** when speaking English.
 - **Speak (15s):** *Tell me about one decisive choice you made in university life.*
+<!--SR:!2026-12-27,1,230-->

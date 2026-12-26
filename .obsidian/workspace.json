@@ -16,8 +16,19 @@
               "icon": "lucide-file",
               "title": "New tab"
             }
+          },
+          {
+            "id": "631464946a917a17",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -208,7 +219,7 @@
       "obsidian-spaced-repetition:Review flashcards": false
     }
   },
-  "active": "b23478b04f7a360b",
+  "active": "631464946a917a17",
   "lastOpenFiles": [
     "Lab 2.md",
     "Lab 4.md",
