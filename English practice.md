@@ -410,6 +410,7 @@ Write **1 real sentence** each using these words:
 - **Synonym (`countless`):** **Countless** students use free online courses.
 - **Antonym (`dozens`):** Only a few **dozens** of seats were available.
 - **Speak (15s):** *Why do apps with millions of users still need constant updates?*
+<!--SR:!2026-12-29,3,250-->
 
 **headwinds** (Meaning, Synonym, Antonym & Speak)
 ?

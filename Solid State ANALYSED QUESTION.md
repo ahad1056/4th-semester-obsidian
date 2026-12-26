@@ -174,7 +174,7 @@
 - `[Y24,Q1b,M2]` At absolute zero temperature, how does the Fermi-Dirac distribution function describe the occupation of energy states? Provide a concise explanation.
 - `[Y24,Q5a,M2]` What are the assumptions of free electron theory of Drude-Lorentz?
 - `[Y24,Q5b,M3.5]` On the basis of free electron theory derive an expression for the electrical conductivity of metals.
-- `[Y24,Q5c,M3.5]` What is meant by Fermi energy level? Show that the Fermi energy level at any temperature is given by...
+- `[Y24,Q5c,M3.5]` What is meant by Fermi energy level? Show that the Fermi energy level at any temperature is given by...[^15]
 - `[Y24,Q6a,M2]` What is the Hall effect? Discuss its significance in the characterization of semiconductor materials. [^14]
 - `[Y24,Q6b,M2]` Define thermionic emission. Explain the role of temperature and work function in this process. [^13]
 
@@ -829,3 +829,126 @@
 	3. **Carrier Mobility ($\mu$):** Combining the Hall coefficient ($R_H$) with electrical conductivity ($\sigma$) gives the drift mobility:
 	   $$\mu = \sigma |R_H|$$
 	4. **Electrical Conductivity ($\sigma$) & Resistivity ($\rho$):** Along with carrier density and mobility, it helps verify the overall conducting behavior and purity (doping level) of the semiconductor sample.
+
+
+
+
+[^15]: ### [Y24, Q5c, M3.5] What is meant by Fermi energy level? Show that the Fermi energy level at any temperature is given by:
+	$$E_F(T) = E_F(0)\left[1 - \frac{\pi^2}{12}\left(\frac{k_B T}{E_F(0)}\right)^2\right]$$
+	
+	> [!tip] Memorization Flow
+	> **Definition (1 sentence)** → **Graph ($T=0$ vs $T>0$)** → **Number Density $n = \int g(E)f(E)\,dE$** → **Evaluate at $T=0$** → **Sommerfeld Expansion at $T>0$** → **Equate $n$ → Cancel $C$ → Binomial Expansion**
+	
+	---
+	
+	#### 1. Definition of Fermi Energy Level
+	The **Fermi energy level ($E_F$)** is the **highest energy state** occupied by electrons in a solid at **absolute zero temperature ($T = 0\text{ K}$)**.
+	
+	- At any finite temperature ($T > 0\text{ K}$), it is defined as the energy level at which the **probability of occupation** by an electron is exactly **$50\%$** (i.e., $f(E_F) = \frac{1}{2}$).
+	
+	<svg width="460" height="215" viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="215" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Axes -->
+	  <line x1="65" y1="180" x2="425" y2="180" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <line x1="65" y1="180" x2="65" y2="25" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="380" y="198" fill="#cdd6f4" font-size="12" font-family="sans-serif">Energy (E)</text>
+	  <text x="20" y="38" fill="#cdd6f4" font-size="12" font-family="sans-serif">f(E)</text>
+	
+	  <!-- Y-axis ticks -->
+	  <text x="40" y="54" fill="#a6adc8" font-size="11" font-family="sans-serif">1.0</text>
+	  <line x1="60" y1="50" x2="65" y2="50" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="40" y="119" fill="#a6adc8" font-size="11" font-family="sans-serif">0.5</text>
+	  <line x1="60" y1="115" x2="245" y2="115" stroke="#6c7086" stroke-width="1" stroke-dasharray="4,4"/>
+	  <text x="48" y="184" fill="#a6adc8" font-size="11" font-family="sans-serif">0</text>
+	
+	  <!-- E_F vertical line -->
+	  <line x1="245" y1="115" x2="245" y2="180" stroke="#6c7086" stroke-width="1" stroke-dasharray="4,4"/>
+	  <text x="236" y="198" fill="#f9e2af" font-size="12" font-weight="bold" font-family="sans-serif">E_F</text>
+	
+	  <!-- T = 0 K Step Function -->
+	  <polyline points="65,50 245,50 245,180 410,180" fill="none" stroke="#89b4fa" stroke-width="2.5"/>
+	  <text x="95" y="40" fill="#89b4fa" font-size="11" font-weight="bold" font-family="sans-serif">T = 0 K</text>
+	
+	  <!-- T > 0 K Smooth Curve -->
+	  <path d="M 65 50 L 165 50 C 215 50, 225 115, 245 115 C 265 115, 275 180, 325 180 L 410 180" fill="none" stroke="#f38ba8" stroke-width="2.5"/>
+	  <text x="275" y="102" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">T &gt; 0 K</text>
+	
+	  <!-- Crossover Dot at (E_F, 0.5) -->
+	  <circle cx="245" cy="115" r="4" fill="#f9e2af"/>
+	</svg>
+	
+	---
+	
+	#### 2. Derivation of Fermi Energy at Any Temperature $T$
+	
+	##### Step 1: Total Electron Concentration
+	The number of free electrons per unit volume ($n$) is given by:
+	
+	$$n = \int_0^\infty g(E)\, f(E)\, dE$$
+	
+	Where:
+	- **Density of states:** $g(E) = C E^{1/2}$, with constant $C = \frac{1}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}$
+	- **Fermi–Dirac distribution function:** $f(E) = \frac{1}{e^{(E - E_F)/(k_B T)} + 1}$
+	
+	---
+	
+	##### Step 2: Case 1 — At Absolute Zero ($T = 0\text{ K}$)
+	At $T = 0\text{ K}$, $f(E) = 1$ for $E < E_F(0)$ and $f(E) = 0$ for $E > E_F(0)$. Therefore:
+	
+	$$n = \int_0^{E_F(0)} C E^{1/2}\, dE = \frac{2}{3} C \left[E_F(0)\right]^{3/2} \qquad \text{--- (1)}$$
+	
+	---
+	
+	##### Step 3: Case 2 — At Any Finite Temperature ($T > 0\text{ K}$)
+	For metals, $k_B T \ll E_F$. Using the **Sommerfeld expansion** to evaluate the Fermi–Dirac integral:
+	
+	$$\int_0^\infty g(E)\, f(E)\, dE \approx \int_0^{E_F} g(E)\, dE + \frac{\pi^2}{6}(k_B T)^2 g'(E_F)$$
+	
+	Here:
+	- $\displaystyle \int_0^{E_F} C E^{1/2}\, dE = \frac{2}{3} C E_F^{3/2}$
+	- $\displaystyle g'(E) = \frac{d}{dE}\left(C E^{1/2}\right) = \frac{1}{2} C E^{-1/2} \implies g'(E_F) = \frac{1}{2} C E_F^{-1/2}$
+	
+	Substituting these into the integral gives:
+	
+	$$n = \frac{2}{3} C E_F^{3/2} + \frac{\pi^2}{6}(k_B T)^2 \left(\frac{1}{2} C E_F^{-1/2}\right)$$
+	
+	$$n = \frac{2}{3} C E_F^{3/2} + \frac{\pi^2}{12} C (k_B T)^2 E_F^{-1/2} \qquad \text{--- (2)}$$
+	
+	---
+	
+	##### Step 4: Equating Equations (1) and (2)
+	Since the total electron concentration $n$ is independent of temperature:
+	
+	$$\frac{2}{3} C \left[E_F(0)\right]^{3/2} = \frac{2}{3} C E_F^{3/2} + \frac{\pi^2}{12} C (k_B T)^2 E_F^{-1/2}$$
+	
+	Dividing both sides by $\frac{2}{3} C$:
+	
+	$$\left[E_F(0)\right]^{3/2} = E_F^{3/2} + \frac{\pi^2}{8} (k_B T)^2 E_F^{-1/2}$$
+	
+	Rearranging for $E_F^{3/2}$:
+	
+	$$E_F^{3/2} = \left[E_F(0)\right]^{3/2} - \frac{\pi^2}{8} (k_B T)^2 E_F^{-1/2}$$
+	
+	Factoring out $\left[E_F(0)\right]^{3/2}$:
+	
+	$$E_F^{3/2} = \left[E_F(0)\right]^{3/2}\left[1 - \frac{\pi^2}{8} \frac{(k_B T)^2}{E_F^{1/2}\left[E_F(0)\right]^{3/2}}\right]$$
+	
+	---
+	
+	##### Step 5: Approximation & Binomial Expansion
+	Since the temperature correction is very small ($k_B T \ll E_F(0)$), we substitute $E_F \approx E_F(0)$ inside the small second term:
+	
+	$$E_F^{3/2} \approx \left[E_F(0)\right]^{3/2}\left[1 - \frac{\pi^2}{8}\left(\frac{k_B T}{E_F(0)}\right)^2\right]$$
+	
+	Raising both sides to the power $\frac{2}{3}$:
+	
+	$$E_F(T) = E_F(0)\left[1 - \frac{\pi^2}{8}\left(\frac{k_B T}{E_F(0)}\right)^2\right]^{2/3}$$
+	
+	Applying the binomial approximation $(1 - x)^n \approx 1 - nx$ for $x \ll 1$:
+	
+	$$E_F(T) = E_F(0)\left[1 - \frac{2}{3}\cdot\frac{\pi^2}{8}\left(\frac{k_B T}{E_F(0)}\right)^2\right]$$
+	
+	$$\boxed{E_F(T) = E_F(0)\left[1 - \frac{\pi^2}{12}\left(\frac{k_B T}{E_F(0)}\right)^2\right]}$$
+	
+	*(Proved)*
