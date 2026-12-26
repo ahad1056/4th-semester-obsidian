@@ -37,7 +37,7 @@
 - [x] Write one sentence using **challenge**:  ==🟢I challenge my self to improve my English within 3 month==. ✅ 2026-12-24
 - [x] Write one sentence using **lesson**: ==🟢I took a short lesson in the morning for improving my English== . ✅ 2026-12-24
 - [x] Write one sentence using **hundred pounds**: ==🟢Paula spent hundred pounds in Edinburgh  .== ✅ 2026-12-24
-<!--SR:!2000-01-01,1,250!2000-01-01,1,250!2026-12-30,4,270!2026-12-29,4,270-->
+<!--SR:!2026-12-30,4,270!2026-12-30,4,270!2026-12-30,4,270!2026-12-29,4,270-->
 
 
 # 2nd Lesson — 25-12-26 (SDG Report 2026)
@@ -242,6 +242,7 @@ Write **1 real sentence** each using these words:
 - **Synonym (`obtain`):** Students can **obtain** free resources online.
 - **Antonym (`send`):** Make sure to **send** the email before midnight.
 - **Speak (15s):** *What kind of feedback helps you improve the fastest?*
+<!--SR:!2026-12-27,1,230-->
 
 **sustainable** (Meaning, Synonym, Antonym & Speak)
 ?
@@ -252,6 +253,7 @@ Write **1 real sentence** each using these words:
 - **Synonym (`renewable`):** **Renewable** sources now power a third of global electricity.
 - **Antonym (`unsustainable`):** Burning coal forever is completely **unsustainable**.
 - **Speak (15s):** *Why is sustainable energy important for an EEE engineer?*
+<!--SR:!2026-12-27,1,230-->
 
 **decisive** (Meaning, Synonym, Antonym & Speak)
 ?
