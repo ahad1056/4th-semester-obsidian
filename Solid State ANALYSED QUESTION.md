@@ -163,10 +163,10 @@
 - `[Y21,Q8a,M2]` Why do metals have high electrical conductivity?
 - `[Y21,Q8b,M2]` Obtain an expression for effective mass of an electron in a metal.
 - `[Y22,Q4c,M3]` Describe the Fermi-Dirac distribution function for a particular quantum state at absolute zero temperature.
-- `[Y22,Q5a,M2]` Write a short note on Drude-Lorentz theory.
-- `[Y22,Q5c,M3]` Show the energy band diagram of a conductor solid. Deduce the expression for drift current in a good conductor.
-- `[Y23,Q5b,M2]` Explain the free electron theory of metals and its key assumptions.
-- `[Y23,Q5c,M3]` Derive an expression for the electrical conductivity of metals based on the Drude model.
+- `[Y22,Q5a,M2]` Write a short note on Drude-Lorentz theory.[^25]
+- `[Y22,Q5c,M3]` Show the energy band diagram of a conductor solid. Deduce the expression for drift current in a good conductor.[^24]
+- `[Y23,Q5b,M2]` Explain the free electron theory of metals and its key assumptions.[^23]
+- `[Y23,Q5c,M3]` Derive an expression for the electrical conductivity of metals based on the Drude model.[^22]
 - `[Y23,Q5d,M2]` What is Fermi energy? Show that the Fermi energy at absolute zero is given by: 𝐸𝐹 = (ℏ²/2𝑚) (3𝜋²𝑛)²/³
 - `[Y23,Q6b,M2]` Deduce the expression for drift current in intrinsic semiconductor solid. [^21]
 - `[Y23,Q6c,M3]` What is the significance of Hall effect? Deduce the expression for Hall voltage.[^20]
@@ -1440,3 +1440,197 @@
 	$$I = J \cdot A = n_i e A (\mu_e + \mu_h) E$$
 	
 	$$\boxed{I = \sigma_i A E = n_i e A (\mu_e + \mu_h) E}$$
+
+[^22]: 
+
+[^23]: ### [Y23, Q5b, M2] Explain the free electron theory of metals and its key assumptions.
+	
+	> [!tip] Memorization Flow
+	> **Core Idea (Valence $e^-$ = Electron Gas)** → **Visual (Ion Cores + Free Electrons)** → **5–6 Key Assumptions (same wording as Y24 Q5a)** → **One-line Significance**
+	
+	#### 1. Overview of the Free Electron Theory
+	The **free electron theory of metals** (originally proposed by **Drude** and refined by **Lorentz**) explains the electrical and thermal properties of metals by treating the **valence electrons** as a cloud of free particles moving throughout the metal lattice, similar to molecules of an ideal gas inside a container.
+	
+	<svg width="460" height="150" viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="150" fill="#1e1e2e" rx="8"/>
+	  <!-- Metal Lattice Box -->
+	  <rect x="45" y="25" width="370" height="95" fill="#313244" stroke="#cdd6f4" stroke-width="1.5" rx="6"/>
+	  <!-- Positive Ion Cores -->
+	  <circle cx="105" cy="55" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="100" y="60" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="195" cy="55" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="190" y="60" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="285" cy="55" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="280" y="60" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="365" cy="55" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="360" y="60" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	
+	  <circle cx="105" cy="95" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="100" y="100" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="195" cy="95" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="190" y="100" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="285" cy="95" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="280" y="100" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="365" cy="95" r="10" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="360" y="100" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+	
+	  <!-- Free Electrons moving randomly -->
+	  <circle cx="150" cy="48" r="4" fill="#89b4fa"/>
+	  <line x1="150" y1="48" x2="170" y2="38" stroke="#89b4fa" stroke-width="1.2"/>
+	  <circle cx="240" cy="78" r="4" fill="#89b4fa"/>
+	  <line x1="240" y1="78" x2="225" y2="62" stroke="#89b4fa" stroke-width="1.2"/>
+	  <circle cx="325" cy="45" r="4" fill="#89b4fa"/>
+	  <line x1="325" y1="45" x2="345" y2="60" stroke="#89b4fa" stroke-width="1.2"/>
+	  <circle cx="145" cy="90" r="4" fill="#89b4fa"/>
+	  <line x1="145" y1="90" x2="165" y2="105" stroke="#89b4fa" stroke-width="1.2"/>
+	  <circle cx="330" cy="98" r="4" fill="#89b4fa"/>
+	  <line x1="330" y1="98" x2="310" y2="85" stroke="#89b4fa" stroke-width="1.2"/>
+	
+	  <!-- Legend -->
+	  <circle cx="115" cy="136" r="5" fill="#585b70" stroke="#a6e3a1" stroke-width="1.2"/>
+	  <text x="126" y="140" fill="#cdd6f4" font-size="11" font-family="sans-serif">Fixed Positive Ion Core</text>
+	  <circle cx="285" cy="136" r="4" fill="#89b4fa"/>
+	  <text x="295" y="140" fill="#cdd6f4" font-size="11" font-family="sans-serif">Free Electron (Gas)</text>
+	</svg>
+	
+	---
+	
+	#### 2. Key Assumptions
+	1. **Free Electron Gas:** The **valence electrons** of metal atoms detach easily from their parent atoms and move freely and randomly throughout the entire volume of the metal, behaving like molecules of an ideal gas (**electron gas**).
+	2. **Elastic Collisions:** The free electrons move in straight lines between collisions and frequently collide with the fixed **positive ion cores**. These collisions are **perfectly elastic**, so kinetic energy is conserved and electrons lose memory of their previous velocity after each collision.
+	3. **Neglected Mutual Interactions:** Both the electrostatic repulsion between free electrons (**electron–electron interaction**) and the attractive force between electrons and positive ions (**electron–ion interaction**) are neglected between collisions.
+	4. **Uniform (Constant) Potential:** The potential energy inside the metal is assumed to be **constant** (usually zero) everywhere, while a high potential barrier at the surface prevents electrons from escaping at room temperature.
+	5. **Maxwell–Boltzmann Statistics:** The free electrons obey classical **Maxwell–Boltzmann (M–B) statistics**, with average thermal kinetic energy:
+	   $$\frac{1}{2} m \bar{c}^2 = \frac{3}{2} k_B T$$
+	6. **Relaxation Time ($\tau$) & Drift Velocity:** Without an external electric field, random motion gives **zero average velocity** ($\langle \vec{u} \rangle = 0$). Under an electric field $\vec{E}$, electrons acquire a small net **drift velocity ($\vec{v}_d$)** with a constant average time between successive collisions called the **relaxation time ($\tau$)**.
+	
+	---
+	
+	#### 3. Significance
+	This theory successfully explains **Ohm's law**, high **electrical and thermal conductivity** of metals, and the **Wiedemann–Franz law** (constant ratio of thermal to electrical conductivity at a given temperature).
+
+[^24]: ### [Y22, Q5c, M3] Show the energy band diagram of a conductor solid. Deduce the expression for drift current in a good conductor.
+	
+	> [!tip] Memorization Flow
+	> **Energy Band Diagram (Overlapping VB & CB, $E_g = 0$)** → **Explanation (Abundant Free Electrons)** → **Force & Acceleration ($F = -eE$)** → **Drift Velocity ($v_d = -\frac{e\tau}{m}E$)** → **Charge Crossing in $\Delta t$ ($\Delta Q = -n e A v_d \Delta t$)** → **Drift Current ($I = n e A v_d = \frac{n e^2 \tau A}{m} E$)**
+	
+	---
+	
+	#### 1. Energy Band Diagram of a Conductor (Metal)
+	In a **conductor (metal)**, the **valence band (VB)** and the **conduction band (CB)** **overlap** each other, so there is **no forbidden energy gap** ($E_g = 0\text{ eV}$).
+	
+	- Alternatively, in some metals (like alkali metals), the conduction band is **partially filled** with electrons.
+	- Because no energy is required to lift electrons into the conduction band, a very large number of free electrons are always available for conduction even at room temperature (and down to $0\text{ K}$).
+	
+	<svg width="460" height="210" viewBox="0 0 460 210" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="210" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Energy Axis -->
+	  <line x1="65" y1="185" x2="65" y2="25" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <polygon points="61,29 65,20 69,29" fill="#cdd6f4"/>
+	  <text x="15" y="40" fill="#cdd6f4" font-size="12" font-family="sans-serif">Energy</text>
+	  <text x="23" y="54" fill="#cdd6f4" font-size="12" font-family="sans-serif">(E)</text>
+	
+	  <!-- Conduction Band (CB) - Upper Box -->
+	  <rect x="125" y="40" width="220" height="80" fill="#89b4fa" fill-opacity="0.2" stroke="#89b4fa" stroke-width="1.8"/>
+	  <text x="165" y="65" fill="#89b4fa" font-size="12" font-weight="bold" font-family="sans-serif">Conduction Band (CB)</text>
+	  <text x="180" y="81" fill="#a6adc8" font-size="10" font-family="sans-serif">(Empty / Available States)</text>
+	
+	  <!-- Valence Band (VB) - Lower Box (Overlapping CB) -->
+	  <rect x="125" y="95" width="220" height="75" fill="#a6e3a1" fill-opacity="0.25" stroke="#a6e3a1" stroke-width="1.8"/>
+	  <text x="172" y="148" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">Valence Band (VB)</text>
+	  <text x="195" y="162" fill="#a6adc8" font-size="10" font-family="sans-serif">(Filled with Electrons)</text>
+	
+	  <!-- Overlapping Region Highlight -->
+	  <rect x="125" y="95" width="220" height="25" fill="#f9e2af" fill-opacity="0.28"/>
+	  <text x="162" y="112" fill="#f9e2af" font-size="11" font-weight="bold" font-family="sans-serif">Overlapping Region (E_g = 0)</text>
+	
+	  <!-- Fermi Level Line -->
+	  <line x1="105" y1="95" x2="360" y2="95" stroke="#f38ba8" stroke-width="2" stroke-dasharray="6,4"/>
+	  <text x="366" y="99" fill="#f38ba8" font-size="12" font-weight="bold" font-family="sans-serif">E_F</text>
+	
+	  <!-- E_g = 0 annotation -->
+	  <text x="178" y="195" fill="#cdd6f4" font-size="12" font-weight="bold" font-family="sans-serif">Conductor (Metal): No Band Gap</text>
+	</svg>
+	
+	---
+	
+	#### 2. Deduction of Drift Current in a Good Conductor
+	
+	Consider a good conductor (metal) of **cross-sectional area $A$** and **length $L$** containing **$n$ free electrons per unit volume**, each of mass $m$ and charge $-e$.
+	
+	##### Step 1: Force and Acceleration Under an Electric Field
+	When a uniform electric field $\vec{E}$ is applied across the conductor, each free electron experiences an electrostatic force:
+	
+	$$\vec{F} = -e\vec{E}$$
+	
+	By Newton's second law ($\vec{F} = m\vec{a}$), the acceleration $\vec{a}$ of each electron is:
+	
+	$$\vec{a} = \frac{\vec{F}}{m} = -\frac{e\vec{E}}{m} \qquad \text{--- (1)}$$
+	
+	##### Step 2: Drift Velocity ($v_d$)
+	In the absence of an electric field, the random thermal motion of electrons gives zero average velocity ($\langle \vec{u} \rangle = 0$). If $\tau$ is the **relaxation time** (average time between two successive collisions with lattice ions), the average **drift velocity** acquired under the field is:
+	
+	$$\vec{v}_d = \langle \vec{u} \rangle + \vec{a}\tau = -\frac{e\tau}{m}\vec{E} \qquad \text{--- (2)}$$
+	
+	*(The negative sign shows that electrons drift opposite to the direction of $\vec{E}$.)*
+	
+	##### Step 3: Total Charge Passing Through Cross-Section $A$
+	In a small time interval $\Delta t$, all free electrons within a cylindrical volume of length $v_d \Delta t$ and area $A$ will cross a given cross-section of the conductor:
+	
+	$$\text{Volume} = A v_d \Delta t$$
+	
+	$$\text{Number of electrons} = n A v_d \Delta t$$
+	
+	Since each electron carries charge of magnitude $e$, the total charge $\Delta Q$ crossing the area in time $\Delta t$ is:
+	
+	$$\Delta Q = n e A v_d \Delta t$$
+	
+	##### Step 4: Expression for Drift Current ($I$)
+	By definition, electric current is the rate of flow of charge ($I = \frac{\Delta Q}{\Delta t}$):
+	
+	$$I = \frac{n e A v_d \Delta t}{\Delta t} = n e A v_d \qquad \text{--- (3)}$$
+	
+	Substituting the magnitude of drift velocity $v_d = \frac{e\tau}{m} E$ from equation (2) into equation (3):
+	
+	$$I = n e A \left(\frac{e\tau}{m} E\right)$$
+	
+	$$\boxed{I = \frac{n e^2 \tau A}{m} E}$$
+	
+	*(In terms of electrical conductivity $\sigma = \frac{ne^2\tau}{m}$ or mobility $\mu = \frac{e\tau}{m}$, the drift current can also be written as $I = \sigma A E = n e \mu A E$.)*
+
+[^25]: ### [Y22, Q5a, M2] Write a short note on Drude-Lorentz theory.
+	
+	> [!tip] Memorization Flow
+	> **Introduction (Drude 1900 + Lorentz)** → **Core Concept (Free Electron Gas)** → **4 Key Assumptions (same as Q5a/Q5b)** → **Achievements (Ohm's Law, Conductivity, W–F Law)** → **Limitations (Specific Heat, Temp Dependence)**
+	
+	#### 1. Introduction
+	The **Drude–Lorentz theory** (or **classical free electron theory**) was originally proposed by **Paul Drude** in **1900** and later refined by **H. A. Lorentz**. It explains the electrical and thermal properties of metals by treating the **valence electrons** as a cloud of free particles moving throughout the metal lattice, analogous to molecules of an ideal gas inside a container.
+	
+	---
+	
+	#### 2. Key Assumptions
+	1. **Free Electron Gas:** The **valence electrons** detach easily from their parent atoms and move freely and randomly throughout the entire volume of the metal, behaving like molecules of an ideal gas (**electron gas**).
+	2. **Elastic Collisions:** Free electrons move in straight lines between collisions and frequently collide with the fixed **positive ion cores**. These collisions are **perfectly elastic**, and electrons lose memory of their previous velocity after each collision.
+	3. **Neglected Mutual Interactions:** Both the **electron–electron repulsion** and the **electron–ion attraction** are neglected between collisions.
+	4. **Constant Potential & M–B Statistics:** The potential energy inside the metal is assumed to be **constant**, and the free electrons obey classical **Maxwell–Boltzmann (M–B) statistics** with average kinetic energy $\frac{1}{2} m \bar{c}^2 = \frac{3}{2} k_B T$.
+	
+	---
+	
+	#### 3. Key Results & Achievements
+	Using the concept of **relaxation time ($\tau$)**, the theory gives:
+	
+	$$\sigma = \frac{n e^2 \tau}{m}$$
+	
+	It successfully explains:
+	- **Ohm's Law** ($J = \sigma E$).
+	- High **electrical and thermal conductivity** of metals.
+	- The **Wiedemann–Franz law**, which states that the ratio of thermal conductivity ($K$) to electrical conductivity ($\sigma$) is proportional to absolute temperature ($T$).
+	
+	---
+	
+	#### 4. Major Limitations
+	Despite its early success, the theory fails to explain:
+	- The **electronic specific heat** of metals (it predicts a much larger value than observed experimentally).
+	- The correct **temperature dependence** of electrical conductivity ($\sigma \propto T^{-1/2}$ predicted vs. $\sigma \propto T^{-1}$ observed).
+	- The exact value of **magnetic susceptibility** (paramagnetism) and the behavior of **semiconductors and insulators**.
