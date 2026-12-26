@@ -234,6 +234,43 @@
 - `[Y24,Q8d,M2]` What do you understand by the term MOS scaling? Explain how scaling influences threshold voltage and leakage currents.
 - 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 [^1]: ### [Y18 | Q1a | 2 Marks] Distinguish between primitive cell and non-primitive cell.
 	
 	A **unit cell** is the smallest repeating structural unit of a crystal lattice. Depending on the number and position of lattice points it contains, it is classified into two types:
