@@ -151,14 +151,14 @@
 ## ⚡ MODULE 3: Free Electron Theory & Band Theory of Solid
 
 ### 🔹 Free Electron Theory, Statistics & Conductivity
-- `[Y19,Q7a,M1.75]` Discuss about the outstanding properties of metals.
-- `[Y19,Q7b,M2]` Write a short note on Drude-Lorentz theory.
-- `[Y19,Q7c,M3.5]` Explain the quantum theory of free electron in a box.
-- `[Y19,Q7d,M1.5]` Discuss about degenerate and non-degenerate semiconductor.
-- `[Y20,Q7b,M3]` Write down the significance of Drude-Lorentz theory to explain the properties of metal.
-- `[Y20,Q7c,M3]` Explain the Sommerfeld's theory of electrical conductivity.
-- `[Y21,Q6a,M2]` What are the assumptions of free electron theory of Drude-Lorentz?
-- `[Y21,Q6b,M3.5]` On the basis of free electron theory derive an expression for the electrical conductivity of metals.
+- `[Y19,Q7a,M1.75]` Discuss about the outstanding properties of metals.[^37]
+- `[Y19,Q7b,M2]` Write a short note on Drude-Lorentz theory.[^36]
+- `[Y19,Q7c,M3.5]` Explain the quantum theory of free electron in a box.[^35]
+- `[Y19,Q7d,M1.5]` Discuss about degenerate and non-degenerate semiconductor. [^34]
+- `[Y20,Q7b,M3]` Write down the significance of Drude-Lorentz theory to explain the properties of metal. [^33]
+- `[Y20,Q7c,M3]` Explain the Sommerfeld's theory of electrical conductivity.[^32]
+- `[Y21,Q6a,M2]` What are the assumptions of free electron theory of Drude-Lorentz?[^31]
+- `[Y21,Q6b,M3.5]` On the basis of free electron theory derive an expression for the electrical conductivity of metals.[^30]
 - `[Y21,Q6c,M3.5]` What is meant by fermi energy level? Show that the fermi energy level at any temperature is given by: 𝐸𝐹 = 𝐸𝐹(0)[1 − (𝜋²/12) (𝑘𝑇/𝐸𝐹(0))²] [^29]
 - `[Y21,Q8a,M2]` Why do metals have high electrical conductivity?[^28]
 - `[Y21,Q8b,M2]` Obtain an expression for effective mass of an electron in a metal.[^27]
@@ -1939,3 +1939,510 @@
 	$$\boxed{E_F = E_F(0)\left[1 - \frac{\pi^2}{12}\left(\frac{kT}{E_F(0)}\right)^2\right]}$$
 	
 	*(Proved)*
+
+[^30]: ### [Y21, Q6b, M3.5] On the basis of free electron theory derive an expression for the electrical conductivity of metals.
+	
+	> [!tip] Memorization Flow
+	> **No-Field State ($\langle \vec{u} \rangle = 0$)** → **Apply $\vec{E}$ (Force $\vec{F} = -e\vec{E}$ & Acceleration $\vec{a}$)** → **Diagram** → **Drift Velocity ($\vec{v}_d = -\frac{e\tau}{m}\vec{E}$)** → **Current & Current Density ($\vec{J} = -ne\vec{v}_d$)** → **Substitute $\vec{v}_d$** → **Compare with Ohm's Law ($\vec{J} = \sigma \vec{E}$)** → **Final Result ($\sigma = \frac{ne^2\tau}{m}$)**
+	
+	---
+	
+	#### 1. Basic Concept (Free Electron Theory)
+	According to the **classical free electron theory (Drude–Lorentz model)**, a metal consists of a fixed lattice of positive ion cores immersed in a gas of free valence electrons.
+	- **Without an electric field ($\vec{E} = 0$):** Free electrons move randomly in all directions due to thermal energy and undergo frequent elastic collisions with the positive ion cores. Thus, their **average velocity is zero** ($\langle \vec{u} \rangle = 0$), and no net current flows.
+	- **With an electric field ($\vec{E} \neq 0$):** Every free electron experiences a constant electrostatic force in the direction opposite to $\vec{E}$ and acquires a small net average velocity called the **drift velocity ($\vec{v}_d$)**, producing an electric current.
+	
+	<svg width="460" height="190" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="190" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Electric Field E Arrow -->
+	  <line x1="120" y1="30" x2="340" y2="30" stroke="#f9e2af" stroke-width="2"/>
+	  <polygon points="336,26 346,30 336,34" fill="#f9e2af"/>
+	  <text x="190" y="21" fill="#f9e2af" font-size="12" font-weight="bold" font-family="sans-serif">Electric Field (E)</text>
+	
+	  <!-- Metal Conductor Box -->
+	  <rect x="40" y="50" width="380" height="95" fill="#313244" stroke="#cdd6f4" stroke-width="1.5" rx="6"/>
+	
+	  <!-- Positive Ion Cores -->
+	  <circle cx="100" cy="80" r="8" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="96" y="84" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="200" cy="118" r="8" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="196" y="122" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="300" cy="78" r="8" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="296" y="82" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	  <circle cx="370" cy="115" r="8" fill="#585b70" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="366" y="119" fill="#a6e3a1" font-size="12" font-weight="bold" font-family="sans-serif">+</text>
+	
+	  <!-- Zig-zag Electron Path -->
+	  <polyline points="385,90 308,82 260,125 207,112 150,70 108,84 65,105" fill="none" stroke="#89b4fa" stroke-width="2" stroke-dasharray="5,3"/>
+	  <circle cx="385" cy="90" r="5" fill="#f38ba8"/>
+	  <text x="380" y="79" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">e⁻</text>
+	  <polygon points="71,100 61,107 73,108" fill="#89b4fa"/>
+	
+	  <!-- Drift Velocity Arrow -->
+	  <line x1="290" y1="168" x2="170" y2="168" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="174,164 164,168 174,172" fill="#89b4fa"/>
+	  <text x="180" y="183" fill="#89b4fa" font-size="12" font-weight="bold" font-family="sans-serif">Drift Velocity (v_d)</text>
+	  <text x="305" y="169" fill="#f38ba8" font-size="11" font-family="sans-serif">F = -eE</text>
+	</svg>
+	
+	---
+	
+	#### 2. Step-by-Step Derivation
+	
+	##### Step 1: Force and Acceleration
+	When a uniform electric field $\vec{E}$ is applied to a metal, a free electron of charge $-e$ and mass $m$ experiences an electrostatic force:
+	
+	$$\vec{F} = -e\vec{E}$$
+	
+	By Newton's second law ($\vec{F} = m\vec{a}$), the acceleration imparted to the electron between collisions is:
+	
+	$$\vec{a} = \frac{\vec{F}}{m} = -\frac{e\vec{E}}{m} \qquad \text{--- (1)}$$
+	
+	---
+	
+	##### Step 2: Expression for Drift Velocity ($\vec{v}_d$)
+	Suppose the $i$-th electron leaves a collision with a random thermal velocity $\vec{u}_i$. If $\tau_i$ is the time elapsed before its next collision, its velocity just before the next collision is:
+	
+	$$\vec{v}_i = \vec{u}_i + \vec{a}\tau_i$$
+	
+	Taking the average over all free electrons in the metal gives the **drift velocity ($\vec{v}_d$)**:
+	
+	$$\vec{v}_d = \langle \vec{v}_i \rangle = \langle \vec{u}_i \rangle + \vec{a}\langle \tau_i \rangle$$
+	
+	- Because the thermal motion is completely random, $\langle \vec{u}_i \rangle = 0$.
+	- The average time between two successive collisions is the **relaxation time** ($\tau = \langle \tau_i \rangle$).
+	
+	Substituting $\vec{a}$ from equation (1):
+	
+	$$\vec{v}_d = \vec{a}\tau = -\frac{e\tau}{m}\vec{E} \qquad \text{--- (2)}$$
+	
+	*(The negative sign shows that the electrons drift in the direction opposite to $\vec{E}$.)*
+	
+	---
+	
+	##### Step 3: Current ($I$) and Current Density ($\vec{J}$)
+	Let $n$ be the number of free electrons per unit volume (**electron density**) in a conductor of cross-sectional area $A$. In a small time interval $\Delta t$, all electrons within a cylindrical volume $A v_d \Delta t$ cross a given cross-section.
+	
+	- Total number of electrons crossing in time $\Delta t$ = $n A v_d \Delta t$
+	- Total charge crossing in time $\Delta t$ = $\Delta Q = -n e A v_d \Delta t$
+	
+	The electric current is:
+	
+	$$I = \frac{\Delta Q}{\Delta t} = -n e A v_d$$
+	
+	Therefore, the **current density** ($\vec{J} = \frac{I}{A}$ in vector form) is:
+	
+	$$\vec{J} = -n e \vec{v}_d \qquad \text{--- (3)}$$
+	
+	---
+	
+	##### Step 4: Electrical Conductivity ($\sigma$)
+	Substituting $\vec{v}_d$ from equation (2) into equation (3):
+	
+	$$\vec{J} = -n e \left(-\frac{e\tau}{m}\vec{E}\right)$$
+	
+	$$\vec{J} = \frac{n e^2 \tau}{m}\vec{E} \qquad \text{--- (4)}$$
+	
+	According to the microscopic form of **Ohm's law**:
+	
+	$$\vec{J} = \sigma \vec{E} \qquad \text{--- (5)}$$
+	
+	Comparing equations (4) and (5), the **electrical conductivity ($\sigma$)** of a metal is:
+	
+	$$\boxed{\sigma = \frac{n e^2 \tau}{m}}$$
+	
+	*(In terms of electron mobility $\mu = \frac{e\tau}{m}$, this is written as $\sigma = n e \mu$, and in terms of mean free path $\lambda = \bar{c}\tau$, as $\sigma = \frac{ne^2\lambda}{m\bar{c}}$.)*
+
+[^31]: ### [Y21, Q6a, M2] What are the assumptions of free electron theory of Drude-Lorentz?
+	
+	> [!tip] Memorization Flow
+	> **Free Electron Gas** → **Elastic Collisions** → **Neglected Interactions ($e^-–e^-$ & $e^-–\text{ion}$)** → **Constant Potential** → **Maxwell–Boltzmann Statistics** → **Relaxation Time ($\tau$) & Zero Average Velocity**
+	
+	According to the **Drude–Lorentz classical free electron theory**, a metal consists of a fixed lattice of positive ion cores immersed in a sea of free valence electrons. Its fundamental assumptions are:
+	
+	1. **Free Electron Gas:** The **valence electrons** of metal atoms are loosely bound and detach easily from their parent atoms. They move freely and randomly throughout the entire volume of the metal, behaving like molecules of an ideal gas (called an **electron gas**).
+	2. **Elastic Collisions:** The free electrons move in straight lines between collisions and frequently collide with the fixed **positive ion cores** (lattice ions). These collisions are **perfectly elastic**, meaning total kinetic energy is conserved and electrons lose memory of their previous velocity after each collision.
+	3. **Neglected Mutual Interactions:**
+	   - The **electrostatic repulsion** between free electrons (**electron–electron interaction**) is assumed to be **negligible**.
+	   - The **attractive force** between the free electrons and the positive ion cores (**electron–ion interaction**) is also neglected between collisions.
+	4. **Uniform (Constant) Potential:** The potential energy inside the metal is assumed to be **constant** (usually taken as zero) everywhere, while a high potential barrier exists at the metal surface that prevents electrons from escaping at room temperature.
+	5. **Maxwell–Boltzmann Statistics:** The free electrons obey classical **Maxwell–Boltzmann (M–B) statistics**, and their average thermal kinetic energy is given by:
+	   $$\frac{1}{2} m \bar{c}^2 = \frac{3}{2} k_B T$$
+	6. **Zero Net Velocity Without Field:** In the absence of an external electric field, random thermal motion causes the **average velocity of the electrons to be zero** ($\langle \vec{u} \rangle = 0$). Under an electric field $\vec{E}$, electrons acquire a small net **drift velocity ($\vec{v}_d$)** opposite to $\vec{E}$.
+	7. **Constant Relaxation Time ($\tau$):** The average time interval between two successive collisions is assumed to be a constant called the **relaxation time ($\tau$)**, independent of the electron's position and velocity.
+
+[^32]: ### [Y20, Q7c, M3] Explain the Sommerfeld's theory of electrical conductivity.
+	
+	> [!tip] Memorization Flow
+	> **Why Sommerfeld? (Quantum + F–D Statistics)** → **Fermi Sphere at Equilibrium ($E = 0$)** → **Shift of Fermi Sphere under $\vec{E}$ ($\delta\vec{k} = -\frac{e\tau}{\hbar}\vec{E}$)** → **Diagram** → **Drift Velocity & Conductivity ($\sigma = \frac{ne^2\tau}{m} = \frac{ne^2\lambda_F}{mv_F}$)** → **Key Improvements over Drude**
+	
+	---
+	
+	#### 1. Overview of Sommerfeld's Quantum Free Electron Theory
+	In **1928**, **Arnold Sommerfeld** improved the classical Drude–Lorentz model by replacing classical **Maxwell–Boltzmann statistics** with **quantum mechanics** and **Fermi–Dirac statistics** (taking into account the **Pauli exclusion principle**).
+	
+	- **Assumptions retained:** Free electrons move in a uniform constant potential inside the metal, and electron–electron / electron–ion interactions are neglected between collisions.
+	- **Quantum modification:** Electrons occupy discrete quantized energy states up to the **Fermi energy ($E_F$)**, forming a **Fermi sphere** of radius $k_F$ (the Fermi wave vector) in **$k$-space** at $T = 0\text{ K}$.
+	
+	---
+	
+	#### 2. Mechanism of Electrical Conduction (Displacement of the Fermi Sphere)
+	
+	##### A. In the Absence of an Electric Field ($\vec{E} = 0$)
+	All quantum states inside the Fermi sphere ($|\vec{k}| \le k_F$) are occupied, and the sphere is **centered at the origin** ($\vec{k} = 0$).
+	- For every electron with wave vector $+\vec{k}$ (velocity $+\vec{v}$), there is an equal and opposite electron with $-\vec{k}$ (velocity $-\vec{v}$).
+	- Thus, the net current is **zero**.
+	
+	##### B. In the Presence of an Electric Field ($\vec{E} \neq 0$)
+	When a uniform electric field $\vec{E}$ is applied, every free electron experiences a force $\vec{F} = -e\vec{E}$. By the semiclassical equation of motion:
+	
+	$$\hbar \frac{d\vec{k}}{dt} = \vec{F} = -e\vec{E}$$
+	
+	Over an average **relaxation time ($\tau$)** between collisions (dominated by electrons near the Fermi surface), the entire **Fermi sphere shifts** rigidly in the direction opposite to $\vec{E}$ by a small displacement $\delta\vec{k}$:
+	
+	$$\delta\vec{k} = -\frac{e\tau}{\hbar}\vec{E} \qquad \text{--- (1)}$$
+	
+	Because of this shift, there is an excess of electrons moving against $\vec{E}$ (uncovered crescent on the left) and a deficiency of electrons moving along $\vec{E}$ (empty crescent on the right), producing a net electric current.
+	
+	<svg width="460" height="205" viewBox="0 0 460 205" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="205" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Electric Field E Arrow -->
+	  <line x1="150" y1="26" x2="310" y2="26" stroke="#f9e2af" stroke-width="2"/>
+	  <polygon points="306,22 316,26 306,30" fill="#f9e2af"/>
+	  <text x="195" y="18" fill="#f9e2af" font-size="12" font-weight="bold" font-family="sans-serif">Electric Field (E)</text>
+	
+	  <!-- k-space axes -->
+	  <line x1="90" y1="115" x2="375" y2="115" stroke="#6c7086" stroke-width="1.2"/>
+	  <text x="380" y="119" fill="#a6adc8" font-size="11" font-family="sans-serif">k_x</text>
+	  <line x1="240" y1="42" x2="240" y2="188" stroke="#6c7086" stroke-width="1.2"/>
+	  <text x="246" y="50" fill="#a6adc8" font-size="11" font-family="sans-serif">k_y</text>
+	
+	  <!-- Original Equilibrium Fermi Sphere (dashed) -->
+	  <circle cx="240" cy="115" r="56" fill="none" stroke="#a6adc8" stroke-width="1.5" stroke-dasharray="5,4"/>
+	
+	  <!-- Displaced Fermi Sphere (shifted left) -->
+	  <circle cx="212" cy="115" r="56" fill="#89b4fa" fill-opacity="0.18" stroke="#89b4fa" stroke-width="2.2"/>
+	
+	  <!-- Origin and shifted center -->
+	  <circle cx="240" cy="115" r="3" fill="#cdd6f4"/>
+	  <circle cx="212" cy="115" r="3" fill="#f38ba8"/>
+	
+	  <!-- Shift arrow δk -->
+	  <line x1="238" y1="115" x2="218" y2="115" stroke="#f38ba8" stroke-width="2"/>
+	  <polygon points="220,111 213,115 220,119" fill="#f38ba8"/>
+	  <text x="218" y="106" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">δk</text>
+	
+	  <!-- Labels -->
+	  <text x="108" y="110" fill="#89b4fa" font-size="10" font-weight="bold" font-family="sans-serif">Excess e⁻</text>
+	  <text x="303" y="110" fill="#a6adc8" font-size="10" font-family="sans-serif">Empty</text>
+	  <text x="148" y="192" fill="#cdd6f4" font-size="11" font-family="sans-serif">Fermi Sphere shifted by δk = −(eτ/ħ)E</text>
+	</svg>
+	
+	---
+	
+	#### 3. Expression for Electrical Conductivity ($\sigma$)
+	The displacement $\delta\vec{k}$ corresponds to an average **drift velocity** ($\vec{v}_d = \frac{\hbar\,\delta\vec{k}}{m}$):
+	
+	$$\vec{v}_d = -\frac{e\tau}{m}\vec{E} \qquad \text{--- (2)}$$
+	
+	With free electron density $n$, the current density is:
+	
+	$$\vec{J} = -n e \vec{v}_d = \frac{n e^2 \tau}{m}\vec{E}$$
+	
+	Comparing with Ohm's law ($\vec{J} = \sigma \vec{E}$):
+	
+	$$\boxed{\sigma = \frac{n e^2 \tau}{m}}$$
+	
+	Because only the electrons **near the Fermi surface** (with speed equal to the **Fermi velocity $v_F$**) can scatter into empty states above $E_F$, the relaxation time is $\tau = \frac{\lambda_F}{v_F}$ (where $\lambda_F$ is the mean free path at the Fermi surface). Thus:
+	
+	$$\boxed{\sigma = \frac{n e^2 \lambda_F}{m v_F}}$$
+	
+	*(Note: Although the algebraic form $\sigma = \frac{ne^2\tau}{m}$ matches Drude's result, its physical meaning differs fundamentally — here $\tau$ and $\lambda_F$ depend on the **Fermi velocity $v_F$**, which is nearly **independent of temperature**, rather than the classical thermal speed $\bar{c} \propto \sqrt{T}$.)*
+	
+	---
+	
+	#### 4. Key Achievements Over Drude–Lorentz Theory
+	1. **Conduction only by Fermi-surface electrons:** Electrons deep inside the Fermi sphere cannot absorb small amounts of energy because all nearby states are already filled (Pauli exclusion principle).
+	2. **Accurate temperature dependence:** Since $v_F$ is constant, $\sigma$ depends on temperature only through the mean free path $\lambda_F \propto T^{-1}$ (due to lattice vibrations/phonons), matching the experimental relation $\sigma \propto T^{-1}$.
+	3. **Correct Electronic Specific Heat & Wiedemann–Franz Law:** It correctly predicts the small observed electronic specific heat and the exact Lorenz number $L = \frac{\pi^2}{3}\left(\frac{k_B}{e}\right)^2$.
+
+[^33]: ### [Y20, Q7b, M3] Write down the significance of Drude-Lorentz theory to explain the properties of metal.
+	
+	> [!tip] Memorization Flow
+	> **Intro (Drude 1900 + Lorentz)** → **1. Ohm's Law & High $\sigma$** → **2. High Thermal Conductivity ($K$)** → **3. Wiedemann–Franz Law ($\frac{K}{\sigma T} = L$)** → **4. Optical Properties (Luster)** → **5. Mechanical Properties (Malleability & Ductility)** → **6. Foundation for Modern Theory**
+	
+	#### Introduction
+	The **Drude–Lorentz theory** (classical free electron theory) was the first successful microscopic model to explain the physical properties of metals by treating **valence electrons** as a free electron gas moving through a fixed lattice of positive ion cores.
+	
+	---
+	
+	#### Significance in Explaining Metal Properties
+	
+	1. **Verifies Ohm's Law and High Electrical Conductivity:**
+	   By introducing drift velocity ($\vec{v}_d = -\frac{e\tau}{m}\vec{E}$) and relaxation time ($\tau$), the theory directly derives the microscopic form of **Ohm's law**:
+	   $$\vec{J} = \sigma \vec{E}, \quad \text{where } \sigma = \frac{n e^2 \tau}{m}$$
+	   Because metals possess a very large density of free electrons ($n \approx 10^{28}\text{–}10^{29}\ \text{m}^{-3}$), it explains their **exceptionally high electrical conductivity**.
+	
+	2. **Explains High Thermal Conductivity ($K$):**
+	   The same free electrons that carry electric charge also transport **thermal energy** rapidly from the hot end of a metal to the cold end via random thermal motion and collisions. Using kinetic theory, the electronic thermal conductivity is:
+	   $$K = \frac{1}{3} n \bar{c}^2 \tau \left(\frac{3}{2} k_B\right) = \frac{1}{2} n k_B \bar{c}^2 \tau$$
+	   *(where $\frac{1}{2}m\bar{c}^2 = \frac{3}{2}k_B T$, giving $K = \frac{3 n k_B^2 T \tau}{2m}$).* This explains why good electrical conductors are also good conductors of heat.
+	
+	3. **Establishes the Wiedemann–Franz Law:**
+	   Taking the ratio of thermal conductivity ($K$) to electrical conductivity ($\sigma$), the unknown relaxation time ($\tau$) and electron density ($n$) cancel out:
+	   $$\frac{K}{\sigma} = \frac{\frac{3 n k_B^2 T \tau}{2m}}{\frac{n e^2 \tau}{m}} = \frac{3}{2}\left(\frac{k_B}{e}\right)^2 T$$
+	   $$\frac{K}{\sigma T} = \frac{3}{2}\left(\frac{k_B}{e}\right)^2 = L \quad (\text{Lorenz Number, constant})$$
+	   This successfully proved the empirical **Wiedemann–Franz law** — the ratio $\frac{K}{\sigma T}$ is the same constant for all metals at a given temperature.
+	
+	4. **Explains Optical Properties (Metallic Luster & Opacity):**
+	   When light (electromagnetic radiation) strikes a metal surface, the **free electrons** oscillate in response to the incident electric field, absorbing the energy and immediately **re-emitting (reflecting)** it. This accounts for the **opacity** and characteristic **shiny luster** of metals.
+	
+	5. **Explains Malleability and Ductility:**
+	   Because the positive ion cores are held together by a **non-directional "sea" of free electrons**, layers of atoms can slide past one another under mechanical stress without breaking the bonding. This qualitatively explains why metals are **malleable** (hammered into sheets) and **ductile** (drawn into wires).
+	
+	6. **Conceptual Foundation for Modern Theories:**
+	   Even though classical assumptions later failed to predict exact electronic specific heat and temperature dependence ($\sigma \propto T^{-1/2}$ predicted vs. $T^{-1}$ observed), the Drude–Lorentz model introduced core solid-state concepts — **free electron gas, mean free path ($\lambda$), relaxation time ($\tau$), drift velocity ($v_d$), and mobility ($\mu$)** — that are still used in **Sommerfeld's quantum theory** and **semiconductor physics**.
+
+[^34]: ### [Y19, Q7d, M1.5] Discuss about degenerate and non-degenerate semiconductor.
+	
+	> [!tip] Memorization Flow
+	> **Basis (Doping Level & $E_F$ Position)** → **Non-Degenerate (Moderate Doping, $E_F$ in Gap, M–B Stats)** → **Degenerate (Heavy Doping, $E_F$ inside Band, F–D Stats)** → **Diagram & Comparison Table**
+	
+	Semiconductors are classified as **non-degenerate** or **degenerate** based on their **doping concentration** and the position of the **Fermi energy level ($E_F$)** relative to the conduction band edge ($E_C$) and valence band edge ($E_V$).
+	
+	#### 1. Non-Degenerate Semiconductor
+	- **Doping:** Moderately or lightly doped (impurity concentration is much smaller than the effective density of states).
+	- **Fermi Level Position:** $E_F$ lies strictly **within the forbidden energy gap**, separated from both $E_C$ and $E_V$ by at least several $k_B T$ (typically $> 3k_B T$).
+	- **Statistics:** Because carrier states are sparsely occupied, the Fermi–Dirac distribution simplifies to classical **Maxwell–Boltzmann (M–B) statistics**.
+	- **Behavior:** Exhibits normal semiconducting properties (conductivity increases with temperature) and obeys the mass-action law ($np = n_i^2$).
+	
+	#### 2. Degenerate Semiconductor
+	- **Doping:** **Heavily doped** (impurity concentration is comparable to or greater than the density of states, typically $\gtrsim 10^{18}\text{–}10^{20}\ \text{cm}^{-3}$).
+	- **Fermi Level Position:** $E_F$ is pushed **inside the conduction band** ($E_F > E_C$ for **n-type**) or **inside the valence band** ($E_F < E_V$ for **p-type**).
+	- **Statistics:** Due to high carrier density, the Pauli exclusion principle dominates, so carriers strictly obey **Fermi–Dirac (F–D) statistics**.
+	- **Behavior:** Behaves more like a **metal** than a normal semiconductor (high conductivity even at low temperatures) and is used in devices like **tunnel diodes** and **ohmic contacts**.
+	
+	<svg width="460" height="175" viewBox="0 0 460 175" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="175" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Left: Non-Degenerate n-type -->
+	  <text x="58" y="22" fill="#cdd6f4" font-size="11" font-weight="bold" font-family="sans-serif">Non-Degenerate (n-type)</text>
+	  <rect x="45" y="34" width="150" height="32" fill="#89b4fa" fill-opacity="0.2" stroke="#89b4fa" stroke-width="1.5"/>
+	  <text x="108" y="54" fill="#89b4fa" font-size="11" font-weight="bold" font-family="sans-serif">CB</text>
+	  <text x="200" y="68" fill="#a6adc8" font-size="10" font-family="sans-serif">E_C</text>
+	
+	  <!-- E_F in gap -->
+	  <line x1="40" y1="90" x2="200" y2="90" stroke="#f9e2af" stroke-width="2" stroke-dasharray="5,3"/>
+	  <text x="203" y="94" fill="#f9e2af" font-size="10" font-weight="bold" font-family="sans-serif">E_F</text>
+	
+	  <rect x="45" y="122" width="150" height="32" fill="#a6e3a1" fill-opacity="0.2" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="108" y="142" fill="#a6e3a1" font-size="11" font-weight="bold" font-family="sans-serif">VB</text>
+	  <text x="200" y="126" fill="#a6adc8" font-size="10" font-family="sans-serif">E_V</text>
+	
+	  <!-- Right: Degenerate n-type -->
+	  <text x="275" y="22" fill="#cdd6f4" font-size="11" font-weight="bold" font-family="sans-serif">Degenerate (n-type)</text>
+	  <rect x="260" y="34" width="150" height="32" fill="#89b4fa" fill-opacity="0.25" stroke="#89b4fa" stroke-width="1.5"/>
+	  <text x="323" y="62" fill="#89b4fa" font-size="11" font-weight="bold" font-family="sans-serif">CB</text>
+	  <text x="415" y="68" fill="#a6adc8" font-size="10" font-family="sans-serif">E_C</text>
+	
+	  <!-- E_F inside CB -->
+	  <line x1="255" y1="45" x2="415" y2="45" stroke="#f38ba8" stroke-width="2" stroke-dasharray="5,3"/>
+	  <text x="418" y="49" fill="#f38ba8" font-size="10" font-weight="bold" font-family="sans-serif">E_F</text>
+	
+	  <rect x="260" y="122" width="150" height="32" fill="#a6e3a1" fill-opacity="0.2" stroke="#a6e3a1" stroke-width="1.5"/>
+	  <text x="323" y="142" fill="#a6e3a1" font-size="11" font-weight="bold" font-family="sans-serif">VB</text>
+	  <text x="415" y="126" fill="#a6adc8" font-size="10" font-family="sans-serif">E_V</text>
+	
+	  <text x="155" y="168" fill="#a6adc8" font-size="10" font-family="sans-serif">(For p-type degenerate, E_F lies inside VB)</text>
+	</svg>
+	
+	| Feature | Non-Degenerate | Degenerate |
+	| :--- | :--- | :--- |
+	| **Doping Level** | Light to moderate | Very heavy |
+	| **Fermi Level ($E_F$)** | Inside the band gap ($E_V < E_F < E_C$) | Inside CB ($E_F > E_C$) or VB ($E_F < E_V$) |
+	| **Distribution Law** | Maxwell–Boltzmann (M–B) | Fermi–Dirac (F–D) |
+	| **Mass-Action Law** | Obeyed ($np = n_i^2$) | Not obeyed |
+
+[^35]: ### [Y19, Q7c, M3.5] Explain the quantum theory of free electron in a box.
+	
+	> [!tip] Memorization Flow
+	> **Model Setup ($V=0$ inside, $V=\infty$ outside)** → **Diagram (Potential Well + Standing Waves)** → **Schrödinger Equation** → **Boundary Conditions ($\psi(0)=\psi(L)=0$)** → **Normalized $\psi_n(x)$** → **Quantized Energy $E_n$** → **3D Cubic Box Extension**
+	
+	---
+	
+	#### 1. Model Setup (1D Potential Box)
+	According to **Sommerfeld's quantum free electron theory**, the valence electrons in a metal move freely inside a uniform potential ($V = 0$), while high potential walls ($V = \infty$) at the metal surfaces prevent them from escaping.
+	
+	Consider a free electron of mass $m$ confined to a **one-dimensional box** of length $L$:
+	- $V(x) = 0$ for $0 < x < L$ (inside the metal)
+	- $V(x) = \infty$ for $x \le 0$ and $x \ge L$ (outside the metal)
+	
+	<svg width="460" height="205" viewBox="0 0 460 205" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="205" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Potential walls -->
+	  <rect x="65" y="25" width="35" height="150" fill="#313244" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <rect x="360" y="25" width="35" height="150" fill="#313244" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <text x="18" y="45" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">V = ∞</text>
+	  <text x="403" y="45" fill="#f38ba8" font-size="11" font-weight="bold" font-family="sans-serif">V = ∞</text>
+	
+	  <!-- Floor V = 0 -->
+	  <line x1="100" y1="175" x2="360" y2="175" stroke="#cdd6f4" stroke-width="2"/>
+	  <text x="208" y="192" fill="#a6e3a1" font-size="11" font-weight="bold" font-family="sans-serif">V = 0 (0 &lt; x &lt; L)</text>
+	  <text x="95" y="192" fill="#cdd6f4" font-size="11" font-family="sans-serif">0</text>
+	  <text x="357" y="192" fill="#cdd6f4" font-size="11" font-family="sans-serif">L</text>
+	
+	  <!-- n = 1 level and wave -->
+	  <line x1="100" y1="145" x2="360" y2="145" stroke="#6c7086" stroke-width="1" stroke-dasharray="4,3"/>
+	  <path d="M 100 145 Q 230 95, 360 145" fill="none" stroke="#89b4fa" stroke-width="2.2"/>
+	  <text x="108" y="138" fill="#89b4fa" font-size="10" font-weight="bold" font-family="sans-serif">n = 1 (E₁)</text>
+	
+	  <!-- n = 2 level and wave -->
+	  <line x1="100" y1="95" x2="360" y2="95" stroke="#6c7086" stroke-width="1" stroke-dasharray="4,3"/>
+	  <path d="M 100 95 Q 165 55, 230 95 T 360 95" fill="none" stroke="#f9e2af" stroke-width="2.2"/>
+	  <text x="108" y="88" fill="#f9e2af" font-size="10" font-weight="bold" font-family="sans-serif">n = 2 (E₂ = 4E₁)</text>
+	
+	  <!-- n = 3 level and wave -->
+	  <line x1="100" y1="48" x2="360" y2="48" stroke="#6c7086" stroke-width="1" stroke-dasharray="4,3"/>
+	  <path d="M 100 48 Q 143 22, 187 48 T 273 48 T 360 48" fill="none" stroke="#a6e3a1" stroke-width="2.2"/>
+	  <text x="108" y="42" fill="#a6e3a1" font-size="10" font-weight="bold" font-family="sans-serif">n = 3 (E₃ = 9E₁)</text>
+	</svg>
+	
+	---
+	
+	#### 2. Step-by-Step Solution
+	
+	##### Step 1: Time-Independent Schrödinger Equation
+	Inside the box ($0 < x < L$), where $V(x) = 0$, the Schrödinger equation is:
+	
+	$$-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} = E\psi \quad \implies \quad \frac{d^2\psi}{dx^2} + k^2\psi = 0 \qquad \text{--- (1)}$$
+	
+	where the wave number $k$ is defined as:
+	
+	$$k = \sqrt{\frac{2mE}{\hbar^2}} \qquad \text{--- (2)}$$
+	
+	The general solution of equation (1) is:
+	
+	$$\psi(x) = A\sin(kx) + B\cos(kx) \qquad \text{--- (3)}$$
+	
+	---
+	
+	##### Step 2: Applying Boundary Conditions
+	Because the potential outside the box is infinite, the electron cannot exist at or beyond the walls. Thus, $\psi(0) = 0$ and $\psi(L) = 0$.
+	
+	1. **At $x = 0$:**
+	   $$\psi(0) = A\sin(0) + B\cos(0) = 0 \implies B = 0$$
+	   So $\psi(x) = A\sin(kx)$.
+	
+	2. **At $x = L$:**
+	   $$\psi(L) = A\sin(kL) = 0$$
+	   Since $A \neq 0$ (for a non-trivial solution), we must have:
+	   $$\sin(kL) = 0 \implies kL = n\pi$$
+	   $$k_n = \frac{n\pi}{L}, \qquad n = 1, 2, 3, \dots \qquad \text{--- (4)}$$
+	   *(Here $n = 0$ is excluded because it gives $\psi(x) = 0$ everywhere.)*
+	
+	---
+	
+	##### Step 3: Normalized Wave Function ($\psi_n$)
+	The total probability of finding the electron inside the box must be $1$:
+	
+	$$\int_0^L |\psi_n(x)|^2\,dx = 1 \implies A^2 \int_0^L \sin^2\left(\frac{n\pi x}{L}\right)dx = 1$$
+	
+	Using $\int_0^L \sin^2\left(\frac{n\pi x}{L}\right)dx = \frac{L}{2}$, we get $A^2\left(\frac{L}{2}\right) = 1 \implies A = \sqrt{\frac{2}{L}}$.
+	
+	Therefore, the **normalized wave functions** (standing waves) are:
+	
+	$$\boxed{\psi_n(x) = \sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right)}$$
+	
+	---
+	
+	##### Step 4: Quantized Energy Eigenvalues ($E_n$)
+	From equation (2), $E = \frac{\hbar^2 k^2}{2m}$. Substituting $k_n = \frac{n\pi}{L}$ from equation (4):
+	
+	$$E_n = \frac{\hbar^2}{2m}\left(\frac{n\pi}{L}\right)^2 = \frac{n^2 \pi^2 \hbar^2}{2mL^2}$$
+	
+	Since $\hbar = \frac{h}{2\pi}$:
+	
+	$$\boxed{E_n = \frac{n^2 h^2}{8mL^2}}, \qquad n = 1, 2, 3, \dots$$
+	
+	This shows that a confined electron **cannot have arbitrary energy**—its energy is strictly **quantized** into discrete levels proportional to $n^2$.
+	
+	---
+	
+	#### 3. Extension to a 3D Cubic Box (Metal)
+	For a free electron confined inside a 3D metallic cube of side $L$ ($0 < x, y, z < L$), applying the same boundary conditions along each axis yields:
+	
+	$$\psi(x, y, z) = \left(\frac{2}{L}\right)^{3/2} \sin\left(\frac{n_x \pi x}{L}\right)\sin\left(\frac{n_y \pi y}{L}\right)\sin\left(\frac{n_z \pi z}{L}\right)$$
+	
+	$$\boxed{E_{n_x, n_y, n_z} = \frac{h^2}{8mL^2}\left(n_x^2 + n_y^2 + n_z^2\right)}$$
+	
+	where $n_x, n_y, n_z = 1, 2, 3, \dots$ are positive integers.
+	
+	- In a metal, electrons fill these discrete energy states from the lowest level upward following the **Pauli exclusion principle** (at most two electrons of opposite spin per state) up to the **Fermi energy ($E_F$)**.
+
+[^36]: ### [Y19, Q7b, M2] Write a short note on Drude-Lorentz theory.
+	
+	> [!tip] Memorization Flow
+	> **Introduction (Drude 1900 + Lorentz)** → **Core Concept (Free Electron Gas)** → **4 Key Assumptions** → **Key Results ($\sigma = \frac{ne^2\tau}{m}$ & W–F Law)** → **Major Limitations**
+	
+	#### 1. Introduction
+	The **Drude–Lorentz theory** (or **classical free electron theory**) was proposed by **Paul Drude** in **1900** and later refined by **H. A. Lorentz**. It explains the electrical and thermal properties of metals by treating **valence electrons** as a cloud of free particles moving randomly through a fixed lattice of positive ion cores, much like molecules of an ideal gas inside a container.
+	
+	---
+	
+	#### 2. Key Assumptions
+	1. **Free Electron Gas:** The **valence electrons** detach easily from their parent atoms and move freely and randomly throughout the entire volume of the metal (**electron gas**).
+	2. **Elastic Collisions:** Electrons travel in straight lines between collisions and frequently collide with the fixed **positive ion cores**. These collisions are **perfectly elastic**, and electrons lose memory of their prior velocity after each collision.
+	3. **Neglected Mutual Interactions:** Both **electron–electron repulsion** and **electron–ion attraction** are neglected between collisions.
+	4. **Constant Potential & M–B Statistics:** The potential energy inside the metal is assumed to be **constant**, and the free electrons obey classical **Maxwell–Boltzmann (M–B) statistics** with average kinetic energy $\frac{1}{2} m \bar{c}^2 = \frac{3}{2} k_B T$.
+	
+	---
+	
+	#### 3. Key Results & Achievements
+	Introducing the **relaxation time ($\tau$)** (average time between successive collisions), the theory yields:
+	
+	$$\sigma = \frac{n e^2 \tau}{m}$$
+	
+	It successfully explains:
+	- **Ohm's Law** ($\vec{J} = \sigma \vec{E}$).
+	- High **electrical and thermal conductivity** of metals.
+	- The **Wiedemann–Franz law**, which states that the ratio of thermal conductivity ($K$) to electrical conductivity ($\sigma$) is proportional to absolute temperature ($T$).
+	
+	---
+	
+	#### 4. Major Limitations
+	Despite its early success, the theory fails to explain:
+	- The **electronic specific heat** of metals (it predicts a much larger value than observed experimentally).
+	- The exact **temperature dependence** of electrical conductivity ($\sigma \propto T^{-1/2}$ predicted vs. $\sigma \propto T^{-1}$ observed).
+	- The behavior of **semiconductors and insulators**, as well as the exact value of metallic paramagnetism.
+
+[^37]: ### [Y19, Q7a, M1.75] Discuss about the outstanding properties of metals.
+	
+	> [!tip] Memorization Flow
+	> **Core Cause (Free Electron Sea)** → **1. High Electrical Conductivity ($\sigma$)** → **2. High Thermal Conductivity ($K$)** → **3. Wiedemann–Franz Law** → **4. Metallic Luster & Opacity** → **5. Malleability & Ductility** → **6. High Melting/Boiling Points & Strength** → **7. Electron Emission**
+	
+	Metals exhibit several distinctive (**outstanding**) physical, electrical, thermal, and mechanical properties, primarily due to the presence of a high density of **free (valence) electrons** moving through a lattice of positive ion cores:
+	
+	1. **High Electrical Conductivity ($\sigma$):**
+	   Metals obey **Ohm's law** ($\vec{J} = \sigma \vec{E}$) and possess extremely high electrical conductivity ($\sigma = \frac{ne^2\tau}{m} \approx 10^6\text{–}10^8\ \text{S/m}$), which decreases as temperature increases due to enhanced lattice vibrations (phonon scattering).
+	
+	2. **High Thermal Conductivity ($K$):**
+	   Metals are excellent conductors of heat because their **free electrons** rapidly absorb kinetic energy at the hot end and transport it to the cold end through collisions.
+	
+	3. **Wiedemann–Franz Law:**
+	   The ratio of thermal conductivity ($K$) to electrical conductivity ($\sigma$) is directly proportional to the absolute temperature ($T$) for all metals:
+	   $$\frac{K}{\sigma T} = L \quad (\text{Lorenz number, constant})$$
+	
+	4. **Metallic Luster and Opacity:**
+	   Metals are **opaque** to visible light and exhibit a characteristic shiny surface (**luster**) because free electrons readily absorb incident electromagnetic waves and immediately re-emit (reflect) them.
+	
+	5. **Malleability and Ductility:**
+	   Because the **metallic bond** (attraction between positive ion cores and the free electron sea) is **non-directional**, atomic planes can slide over one another under stress without fracturing. Thus, metals can be hammered into thin sheets (**malleable**) and drawn into wires (**ductile**).
+	
+	6. **High Density, Strength, and Melting/Boiling Points:**
+	   Closely packed crystal structures and strong electrostatic attraction between positive ions and the electron cloud generally give metals high mechanical strength, density, and melting/boiling points.
+	
+	7. **Electron Emission Properties:**
+	   When supplied with sufficient external energy (such as heat, light, or a strong electric field), free electrons near the metal surface can overcome the work function ($\phi$) and escape, giving rise to **thermionic**, **photoelectric**, and **field emission**.
