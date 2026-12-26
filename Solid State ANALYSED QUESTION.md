@@ -172,7 +172,7 @@
 - `[Y23,Q6c,M3]` What is the significance of Hall effect? Deduce the expression for Hall voltage.
 - `[Y23,Q6d,M2]` At room temperature, copper has free electron density of 8.4 × 10²⁸ per m³. Find electron drift velocity in a copper conductor having a cross-section of 10⁻⁶ m² and carrying a current of 5.4 A.
 - `[Y24,Q1b,M2]` At absolute zero temperature, how does the Fermi-Dirac distribution function describe the occupation of energy states? Provide a concise explanation.
-- `[Y24,Q5a,M2]` What are the assumptions of free electron theory of Drude-Lorentz?
+- `[Y24,Q5a,M2]` What are the assumptions of free electron theory of Drude-Lorentz? [^17]
 - `[Y24,Q5b,M3.5]` On the basis of free electron theory derive an expression for the electrical conductivity of metals. [^16]
 - `[Y24,Q5c,M3.5]` What is meant by Fermi energy level? Show that the Fermi energy level at any temperature is given by...[^15]
 - `[Y24,Q6a,M2]` What is the Hall effect? Discuss its significance in the characterization of semiconductor materials. [^14]
@@ -1084,3 +1084,21 @@
 	   $$\sigma = n e \mu$$
 	2. **In terms of mean free path ($\lambda$):** If $\bar{c}$ (or $v_{\text{th}}$) is the average thermal velocity of electrons, then $\tau = \frac{\lambda}{\bar{c}}$, giving:
 	   $$\sigma = \frac{n e^2 \lambda}{m \bar{c}}$$
+
+[^17]: ### [Y24, Q5a, M2] What are the assumptions of free electron theory of Drude-Lorentz?
+	
+	> [!tip] Memorization Flow
+	> **Free Electron Sea** → **Elastic Collisions** → **Neglected Interactions (e⁻–e⁻ & e⁻–ion)** → **Constant Potential** → **Maxwell–Boltzmann Statistics** → **Relaxation Time ($\tau$) & Zero Average Velocity**
+	
+	According to the **Drude–Lorentz classical free electron theory**, a metal is treated as a fixed lattice of positive ion cores immersed in a sea of free valence electrons. Its fundamental assumptions are:
+	
+	1. **Free Electron Gas:** The **valence electrons** of metal atoms are loosely bound and detach easily from their parent atoms. They move freely and randomly throughout the entire volume of the metal, behaving like molecules of an ideal gas (called an **electron gas**).
+	2. **Elastic Collisions:** The free electrons move in straight lines between collisions and frequently collide with the fixed **positive ion cores** (lattice ions). These collisions are **perfectly elastic**, meaning the total kinetic energy is conserved, and the electrons lose memory of their previous velocity after each collision.
+	3. **Neglected Mutual Interactions:**
+	   - The **electrostatic repulsion** between free electrons (**electron–electron interaction**) is assumed to be **negligible**.
+	   - The **attractive force** between the free electrons and the positive ion cores (**electron–ion interaction**) is also neglected between collisions.
+	4. **Uniform (Constant) Potential:** The potential energy inside the metal is assumed to be **constant** (usually taken as zero) everywhere, while a high potential barrier exists at the metal surface that prevents electrons from escaping at room temperature.
+	5. **Maxwell–Boltzmann Statistics:** The free electrons obey classical **Maxwell–Boltzmann (M–B) statistics**, and their average thermal kinetic energy is given by:
+	   $$\frac{1}{2} m \bar{c}^2 = \frac{3}{2} k_B T$$
+	6. **Zero Net Velocity Without Field:** In the absence of an external electric field, the random thermal motion causes the **average velocity of the electrons to be zero** ($\langle \vec{u} \rangle = 0$). In the presence of an electric field $\vec{E}$, electrons acquire a small net **drift velocity ($\vec{v}_d$)** in the direction opposite to $\vec{E}$.
+	7. **Mean Free Time / Relaxation Time ($\tau$):** The average time interval between two successive collisions is assumed to be a constant called the **relaxation time ($\tau$)**, which is independent of the electron's position and velocity.
