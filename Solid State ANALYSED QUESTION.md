@@ -175,7 +175,7 @@
 - `[Y24,Q5a,M2]` What are the assumptions of free electron theory of Drude-Lorentz?
 - `[Y24,Q5b,M3.5]` On the basis of free electron theory derive an expression for the electrical conductivity of metals.
 - `[Y24,Q5c,M3.5]` What is meant by Fermi energy level? Show that the Fermi energy level at any temperature is given by...
-- `[Y24,Q6a,M2]` What is the Hall effect? Discuss its significance in the characterization of semiconductor materials.
+- `[Y24,Q6a,M2]` What is the Hall effect? Discuss its significance in the characterization of semiconductor materials. [^14]
 - `[Y24,Q6b,M2]` Define thermionic emission. Explain the role of temperature and work function in this process. [^13]
 
 ### 🔹 Band Theory, Bloch Theorem & Brillouin Zones
@@ -739,3 +739,93 @@
 	   - **Definition:** The **work function ($\phi$)** is the **minimum energy** required for an electron at the Fermi level ($E_F$) to escape from the metal surface into vacuum.
 	   - **Effect on $J$:** Thermionic emission current density **decreases exponentially** with an increase in **work function ($\phi$)**.
 	   - **Physical Reason:** A higher $\phi$ creates a **taller potential barrier**, making it harder for electrons to escape; therefore, materials with a **low work function** (e.g., thorium, oxide-coated tungsten) are preferred as thermionic emitters.
+
+[^14]: ### [Y24, Q6a, M2] What is the Hall effect? Discuss its significance in the characterization of semiconductor materials.
+	
+	> [!tip] Memorization Flow
+	> **Definition (1 sentence)** → **Formula ($V_H$ & $R_H$)** → **Diagram** → **4 Key Significances (Type → Concentration → Mobility → Conductivity)**
+	
+	#### 1. Definition of the Hall Effect
+	When a **current-carrying conductor or semiconductor** is placed in a **perpendicular magnetic field**, a transverse **potential difference (Hall voltage, $V_H$)** is developed across the sample in a direction perpendicular to both the current and the magnetic field. This phenomenon is known as the **Hall effect**.
+	
+	- If a current $I$ flows along the $x$-axis and a magnetic field $B$ is applied along the $z$-axis, the Lorentz force deflects the charge carriers along the $y$-axis.
+	- As charges accumulate on opposite faces, a transverse electric field (**Hall field, $E_H$**) builds up until the electric force balances the magnetic force.
+	
+	The **Hall voltage ($V_H$)** and **Hall coefficient ($R_H$)** are given by:
+	
+	$$V_H = \frac{I B}{n q t} \qquad \text{and} \qquad R_H = \frac{E_H}{J_x B_z} = \frac{1}{n q}$$
+	
+	*(where $n$ = carrier concentration, $q$ = charge of the carrier, $t$ = thickness of the sample, $J_x$ = current density).*
+	
+	---
+	
+	#### 2. Diagram
+	
+	<svg width="460" height="220" viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">
+	  <rect width="460" height="220" fill="#1e1e2e" rx="8"/>
+	
+	  <!-- Axes (small reference) -->
+	  <line x1="35" y1="185" x2="75" y2="185" stroke="#a6adc8" stroke-width="1.5"/>
+	  <polygon points="73,182 80,185 73,188" fill="#a6adc8"/>
+	  <text x="83" y="189" fill="#a6adc8" font-size="11" font-family="sans-serif">x (I)</text>
+	
+	  <line x1="35" y1="185" x2="35" y2="145" stroke="#a6adc8" stroke-width="1.5"/>
+	  <polygon points="32,147 35,140 38,147" fill="#a6adc8"/>
+	  <text x="27" y="135" fill="#a6adc8" font-size="11" font-family="sans-serif">z (B)</text>
+	
+	  <line x1="35" y1="185" x2="18" y2="200" stroke="#a6adc8" stroke-width="1.5"/>
+	  <text x="6" y="210" fill="#a6adc8" font-size="11" font-family="sans-serif">y</text>
+	
+	  <!-- Magnetic Field Arrows (B along +z) -->
+	  <line x1="180" y1="30" x2="180" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="176,35 180,27 184,35" fill="#89b4fa"/>
+	  <line x1="230" y1="30" x2="230" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="226,35 230,27 234,35" fill="#89b4fa"/>
+	  <line x1="280" y1="30" x2="280" y2="75" stroke="#89b4fa" stroke-width="2"/>
+	  <polygon points="276,35 280,27 284,35" fill="#89b4fa"/>
+	  <text x="295" y="45" fill="#89b4fa" font-size="13" font-weight="bold" font-family="sans-serif">Magnetic Field (B)</text>
+	
+	  <!-- 3D Semiconductor Slab -->
+	  <!-- Back-top edge to front -->
+	  <polygon points="130,80 330,80 365,115 165,115" fill="#45475a" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <!-- Front face -->
+	  <rect x="165" y="115" width="200" height="45" fill="#313244" stroke="#cdd6f4" stroke-width="1.5"/>
+	  <!-- Left side face -->
+	  <polygon points="130,80 165,115 165,160 130,125" fill="#585b70" stroke="#cdd6f4" stroke-width="1.5"/>
+	
+	  <!-- Current I Arrow (along +x) -->
+	  <line x1="85" y1="115" x2="138" y2="115" stroke="#f9e2af" stroke-width="2.5"/>
+	  <polygon points="134,110 144,115 134,120" fill="#f9e2af"/>
+	  <text x="72" y="110" fill="#f9e2af" font-size="13" font-weight="bold" font-family="sans-serif">I</text>
+	
+	  <line x1="365" y1="138" x2="415" y2="138" stroke="#f9e2af" stroke-width="2.5"/>
+	  <polygon points="411,133 421,138 411,143" fill="#f9e2af"/>
+	  <text x="425" y="142" fill="#f9e2af" font-size="13" font-weight="bold" font-family="sans-serif">I</text>
+	
+	  <!-- Charge Accumulation (n-type example: - on front face, + on back) -->
+	  <text x="200" y="143" fill="#f38ba8" font-size="15" font-weight="bold" font-family="sans-serif">-   -   -   -   -</text>
+	  <text x="195" y="96" fill="#a6e3a1" font-size="14" font-weight="bold" font-family="sans-serif">+   +   +   +   +</text>
+	
+	  <!-- Hall Voltage V_H indicator -->
+	  <line x1="265" y1="80" x2="265" y2="62" stroke="#fab387" stroke-width="1.5"/>
+	  <line x1="265" y1="160" x2="265" y2="185" stroke="#fab387" stroke-width="1.5"/>
+	  <line x1="265" y1="185" x2="360" y2="185" stroke="#fab387" stroke-width="1.5"/>
+	  <text x="285" y="203" fill="#fab387" font-size="12" font-weight="bold" font-family="sans-serif">Hall Voltage (V_H)</text>
+	
+	  <!-- Thickness t label -->
+	  <text x="372" y="142" fill="#cdd6f4" font-size="11" font-family="sans-serif">t</text>
+	</svg>
+	
+	---
+	
+	#### 3. Significance in Characterizing Semiconductors
+	The Hall effect is a powerful tool for characterizing semiconductors because it directly determines:
+	
+	1. **Type of Semiconductor:** The **sign of the Hall coefficient ($R_H$)** identifies the majority charge carriers.
+	   - Negative $R_H$ $\implies$ **n-type** semiconductor (electrons dominate).
+	   - Positive $R_H$ $\implies$ **p-type** semiconductor (holes dominate).
+	2. **Carrier Concentration ($n$ or $p$):** From the magnitude of $R_H$, the density of charge carriers can be calculated using:
+	   $$n = \frac{1}{q |R_H|}$$
+	3. **Carrier Mobility ($\mu$):** Combining the Hall coefficient ($R_H$) with electrical conductivity ($\sigma$) gives the drift mobility:
+	   $$\mu = \sigma |R_H|$$
+	4. **Electrical Conductivity ($\sigma$) & Resistivity ($\rho$):** Along with carrier density and mobility, it helps verify the overall conducting behavior and purity (doping level) of the semiconductor sample.
