@@ -30,7 +30,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "English practice.md",
+                "file": "Dashboard.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -38,7 +38,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "English practice"
+              "title": "Dashboard"
             }
           }
         ],
@@ -171,7 +171,6 @@
         "state": {
           "type": "outline",
           "state": {
-            "file": "English practice.md",
             "followCursor": false,
             "showSearch": false,
             "searchQuery": ""
@@ -217,10 +216,10 @@
       "obsidian-spaced-repetition:Review flashcards": false
     }
   },
-  "active": "d1f5156a38bdc5a6",
+  "active": "220acb93482efd6c",
   "lastOpenFiles": [
-    "English practice.md",
     "Dashboard.md",
+    "English practice.md",
     "Communication Lab.md",
     "Lab 2.md",
     "403 Communication system '3+1'/Communication system.md",
